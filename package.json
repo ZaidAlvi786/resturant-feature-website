@@ -16,3 +16,5 @@
     "db:reset": "tsx scripts/db.ts reset"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
