@@ -12,3 +12,5 @@
     "test": "vitest run",
     "test:db": "tsx scripts/test-db.ts",
     "db:migrate": "tsx scripts/db.ts migrate",
+    "db:seed": "tsx scripts/db.ts seed",
+    "db:reset": "tsx scripts/db.ts reset"
