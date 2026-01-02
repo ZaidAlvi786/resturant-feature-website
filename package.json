@@ -10,3 +10,5 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:db": "tsx scripts/test-db.ts",
+    "db:migrate": "tsx scripts/db.ts migrate",
