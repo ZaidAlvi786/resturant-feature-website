@@ -4,3 +4,5 @@
     "module": "esnext", "moduleResolution": "bundler", "jsx": "react-jsx", "isolatedModules": true,
     "esModuleInterop": true, "resolveJsonModule": true, "skipLibCheck": true, "incremental": true,
     "noUncheckedIndexedAccess": false, "allowJs": false,
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./src/*"] }
