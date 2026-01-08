@@ -8,3 +8,5 @@ const config: NextConfig = {
   async headers() {
     return [
       {
+        source: "/:path*",
+        headers: [
