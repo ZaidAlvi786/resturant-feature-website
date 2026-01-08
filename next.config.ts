@@ -4,3 +4,5 @@ const config: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "pg"],
   allowedDevOrigins: ["*.localhost"],
   poweredByHeader: false,
+  turbopack: { root: import.meta.dirname },
+  async headers() {
