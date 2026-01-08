@@ -6,3 +6,5 @@ const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
   async headers() {
+    return [
+      {
