@@ -12,3 +12,5 @@ interface Driver extends Db {
   close(): Promise<void>;
   embedded: boolean;
 }
+
+async function createPglite(url: string): Promise<Driver> {
