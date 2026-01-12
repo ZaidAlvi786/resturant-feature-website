@@ -20,3 +20,5 @@ async function createPglite(url: string): Promise<Driver> {
     dir = path.join(process.cwd(), ".data", "pglite");
     mkdirSync(dir, { recursive: true });
   }
+  const pg = await PGlite.create(dir);
+  return {
