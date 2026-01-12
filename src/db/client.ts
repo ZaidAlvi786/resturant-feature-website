@@ -8,3 +8,5 @@ export interface Db {
 interface Driver extends Db {
   exec(sql: string): Promise<void>;
   transaction<T>(fn: (db: Db) => Promise<T>): Promise<T>;
+  listen(channel: string, onMessage: (payload: string) => void): Promise<void>;
+  close(): Promise<void>;
