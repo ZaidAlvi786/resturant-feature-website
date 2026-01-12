@@ -14,3 +14,5 @@ interface Driver extends Db {
 }
 
 async function createPglite(url: string): Promise<Driver> {
+  const { PGlite } = await import("@electric-sql/pglite");
+  let dir: string | undefined;
