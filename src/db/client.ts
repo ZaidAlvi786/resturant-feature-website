@@ -18,3 +18,5 @@ async function createPglite(url: string): Promise<Driver> {
   let dir: string | undefined;
   if (url !== "memory://") {
     dir = path.join(process.cwd(), ".data", "pglite");
+    mkdirSync(dir, { recursive: true });
+  }
