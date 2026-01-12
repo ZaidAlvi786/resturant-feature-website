@@ -10,3 +10,5 @@ interface Driver extends Db {
   transaction<T>(fn: (db: Db) => Promise<T>): Promise<T>;
   listen(channel: string, onMessage: (payload: string) => void): Promise<void>;
   close(): Promise<void>;
+  embedded: boolean;
+}
