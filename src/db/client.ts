@@ -1,2 +1,24 @@
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+
+/** Minimal query surface shared by the embedded (PGlite) and server (pg) drivers. */
+export interface Db {
+  query<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<T[]>;
+}
+interface Driver extends Db {
+  exec(sql: string): Promise<void>;
+  transaction<T>(fn: (db: Db) => Promise<T>): Promise<T>;
+  listen(channel: string, onMessage: (payload: string) => void): Promise<void>;
+  close(): Promise<void>;
+  embedded: boolean;
+}
+
+async function createPglite(url: string): Promise<Driver> {
+  const { PGlite } = await import("@electric-sql/pglite");
+  let dir: string | undefined;
+  if (url !== "memory://") {
+    dir = path.join(process.cwd(), ".data", "pglite");
+    mkdirSync(dir, { recursive: true });
+  }
+  const pg = await PGlite.create(dir);
+  return {
