@@ -26,3 +26,5 @@ async function createPglite(url: string): Promise<Driver> {
     query: async <T,>(sql: string, params: unknown[] = []) => (await pg.query<T>(sql, params)).rows,
     exec: async (sql) => void (await pg.exec(sql)),
     transaction: <T,>(fn: (db: Db) => Promise<T>) =>
+      pg.transaction((tx) =>
+        fn({ query: async <R,>(s: string, p: unknown[] = []) => (await tx.query<R>(s, p)).rows }),
