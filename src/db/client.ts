@@ -22,3 +22,5 @@ async function createPglite(url: string): Promise<Driver> {
   }
   const pg = await PGlite.create(dir);
   return {
+    embedded: true,
+    query: async <T,>(sql: string, params: unknown[] = []) => (await pg.query<T>(sql, params)).rows,
