@@ -40,3 +40,5 @@ async function createPool(url: string): Promise<Driver> {
   // An idle connection dropped by the server must not take the process down; the pool replaces it.
   pool.on("error", (error) => console.error(`[db] idle connection lost: ${error.message}`));
   const wrap = (c: { query: (s: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }): Db => ({
+    query: async <T,>(sql: string, params: unknown[] = []) => (await c.query(sql, params)).rows as T[],
+  });
