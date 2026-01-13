@@ -32,3 +32,5 @@ async function createPglite(url: string): Promise<Driver> {
     listen: async (channel, onMessage) => void (await pg.listen(channel, onMessage)),
     close: () => pg.close(),
   };
+}
+
