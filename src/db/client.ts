@@ -36,3 +36,5 @@ async function createPglite(url: string): Promise<Driver> {
 
 async function createPool(url: string): Promise<Driver> {
   const { default: pg } = await import("pg");
+  const pool = new pg.Pool({ connectionString: url, max: Number(process.env.DATABASE_POOL_MAX) || 10 });
+  // An idle connection dropped by the server must not take the process down; the pool replaces it.
