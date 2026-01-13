@@ -34,3 +34,5 @@ async function createPglite(url: string): Promise<Driver> {
   };
 }
 
+async function createPool(url: string): Promise<Driver> {
+  const { default: pg } = await import("pg");
