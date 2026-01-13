@@ -22,3 +22,23 @@ async function createPglite(url: string): Promise<Driver> {
   }
   const pg = await PGlite.create(dir);
   return {
+    embedded: true,
+    query: async <T,>(sql: string, params: unknown[] = []) => (await pg.query<T>(sql, params)).rows,
+    exec: async (sql) => void (await pg.exec(sql)),
+    transaction: <T,>(fn: (db: Db) => Promise<T>) =>
+      pg.transaction((tx) =>
+        fn({ query: async <R,>(s: string, p: unknown[] = []) => (await tx.query<R>(s, p)).rows }),
+      ) as Promise<T>,
+    listen: async (channel, onMessage) => void (await pg.listen(channel, onMessage)),
+    close: () => pg.close(),
+  };
+}
+
+async function createPool(url: string): Promise<Driver> {
+  const { default: pg } = await import("pg");
+  const pool = new pg.Pool({ connectionString: url, max: Number(process.env.DATABASE_POOL_MAX) || 10 });
+  // An idle connection dropped by the server must not take the process down; the pool replaces it.
+  pool.on("error", (error) => console.error(`[db] idle connection lost: ${error.message}`));
+  const wrap = (c: { query: (s: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }): Db => ({
+    query: async <T,>(sql: string, params: unknown[] = []) => (await c.query(sql, params)).rows as T[],
+  });
