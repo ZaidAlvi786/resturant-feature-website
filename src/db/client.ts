@@ -54,3 +54,5 @@ async function createPool(url: string): Promise<Driver> {
         await client.query("commit");
         return result;
       } catch (error) {
+        await client.query("rollback");
+        throw error;
