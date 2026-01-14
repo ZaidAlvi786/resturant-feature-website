@@ -50,3 +50,5 @@ async function createPool(url: string): Promise<Driver> {
       const client = await pool.connect();
       try {
         await client.query("begin");
+        const result = await fn(wrap(client));
+        await client.query("commit");
