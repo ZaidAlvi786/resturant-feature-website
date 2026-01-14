@@ -60,3 +60,5 @@ async function createPool(url: string): Promise<Driver> {
         client.release();
       }
     },
+    async listen(channel, onMessage) {
+      // LISTEN needs its own long-lived connection, reopened if the database restarts or drops it.
