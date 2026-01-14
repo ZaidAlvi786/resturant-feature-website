@@ -64,3 +64,5 @@ async function createPool(url: string): Promise<Driver> {
       // LISTEN needs its own long-lived connection, reopened if the database restarts or drops it.
       const open = async () => {
         const client = new pg.Client({ connectionString: url, keepAlive: true });
+        let lost = false;
+        const retry = () => {
