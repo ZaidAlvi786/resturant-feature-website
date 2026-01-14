@@ -42,3 +42,5 @@ async function createPool(url: string): Promise<Driver> {
   const wrap = (c: { query: (s: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }): Db => ({
     query: async <T,>(sql: string, params: unknown[] = []) => (await c.query(sql, params)).rows as T[],
   });
+  return {
+    embedded: false,
