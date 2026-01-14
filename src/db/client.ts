@@ -42,3 +42,27 @@ async function createPool(url: string): Promise<Driver> {
   const wrap = (c: { query: (s: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }): Db => ({
     query: async <T,>(sql: string, params: unknown[] = []) => (await c.query(sql, params)).rows as T[],
   });
+  return {
+    embedded: false,
+    ...wrap(pool),
+    exec: async (sql) => void (await pool.query(sql)),
+    async transaction(fn) {
+      const client = await pool.connect();
+      try {
+        await client.query("begin");
+        const result = await fn(wrap(client));
+        await client.query("commit");
+        return result;
+      } catch (error) {
+        await client.query("rollback");
+        throw error;
+      } finally {
+        client.release();
+      }
+    },
+    async listen(channel, onMessage) {
+      // LISTEN needs its own long-lived connection, reopened if the database restarts or drops it.
+      const open = async () => {
+        const client = new pg.Client({ connectionString: url, keepAlive: true });
+        let lost = false;
+        const retry = () => {
