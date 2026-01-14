@@ -46,3 +46,5 @@ async function createPool(url: string): Promise<Driver> {
     embedded: false,
     ...wrap(pool),
     exec: async (sql) => void (await pool.query(sql)),
+    async transaction(fn) {
+      const client = await pool.connect();
