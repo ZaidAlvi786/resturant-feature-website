@@ -77,3 +77,5 @@ async function createPool(url: string): Promise<Driver> {
         client.on("notification", (n) => n.payload && onMessage(n.payload));
         try {
           await client.connect();
+          await client.query(`listen ${channel}`);
+        } catch (error) {
