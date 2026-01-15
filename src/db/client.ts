@@ -70,3 +70,5 @@ async function createPool(url: string): Promise<Driver> {
           lost = true;
           void client.end().catch(() => {});
           const again = () => setTimeout(() => open().catch(again), 3000);
+          again();
+        };
