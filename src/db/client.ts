@@ -81,3 +81,5 @@ async function createPool(url: string): Promise<Driver> {
         } catch (error) {
           lost = true;
           void client.end().catch(() => {});
+          throw error;
+        }
