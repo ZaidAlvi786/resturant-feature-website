@@ -74,3 +74,6 @@ async function createPool(url: string): Promise<Driver> {
         };
         client.on("error", (error) => { console.error(`[db] live updates connection lost: ${error.message}`); retry(); });
         client.on("end", retry);
+        client.on("notification", (n) => n.payload && onMessage(n.payload));
+        try {
+          await client.connect();
