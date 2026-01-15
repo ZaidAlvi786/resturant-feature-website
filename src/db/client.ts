@@ -68,3 +68,5 @@ async function createPool(url: string): Promise<Driver> {
         const retry = () => {
           if (lost) return;
           lost = true;
+          void client.end().catch(() => {});
+          const again = () => setTimeout(() => open().catch(again), 3000);
