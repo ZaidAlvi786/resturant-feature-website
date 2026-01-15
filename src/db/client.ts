@@ -72,3 +72,5 @@ async function createPool(url: string): Promise<Driver> {
           const again = () => setTimeout(() => open().catch(again), 3000);
           again();
         };
+        client.on("error", (error) => { console.error(`[db] live updates connection lost: ${error.message}`); retry(); });
+        client.on("end", retry);
