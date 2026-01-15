@@ -66,3 +66,22 @@ async function createPool(url: string): Promise<Driver> {
         const client = new pg.Client({ connectionString: url, keepAlive: true });
         let lost = false;
         const retry = () => {
+          if (lost) return;
+          lost = true;
+          void client.end().catch(() => {});
+          const again = () => setTimeout(() => open().catch(again), 3000);
+          again();
+        };
+        client.on("error", (error) => { console.error(`[db] live updates connection lost: ${error.message}`); retry(); });
+        client.on("end", retry);
+        client.on("notification", (n) => n.payload && onMessage(n.payload));
+        try {
+          await client.connect();
+          await client.query(`listen ${channel}`);
+        } catch (error) {
+          lost = true;
+          void client.end().catch(() => {});
+          throw error;
+        }
+      };
+      await open();
