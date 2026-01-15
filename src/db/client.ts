@@ -79,3 +79,5 @@ async function createPool(url: string): Promise<Driver> {
           await client.connect();
           await client.query(`listen ${channel}`);
         } catch (error) {
+          lost = true;
+          void client.end().catch(() => {});
