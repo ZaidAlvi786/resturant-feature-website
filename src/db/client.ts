@@ -66,3 +66,5 @@ async function createPool(url: string): Promise<Driver> {
         const client = new pg.Client({ connectionString: url, keepAlive: true });
         let lost = false;
         const retry = () => {
+          if (lost) return;
+          lost = true;
