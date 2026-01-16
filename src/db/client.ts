@@ -89,3 +89,5 @@ async function createPool(url: string): Promise<Driver> {
     close: () => pool.end(),
   };
 }
+
+export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<string[]> {
