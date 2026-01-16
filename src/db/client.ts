@@ -103,3 +103,5 @@ export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<s
     applied.push(file);
   }
   return applied;
+}
+
