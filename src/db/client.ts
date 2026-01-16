@@ -105,3 +105,5 @@ export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<s
   return applied;
 }
 
+const globalDb = globalThis as unknown as { __db?: Promise<Driver> };
+
