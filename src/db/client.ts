@@ -97,3 +97,5 @@ export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<s
   const dir = path.join(process.cwd(), "src", "db", "migrations");
   const applied: string[] = [];
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
+    if (done.has(file)) continue;
+    // One multi-statement string runs as a single implicit transaction.
