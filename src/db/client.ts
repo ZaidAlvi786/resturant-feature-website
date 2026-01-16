@@ -95,3 +95,5 @@ export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<s
   await driver.exec("alter table schema_migrations enable row level security");
   const done = new Set((await driver.query<{ name: string }>("select name from schema_migrations")).map((r) => r.name));
   const dir = path.join(process.cwd(), "src", "db", "migrations");
+  const applied: string[] = [];
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
