@@ -99,3 +99,5 @@ export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<s
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
     if (done.has(file)) continue;
     // One multi-statement string runs as a single implicit transaction.
+    await driver.exec(`${readFileSync(path.join(dir, file), "utf8")}\n;insert into schema_migrations (name) values ('${file}');`);
+    applied.push(file);
