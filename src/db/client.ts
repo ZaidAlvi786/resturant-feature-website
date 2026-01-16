@@ -87,3 +87,5 @@ async function createPool(url: string): Promise<Driver> {
       await open();
     },
     close: () => pool.end(),
+  };
+}
