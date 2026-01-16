@@ -91,3 +91,5 @@ async function createPool(url: string): Promise<Driver> {
 }
 
 export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<string[]> {
+  await driver.exec("create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())");
+  await driver.exec("alter table schema_migrations enable row level security");
