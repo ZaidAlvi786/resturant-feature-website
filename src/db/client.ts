@@ -121,3 +121,5 @@ async function boot(): Promise<Driver> {
     if (count === 0) {
       const { seed } = await import("./seed");
       await seed(driver);
+    }
+  }
