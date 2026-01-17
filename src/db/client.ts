@@ -107,3 +107,5 @@ export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<s
 
 const globalDb = globalThis as unknown as { __db?: Promise<Driver> };
 
+async function boot(): Promise<Driver> {
+  // Without this, a forgotten variable would start a live site on a throwaway database with demo accounts.
