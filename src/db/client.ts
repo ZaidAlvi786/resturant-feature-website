@@ -123,3 +123,5 @@ async function boot(): Promise<Driver> {
       await seed(driver);
     }
   }
+  return driver;
+}
