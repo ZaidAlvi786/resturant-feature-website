@@ -115,3 +115,5 @@ async function boot(): Promise<Driver> {
   const embedded = url === "file://" || url === "memory://";
   const driver = embedded ? await createPglite(url) : await createPool(url);
   // The embedded database is for development: keep it migrated and seeded automatically.
+  if (embedded) {
+    await migrate(driver);
