@@ -107,3 +107,21 @@ export async function migrate(driver: Pick<Driver, "exec" | "query">): Promise<s
 
 const globalDb = globalThis as unknown as { __db?: Promise<Driver> };
 
+async function boot(): Promise<Driver> {
+  // Without this, a forgotten variable would start a live site on a throwaway database with demo accounts.
+  if (!process.env.DATABASE_URL && process.env.NODE_ENV === "production" && process.env.ALLOW_EMBEDDED_DB !== "1")
+    throw new Error("DATABASE_URL must be set in production");
+  const url = process.env.DATABASE_URL || "file://";
+  const embedded = url === "file://" || url === "memory://";
+  const driver = embedded ? await createPglite(url) : await createPool(url);
+  // The embedded database is for development: keep it migrated and seeded automatically.
+  if (embedded) {
+    await migrate(driver);
+    const [{ count }] = await driver.query<{ count: number }>("select count(*)::int as count from tenants");
+    if (count === 0) {
+      const { seed } = await import("./seed");
+      await seed(driver);
+    }
+  }
+  return driver;
+}
