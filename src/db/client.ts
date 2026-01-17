@@ -119,3 +119,5 @@ async function boot(): Promise<Driver> {
     await migrate(driver);
     const [{ count }] = await driver.query<{ count: number }>("select count(*)::int as count from tenants");
     if (count === 0) {
+      const { seed } = await import("./seed");
+      await seed(driver);
