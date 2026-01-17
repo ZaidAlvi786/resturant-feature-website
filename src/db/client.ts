@@ -113,3 +113,5 @@ async function boot(): Promise<Driver> {
     throw new Error("DATABASE_URL must be set in production");
   const url = process.env.DATABASE_URL || "file://";
   const embedded = url === "file://" || url === "memory://";
+  const driver = embedded ? await createPglite(url) : await createPool(url);
+  // The embedded database is for development: keep it migrated and seeded automatically.
