@@ -111,3 +111,5 @@ async function boot(): Promise<Driver> {
   // Without this, a forgotten variable would start a live site on a throwaway database with demo accounts.
   if (!process.env.DATABASE_URL && process.env.NODE_ENV === "production" && process.env.ALLOW_EMBEDDED_DB !== "1")
     throw new Error("DATABASE_URL must be set in production");
+  const url = process.env.DATABASE_URL || "file://";
+  const embedded = url === "file://" || url === "memory://";
