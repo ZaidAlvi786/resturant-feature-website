@@ -117,3 +117,5 @@ async function boot(): Promise<Driver> {
   // The embedded database is for development: keep it migrated and seeded automatically.
   if (embedded) {
     await migrate(driver);
+    const [{ count }] = await driver.query<{ count: number }>("select count(*)::int as count from tenants");
+    if (count === 0) {
