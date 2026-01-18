@@ -131,3 +131,5 @@ export function getDriver(): Promise<Driver> {
     globalDb.__db = undefined;
     throw error;
   });
+  return globalDb.__db;
+}
