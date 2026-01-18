@@ -125,3 +125,17 @@ async function boot(): Promise<Driver> {
   }
   return driver;
 }
+
+export function getDriver(): Promise<Driver> {
+  globalDb.__db ??= boot().catch((error) => {
+    globalDb.__db = undefined;
+    throw error;
+  });
+  return globalDb.__db;
+}
+
+/** Platform-level queries (tenant lookup, authentication). Bypasses tenant policies: use sparingly. */
+export async function platformQuery<T = Record<string, unknown>>(sql: string, params?: unknown[]) {
+  return (await getDriver()).query<T>(sql, params);
+}
+
