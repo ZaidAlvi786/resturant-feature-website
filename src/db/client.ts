@@ -135,3 +135,5 @@ export function getDriver(): Promise<Driver> {
 }
 
 /** Platform-level queries (tenant lookup, authentication). Bypasses tenant policies: use sparingly. */
+export async function platformQuery<T = Record<string, unknown>>(sql: string, params?: unknown[]) {
+  return (await getDriver()).query<T>(sql, params);
