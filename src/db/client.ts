@@ -125,3 +125,5 @@ async function boot(): Promise<Driver> {
   }
   return driver;
 }
+
+export function getDriver(): Promise<Driver> {
