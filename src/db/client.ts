@@ -133,3 +133,5 @@ export function getDriver(): Promise<Driver> {
   });
   return globalDb.__db;
 }
+
+/** Platform-level queries (tenant lookup, authentication). Bypasses tenant policies: use sparingly. */
