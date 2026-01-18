@@ -129,3 +129,5 @@ async function boot(): Promise<Driver> {
 export function getDriver(): Promise<Driver> {
   globalDb.__db ??= boot().catch((error) => {
     globalDb.__db = undefined;
+    throw error;
+  });
