@@ -145,3 +145,5 @@ export async function platformTransaction<T>(fn: (db: Db) => Promise<T>): Promis
 }
 
 /** Every tenant-scoped read and write goes through here, so row level security applies. */
+export async function withTenant<T>(tenantId: string, fn: (db: Db) => Promise<T>): Promise<T> {
+  const driver = await getDriver();
