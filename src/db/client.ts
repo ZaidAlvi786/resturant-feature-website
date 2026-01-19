@@ -139,3 +139,5 @@ export async function platformQuery<T = Record<string, unknown>>(sql: string, pa
   return (await getDriver()).query<T>(sql, params);
 }
 
+/** Atomic platform-level work (accounts, memberships). Bypasses tenant policies: use sparingly. */
+export async function platformTransaction<T>(fn: (db: Db) => Promise<T>): Promise<T> {
