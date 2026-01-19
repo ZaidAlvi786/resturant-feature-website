@@ -139,3 +139,15 @@ export async function platformQuery<T = Record<string, unknown>>(sql: string, pa
   return (await getDriver()).query<T>(sql, params);
 }
 
+/** Atomic platform-level work (accounts, memberships). Bypasses tenant policies: use sparingly. */
+export async function platformTransaction<T>(fn: (db: Db) => Promise<T>): Promise<T> {
+  return (await getDriver()).transaction(fn);
+}
+
+/** Every tenant-scoped read and write goes through here, so row level security applies. */
+export async function withTenant<T>(tenantId: string, fn: (db: Db) => Promise<T>): Promise<T> {
+  const driver = await getDriver();
+  return driver.transaction(async (db) => {
+    await db.query("set local role app_user");
+    await db.query("select set_config('app.tenant_id', $1, true)", [tenantId]);
+    return fn(db);
