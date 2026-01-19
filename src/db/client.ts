@@ -143,3 +143,5 @@ export async function platformQuery<T = Record<string, unknown>>(sql: string, pa
 export async function platformTransaction<T>(fn: (db: Db) => Promise<T>): Promise<T> {
   return (await getDriver()).transaction(fn);
 }
+
+/** Every tenant-scoped read and write goes through here, so row level security applies. */
