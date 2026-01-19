@@ -149,3 +149,5 @@ export async function withTenant<T>(tenantId: string, fn: (db: Db) => Promise<T>
   const driver = await getDriver();
   return driver.transaction(async (db) => {
     await db.query("set local role app_user");
+    await db.query("select set_config('app.tenant_id', $1, true)", [tenantId]);
+    return fn(db);
