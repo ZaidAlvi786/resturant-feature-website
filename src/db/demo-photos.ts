@@ -2,3 +2,5 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { Db } from "./client";
+
+/** Fills only empty slots, so a photo uploaded through the dashboard is never replaced. */
