@@ -13,3 +13,5 @@ export async function addDemoPhotos(db: Db) {
       const url = `/demo/${tenant.slug}/${item.slug}.jpg`;
       if (file(url)) await db.query("insert into menu_item_images (tenant_id, item_id, url, sort) values ($1,$2,$3,0)", [tenant.id, item.id, url]);
     }
+    const cover = `/demo/${tenant.slug}/cover.jpg`;
+    if (file(cover)) await db.query("update restaurant_settings set cover_url=$2 where tenant_id=$1 and cover_url is null", [tenant.id, cover]);
