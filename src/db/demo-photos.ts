@@ -11,3 +11,5 @@ export async function addDemoPhotos(db: Db) {
       "select id, slug from menu_items i where tenant_id=$1 and not exists (select 1 from menu_item_images p where p.item_id=i.id)", [tenant.id]);
     for (const item of items) {
       const url = `/demo/${tenant.slug}/${item.slug}.jpg`;
+      if (file(url)) await db.query("insert into menu_item_images (tenant_id, item_id, url, sort) values ($1,$2,$3,0)", [tenant.id, item.id, url]);
+    }
