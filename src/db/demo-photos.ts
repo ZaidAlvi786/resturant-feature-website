@@ -9,3 +9,5 @@ export async function addDemoPhotos(db: Db) {
   for (const tenant of await db.query<{ id: string; slug: string }>("select id, slug from tenants where slug in ('forno','kumo')")) {
     const items = await db.query<{ id: string; slug: string }>(
       "select id, slug from menu_items i where tenant_id=$1 and not exists (select 1 from menu_item_images p where p.item_id=i.id)", [tenant.id]);
+    for (const item of items) {
+      const url = `/demo/${tenant.slug}/${item.slug}.jpg`;
