@@ -4,3 +4,5 @@ import path from "node:path";
 import type { Db } from "./client";
 
 /** Fills only empty slots, so a photo uploaded through the dashboard is never replaced. */
+export async function addDemoPhotos(db: Db) {
+  const file = (url: string) => existsSync(path.join(process.cwd(), "public", url));
