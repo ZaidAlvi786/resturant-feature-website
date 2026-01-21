@@ -4,3 +4,5 @@ do $$ begin
 end $$;
 grant app_user to current_user;
 
+create table tenants (
+  id uuid primary key default gen_random_uuid(),
