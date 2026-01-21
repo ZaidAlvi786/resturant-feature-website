@@ -2,3 +2,5 @@
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'app_user') then create role app_user nologin; end if;
 end $$;
+grant app_user to current_user;
+
