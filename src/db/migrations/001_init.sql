@@ -10,3 +10,17 @@ create table tenants (
   active boolean not null default true,
   created_at timestamptz not null default now()
 );
+create table tenant_domains (
+  domain text primary key check (domain = lower(domain)),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  is_primary boolean not null default false
+);
+create table users (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (email = lower(email)),
+  name text not null,
+  password_hash text not null,
+  created_at timestamptz not null default now()
+);
+create table memberships (
+  user_id uuid not null references users(id) on delete cascade,
