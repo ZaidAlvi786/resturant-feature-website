@@ -10,3 +10,5 @@ create table tenants (
   active boolean not null default true,
   created_at timestamptz not null default now()
 );
+create table tenant_domains (
+  domain text primary key check (domain = lower(domain)),
