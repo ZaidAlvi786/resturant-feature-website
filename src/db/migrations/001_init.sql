@@ -18,3 +18,5 @@ create table tenant_domains (
 create table users (
   id uuid primary key default gen_random_uuid(),
   email text not null unique check (email = lower(email)),
+  name text not null,
+  password_hash text not null,
