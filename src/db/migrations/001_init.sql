@@ -16,3 +16,5 @@ create table tenant_domains (
   is_primary boolean not null default false
 );
 create table users (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (email = lower(email)),
