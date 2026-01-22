@@ -12,3 +12,5 @@ create table tenants (
 );
 create table tenant_domains (
   domain text primary key check (domain = lower(domain)),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  is_primary boolean not null default false
