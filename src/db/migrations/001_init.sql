@@ -22,3 +22,5 @@ create table users (
   password_hash text not null,
   created_at timestamptz not null default now()
 );
+create table memberships (
+  user_id uuid not null references users(id) on delete cascade,
