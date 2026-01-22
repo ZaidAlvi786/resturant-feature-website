@@ -20,3 +20,5 @@ create table users (
   email text not null unique check (email = lower(email)),
   name text not null,
   password_hash text not null,
+  created_at timestamptz not null default now()
+);
