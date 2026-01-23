@@ -38,3 +38,5 @@ create table rate_limits (
   window_start timestamptz not null default now(),
   count int not null default 0
 );
+
+create table restaurant_settings (
