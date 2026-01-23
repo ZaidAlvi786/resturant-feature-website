@@ -24,3 +24,21 @@ create table users (
 );
 create table memberships (
   user_id uuid not null references users(id) on delete cascade,
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  role text not null check (role in ('owner','manager','staff','kitchen')),
+  primary key (user_id, tenant_id)
+);
+create table sessions (
+  token_hash text primary key,
+  user_id uuid not null references users(id) on delete cascade,
+  expires_at timestamptz not null
+);
+create table rate_limits (
+  key text primary key,
+  window_start timestamptz not null default now(),
+  count int not null default 0
+);
+
+create table restaurant_settings (
+  tenant_id uuid primary key references tenants(id) on delete cascade,
+  name text not null,
