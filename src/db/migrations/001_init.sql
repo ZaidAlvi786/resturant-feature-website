@@ -24,3 +24,5 @@ create table users (
 );
 create table memberships (
   user_id uuid not null references users(id) on delete cascade,
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  role text not null check (role in ('owner','manager','staff','kitchen')),
