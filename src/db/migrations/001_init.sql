@@ -34,3 +34,5 @@ create table sessions (
   expires_at timestamptz not null
 );
 create table rate_limits (
+  key text primary key,
+  window_start timestamptz not null default now(),
