@@ -36,3 +36,5 @@ create table sessions (
 create table rate_limits (
   key text primary key,
   window_start timestamptz not null default now(),
+  count int not null default 0
+);
