@@ -28,3 +28,5 @@ create table memberships (
   role text not null check (role in ('owner','manager','staff','kitchen')),
   primary key (user_id, tenant_id)
 );
+create table sessions (
+  token_hash text primary key,
