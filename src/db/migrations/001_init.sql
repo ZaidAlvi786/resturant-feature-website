@@ -40,3 +40,5 @@ create table rate_limits (
 );
 
 create table restaurant_settings (
+  tenant_id uuid primary key references tenants(id) on delete cascade,
+  name text not null,
