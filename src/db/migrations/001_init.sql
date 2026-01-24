@@ -48,3 +48,5 @@ create table restaurant_settings (
   address text not null default '',
   phone text not null default '',
   email text not null default '',
+  currency text not null default 'USD' check (currency ~ '^[A-Z]{3}$'),
+  timezone text not null default 'UTC',
