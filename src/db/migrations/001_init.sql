@@ -50,3 +50,5 @@ create table restaurant_settings (
   email text not null default '',
   currency text not null default 'USD' check (currency ~ '^[A-Z]{3}$'),
   timezone text not null default 'UTC',
+  tax_bps int not null default 0 check (tax_bps between 0 and 5000),
+  service_bps int not null default 0 check (service_bps between 0 and 5000),
