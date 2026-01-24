@@ -44,3 +44,5 @@ create table restaurant_settings (
   name text not null,
   tagline text not null default '',
   story text not null default '',
+  chef_note text not null default '',
+  address text not null default '',
