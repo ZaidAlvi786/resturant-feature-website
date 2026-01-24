@@ -52,3 +52,5 @@ create table restaurant_settings (
   timezone text not null default 'UTC',
   tax_bps int not null default 0 check (tax_bps between 0 and 5000),
   service_bps int not null default 0 check (service_bps between 0 and 5000),
+  delivery_fee int not null default 0 check (delivery_fee >= 0),
+  dine_in_enabled boolean not null default true,
