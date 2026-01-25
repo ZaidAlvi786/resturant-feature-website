@@ -54,3 +54,24 @@ create table restaurant_settings (
   service_bps int not null default 0 check (service_bps between 0 and 5000),
   delivery_fee int not null default 0 check (delivery_fee >= 0),
   dine_in_enabled boolean not null default true,
+  takeaway_enabled boolean not null default true,
+  delivery_enabled boolean not null default false,
+  reservations_enabled boolean not null default true,
+  ordering_paused boolean not null default false,
+  hours jsonb not null default '[]',
+  socials jsonb not null default '{}',
+  theme jsonb not null default '{}',
+  logo_url text,
+  cover_url text,
+  updated_at timestamptz not null default now()
+);
+
+create table menu_categories (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  name text not null,
+  sort int not null default 0,
+  station text not null default 'main',
+  archived boolean not null default false,
+  unique (tenant_id, id),
+  unique (tenant_id, name)
