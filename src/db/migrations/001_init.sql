@@ -63,3 +63,5 @@ create table restaurant_settings (
   theme jsonb not null default '{}',
   logo_url text,
   cover_url text,
+  updated_at timestamptz not null default now()
+);
