@@ -73,3 +73,5 @@ create table menu_categories (
   sort int not null default 0,
   station text not null default 'main',
   archived boolean not null default false,
+  unique (tenant_id, id),
+  unique (tenant_id, name)
