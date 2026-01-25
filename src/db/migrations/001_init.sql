@@ -71,3 +71,5 @@ create table menu_categories (
   tenant_id uuid not null references tenants(id) on delete cascade,
   name text not null,
   sort int not null default 0,
+  station text not null default 'main',
+  archived boolean not null default false,
