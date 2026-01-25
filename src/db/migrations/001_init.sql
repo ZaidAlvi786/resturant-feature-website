@@ -59,3 +59,5 @@ create table restaurant_settings (
   reservations_enabled boolean not null default true,
   ordering_paused boolean not null default false,
   hours jsonb not null default '[]',
+  socials jsonb not null default '{}',
+  theme jsonb not null default '{}',
