@@ -56,3 +56,6 @@ create table restaurant_settings (
   dine_in_enabled boolean not null default true,
   takeaway_enabled boolean not null default true,
   delivery_enabled boolean not null default false,
+  reservations_enabled boolean not null default true,
+  ordering_paused boolean not null default false,
+  hours jsonb not null default '[]',
