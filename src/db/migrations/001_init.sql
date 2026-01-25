@@ -54,3 +54,5 @@ create table restaurant_settings (
   service_bps int not null default 0 check (service_bps between 0 and 5000),
   delivery_fee int not null default 0 check (delivery_fee >= 0),
   dine_in_enabled boolean not null default true,
+  takeaway_enabled boolean not null default true,
+  delivery_enabled boolean not null default false,
