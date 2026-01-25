@@ -69,3 +69,5 @@ create table restaurant_settings (
 create table menu_categories (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null references tenants(id) on delete cascade,
+  name text not null,
+  sort int not null default 0,
