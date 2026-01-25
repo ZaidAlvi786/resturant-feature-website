@@ -61,3 +61,5 @@ create table restaurant_settings (
   hours jsonb not null default '[]',
   socials jsonb not null default '{}',
   theme jsonb not null default '{}',
+  logo_url text,
+  cover_url text,
