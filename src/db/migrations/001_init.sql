@@ -65,3 +65,5 @@ create table restaurant_settings (
   cover_url text,
   updated_at timestamptz not null default now()
 );
+
+create table menu_categories (
