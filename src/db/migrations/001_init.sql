@@ -79,3 +79,5 @@ create table menu_categories (
 create table menu_items (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null references tenants(id) on delete cascade,
+  category_id uuid not null,
+  slug text not null,
