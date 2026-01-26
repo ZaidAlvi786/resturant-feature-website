@@ -75,3 +75,15 @@ create table menu_categories (
   archived boolean not null default false,
   unique (tenant_id, id),
   unique (tenant_id, name)
+);
+create table menu_items (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  category_id uuid not null,
+  slug text not null,
+  name text not null,
+  description text not null default '',
+  price int not null check (price >= 0),
+  discount_percent int not null default 0 check (discount_percent between 0 and 90),
+  art text not null default 'plate',
+  builder boolean not null default false,
