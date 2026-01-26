@@ -75,3 +75,5 @@ create table menu_categories (
   archived boolean not null default false,
   unique (tenant_id, id),
   unique (tenant_id, name)
+);
+create table menu_items (
