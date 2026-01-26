@@ -85,3 +85,5 @@ create table menu_items (
   description text not null default '',
   price int not null check (price >= 0),
   discount_percent int not null default 0 check (discount_percent between 0 and 90),
+  art text not null default 'plate',
+  builder boolean not null default false,
