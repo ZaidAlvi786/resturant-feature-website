@@ -81,3 +81,5 @@ create table menu_items (
   tenant_id uuid not null references tenants(id) on delete cascade,
   category_id uuid not null,
   slug text not null,
+  name text not null,
+  description text not null default '',
