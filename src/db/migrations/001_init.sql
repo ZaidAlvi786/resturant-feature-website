@@ -97,3 +97,5 @@ create table menu_items (
   chef_pick boolean not null default false,
   archived boolean not null default false,
   sort int not null default 0,
+  created_at timestamptz not null default now(),
+  unique (tenant_id, id),
