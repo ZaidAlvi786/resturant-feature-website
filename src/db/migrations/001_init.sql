@@ -87,3 +87,27 @@ create table menu_items (
   discount_percent int not null default 0 check (discount_percent between 0 and 90),
   art text not null default 'plate',
   builder boolean not null default false,
+  ingredients text[] not null default '{}',
+  allergens text[] not null default '{}',
+  diet text[] not null default '{}',
+  prep_minutes int check (prep_minutes between 1 and 240),
+  available boolean not null default true,
+  featured boolean not null default false,
+  popular boolean not null default false,
+  chef_pick boolean not null default false,
+  archived boolean not null default false,
+  sort int not null default 0,
+  created_at timestamptz not null default now(),
+  unique (tenant_id, id),
+  unique (tenant_id, slug),
+  foreign key (tenant_id, category_id) references menu_categories(tenant_id, id)
+);
+create index menu_items_category on menu_items (tenant_id, category_id) where not archived;
+create table menu_item_images (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  item_id uuid not null,
+  url text not null,
+  sort int not null default 0,
+  foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
+);
