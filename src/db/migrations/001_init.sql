@@ -95,3 +95,5 @@ create table menu_items (
   featured boolean not null default false,
   popular boolean not null default false,
   chef_pick boolean not null default false,
+  archived boolean not null default false,
+  sort int not null default 0,
