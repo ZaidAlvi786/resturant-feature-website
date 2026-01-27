@@ -91,3 +91,5 @@ create table menu_items (
   allergens text[] not null default '{}',
   diet text[] not null default '{}',
   prep_minutes int check (prep_minutes between 1 and 240),
+  available boolean not null default true,
+  featured boolean not null default false,
