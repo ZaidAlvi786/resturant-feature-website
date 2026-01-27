@@ -93,3 +93,5 @@ create table menu_items (
   prep_minutes int check (prep_minutes between 1 and 240),
   available boolean not null default true,
   featured boolean not null default false,
+  popular boolean not null default false,
+  chef_pick boolean not null default false,
