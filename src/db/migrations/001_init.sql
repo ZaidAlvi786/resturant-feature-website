@@ -87,3 +87,5 @@ create table menu_items (
   discount_percent int not null default 0 check (discount_percent between 0 and 90),
   art text not null default 'plate',
   builder boolean not null default false,
+  ingredients text[] not null default '{}',
+  allergens text[] not null default '{}',
