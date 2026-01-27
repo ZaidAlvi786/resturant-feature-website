@@ -101,3 +101,5 @@ create table menu_items (
   unique (tenant_id, id),
   unique (tenant_id, slug),
   foreign key (tenant_id, category_id) references menu_categories(tenant_id, id)
+);
+create index menu_items_category on menu_items (tenant_id, category_id) where not archived;
