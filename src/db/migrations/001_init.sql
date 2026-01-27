@@ -109,3 +109,5 @@ create table menu_item_images (
   item_id uuid not null,
   url text not null,
   sort int not null default 0,
+  foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
+);
