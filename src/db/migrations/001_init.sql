@@ -103,3 +103,5 @@ create table menu_items (
   foreign key (tenant_id, category_id) references menu_categories(tenant_id, id)
 );
 create index menu_items_category on menu_items (tenant_id, category_id) where not archived;
+create table menu_item_images (
+  id uuid primary key default gen_random_uuid(),
