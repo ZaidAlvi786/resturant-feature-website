@@ -99,3 +99,5 @@ create table menu_items (
   sort int not null default 0,
   created_at timestamptz not null default now(),
   unique (tenant_id, id),
+  unique (tenant_id, slug),
+  foreign key (tenant_id, category_id) references menu_categories(tenant_id, id)
