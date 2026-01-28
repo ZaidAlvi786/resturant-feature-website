@@ -111,3 +111,5 @@ create table menu_item_images (
   sort int not null default 0,
   foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
 );
+create table menu_item_variants (
+  id uuid primary key default gen_random_uuid(),
