@@ -111,3 +111,21 @@ create table menu_item_images (
   sort int not null default 0,
   foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
 );
+create table menu_item_variants (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  item_id uuid not null,
+  name text not null,
+  price_delta int not null default 0,
+  is_default boolean not null default false,
+  sort int not null default 0,
+  foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
+);
+create table add_on_groups (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  item_id uuid not null,
+  name text not null,
+  min_select int not null default 0 check (min_select >= 0),
+  max_select int not null default 1 check (max_select >= 1),
+  sort int not null default 0,
