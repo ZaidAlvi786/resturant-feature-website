@@ -119,3 +119,5 @@ create table menu_item_variants (
   price_delta int not null default 0,
   is_default boolean not null default false,
   sort int not null default 0,
+  foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
+);
