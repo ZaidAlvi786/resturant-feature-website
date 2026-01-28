@@ -117,3 +117,5 @@ create table menu_item_variants (
   item_id uuid not null,
   name text not null,
   price_delta int not null default 0,
+  is_default boolean not null default false,
+  sort int not null default 0,
