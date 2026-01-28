@@ -123,3 +123,5 @@ create table menu_item_variants (
 );
 create table add_on_groups (
   id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  item_id uuid not null,
