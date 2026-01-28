@@ -127,3 +127,5 @@ create table add_on_groups (
   item_id uuid not null,
   name text not null,
   min_select int not null default 0 check (min_select >= 0),
+  max_select int not null default 1 check (max_select >= 1),
+  sort int not null default 0,
