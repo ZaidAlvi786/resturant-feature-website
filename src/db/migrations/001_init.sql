@@ -115,3 +115,5 @@ create table menu_item_variants (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null,
   item_id uuid not null,
+  name text not null,
+  price_delta int not null default 0,
