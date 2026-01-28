@@ -125,3 +125,5 @@ create table add_on_groups (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null,
   item_id uuid not null,
+  name text not null,
+  min_select int not null default 0 check (min_select >= 0),
