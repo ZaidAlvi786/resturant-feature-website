@@ -151,3 +151,5 @@ create table dining_tables (
   number int not null check (number > 0),
   seats int not null default 2 check (seats between 1 and 40),
   archived boolean not null default false,
+  unique (tenant_id, id),
+  unique (tenant_id, number)
