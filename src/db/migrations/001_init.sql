@@ -133,3 +133,5 @@ create table add_on_groups (
   unique (tenant_id, id),
   foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
 );
+create table add_ons (
+  id uuid primary key default gen_random_uuid(),
