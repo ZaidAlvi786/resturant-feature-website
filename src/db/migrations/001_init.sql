@@ -139,3 +139,5 @@ create table add_ons (
   group_id uuid not null,
   name text not null,
   price int not null default 0 check (price >= 0),
+  layer text,
+  available boolean not null default true,
