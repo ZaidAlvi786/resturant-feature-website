@@ -147,3 +147,5 @@ create table add_ons (
 
 create table dining_tables (
   id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  number int not null check (number > 0),
