@@ -129,3 +129,5 @@ create table add_on_groups (
   min_select int not null default 0 check (min_select >= 0),
   max_select int not null default 1 check (max_select >= 1),
   sort int not null default 0,
+  check (min_select <= max_select),
+  unique (tenant_id, id),
