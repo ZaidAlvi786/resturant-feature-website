@@ -137,3 +137,5 @@ create table add_ons (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null,
   group_id uuid not null,
+  name text not null,
+  price int not null default 0 check (price >= 0),
