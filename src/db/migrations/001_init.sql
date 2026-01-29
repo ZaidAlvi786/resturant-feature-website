@@ -145,3 +145,5 @@ create table add_ons (
   foreign key (tenant_id, group_id) references add_on_groups(tenant_id, id) on delete cascade
 );
 
+create table dining_tables (
+  id uuid primary key default gen_random_uuid(),
