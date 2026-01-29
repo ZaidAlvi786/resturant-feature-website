@@ -143,3 +143,5 @@ create table add_ons (
   available boolean not null default true,
   sort int not null default 0,
   foreign key (tenant_id, group_id) references add_on_groups(tenant_id, id) on delete cascade
+);
+
