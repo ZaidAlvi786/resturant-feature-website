@@ -129,3 +129,27 @@ create table add_on_groups (
   min_select int not null default 0 check (min_select >= 0),
   max_select int not null default 1 check (max_select >= 1),
   sort int not null default 0,
+  check (min_select <= max_select),
+  unique (tenant_id, id),
+  foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
+);
+create table add_ons (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  group_id uuid not null,
+  name text not null,
+  price int not null default 0 check (price >= 0),
+  layer text,
+  available boolean not null default true,
+  sort int not null default 0,
+  foreign key (tenant_id, group_id) references add_on_groups(tenant_id, id) on delete cascade
+);
+
+create table dining_tables (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  number int not null check (number > 0),
+  seats int not null default 2 check (seats between 1 and 40),
+  archived boolean not null default false,
+  unique (tenant_id, id),
+  unique (tenant_id, number)
