@@ -131,3 +131,5 @@ create table add_on_groups (
   sort int not null default 0,
   check (min_select <= max_select),
   unique (tenant_id, id),
+  foreign key (tenant_id, item_id) references menu_items(tenant_id, id) on delete cascade
+);
