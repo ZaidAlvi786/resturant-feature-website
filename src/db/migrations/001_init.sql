@@ -135,3 +135,5 @@ create table add_on_groups (
 );
 create table add_ons (
   id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  group_id uuid not null,
