@@ -155,3 +155,5 @@ create table dining_tables (
   unique (tenant_id, number)
 );
 create table table_qr_codes (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
