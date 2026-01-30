@@ -163,3 +163,5 @@ create table table_qr_codes (
   created_at timestamptz not null default now(),
   revoked_at timestamptz,
   foreign key (tenant_id, table_id) references dining_tables(tenant_id, id) on delete cascade
+);
+create unique index one_live_qr_per_table on table_qr_codes (table_id) where revoked_at is null;
