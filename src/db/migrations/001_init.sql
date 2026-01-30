@@ -153,3 +153,19 @@ create table dining_tables (
   archived boolean not null default false,
   unique (tenant_id, id),
   unique (tenant_id, number)
+);
+create table table_qr_codes (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  table_id uuid not null,
+  token text not null unique,
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  revoked_at timestamptz,
+  foreign key (tenant_id, table_id) references dining_tables(tenant_id, id) on delete cascade
+);
+create unique index one_live_qr_per_table on table_qr_codes (table_id) where revoked_at is null;
+
+create table customers (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
