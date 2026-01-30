@@ -159,3 +159,5 @@ create table table_qr_codes (
   tenant_id uuid not null,
   table_id uuid not null,
   token text not null unique,
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
