@@ -167,3 +167,5 @@ create table table_qr_codes (
 create unique index one_live_qr_per_table on table_qr_codes (table_id) where revoked_at is null;
 
 create table customers (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
