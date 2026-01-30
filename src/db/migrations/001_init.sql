@@ -157,3 +157,5 @@ create table dining_tables (
 create table table_qr_codes (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null,
+  table_id uuid not null,
+  token text not null unique,
