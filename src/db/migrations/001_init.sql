@@ -153,3 +153,5 @@ create table dining_tables (
   archived boolean not null default false,
   unique (tenant_id, id),
   unique (tenant_id, number)
+);
+create table table_qr_codes (
