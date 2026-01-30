@@ -161,3 +161,5 @@ create table table_qr_codes (
   token text not null unique,
   active boolean not null default true,
   created_at timestamptz not null default now(),
+  revoked_at timestamptz,
+  foreign key (tenant_id, table_id) references dining_tables(tenant_id, id) on delete cascade
