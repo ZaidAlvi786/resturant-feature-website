@@ -176,3 +176,5 @@ create table customers (
   unique (tenant_id, id),
   unique (tenant_id, phone)
 );
+create table promotions (
+  id uuid primary key default gen_random_uuid(),
