@@ -169,3 +169,5 @@ create unique index one_live_qr_per_table on table_qr_codes (table_id) where rev
 create table customers (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null references tenants(id) on delete cascade,
+  name text not null,
+  phone text,
