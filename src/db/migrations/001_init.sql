@@ -171,3 +171,6 @@ create table customers (
   tenant_id uuid not null references tenants(id) on delete cascade,
   name text not null,
   phone text,
+  email text,
+  created_at timestamptz not null default now(),
+  unique (tenant_id, id),
