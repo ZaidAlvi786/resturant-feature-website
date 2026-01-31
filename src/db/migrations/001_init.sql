@@ -174,3 +174,5 @@ create table customers (
   email text,
   created_at timestamptz not null default now(),
   unique (tenant_id, id),
+  unique (tenant_id, phone)
+);
