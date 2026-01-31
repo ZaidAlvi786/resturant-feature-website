@@ -180,3 +180,5 @@ create table promotions (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null references tenants(id) on delete cascade,
   code text not null check (code = upper(code)),
+  title text not null,
+  kind text not null check (kind in ('percent','fixed','bogo')),
