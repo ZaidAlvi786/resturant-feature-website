@@ -182,3 +182,5 @@ create table promotions (
   code text not null check (code = upper(code)),
   title text not null,
   kind text not null check (kind in ('percent','fixed','bogo')),
+  value int not null default 0 check (value >= 0),
+  item_id uuid,
