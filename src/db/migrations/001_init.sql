@@ -202,3 +202,5 @@ create table order_counters (
   last_number int not null default 1000
 );
 create table orders (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
