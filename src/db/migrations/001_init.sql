@@ -196,3 +196,5 @@ create table promotions (
   check (kind <> 'bogo' or item_id is not null),
   foreign key (tenant_id, item_id) references menu_items(tenant_id, id)
 );
+
+create table order_counters (
