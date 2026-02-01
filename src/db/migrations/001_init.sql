@@ -192,3 +192,5 @@ create table promotions (
   banner boolean not null default false,
   active boolean not null default true,
   unique (tenant_id, code),
+  check (kind <> 'percent' or value <= 100),
+  check (kind <> 'bogo' or item_id is not null),
