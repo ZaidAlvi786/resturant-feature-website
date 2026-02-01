@@ -200,3 +200,5 @@ create table promotions (
 create table order_counters (
   tenant_id uuid primary key references tenants(id) on delete cascade,
   last_number int not null default 1000
+);
+create table orders (
