@@ -194,3 +194,5 @@ create table promotions (
   unique (tenant_id, code),
   check (kind <> 'percent' or value <= 100),
   check (kind <> 'bogo' or item_id is not null),
+  foreign key (tenant_id, item_id) references menu_items(tenant_id, id)
+);
