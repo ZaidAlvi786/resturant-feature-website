@@ -190,3 +190,5 @@ create table promotions (
   max_uses int,
   used_count int not null default 0,
   banner boolean not null default false,
+  active boolean not null default true,
+  unique (tenant_id, code),
