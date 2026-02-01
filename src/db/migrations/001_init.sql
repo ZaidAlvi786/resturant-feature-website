@@ -184,3 +184,23 @@ create table promotions (
   kind text not null check (kind in ('percent','fixed','bogo')),
   value int not null default 0 check (value >= 0),
   item_id uuid,
+  min_subtotal int not null default 0,
+  starts_at timestamptz,
+  ends_at timestamptz,
+  max_uses int,
+  used_count int not null default 0,
+  banner boolean not null default false,
+  active boolean not null default true,
+  unique (tenant_id, code),
+  check (kind <> 'percent' or value <= 100),
+  check (kind <> 'bogo' or item_id is not null),
+  foreign key (tenant_id, item_id) references menu_items(tenant_id, id)
+);
+
+create table order_counters (
+  tenant_id uuid primary key references tenants(id) on delete cascade,
+  last_number int not null default 1000
+);
+create table orders (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
