@@ -186,3 +186,5 @@ create table promotions (
   item_id uuid,
   min_subtotal int not null default 0,
   starts_at timestamptz,
+  ends_at timestamptz,
+  max_uses int,
