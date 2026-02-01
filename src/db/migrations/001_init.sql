@@ -188,3 +188,5 @@ create table promotions (
   starts_at timestamptz,
   ends_at timestamptz,
   max_uses int,
+  used_count int not null default 0,
+  banner boolean not null default false,
