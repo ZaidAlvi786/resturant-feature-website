@@ -208,3 +208,5 @@ create table orders (
   type text not null check (type in ('dine_in','takeaway','delivery')),
   status text not null default 'pending'
     check (status in ('pending','confirmed','preparing','ready','served','completed','rejected','cancelled')),
+  table_id uuid,
+  table_number int,
