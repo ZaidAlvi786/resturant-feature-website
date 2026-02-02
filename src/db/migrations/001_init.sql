@@ -210,3 +210,5 @@ create table orders (
     check (status in ('pending','confirmed','preparing','ready','served','completed','rejected','cancelled')),
   table_id uuid,
   table_number int,
+  customer_id uuid,
+  customer_name text,
