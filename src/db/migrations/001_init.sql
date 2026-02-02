@@ -218,3 +218,5 @@ create table orders (
   currency text not null,
   subtotal int not null check (subtotal >= 0),
   discount int not null default 0 check (discount >= 0),
+  service_charge int not null default 0,
+  tax int not null default 0,
