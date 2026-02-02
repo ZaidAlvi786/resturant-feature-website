@@ -212,3 +212,5 @@ create table orders (
   table_number int,
   customer_id uuid,
   customer_name text,
+  customer_phone text,
+  delivery_address text,
