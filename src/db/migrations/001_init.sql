@@ -216,3 +216,5 @@ create table orders (
   delivery_address text,
   notes text,
   currency text not null,
+  subtotal int not null check (subtotal >= 0),
+  discount int not null default 0 check (discount >= 0),
