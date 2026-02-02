@@ -214,3 +214,5 @@ create table orders (
   customer_name text,
   customer_phone text,
   delivery_address text,
+  notes text,
+  currency text not null,
