@@ -204,3 +204,5 @@ create table order_counters (
 create table orders (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null references tenants(id) on delete cascade,
+  number int not null,
+  type text not null check (type in ('dine_in','takeaway','delivery')),
