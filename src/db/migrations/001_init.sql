@@ -206,3 +206,5 @@ create table orders (
   tenant_id uuid not null references tenants(id) on delete cascade,
   number int not null,
   type text not null check (type in ('dine_in','takeaway','delivery')),
+  status text not null default 'pending'
+    check (status in ('pending','confirmed','preparing','ready','served','completed','rejected','cancelled')),
