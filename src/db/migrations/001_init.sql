@@ -230,3 +230,5 @@ create table orders (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (tenant_id, id),
+  unique (tenant_id, number),
+  unique (tenant_id, idempotency_key),
