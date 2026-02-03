@@ -220,3 +220,21 @@ create table orders (
   discount int not null default 0 check (discount >= 0),
   service_charge int not null default 0,
   tax int not null default 0,
+  delivery_fee int not null default 0,
+  total int not null check (total >= 0),
+  promo_code text,
+  estimated_minutes int,
+  status_reason text,
+  tracking_token text not null unique,
+  idempotency_key text not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (tenant_id, id),
+  unique (tenant_id, number),
+  unique (tenant_id, idempotency_key),
+  check (type <> 'dine_in' or table_id is not null),
+  foreign key (tenant_id, table_id) references dining_tables(tenant_id, id),
+  foreign key (tenant_id, customer_id) references customers(tenant_id, id)
+);
+create index orders_recent on orders (tenant_id, created_at desc);
+create index orders_open on orders (tenant_id, status) where status not in ('completed','rejected','cancelled');
