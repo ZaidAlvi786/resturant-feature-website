@@ -224,3 +224,5 @@ create table orders (
   total int not null check (total >= 0),
   promo_code text,
   estimated_minutes int,
+  status_reason text,
+  tracking_token text not null unique,
