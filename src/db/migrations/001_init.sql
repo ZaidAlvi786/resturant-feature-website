@@ -226,3 +226,5 @@ create table orders (
   estimated_minutes int,
   status_reason text,
   tracking_token text not null unique,
+  idempotency_key text not null,
+  created_at timestamptz not null default now(),
