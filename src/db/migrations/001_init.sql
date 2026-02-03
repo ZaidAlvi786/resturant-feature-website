@@ -232,3 +232,5 @@ create table orders (
   unique (tenant_id, id),
   unique (tenant_id, number),
   unique (tenant_id, idempotency_key),
+  check (type <> 'dine_in' or table_id is not null),
+  foreign key (tenant_id, table_id) references dining_tables(tenant_id, id),
