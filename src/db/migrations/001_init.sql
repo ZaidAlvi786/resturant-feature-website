@@ -228,3 +228,5 @@ create table orders (
   tracking_token text not null unique,
   idempotency_key text not null,
   created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (tenant_id, id),
