@@ -222,3 +222,5 @@ create table orders (
   tax int not null default 0,
   delivery_fee int not null default 0,
   total int not null check (total >= 0),
+  promo_code text,
+  estimated_minutes int,
