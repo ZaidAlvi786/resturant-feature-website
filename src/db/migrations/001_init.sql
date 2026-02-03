@@ -220,3 +220,5 @@ create table orders (
   discount int not null default 0 check (discount >= 0),
   service_charge int not null default 0,
   tax int not null default 0,
+  delivery_fee int not null default 0,
+  total int not null check (total >= 0),
