@@ -238,3 +238,5 @@ create table orders (
 );
 create index orders_recent on orders (tenant_id, created_at desc);
 create index orders_open on orders (tenant_id, status) where status not in ('completed','rejected','cancelled');
+create table order_items (
+  id uuid primary key default gen_random_uuid(),
