@@ -246,3 +246,5 @@ create table order_items (
   name text not null,
   category_name text not null default '',
   variant_name text,
+  unit_price int not null,
+  quantity int not null check (quantity between 1 and 50),
