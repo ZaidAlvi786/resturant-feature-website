@@ -252,3 +252,5 @@ create table order_items (
   notes text,
   sort int not null default 0,
   unique (tenant_id, id),
+  foreign key (tenant_id, order_id) references orders(tenant_id, id) on delete cascade
+);
