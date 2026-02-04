@@ -238,3 +238,19 @@ create table orders (
 );
 create index orders_recent on orders (tenant_id, created_at desc);
 create index orders_open on orders (tenant_id, status) where status not in ('completed','rejected','cancelled');
+create table order_items (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  order_id uuid not null,
+  item_id uuid,
+  name text not null,
+  category_name text not null default '',
+  variant_name text,
+  unit_price int not null,
+  quantity int not null check (quantity between 1 and 50),
+  line_total int not null,
+  notes text,
+  sort int not null default 0,
+  unique (tenant_id, id),
+  foreign key (tenant_id, order_id) references orders(tenant_id, id) on delete cascade
+);
