@@ -250,3 +250,5 @@ create table order_items (
   quantity int not null check (quantity between 1 and 50),
   line_total int not null,
   notes text,
+  sort int not null default 0,
+  unique (tenant_id, id),
