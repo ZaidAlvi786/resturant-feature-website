@@ -244,3 +244,5 @@ create table order_items (
   order_id uuid not null,
   item_id uuid,
   name text not null,
+  category_name text not null default '',
+  variant_name text,
