@@ -248,3 +248,5 @@ create table order_items (
   variant_name text,
   unit_price int not null,
   quantity int not null check (quantity between 1 and 50),
+  line_total int not null,
+  notes text,
