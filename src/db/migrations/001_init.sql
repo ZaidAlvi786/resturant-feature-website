@@ -242,3 +242,5 @@ create table order_items (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null,
   order_id uuid not null,
+  item_id uuid,
+  name text not null,
