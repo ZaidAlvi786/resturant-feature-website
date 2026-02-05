@@ -262,3 +262,5 @@ create table order_item_modifiers (
   group_name text not null,
   name text not null,
   price int not null,
+  foreign key (tenant_id, order_item_id) references order_items(tenant_id, id) on delete cascade
+);
