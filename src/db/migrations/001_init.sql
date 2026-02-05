@@ -264,3 +264,5 @@ create table order_item_modifiers (
   price int not null,
   foreign key (tenant_id, order_item_id) references order_items(tenant_id, id) on delete cascade
 );
+create index order_item_modifiers_item on order_item_modifiers (order_item_id);
+create table order_status_history (
