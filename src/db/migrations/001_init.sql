@@ -270,3 +270,5 @@ create table order_status_history (
   tenant_id uuid not null,
   order_id uuid not null,
   status text not null,
+  actor_user_id uuid,
+  note text,
