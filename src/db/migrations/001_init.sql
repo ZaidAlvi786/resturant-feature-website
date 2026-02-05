@@ -260,3 +260,5 @@ create table order_item_modifiers (
   tenant_id uuid not null,
   order_item_id uuid not null,
   group_name text not null,
+  name text not null,
+  price int not null,
