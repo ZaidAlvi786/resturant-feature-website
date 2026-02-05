@@ -266,3 +266,5 @@ create table order_item_modifiers (
 );
 create index order_item_modifiers_item on order_item_modifiers (order_item_id);
 create table order_status_history (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
