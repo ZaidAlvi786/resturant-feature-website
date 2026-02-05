@@ -254,3 +254,5 @@ create table order_items (
   unique (tenant_id, id),
   foreign key (tenant_id, order_id) references orders(tenant_id, id) on delete cascade
 );
+create index order_items_order on order_items (order_id);
+create table order_item_modifiers (
