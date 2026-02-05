@@ -272,3 +272,5 @@ create table order_status_history (
   status text not null,
   actor_user_id uuid,
   note text,
+  created_at timestamptz not null default clock_timestamp(),
+  foreign key (tenant_id, order_id) references orders(tenant_id, id) on delete cascade
