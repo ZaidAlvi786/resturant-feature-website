@@ -254,3 +254,23 @@ create table order_items (
   unique (tenant_id, id),
   foreign key (tenant_id, order_id) references orders(tenant_id, id) on delete cascade
 );
+create index order_items_order on order_items (order_id);
+create table order_item_modifiers (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  order_item_id uuid not null,
+  group_name text not null,
+  name text not null,
+  price int not null,
+  foreign key (tenant_id, order_item_id) references order_items(tenant_id, id) on delete cascade
+);
+create index order_item_modifiers_item on order_item_modifiers (order_item_id);
+create table order_status_history (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  order_id uuid not null,
+  status text not null,
+  actor_user_id uuid,
+  note text,
+  created_at timestamptz not null default clock_timestamp(),
+  foreign key (tenant_id, order_id) references orders(tenant_id, id) on delete cascade
