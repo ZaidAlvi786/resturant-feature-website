@@ -258,3 +258,5 @@ create index order_items_order on order_items (order_id);
 create table order_item_modifiers (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null,
+  order_item_id uuid not null,
+  group_name text not null,
