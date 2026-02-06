@@ -297,3 +297,5 @@ create table reviews (
   rating int not null check (rating between 1 and 5),
   body text not null,
   published boolean not null default false
+);
+create table payments (
