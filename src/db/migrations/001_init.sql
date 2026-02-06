@@ -274,3 +274,5 @@ create table order_status_history (
   note text,
   created_at timestamptz not null default clock_timestamp(),
   foreign key (tenant_id, order_id) references orders(tenant_id, id) on delete cascade
+);
+create index order_history_order on order_status_history (order_id);
