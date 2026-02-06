@@ -274,3 +274,28 @@ create table order_status_history (
   note text,
   created_at timestamptz not null default clock_timestamp(),
   foreign key (tenant_id, order_id) references orders(tenant_id, id) on delete cascade
+);
+create index order_history_order on order_status_history (order_id);
+
+create table reservations (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  name text not null,
+  phone text not null,
+  date date not null,
+  time text not null,
+  guests int not null check (guests between 1 and 30),
+  note text,
+  status text not null default 'requested' check (status in ('requested','confirmed','declined','cancelled')),
+  created_at timestamptz not null default now()
+);
+create index reservations_day on reservations (tenant_id, date);
+create table reviews (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  author text not null,
+  rating int not null check (rating between 1 and 5),
+  body text not null,
+  published boolean not null default false
+);
+create table payments (
