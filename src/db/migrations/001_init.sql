@@ -293,3 +293,5 @@ create index reservations_day on reservations (tenant_id, date);
 create table reviews (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null references tenants(id) on delete cascade,
+  author text not null,
+  rating int not null check (rating between 1 and 5),
