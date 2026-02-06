@@ -290,3 +290,6 @@ create table reservations (
   created_at timestamptz not null default now()
 );
 create index reservations_day on reservations (tenant_id, date);
+create table reviews (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
