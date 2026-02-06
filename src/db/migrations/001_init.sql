@@ -286,3 +286,5 @@ create table reservations (
   time text not null,
   guests int not null check (guests between 1 and 30),
   note text,
+  status text not null default 'requested' check (status in ('requested','confirmed','declined','cancelled')),
+  created_at timestamptz not null default now()
