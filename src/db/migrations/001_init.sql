@@ -282,3 +282,5 @@ create table reservations (
   tenant_id uuid not null references tenants(id) on delete cascade,
   name text not null,
   phone text not null,
+  date date not null,
+  time text not null,
