@@ -278,3 +278,5 @@ create table order_status_history (
 create index order_history_order on order_status_history (order_id);
 
 create table reservations (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
