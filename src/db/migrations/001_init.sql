@@ -288,3 +288,5 @@ create table reservations (
   note text,
   status text not null default 'requested' check (status in ('requested','confirmed','declined','cancelled')),
   created_at timestamptz not null default now()
+);
+create index reservations_day on reservations (tenant_id, date);
