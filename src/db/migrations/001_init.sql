@@ -284,3 +284,5 @@ create table reservations (
   phone text not null,
   date date not null,
   time text not null,
+  guests int not null check (guests between 1 and 30),
+  note text,
