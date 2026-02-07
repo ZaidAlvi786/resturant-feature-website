@@ -305,3 +305,5 @@ create table payments (
   provider text not null,
   provider_ref text,
   amount int not null,
+  status text not null check (status in ('pending','paid','failed','refunded')),
+  created_at timestamptz not null default now(),
