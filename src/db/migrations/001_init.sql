@@ -315,3 +315,5 @@ create table notifications (
   kind text not null,
   payload jsonb not null default '{}',
   channel text not null default 'dashboard',
+  delivered_at timestamptz,
+  created_at timestamptz not null default now()
