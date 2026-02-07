@@ -301,3 +301,5 @@ create table reviews (
 create table payments (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null,
+  order_id uuid not null,
+  provider text not null,
