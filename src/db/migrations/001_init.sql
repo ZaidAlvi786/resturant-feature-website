@@ -299,3 +299,5 @@ create table reviews (
   published boolean not null default false
 );
 create table payments (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
