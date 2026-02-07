@@ -309,3 +309,5 @@ create table payments (
   created_at timestamptz not null default now(),
   foreign key (tenant_id, order_id) references orders(tenant_id, id)
 );
+create table notifications (
+  id uuid primary key default gen_random_uuid(),
