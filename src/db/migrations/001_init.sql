@@ -299,3 +299,23 @@ create table reviews (
   published boolean not null default false
 );
 create table payments (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  order_id uuid not null,
+  provider text not null,
+  provider_ref text,
+  amount int not null,
+  status text not null check (status in ('pending','paid','failed','refunded')),
+  created_at timestamptz not null default now(),
+  foreign key (tenant_id, order_id) references orders(tenant_id, id)
+);
+create table notifications (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  kind text not null,
+  payload jsonb not null default '{}',
+  channel text not null default 'dashboard',
+  delivered_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create table audit_logs (
