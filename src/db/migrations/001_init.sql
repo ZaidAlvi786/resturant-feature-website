@@ -313,3 +313,5 @@ create table notifications (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null references tenants(id) on delete cascade,
   kind text not null,
+  payload jsonb not null default '{}',
+  channel text not null default 'dashboard',
