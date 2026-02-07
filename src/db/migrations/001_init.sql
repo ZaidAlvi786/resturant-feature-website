@@ -307,3 +307,5 @@ create table payments (
   amount int not null,
   status text not null check (status in ('pending','paid','failed','refunded')),
   created_at timestamptz not null default now(),
+  foreign key (tenant_id, order_id) references orders(tenant_id, id)
+);
