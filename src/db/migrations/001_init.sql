@@ -311,3 +311,5 @@ create table payments (
 );
 create table notifications (
   id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  kind text not null,
