@@ -303,3 +303,5 @@ create table payments (
   tenant_id uuid not null,
   order_id uuid not null,
   provider text not null,
+  provider_ref text,
+  amount int not null,
