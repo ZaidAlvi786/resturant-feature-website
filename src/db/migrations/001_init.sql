@@ -341,3 +341,5 @@ begin
     execute format('alter table %I enable row level security', t);
     execute format($p$create policy tenant_isolation on %I for all to app_user
       using (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid)
+      with check (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid)$p$, t);
+    execute format('grant select, insert, update, delete on %I to app_user', t);
