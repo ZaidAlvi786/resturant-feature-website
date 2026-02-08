@@ -319,3 +319,27 @@ create table notifications (
   created_at timestamptz not null default now()
 );
 create table audit_logs (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references tenants(id) on delete cascade,
+  actor_user_id uuid,
+  action text not null,
+  entity text not null,
+  entity_id text,
+  detail jsonb not null default '{}',
+  created_at timestamptz not null default now()
+);
+
+-- Tenant isolation. app_user sees only rows of the tenant set for the transaction.
+grant usage on schema public to app_user;
+do $$
+declare t text;
+begin
+  foreach t in array array['restaurant_settings','menu_categories','menu_items','menu_item_images','menu_item_variants',
+    'add_on_groups','add_ons','dining_tables','table_qr_codes','customers','promotions','order_counters','orders',
+    'order_items','order_item_modifiers','order_status_history','reservations','reviews','payments','notifications','audit_logs']
+  loop
+    execute format('alter table %I enable row level security', t);
+    execute format($p$create policy tenant_isolation on %I for all to app_user
+      using (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid)
+      with check (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid)$p$, t);
+    execute format('grant select, insert, update, delete on %I to app_user', t);
