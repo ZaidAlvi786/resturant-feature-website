@@ -331,3 +331,5 @@ create table audit_logs (
 
 -- Tenant isolation. app_user sees only rows of the tenant set for the transaction.
 grant usage on schema public to app_user;
+do $$
+declare t text;
