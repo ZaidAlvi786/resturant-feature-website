@@ -323,3 +323,5 @@ create table audit_logs (
   tenant_id uuid not null references tenants(id) on delete cascade,
   actor_user_id uuid,
   action text not null,
+  entity text not null,
+  entity_id text,
