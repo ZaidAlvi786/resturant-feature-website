@@ -321,3 +321,5 @@ create table notifications (
 create table audit_logs (
   id uuid primary key default gen_random_uuid(),
   tenant_id uuid not null references tenants(id) on delete cascade,
+  actor_user_id uuid,
+  action text not null,
