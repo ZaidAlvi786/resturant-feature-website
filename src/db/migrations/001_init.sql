@@ -339,3 +339,5 @@ begin
     'order_items','order_item_modifiers','order_status_history','reservations','reviews','payments','notifications','audit_logs']
   loop
     execute format('alter table %I enable row level security', t);
+    execute format($p$create policy tenant_isolation on %I for all to app_user
+      using (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid)
