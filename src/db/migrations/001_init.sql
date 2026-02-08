@@ -333,3 +333,5 @@ create table audit_logs (
 grant usage on schema public to app_user;
 do $$
 declare t text;
+begin
+  foreach t in array array['restaurant_settings','menu_categories','menu_items','menu_item_images','menu_item_variants',
