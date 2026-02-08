@@ -335,3 +335,5 @@ do $$
 declare t text;
 begin
   foreach t in array array['restaurant_settings','menu_categories','menu_items','menu_item_images','menu_item_variants',
+    'add_on_groups','add_ons','dining_tables','table_qr_codes','customers','promotions','order_counters','orders',
+    'order_items','order_item_modifiers','order_status_history','reservations','reviews','payments','notifications','audit_logs']
