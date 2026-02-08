@@ -325,3 +325,5 @@ create table audit_logs (
   action text not null,
   entity text not null,
   entity_id text,
+  detail jsonb not null default '{}',
+  created_at timestamptz not null default now()
