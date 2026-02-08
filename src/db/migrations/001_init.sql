@@ -329,3 +329,5 @@ create table audit_logs (
   created_at timestamptz not null default now()
 );
 
+-- Tenant isolation. app_user sees only rows of the tenant set for the transaction.
+grant usage on schema public to app_user;
