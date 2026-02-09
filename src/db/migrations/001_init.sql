@@ -345,3 +345,5 @@ begin
     execute format('grant select, insert, update, delete on %I to app_user', t);
   end loop;
   -- Platform tables: no policy and no grant, so app_user and public API roles cannot read them.
+  foreach t in array array['tenants','tenant_domains','users','memberships','sessions','rate_limits']
+  loop execute format('alter table %I enable row level security', t); end loop;
