@@ -347,3 +347,5 @@ begin
   -- Platform tables: no policy and no grant, so app_user and public API roles cannot read them.
   foreach t in array array['tenants','tenant_domains','users','memberships','sessions','rate_limits']
   loop execute format('alter table %I enable row level security', t); end loop;
+end $$;
+revoke update, delete on audit_logs, order_status_history from app_user;
