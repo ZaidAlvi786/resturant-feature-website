@@ -343,3 +343,5 @@ begin
       using (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid)
       with check (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid)$p$, t);
     execute format('grant select, insert, update, delete on %I to app_user', t);
+  end loop;
+  -- Platform tables: no policy and no grant, so app_user and public API roles cannot read them.
