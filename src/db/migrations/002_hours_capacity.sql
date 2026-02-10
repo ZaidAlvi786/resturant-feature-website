@@ -4,3 +4,5 @@ alter table restaurant_settings
   add column closed_dates jsonb not null default '[]',
   add column last_order_minutes int not null default 0 check (last_order_minutes between 0 and 180),
   add column slot_minutes int not null default 30 check (slot_minutes in (15, 30, 60)),
+  add column dining_minutes int not null default 90 check (dining_minutes between 30 and 300),
+  add column seat_capacity int check (seat_capacity between 1 and 2000),
