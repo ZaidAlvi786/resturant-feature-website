@@ -10,3 +10,5 @@ create table password_tokens (
   expires_at timestamptz not null,
   created_at timestamptz not null default now()
 );
+create index password_tokens_user on password_tokens (user_id);
+alter table password_tokens enable row level security;
