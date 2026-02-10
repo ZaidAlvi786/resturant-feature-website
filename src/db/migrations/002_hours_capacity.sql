@@ -9,3 +9,5 @@ alter table restaurant_settings
   add column max_party int not null default 12 check (max_party between 1 and 30);
 
 -- Carry over the hours the demo data shipped with. Other free-text hours stay on display until re-entered.
+update restaurant_settings set schedule =
+  '[[{"open":"12:00","close":"22:00"}],[{"open":"12:00","close":"22:00"}],[{"open":"12:00","close":"22:00"}],[{"open":"12:00","close":"22:00"}],
