@@ -11,3 +11,5 @@ alter table restaurant_settings
 -- Carry over the hours the demo data shipped with. Other free-text hours stay on display until re-entered.
 update restaurant_settings set schedule =
   '[[{"open":"12:00","close":"22:00"}],[{"open":"12:00","close":"22:00"}],[{"open":"12:00","close":"22:00"}],[{"open":"12:00","close":"22:00"}],
+    [{"open":"12:00","close":"23:30"}],[{"open":"12:00","close":"23:30"}],[{"open":"13:00","close":"21:00"}]]'
+where hours = '[{"day":"Monday - Thursday","open":"12:00 - 22:00"},{"day":"Friday - Saturday","open":"12:00 - 23:30"},{"day":"Sunday","open":"13:00 - 21:00"}]'::jsonb;
