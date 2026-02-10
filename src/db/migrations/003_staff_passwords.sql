@@ -8,3 +8,5 @@ create table password_tokens (
   -- Set when a restaurant manager generated the link; null when it was sent to the account's own email.
   issuer_tenant_id uuid references tenants(id) on delete cascade,
   expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
