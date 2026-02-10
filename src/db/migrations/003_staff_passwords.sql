@@ -4,3 +4,5 @@ update users set password_set_at = created_at;
 
 create table password_tokens (
   token_hash text primary key,
+  user_id uuid not null references users(id) on delete cascade,
+  -- Set when a restaurant manager generated the link; null when it was sent to the account's own email.
