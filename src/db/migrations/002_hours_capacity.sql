@@ -7,3 +7,5 @@ alter table restaurant_settings
   add column dining_minutes int not null default 90 check (dining_minutes between 30 and 300),
   add column seat_capacity int check (seat_capacity between 1 and 2000),
   add column max_party int not null default 12 check (max_party between 1 and 30);
+
+-- Carry over the hours the demo data shipped with. Other free-text hours stay on display until re-entered.
