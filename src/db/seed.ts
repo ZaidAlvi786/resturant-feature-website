@@ -10,3 +10,5 @@ interface SeedItem {
   flags?: ("featured" | "popular" | "chef")[]; diet?: string[]; allergens?: string[]; ingredients?: string[];
   discount?: number; sizes?: [string, number][]; groups?: Group[];
 }
+
+export async function createTenant(db: Db, t: {
