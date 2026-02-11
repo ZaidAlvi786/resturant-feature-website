@@ -12,3 +12,5 @@ interface SeedItem {
 }
 
 export async function createTenant(db: Db, t: {
+  slug: string; name: string; domains: string[]; ownerEmail: string; ownerName: string; password: string; tables?: number;
+}) {
