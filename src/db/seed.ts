@@ -8,3 +8,5 @@ type Group = [name: string, min: number, max: number, options: Opt[]];
 interface SeedItem {
   cat: string; name: string; desc: string; price: number; art: string; prep?: number; builder?: boolean;
   flags?: ("featured" | "popular" | "chef")[]; diet?: string[]; allergens?: string[]; ingredients?: string[];
+  discount?: number; sizes?: [string, number][]; groups?: Group[];
+}
