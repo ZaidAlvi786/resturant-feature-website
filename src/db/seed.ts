@@ -2,3 +2,5 @@
 import { hashPassword, randomToken } from "../lib/crypto";
 import type { Db } from "./client";
 import { addDemoPhotos } from "./demo-photos";
+
+type Opt = [name: string, price: number, layer: string | null];
