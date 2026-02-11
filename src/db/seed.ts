@@ -1,0 +1,16 @@
+/** Demo data for two fictional restaurants. Also provides `createTenant`, used to onboard real ones. */
+import { hashPassword, randomToken } from "../lib/crypto";
+import type { Db } from "./client";
+import { addDemoPhotos } from "./demo-photos";
+
+type Opt = [name: string, price: number, layer: string | null];
+type Group = [name: string, min: number, max: number, options: Opt[]];
+interface SeedItem {
+  cat: string; name: string; desc: string; price: number; art: string; prep?: number; builder?: boolean;
+  flags?: ("featured" | "popular" | "chef")[]; diet?: string[]; allergens?: string[]; ingredients?: string[];
+  discount?: number; sizes?: [string, number][]; groups?: Group[];
+}
+
+export async function createTenant(db: Db, t: {
+  slug: string; name: string; domains: string[]; ownerEmail: string; ownerName: string; password: string; tables?: number;
+}) {
