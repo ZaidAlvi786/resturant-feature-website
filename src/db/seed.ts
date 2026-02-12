@@ -14,3 +14,15 @@ interface SeedItem {
 export async function createTenant(db: Db, t: {
   slug: string; name: string; domains: string[]; ownerEmail: string; ownerName: string; password: string; tables?: number;
 }) {
+  const [tenant] = await db.query<{ id: string }>("insert into tenants (slug) values ($1) returning id", [t.slug]);
+  for (const [i, domain] of t.domains.entries())
+    await db.query("insert into tenant_domains (domain, tenant_id, is_primary) values ($1,$2,$3)", [domain.toLowerCase(), tenant.id, i === 0]);
+  await db.query("insert into restaurant_settings (tenant_id, name, theme) values ($1,$2,$3)", [tenant.id, t.name, JSON.stringify(neutralTheme)]);
+  await addStaff(db, tenant.id, t.ownerEmail, t.ownerName, "owner", t.password);
+  for (let n = 1; n <= (t.tables ?? 0); n++) {
+    const [table] = await db.query<{ id: string }>("insert into dining_tables (tenant_id, number, seats) values ($1,$2,$3) returning id",
+      [tenant.id, n, n % 3 === 0 ? 6 : n % 2 === 0 ? 4 : 2]);
+    await db.query("insert into table_qr_codes (tenant_id, table_id, token) values ($1,$2,$3)", [tenant.id, table.id, randomToken(16)]);
+  }
+  return tenant.id;
+}
