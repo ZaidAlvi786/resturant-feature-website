@@ -24,3 +24,5 @@ export async function createTenant(db: Db, t: {
       [tenant.id, n, n % 3 === 0 ? 6 : n % 2 === 0 ? 4 : 2]);
     await db.query("insert into table_qr_codes (tenant_id, table_id, token) values ($1,$2,$3)", [tenant.id, table.id, randomToken(16)]);
   }
+  return tenant.id;
+}
