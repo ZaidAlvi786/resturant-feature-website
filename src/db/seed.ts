@@ -20,3 +20,5 @@ export async function createTenant(db: Db, t: {
   await db.query("insert into restaurant_settings (tenant_id, name, theme) values ($1,$2,$3)", [tenant.id, t.name, JSON.stringify(neutralTheme)]);
   await addStaff(db, tenant.id, t.ownerEmail, t.ownerName, "owner", t.password);
   for (let n = 1; n <= (t.tables ?? 0); n++) {
+    const [table] = await db.query<{ id: string }>("insert into dining_tables (tenant_id, number, seats) values ($1,$2,$3) returning id",
+      [tenant.id, n, n % 3 === 0 ? 6 : n % 2 === 0 ? 4 : 2]);
