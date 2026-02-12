@@ -14,3 +14,5 @@ interface SeedItem {
 export async function createTenant(db: Db, t: {
   slug: string; name: string; domains: string[]; ownerEmail: string; ownerName: string; password: string; tables?: number;
 }) {
+  const [tenant] = await db.query<{ id: string }>("insert into tenants (slug) values ($1) returning id", [t.slug]);
+  for (const [i, domain] of t.domains.entries())
