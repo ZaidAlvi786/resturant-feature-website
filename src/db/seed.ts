@@ -41,3 +41,5 @@ const neutralTheme = {
 
 async function addMenu(db: Db, tenantId: string, categories: [string, string][], items: SeedItem[], firstSort = 0) {
   const ids = new Map<string, string>();
+  for (const [i, [name, station]] of categories.entries()) {
+    const [found] = await db.query<{ id: string }>("update menu_categories set sort=$3 where tenant_id=$1 and name=$2 returning id", [tenantId, name, i]);
