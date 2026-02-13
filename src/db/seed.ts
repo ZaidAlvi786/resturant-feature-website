@@ -28,3 +28,5 @@ export async function createTenant(db: Db, t: {
 }
 
 export async function addStaff(db: Db, tenantId: string, email: string, name: string, role: string, password: string) {
+  const [user] = await db.query<{ id: string }>(
+    `insert into users (email, name, password_hash, password_set_at) values ($1,$2,$3,now()) on conflict (email) do update set email = excluded.email returning id`,
