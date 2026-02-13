@@ -26,3 +26,5 @@ export async function createTenant(db: Db, t: {
   }
   return tenant.id;
 }
+
+export async function addStaff(db: Db, tenantId: string, email: string, name: string, role: string, password: string) {
