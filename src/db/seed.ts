@@ -34,3 +34,6 @@ export async function addStaff(db: Db, tenantId: string, email: string, name: st
   await db.query("insert into memberships (user_id, tenant_id, role) values ($1,$2,$3) on conflict do nothing", [user.id, tenantId, role]);
 }
 
+const neutralTheme = {
+  bg: "#f7f5f1", surface: "#ffffff", ink: "#1c1b19", muted: "#6b6760", line: "#e4e0d8",
+  accent: "#1c1b19", accentInk: "#ffffff", display: "fraunces", radius: "10px",
