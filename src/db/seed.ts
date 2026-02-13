@@ -43,3 +43,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
   const ids = new Map<string, string>();
   for (const [i, [name, station]] of categories.entries()) {
     const [found] = await db.query<{ id: string }>("update menu_categories set sort=$3 where tenant_id=$1 and name=$2 returning id", [tenantId, name, i]);
+    const [row] = found ? [found] : await db.query<{ id: string }>(
+      "insert into menu_categories (tenant_id, name, sort, station) values ($1,$2,$3,$4) returning id", [tenantId, name, i, station]);
