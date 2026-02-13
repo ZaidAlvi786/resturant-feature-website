@@ -47,3 +47,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
       "insert into menu_categories (tenant_id, name, sort, station) values ($1,$2,$3,$4) returning id", [tenantId, name, i, station]);
     ids.set(name, row.id);
   }
+  for (const [sort, it] of items.entries()) {
+    const flags = it.flags ?? [];
