@@ -32,3 +32,5 @@ export async function addStaff(db: Db, tenantId: string, email: string, name: st
     `insert into users (email, name, password_hash, password_set_at) values ($1,$2,$3,now()) on conflict (email) do update set email = excluded.email returning id`,
     [email.toLowerCase(), name, await hashPassword(password)]);
   await db.query("insert into memberships (user_id, tenant_id, role) values ($1,$2,$3) on conflict do nothing", [user.id, tenantId, role]);
+}
+
