@@ -26,3 +26,26 @@ export async function createTenant(db: Db, t: {
   }
   return tenant.id;
 }
+
+export async function addStaff(db: Db, tenantId: string, email: string, name: string, role: string, password: string) {
+  const [user] = await db.query<{ id: string }>(
+    `insert into users (email, name, password_hash, password_set_at) values ($1,$2,$3,now()) on conflict (email) do update set email = excluded.email returning id`,
+    [email.toLowerCase(), name, await hashPassword(password)]);
+  await db.query("insert into memberships (user_id, tenant_id, role) values ($1,$2,$3) on conflict do nothing", [user.id, tenantId, role]);
+}
+
+const neutralTheme = {
+  bg: "#f7f5f1", surface: "#ffffff", ink: "#1c1b19", muted: "#6b6760", line: "#e4e0d8",
+  accent: "#1c1b19", accentInk: "#ffffff", display: "fraunces", radius: "10px",
+};
+
+async function addMenu(db: Db, tenantId: string, categories: [string, string][], items: SeedItem[], firstSort = 0) {
+  const ids = new Map<string, string>();
+  for (const [i, [name, station]] of categories.entries()) {
+    const [found] = await db.query<{ id: string }>("update menu_categories set sort=$3 where tenant_id=$1 and name=$2 returning id", [tenantId, name, i]);
+    const [row] = found ? [found] : await db.query<{ id: string }>(
+      "insert into menu_categories (tenant_id, name, sort, station) values ($1,$2,$3,$4) returning id", [tenantId, name, i, station]);
+    ids.set(name, row.id);
+  }
+  for (const [sort, it] of items.entries()) {
+    const flags = it.flags ?? [];
