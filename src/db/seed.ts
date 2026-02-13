@@ -39,3 +39,5 @@ const neutralTheme = {
   accent: "#1c1b19", accentInk: "#ffffff", display: "fraunces", radius: "10px",
 };
 
+async function addMenu(db: Db, tenantId: string, categories: [string, string][], items: SeedItem[], firstSort = 0) {
+  const ids = new Map<string, string>();
