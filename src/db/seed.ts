@@ -59,3 +59,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
         it.art, it.builder ?? false, it.ingredients ?? [], it.allergens ?? [], it.diet ?? [], it.prep ?? null,
         flags.includes("featured"), flags.includes("popular"), flags.includes("chef"), firstSort + sort]);
     for (const [i, [name, delta]] of (it.sizes ?? []).entries())
+      await db.query("insert into menu_item_variants (tenant_id, item_id, name, price_delta, is_default, sort) values ($1,$2,$3,$4,$5,$6)",
+        [tenantId, item.id, name, delta, delta === 0, i]);
