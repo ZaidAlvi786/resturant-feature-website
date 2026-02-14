@@ -63,3 +63,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
         [tenantId, item.id, name, delta, delta === 0, i]);
     for (const [g, [name, min, max, options]] of (it.groups ?? []).entries()) {
       const [group] = await db.query<{ id: string }>(
+        "insert into add_on_groups (tenant_id, item_id, name, min_select, max_select, sort) values ($1,$2,$3,$4,$5,$6) returning id",
+        [tenantId, item.id, name, min, max, g]);
