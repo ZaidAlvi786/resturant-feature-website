@@ -49,3 +49,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
   }
   for (const [sort, it] of items.entries()) {
     const flags = it.flags ?? [];
+    const slug = it.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    if ((await db.query("select 1 from menu_items where tenant_id=$1 and slug=$2", [tenantId, slug])).length) continue;
