@@ -55,3 +55,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
       `insert into menu_items (tenant_id, category_id, slug, name, description, price, discount_percent, art, builder,
         ingredients, allergens, diet, prep_minutes, featured, popular, chef_pick, sort)
        values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) returning id`,
+      [tenantId, ids.get(it.cat), slug, it.name, it.desc, it.price, it.discount ?? 0,
+        it.art, it.builder ?? false, it.ingredients ?? [], it.allergens ?? [], it.diet ?? [], it.prep ?? null,
