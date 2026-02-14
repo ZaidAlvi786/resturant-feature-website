@@ -53,3 +53,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
     if ((await db.query("select 1 from menu_items where tenant_id=$1 and slug=$2", [tenantId, slug])).length) continue;
     const [item] = await db.query<{ id: string }>(
       `insert into menu_items (tenant_id, category_id, slug, name, description, price, discount_percent, art, builder,
+        ingredients, allergens, diet, prep_minutes, featured, popular, chef_pick, sort)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) returning id`,
