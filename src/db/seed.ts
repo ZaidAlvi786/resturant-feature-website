@@ -49,3 +49,23 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
   }
   for (const [sort, it] of items.entries()) {
     const flags = it.flags ?? [];
+    const slug = it.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    if ((await db.query("select 1 from menu_items where tenant_id=$1 and slug=$2", [tenantId, slug])).length) continue;
+    const [item] = await db.query<{ id: string }>(
+      `insert into menu_items (tenant_id, category_id, slug, name, description, price, discount_percent, art, builder,
+        ingredients, allergens, diet, prep_minutes, featured, popular, chef_pick, sort)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) returning id`,
+      [tenantId, ids.get(it.cat), slug, it.name, it.desc, it.price, it.discount ?? 0,
+        it.art, it.builder ?? false, it.ingredients ?? [], it.allergens ?? [], it.diet ?? [], it.prep ?? null,
+        flags.includes("featured"), flags.includes("popular"), flags.includes("chef"), firstSort + sort]);
+    for (const [i, [name, delta]] of (it.sizes ?? []).entries())
+      await db.query("insert into menu_item_variants (tenant_id, item_id, name, price_delta, is_default, sort) values ($1,$2,$3,$4,$5,$6)",
+        [tenantId, item.id, name, delta, delta === 0, i]);
+    for (const [g, [name, min, max, options]] of (it.groups ?? []).entries()) {
+      const [group] = await db.query<{ id: string }>(
+        "insert into add_on_groups (tenant_id, item_id, name, min_select, max_select, sort) values ($1,$2,$3,$4,$5,$6) returning id",
+        [tenantId, item.id, name, min, max, g]);
+      for (const [o, [label, price, layer]] of options.entries())
+        await db.query("insert into add_ons (tenant_id, group_id, name, price, layer, sort) values ($1,$2,$3,$4,$5,$6)",
+          [tenantId, group.id, label, price, layer, o]);
+    }
