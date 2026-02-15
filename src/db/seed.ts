@@ -83,3 +83,5 @@ const fornoItems: SeedItem[] = [
       ["Sauce", 1, 1, [["Tomato", 0, "sauce:tomato"], ["White cream", 50, "sauce:cream"], ["Basil pesto", 150, "sauce:pesto"]]],
       ["Cheese", 0, 3, [["Mozzarella", 0, "cheese:mozzarella"], ["Smoked scamorza", 180, "cheese:scamorza"], ["Gorgonzola", 200, "cheese:gorgonzola"]]],
       ["Toppings", 0, 6, [["Pepperoni", 220, "top:pepperoni"], ["Mushroom", 150, "top:mushroom"], ["Black olives", 120, "top:olive"],
+        ["Red onion", 100, "top:onion"], ["Green pepper", 100, "top:pepper"], ["Fresh basil", 80, "top:basil"], ["Prosciutto", 280, "top:prosciutto"]]],
+    ] },
