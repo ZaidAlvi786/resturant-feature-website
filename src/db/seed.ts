@@ -69,3 +69,19 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
         await db.query("insert into add_ons (tenant_id, group_id, name, price, layer, sort) values ($1,$2,$3,$4,$5,$6)",
           [tenantId, group.id, label, price, layer, o]);
     }
+  }
+}
+
+const sizes: [string, number][] = [["Small 25cm", -300], ["Medium 30cm", 0], ["Large 36cm", 450]];
+const extras: Group = ["Extras", 0, 3, [["Extra mozzarella", 180, "cheese:mozzarella"], ["Fresh basil", 80, "top:basil"], ["Chilli flakes", 0, "top:chilli"]]];
+const crust: Group = ["Crust", 1, 1, [["Classic", 0, "crust:classic"], ["Thin", 0, "crust:thin"], ["Cheese-filled", 250, "crust:cheese"]]];
+
+const fornoItems: SeedItem[] = [
+  { cat: "Pizza", name: "Build your own", desc: "Start with the dough and watch your pizza come together.", price: 1100, art: "pizza", builder: true, prep: 18, sizes,
+    flags: ["featured"], allergens: ["gluten", "milk"], groups: [
+      crust,
+      ["Sauce", 1, 1, [["Tomato", 0, "sauce:tomato"], ["White cream", 50, "sauce:cream"], ["Basil pesto", 150, "sauce:pesto"]]],
+      ["Cheese", 0, 3, [["Mozzarella", 0, "cheese:mozzarella"], ["Smoked scamorza", 180, "cheese:scamorza"], ["Gorgonzola", 200, "cheese:gorgonzola"]]],
+      ["Toppings", 0, 6, [["Pepperoni", 220, "top:pepperoni"], ["Mushroom", 150, "top:mushroom"], ["Black olives", 120, "top:olive"],
+        ["Red onion", 100, "top:onion"], ["Green pepper", 100, "top:pepper"], ["Fresh basil", 80, "top:basil"], ["Prosciutto", 280, "top:prosciutto"]]],
+    ] },
