@@ -75,3 +75,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
 const sizes: [string, number][] = [["Small 25cm", -300], ["Medium 30cm", 0], ["Large 36cm", 450]];
 const extras: Group = ["Extras", 0, 3, [["Extra mozzarella", 180, "cheese:mozzarella"], ["Fresh basil", 80, "top:basil"], ["Chilli flakes", 0, "top:chilli"]]];
 const crust: Group = ["Crust", 1, 1, [["Classic", 0, "crust:classic"], ["Thin", 0, "crust:thin"], ["Cheese-filled", 250, "crust:cheese"]]];
+
+const fornoItems: SeedItem[] = [
