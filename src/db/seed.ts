@@ -79,3 +79,5 @@ const crust: Group = ["Crust", 1, 1, [["Classic", 0, "crust:classic"], ["Thin", 
 const fornoItems: SeedItem[] = [
   { cat: "Pizza", name: "Build your own", desc: "Start with the dough and watch your pizza come together.", price: 1100, art: "pizza", builder: true, prep: 18, sizes,
     flags: ["featured"], allergens: ["gluten", "milk"], groups: [
+      crust,
+      ["Sauce", 1, 1, [["Tomato", 0, "sauce:tomato"], ["White cream", 50, "sauce:cream"], ["Basil pesto", 150, "sauce:pesto"]]],
