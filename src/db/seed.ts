@@ -69,3 +69,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
         await db.query("insert into add_ons (tenant_id, group_id, name, price, layer, sort) values ($1,$2,$3,$4,$5,$6)",
           [tenantId, group.id, label, price, layer, o]);
     }
+  }
+}
