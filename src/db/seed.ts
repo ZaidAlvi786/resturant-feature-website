@@ -71,3 +71,5 @@ async function addMenu(db: Db, tenantId: string, categories: [string, string][],
     }
   }
 }
+
+const sizes: [string, number][] = [["Small 25cm", -300], ["Medium 30cm", 0], ["Large 36cm", 450]];
