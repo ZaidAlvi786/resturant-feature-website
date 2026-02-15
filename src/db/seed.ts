@@ -77,3 +77,5 @@ const extras: Group = ["Extras", 0, 3, [["Extra mozzarella", 180, "cheese:mozzar
 const crust: Group = ["Crust", 1, 1, [["Classic", 0, "crust:classic"], ["Thin", 0, "crust:thin"], ["Cheese-filled", 250, "crust:cheese"]]];
 
 const fornoItems: SeedItem[] = [
+  { cat: "Pizza", name: "Build your own", desc: "Start with the dough and watch your pizza come together.", price: 1100, art: "pizza", builder: true, prep: 18, sizes,
+    flags: ["featured"], allergens: ["gluten", "milk"], groups: [
