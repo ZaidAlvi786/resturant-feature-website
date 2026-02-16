@@ -85,3 +85,21 @@ const fornoItems: SeedItem[] = [
       ["Toppings", 0, 6, [["Pepperoni", 220, "top:pepperoni"], ["Mushroom", 150, "top:mushroom"], ["Black olives", 120, "top:olive"],
         ["Red onion", 100, "top:onion"], ["Green pepper", 100, "top:pepper"], ["Fresh basil", 80, "top:basil"], ["Prosciutto", 280, "top:prosciutto"]]],
     ] },
+  { cat: "Pizza", name: "Margherita", desc: "San Marzano tomato, fior di latte, basil and olive oil.", price: 1200, art: "pizza|sauce:tomato|cheese:mozzarella|top:basil", prep: 14, sizes, groups: [crust, extras], flags: ["popular", "featured"], diet: ["vegetarian"], allergens: ["gluten", "milk"], ingredients: ["tomato", "mozzarella", "basil", "olive oil"] },
+  { cat: "Pizza", name: "Diavola", desc: "Spicy salami, tomato, mozzarella and chilli honey.", price: 1500, art: "pizza|sauce:tomato|cheese:mozzarella|top:pepperoni|top:chilli", prep: 15, sizes, groups: [crust, extras], flags: ["popular", "chef"], allergens: ["gluten", "milk"], ingredients: ["salami", "tomato", "mozzarella", "chilli honey"] },
+  { cat: "Pizza", name: "Bosco", desc: "Roasted mushrooms, cream, scamorza and red onion.", price: 1550, art: "pizza|sauce:cream|cheese:scamorza|top:mushroom|top:onion", prep: 15, sizes, groups: [crust, extras], flags: ["chef"], diet: ["vegetarian"], allergens: ["gluten", "milk"] },
+  { cat: "Pizza", name: "Verde", desc: "Basil pesto, mozzarella, peppers and olives.", price: 1450, art: "pizza|sauce:pesto|cheese:mozzarella|top:pepper|top:olive", prep: 15, sizes, groups: [crust, extras], diet: ["vegetarian"], allergens: ["gluten", "milk", "tree nuts"], discount: 15 },
+  { cat: "Sides", name: "Garlic knots", desc: "Six knots brushed with garlic butter and parsley.", price: 650, art: "bread", prep: 8, flags: ["popular"], diet: ["vegetarian"], allergens: ["gluten", "milk"] },
+  { cat: "Salads", name: "Burrata and tomato", desc: "Creamy burrata, heirloom tomatoes, basil oil.", price: 1150, art: "salad|top:tomato|top:burrata|top:basil", prep: 7, flags: ["featured", "chef"], diet: ["vegetarian", "gluten free"], allergens: ["milk"] },
+  { cat: "Desserts", name: "Tiramisu", desc: "Espresso-soaked savoiardi and mascarpone, made daily.", price: 750, art: "dessert", prep: 3, flags: ["popular"], allergens: ["gluten", "milk", "egg"] },
+  { cat: "Drinks", name: "Sicilian lemonade", desc: "Cloudy lemon soda over ice.", price: 450, art: "drink|#e9c94a", prep: 2, diet: ["vegan"] },
+  { cat: "Drinks", name: "Blood orange soda", desc: "Bittersweet and bright.", price: 450, art: "drink|#d2582c", prep: 2, diet: ["vegan"] },
+];
+
+const sauce: Group = ["Sauce", 0, 2, [["Ketchup", 0, null], ["Garlic mayo", 50, null], ["Smoky barbecue", 50, null], ["Hot sauce", 0, null]]];
+const burgerExtras: Group = ["Extras", 0, 3, [["Extra cheese", 100, null], ["Crispy bacon", 180, null], ["Fried egg", 120, null]]];
+const wingSauce: Group = ["Wing sauce", 1, 1, [["Buffalo", 0, null], ["Smoky barbecue", 0, null], ["Honey garlic", 0, null]]];
+const tacoExtras: Group = ["Extras", 0, 3, [["Guacamole", 150, null], ["Sour cream", 80, null], ["Pickled chilli", 0, null]]];
+const dip: Group = ["Dip", 0, 2, [["Ketchup", 0, null], ["Garlic mayo", 50, null], ["Cheese sauce", 100, null]]];
+
+/** Added after the first demo menu; `demo-menu` in scripts/db.ts adds these to an existing database. */
