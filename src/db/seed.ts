@@ -85,3 +85,5 @@ const fornoItems: SeedItem[] = [
       ["Toppings", 0, 6, [["Pepperoni", 220, "top:pepperoni"], ["Mushroom", 150, "top:mushroom"], ["Black olives", 120, "top:olive"],
         ["Red onion", 100, "top:onion"], ["Green pepper", 100, "top:pepper"], ["Fresh basil", 80, "top:basil"], ["Prosciutto", 280, "top:prosciutto"]]],
     ] },
+  { cat: "Pizza", name: "Margherita", desc: "San Marzano tomato, fior di latte, basil and olive oil.", price: 1200, art: "pizza|sauce:tomato|cheese:mozzarella|top:basil", prep: 14, sizes, groups: [crust, extras], flags: ["popular", "featured"], diet: ["vegetarian"], allergens: ["gluten", "milk"], ingredients: ["tomato", "mozzarella", "basil", "olive oil"] },
+  { cat: "Pizza", name: "Diavola", desc: "Spicy salami, tomato, mozzarella and chilli honey.", price: 1500, art: "pizza|sauce:tomato|cheese:mozzarella|top:pepperoni|top:chilli", prep: 15, sizes, groups: [crust, extras], flags: ["popular", "chef"], allergens: ["gluten", "milk"], ingredients: ["salami", "tomato", "mozzarella", "chilli honey"] },
