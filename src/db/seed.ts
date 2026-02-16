@@ -91,3 +91,5 @@ const fornoItems: SeedItem[] = [
   { cat: "Pizza", name: "Verde", desc: "Basil pesto, mozzarella, peppers and olives.", price: 1450, art: "pizza|sauce:pesto|cheese:mozzarella|top:pepper|top:olive", prep: 15, sizes, groups: [crust, extras], diet: ["vegetarian"], allergens: ["gluten", "milk", "tree nuts"], discount: 15 },
   { cat: "Sides", name: "Garlic knots", desc: "Six knots brushed with garlic butter and parsley.", price: 650, art: "bread", prep: 8, flags: ["popular"], diet: ["vegetarian"], allergens: ["gluten", "milk"] },
   { cat: "Salads", name: "Burrata and tomato", desc: "Creamy burrata, heirloom tomatoes, basil oil.", price: 1150, art: "salad|top:tomato|top:burrata|top:basil", prep: 7, flags: ["featured", "chef"], diet: ["vegetarian", "gluten free"], allergens: ["milk"] },
+  { cat: "Desserts", name: "Tiramisu", desc: "Espresso-soaked savoiardi and mascarpone, made daily.", price: 750, art: "dessert", prep: 3, flags: ["popular"], allergens: ["gluten", "milk", "egg"] },
+  { cat: "Drinks", name: "Sicilian lemonade", desc: "Cloudy lemon soda over ice.", price: 450, art: "drink|#e9c94a", prep: 2, diet: ["vegan"] },
