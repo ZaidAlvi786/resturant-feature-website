@@ -97,3 +97,5 @@ const fornoItems: SeedItem[] = [
 ];
 
 const sauce: Group = ["Sauce", 0, 2, [["Ketchup", 0, null], ["Garlic mayo", 50, null], ["Smoky barbecue", 50, null], ["Hot sauce", 0, null]]];
+const burgerExtras: Group = ["Extras", 0, 3, [["Extra cheese", 100, null], ["Crispy bacon", 180, null], ["Fried egg", 120, null]]];
+const wingSauce: Group = ["Wing sauce", 1, 1, [["Buffalo", 0, null], ["Smoky barbecue", 0, null], ["Honey garlic", 0, null]]];
