@@ -93,3 +93,5 @@ const fornoItems: SeedItem[] = [
   { cat: "Salads", name: "Burrata and tomato", desc: "Creamy burrata, heirloom tomatoes, basil oil.", price: 1150, art: "salad|top:tomato|top:burrata|top:basil", prep: 7, flags: ["featured", "chef"], diet: ["vegetarian", "gluten free"], allergens: ["milk"] },
   { cat: "Desserts", name: "Tiramisu", desc: "Espresso-soaked savoiardi and mascarpone, made daily.", price: 750, art: "dessert", prep: 3, flags: ["popular"], allergens: ["gluten", "milk", "egg"] },
   { cat: "Drinks", name: "Sicilian lemonade", desc: "Cloudy lemon soda over ice.", price: 450, art: "drink|#e9c94a", prep: 2, diet: ["vegan"] },
+  { cat: "Drinks", name: "Blood orange soda", desc: "Bittersweet and bright.", price: 450, art: "drink|#d2582c", prep: 2, diet: ["vegan"] },
+];
