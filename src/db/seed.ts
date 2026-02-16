@@ -95,3 +95,5 @@ const fornoItems: SeedItem[] = [
   { cat: "Drinks", name: "Sicilian lemonade", desc: "Cloudy lemon soda over ice.", price: 450, art: "drink|#e9c94a", prep: 2, diet: ["vegan"] },
   { cat: "Drinks", name: "Blood orange soda", desc: "Bittersweet and bright.", price: 450, art: "drink|#d2582c", prep: 2, diet: ["vegan"] },
 ];
+
+const sauce: Group = ["Sauce", 0, 2, [["Ketchup", 0, null], ["Garlic mayo", 50, null], ["Smoky barbecue", 50, null], ["Hot sauce", 0, null]]];
