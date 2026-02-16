@@ -101,3 +101,5 @@ const burgerExtras: Group = ["Extras", 0, 3, [["Extra cheese", 100, null], ["Cri
 const wingSauce: Group = ["Wing sauce", 1, 1, [["Buffalo", 0, null], ["Smoky barbecue", 0, null], ["Honey garlic", 0, null]]];
 const tacoExtras: Group = ["Extras", 0, 3, [["Guacamole", 150, null], ["Sour cream", 80, null], ["Pickled chilli", 0, null]]];
 const dip: Group = ["Dip", 0, 2, [["Ketchup", 0, null], ["Garlic mayo", 50, null], ["Cheese sauce", 100, null]]];
+
+/** Added after the first demo menu; `demo-menu` in scripts/db.ts adds these to an existing database. */
