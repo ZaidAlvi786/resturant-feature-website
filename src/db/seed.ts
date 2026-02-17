@@ -120,3 +120,5 @@ const fornoMore: SeedItem[] = [
     ["Bacon cheeseburger", "Beef patty, cheese, crispy bacon, lettuce and tomato.", 1300],
     ["Barbecue bacon burger", "Beef patty, bacon and smoky barbecue sauce.", 1350],
     ["Mushroom Swiss burger", "Beef patty topped with mushrooms and melted cheese.", 1300],
+    ["Smash burger", "Two thin, crisp-edged patties with cheese and pickles.", 1250],
+    ["Avocado burger", "Crispy patty with avocado, tomato and rocket.", 1300],
