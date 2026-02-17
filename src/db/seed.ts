@@ -103,3 +103,24 @@ const tacoExtras: Group = ["Extras", 0, 3, [["Guacamole", 150, null], ["Sour cre
 const dip: Group = ["Dip", 0, 2, [["Ketchup", 0, null], ["Garlic mayo", 50, null], ["Cheese sauce", 100, null]]];
 
 /** Added after the first demo menu; `demo-menu` in scripts/db.ts adds these to an existing database. */
+const fornoMore: SeedItem[] = [
+  { cat: "Burgers", name: "Classic beef burger", desc: "Beef patty, lettuce, tomato, onion and house sauce in a brioche bun.", price: 1150, art: "plate", prep: 12, groups: [burgerExtras, sauce], flags: ["popular", "featured"], allergens: ["gluten", "milk", "egg"] },
+  { cat: "Burgers", name: "Double cheeseburger", desc: "Two patties, double cheese and pickles.", price: 1400, art: "plate", prep: 14, groups: [burgerExtras, sauce], flags: ["chef"], allergens: ["gluten", "milk", "egg", "sesame"] },
+  { cat: "Burgers", name: "Crispy chicken burger", desc: "Fried chicken with creamy slaw in a brioche bun.", price: 1200, art: "plate", prep: 13, groups: [burgerExtras, sauce], allergens: ["gluten", "milk", "egg"] },
+  { cat: "Sandwiches", name: "Ham and cheese sandwich", desc: "Ham, cheese, tomato and lettuce on seeded brown bread.", price: 900, art: "plate", prep: 7, groups: [sauce], allergens: ["gluten", "milk"] },
+  { cat: "Sandwiches", name: "Club sandwich", desc: "Three layers of toasted bread with a savoury filling and salad.", price: 1100, art: "plate", prep: 10, groups: [sauce], flags: ["popular"], allergens: ["gluten", "milk", "egg"] },
+  { cat: "Tacos", name: "Beef tacos", desc: "Three soft tacos with chopped beef, onion and coriander.", price: 1000, art: "plate", prep: 10, groups: [tacoExtras], flags: ["popular"] },
+  { cat: "Tacos", name: "Chickpea tacos", desc: "Three tacos with spiced chickpeas, tomato and lime.", price: 900, art: "plate", prep: 9, groups: [tacoExtras], diet: ["vegan"] },
+  { cat: "Wings", name: "Buffalo wings", desc: "Sticky hot wings with a creamy dip and celery.", price: 950, art: "plate", prep: 14, groups: [wingSauce], flags: ["popular"], allergens: ["milk"] },
+  { cat: "Wings", name: "Crispy wings platter", desc: "A sharing platter of crisp wings with dip.", price: 1500, art: "plate", prep: 18, groups: [wingSauce], allergens: ["milk", "gluten"] },
+  { cat: "Fries", name: "Classic fries", desc: "Thin-cut, double-fried and salted.", price: 450, art: "plate", prep: 6, groups: [dip], diet: ["vegan"] },
+  { cat: "Fries", name: "Seasoned fries with ranch", desc: "Spiced fries with a ranch dip.", price: 600, art: "plate", prep: 7, groups: [dip], diet: ["vegetarian"], allergens: ["milk", "egg"] },
+  // Later burgers go at the end so the sort order of the dishes above never shifts.
+  ...([
+    ["Bacon cheeseburger", "Beef patty, cheese, crispy bacon, lettuce and tomato.", 1300],
+    ["Barbecue bacon burger", "Beef patty, bacon and smoky barbecue sauce.", 1350],
+    ["Mushroom Swiss burger", "Beef patty topped with mushrooms and melted cheese.", 1300],
+    ["Smash burger", "Two thin, crisp-edged patties with cheese and pickles.", 1250],
+    ["Avocado burger", "Crispy patty with avocado, tomato and rocket.", 1300],
+  ] as const).map(([name, desc, price]): SeedItem => (
+    { cat: "Burgers", name, desc, price, art: "plate", prep: 13, groups: [burgerExtras, sauce], allergens: ["gluten", "milk", "egg"] })),
