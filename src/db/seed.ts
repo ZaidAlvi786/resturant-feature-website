@@ -103,3 +103,5 @@ const tacoExtras: Group = ["Extras", 0, 3, [["Guacamole", 150, null], ["Sour cre
 const dip: Group = ["Dip", 0, 2, [["Ketchup", 0, null], ["Garlic mayo", 50, null], ["Cheese sauce", 100, null]]];
 
 /** Added after the first demo menu; `demo-menu` in scripts/db.ts adds these to an existing database. */
+const fornoMore: SeedItem[] = [
+  { cat: "Burgers", name: "Classic beef burger", desc: "Beef patty, lettuce, tomato, onion and house sauce in a brioche bun.", price: 1150, art: "plate", prep: 12, groups: [burgerExtras, sauce], flags: ["popular", "featured"], allergens: ["gluten", "milk", "egg"] },
