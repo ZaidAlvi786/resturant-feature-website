@@ -122,3 +122,5 @@ const fornoMore: SeedItem[] = [
     ["Mushroom Swiss burger", "Beef patty topped with mushrooms and melted cheese.", 1300],
     ["Smash burger", "Two thin, crisp-edged patties with cheese and pickles.", 1250],
     ["Avocado burger", "Crispy patty with avocado, tomato and rocket.", 1300],
+  ] as const).map(([name, desc, price]): SeedItem => (
+    { cat: "Burgers", name, desc, price, art: "plate", prep: 13, groups: [burgerExtras, sauce], allergens: ["gluten", "milk", "egg"] })),
