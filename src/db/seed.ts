@@ -105,3 +105,6 @@ const dip: Group = ["Dip", 0, 2, [["Ketchup", 0, null], ["Garlic mayo", 50, null
 /** Added after the first demo menu; `demo-menu` in scripts/db.ts adds these to an existing database. */
 const fornoMore: SeedItem[] = [
   { cat: "Burgers", name: "Classic beef burger", desc: "Beef patty, lettuce, tomato, onion and house sauce in a brioche bun.", price: 1150, art: "plate", prep: 12, groups: [burgerExtras, sauce], flags: ["popular", "featured"], allergens: ["gluten", "milk", "egg"] },
+  { cat: "Burgers", name: "Double cheeseburger", desc: "Two patties, double cheese and pickles.", price: 1400, art: "plate", prep: 14, groups: [burgerExtras, sauce], flags: ["chef"], allergens: ["gluten", "milk", "egg", "sesame"] },
+  { cat: "Burgers", name: "Crispy chicken burger", desc: "Fried chicken with creamy slaw in a brioche bun.", price: 1200, art: "plate", prep: 13, groups: [burgerExtras, sauce], allergens: ["gluten", "milk", "egg"] },
+  { cat: "Sandwiches", name: "Ham and cheese sandwich", desc: "Ham, cheese, tomato and lettuce on seeded brown bread.", price: 900, art: "plate", prep: 7, groups: [sauce], allergens: ["gluten", "milk"] },
