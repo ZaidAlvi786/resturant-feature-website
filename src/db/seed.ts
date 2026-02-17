@@ -112,3 +112,5 @@ const fornoMore: SeedItem[] = [
   { cat: "Tacos", name: "Beef tacos", desc: "Three soft tacos with chopped beef, onion and coriander.", price: 1000, art: "plate", prep: 10, groups: [tacoExtras], flags: ["popular"] },
   { cat: "Tacos", name: "Chickpea tacos", desc: "Three tacos with spiced chickpeas, tomato and lime.", price: 900, art: "plate", prep: 9, groups: [tacoExtras], diet: ["vegan"] },
   { cat: "Wings", name: "Buffalo wings", desc: "Sticky hot wings with a creamy dip and celery.", price: 950, art: "plate", prep: 14, groups: [wingSauce], flags: ["popular"], allergens: ["milk"] },
+  { cat: "Wings", name: "Crispy wings platter", desc: "A sharing platter of crisp wings with dip.", price: 1500, art: "plate", prep: 18, groups: [wingSauce], allergens: ["milk", "gluten"] },
+  { cat: "Fries", name: "Classic fries", desc: "Thin-cut, double-fried and salted.", price: 450, art: "plate", prep: 6, groups: [dip], diet: ["vegan"] },
