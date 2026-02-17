@@ -108,3 +108,5 @@ const fornoMore: SeedItem[] = [
   { cat: "Burgers", name: "Double cheeseburger", desc: "Two patties, double cheese and pickles.", price: 1400, art: "plate", prep: 14, groups: [burgerExtras, sauce], flags: ["chef"], allergens: ["gluten", "milk", "egg", "sesame"] },
   { cat: "Burgers", name: "Crispy chicken burger", desc: "Fried chicken with creamy slaw in a brioche bun.", price: 1200, art: "plate", prep: 13, groups: [burgerExtras, sauce], allergens: ["gluten", "milk", "egg"] },
   { cat: "Sandwiches", name: "Ham and cheese sandwich", desc: "Ham, cheese, tomato and lettuce on seeded brown bread.", price: 900, art: "plate", prep: 7, groups: [sauce], allergens: ["gluten", "milk"] },
+  { cat: "Sandwiches", name: "Club sandwich", desc: "Three layers of toasted bread with a savoury filling and salad.", price: 1100, art: "plate", prep: 10, groups: [sauce], flags: ["popular"], allergens: ["gluten", "milk", "egg"] },
+  { cat: "Tacos", name: "Beef tacos", desc: "Three soft tacos with chopped beef, onion and coriander.", price: 1000, art: "plate", prep: 10, groups: [tacoExtras], flags: ["popular"] },
