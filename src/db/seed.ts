@@ -118,3 +118,5 @@ const fornoMore: SeedItem[] = [
   // Later burgers go at the end so the sort order of the dishes above never shifts.
   ...([
     ["Bacon cheeseburger", "Beef patty, cheese, crispy bacon, lettuce and tomato.", 1300],
+    ["Barbecue bacon burger", "Beef patty, bacon and smoky barbecue sauce.", 1350],
+    ["Mushroom Swiss burger", "Beef patty topped with mushrooms and melted cheese.", 1300],
