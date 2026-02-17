@@ -114,3 +114,5 @@ const fornoMore: SeedItem[] = [
   { cat: "Wings", name: "Buffalo wings", desc: "Sticky hot wings with a creamy dip and celery.", price: 950, art: "plate", prep: 14, groups: [wingSauce], flags: ["popular"], allergens: ["milk"] },
   { cat: "Wings", name: "Crispy wings platter", desc: "A sharing platter of crisp wings with dip.", price: 1500, art: "plate", prep: 18, groups: [wingSauce], allergens: ["milk", "gluten"] },
   { cat: "Fries", name: "Classic fries", desc: "Thin-cut, double-fried and salted.", price: 450, art: "plate", prep: 6, groups: [dip], diet: ["vegan"] },
+  { cat: "Fries", name: "Seasoned fries with ranch", desc: "Spiced fries with a ranch dip.", price: 600, art: "plate", prep: 7, groups: [dip], diet: ["vegetarian"], allergens: ["milk", "egg"] },
+  // Later burgers go at the end so the sort order of the dishes above never shifts.
