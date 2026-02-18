@@ -126,3 +126,5 @@ const fornoMore: SeedItem[] = [
     { cat: "Burgers", name, desc, price, art: "plate", prep: 13, groups: [burgerExtras, sauce], allergens: ["gluten", "milk", "egg"] })),
 ];
 const fornoCategories: [string, string][] = [["Pizza", "oven"], ["Burgers", "grill"], ["Sandwiches", "grill"], ["Tacos", "grill"], ["Wings", "fry"],
+  ["Fries", "fry"], ["Sides", "oven"], ["Salads", "cold"], ["Desserts", "cold"], ["Drinks", "bar"]];
+
