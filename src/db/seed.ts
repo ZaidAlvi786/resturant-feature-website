@@ -136,3 +136,5 @@ export async function addDemoMenu(db: Db) {
   await addDemoPhotos(db);
   await db.query("update reviews set published=false where author like 'Sample guest %'");
 }
+
+const bowlSizes: [string, number][] = [["Regular", 0], ["Large", 300]];
