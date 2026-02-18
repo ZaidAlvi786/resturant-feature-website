@@ -124,3 +124,5 @@ const fornoMore: SeedItem[] = [
     ["Avocado burger", "Crispy patty with avocado, tomato and rocket.", 1300],
   ] as const).map(([name, desc, price]): SeedItem => (
     { cat: "Burgers", name, desc, price, art: "plate", prep: 13, groups: [burgerExtras, sauce], allergens: ["gluten", "milk", "egg"] })),
+];
+const fornoCategories: [string, string][] = [["Pizza", "oven"], ["Burgers", "grill"], ["Sandwiches", "grill"], ["Tacos", "grill"], ["Wings", "fry"],
