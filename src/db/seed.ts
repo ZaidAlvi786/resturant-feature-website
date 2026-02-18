@@ -130,3 +130,5 @@ const fornoCategories: [string, string][] = [["Pizza", "oven"], ["Burgers", "gri
 
 export async function addDemoMenu(db: Db) {
   const [forno] = await db.query<{ id: string }>("select id from tenants where slug='forno'");
+  if (forno) await addMenu(db, forno.id, fornoCategories, fornoMore, fornoItems.length);
+  const [kumo] = await db.query<{ id: string }>("select id from tenants where slug='kumo'");
