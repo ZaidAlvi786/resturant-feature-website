@@ -134,3 +134,5 @@ export async function addDemoMenu(db: Db) {
   const [kumo] = await db.query<{ id: string }>("select id from tenants where slug='kumo'");
   if (kumo) await addMenu(db, kumo.id, kumoCategories, kumoMore, kumoItems.length);
   await addDemoPhotos(db);
+  await db.query("update reviews set published=false where author like 'Sample guest %'");
+}
