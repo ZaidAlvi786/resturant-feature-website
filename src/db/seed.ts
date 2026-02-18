@@ -128,3 +128,5 @@ const fornoMore: SeedItem[] = [
 const fornoCategories: [string, string][] = [["Pizza", "oven"], ["Burgers", "grill"], ["Sandwiches", "grill"], ["Tacos", "grill"], ["Wings", "fry"],
   ["Fries", "fry"], ["Sides", "oven"], ["Salads", "cold"], ["Desserts", "cold"], ["Drinks", "bar"]];
 
+export async function addDemoMenu(db: Db) {
+  const [forno] = await db.query<{ id: string }>("select id from tenants where slug='forno'");
