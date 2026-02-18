@@ -124,3 +124,17 @@ const fornoMore: SeedItem[] = [
     ["Avocado burger", "Crispy patty with avocado, tomato and rocket.", 1300],
   ] as const).map(([name, desc, price]): SeedItem => (
     { cat: "Burgers", name, desc, price, art: "plate", prep: 13, groups: [burgerExtras, sauce], allergens: ["gluten", "milk", "egg"] })),
+];
+const fornoCategories: [string, string][] = [["Pizza", "oven"], ["Burgers", "grill"], ["Sandwiches", "grill"], ["Tacos", "grill"], ["Wings", "fry"],
+  ["Fries", "fry"], ["Sides", "oven"], ["Salads", "cold"], ["Desserts", "cold"], ["Drinks", "bar"]];
+
+export async function addDemoMenu(db: Db) {
+  const [forno] = await db.query<{ id: string }>("select id from tenants where slug='forno'");
+  if (forno) await addMenu(db, forno.id, fornoCategories, fornoMore, fornoItems.length);
+  const [kumo] = await db.query<{ id: string }>("select id from tenants where slug='kumo'");
+  if (kumo) await addMenu(db, kumo.id, kumoCategories, kumoMore, kumoItems.length);
+  await addDemoPhotos(db);
+  await db.query("update reviews set published=false where author like 'Sample guest %'");
+}
+
+const bowlSizes: [string, number][] = [["Regular", 0], ["Large", 300]];
