@@ -144,3 +144,5 @@ const kumoItems: SeedItem[] = [
     flags: ["featured"], allergens: ["gluten", "soy"], groups: [
       ["Noodles", 1, 1, [["Ramen", 0, "noodle:ramen"], ["Udon", 50, "noodle:udon"]]],
       ["Broth", 1, 1, [["Tonkotsu", 200, "broth:tonkotsu"], ["Red miso", 100, "broth:miso"], ["Shoyu", 0, "broth:shoyu"], ["Shio", 0, "broth:shio"]]],
+      ["Toppings", 0, 6, [["Chashu", 320, "top:chashu"], ["Ajitama egg", 180, "top:egg"], ["Shiitake", 160, "top:mushroom"], ["Spring onion", 60, "top:scallion"],
+        ["Nori", 80, "top:nori"], ["Narutomaki", 100, "top:naruto"], ["Pickled ginger", 60, "top:ginger"]]],
