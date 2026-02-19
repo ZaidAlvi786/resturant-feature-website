@@ -142,3 +142,5 @@ const bowlExtras: Group = ["Extras", 0, 4, [["Ajitama egg", 180, "top:egg"], ["E
 const kumoItems: SeedItem[] = [
   { cat: "Ramen", name: "Build your bowl", desc: "Pick noodles, broth and toppings and watch the bowl fill.", price: 1050, art: "ramen", builder: true, prep: 14, sizes: bowlSizes,
     flags: ["featured"], allergens: ["gluten", "soy"], groups: [
+      ["Noodles", 1, 1, [["Ramen", 0, "noodle:ramen"], ["Udon", 50, "noodle:udon"]]],
+      ["Broth", 1, 1, [["Tonkotsu", 200, "broth:tonkotsu"], ["Red miso", 100, "broth:miso"], ["Shoyu", 0, "broth:shoyu"], ["Shio", 0, "broth:shio"]]],
