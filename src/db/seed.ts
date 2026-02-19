@@ -138,3 +138,27 @@ export async function addDemoMenu(db: Db) {
 }
 
 const bowlSizes: [string, number][] = [["Regular", 0], ["Large", 300]];
+const bowlExtras: Group = ["Extras", 0, 4, [["Ajitama egg", 180, "top:egg"], ["Extra chashu", 320, "top:chashu"], ["Nori", 80, "top:nori"], ["Spring onion", 60, "top:scallion"]]];
+const kumoItems: SeedItem[] = [
+  { cat: "Ramen", name: "Build your bowl", desc: "Pick noodles, broth and toppings and watch the bowl fill.", price: 1050, art: "ramen", builder: true, prep: 14, sizes: bowlSizes,
+    flags: ["featured"], allergens: ["gluten", "soy"], groups: [
+      ["Noodles", 1, 1, [["Ramen", 0, "noodle:ramen"], ["Udon", 50, "noodle:udon"]]],
+      ["Broth", 1, 1, [["Tonkotsu", 200, "broth:tonkotsu"], ["Red miso", 100, "broth:miso"], ["Shoyu", 0, "broth:shoyu"], ["Shio", 0, "broth:shio"]]],
+      ["Toppings", 0, 6, [["Chashu", 320, "top:chashu"], ["Ajitama egg", 180, "top:egg"], ["Shiitake", 160, "top:mushroom"], ["Spring onion", 60, "top:scallion"],
+        ["Nori", 80, "top:nori"], ["Narutomaki", 100, "top:naruto"], ["Pickled ginger", 60, "top:ginger"]]],
+    ] },
+  { cat: "Ramen", name: "Tonkotsu classic", desc: "Eighteen-hour pork broth, chashu, egg and spring onion.", price: 1650, art: "ramen|noodle:ramen|broth:tonkotsu|top:chashu|top:egg|top:scallion|top:nori", prep: 12, sizes: bowlSizes, groups: [bowlExtras], flags: ["popular", "featured", "chef"], allergens: ["gluten", "soy", "egg"] },
+  { cat: "Ramen", name: "Red miso", desc: "Deep miso broth with shiitake and pickled ginger.", price: 1550, art: "ramen|noodle:ramen|broth:miso|top:mushroom|top:egg|top:ginger|top:scallion", prep: 12, sizes: bowlSizes, groups: [bowlExtras], flags: ["popular"], allergens: ["gluten", "soy", "egg"] },
+  { cat: "Ramen", name: "Shoyu udon", desc: "Clear soy broth, thick udon and narutomaki.", price: 1400, art: "ramen|noodle:udon|broth:shoyu|top:naruto|top:scallion|top:nori", prep: 10, sizes: bowlSizes, groups: [bowlExtras], flags: ["chef"], allergens: ["gluten", "soy", "fish"], discount: 10 },
+  { cat: "Small plates", name: "Pork gyoza", desc: "Five pan-fried dumplings with black vinegar.", price: 750, art: "gyoza", prep: 9, flags: ["popular", "featured"], allergens: ["gluten", "soy"] },
+  { cat: "Small plates", name: "Smashed cucumber", desc: "Sesame, garlic and rice vinegar.", price: 550, art: "salad|top:cucumber|top:scallion", prep: 4, diet: ["vegan"], allergens: ["sesame"] },
+  { cat: "Sweets", name: "Matcha cheesecake", desc: "Baked, with a black sesame base.", price: 700, art: "dessert|#8fa05a", prep: 3, allergens: ["milk", "egg", "gluten", "sesame"] },
+  { cat: "Drinks", name: "Yuzu soda", desc: "Sharp and floral.", price: 500, art: "drink|#e4cf58", prep: 2, diet: ["vegan"] },
+];
+
+const kumoMore: SeedItem[] = [
+  { cat: "Ramen", name: "Tantanmen", desc: "Creamy sesame and chilli broth with minced pork and egg.", price: 1550, art: "ramen", prep: 13, sizes: bowlSizes, groups: [bowlExtras], flags: ["popular"], allergens: ["gluten", "soy", "egg", "sesame"] },
+  { cat: "Ramen", name: "Spicy greens ramen", desc: "Chilli broth with pak choi and fresh noodles.", price: 1400, art: "ramen", prep: 12, sizes: bowlSizes, groups: [bowlExtras], allergens: ["gluten", "soy"] },
+  { cat: "Small plates", name: "Edamame", desc: "Steamed soy beans with sea salt.", price: 450, art: "plate", prep: 4, diet: ["vegan"], allergens: ["soy"] },
+  { cat: "Small plates", name: "Chicken karaage", desc: "Japanese fried chicken with lemon.", price: 850, art: "plate", prep: 10, flags: ["popular"], allergens: ["gluten", "soy"] },
+  { cat: "Small plates", name: "Takoyaki", desc: "Octopus dumplings with sauce and bonito flakes.", price: 750, art: "plate", prep: 10, allergens: ["gluten", "egg", "fish", "molluscs"] },
