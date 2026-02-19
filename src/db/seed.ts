@@ -140,3 +140,5 @@ export async function addDemoMenu(db: Db) {
 const bowlSizes: [string, number][] = [["Regular", 0], ["Large", 300]];
 const bowlExtras: Group = ["Extras", 0, 4, [["Ajitama egg", 180, "top:egg"], ["Extra chashu", 320, "top:chashu"], ["Nori", 80, "top:nori"], ["Spring onion", 60, "top:scallion"]]];
 const kumoItems: SeedItem[] = [
+  { cat: "Ramen", name: "Build your bowl", desc: "Pick noodles, broth and toppings and watch the bowl fill.", price: 1050, art: "ramen", builder: true, prep: 14, sizes: bowlSizes,
+    flags: ["featured"], allergens: ["gluten", "soy"], groups: [
