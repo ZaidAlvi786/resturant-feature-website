@@ -152,3 +152,5 @@ const kumoItems: SeedItem[] = [
   { cat: "Ramen", name: "Shoyu udon", desc: "Clear soy broth, thick udon and narutomaki.", price: 1400, art: "ramen|noodle:udon|broth:shoyu|top:naruto|top:scallion|top:nori", prep: 10, sizes: bowlSizes, groups: [bowlExtras], flags: ["chef"], allergens: ["gluten", "soy", "fish"], discount: 10 },
   { cat: "Small plates", name: "Pork gyoza", desc: "Five pan-fried dumplings with black vinegar.", price: 750, art: "gyoza", prep: 9, flags: ["popular", "featured"], allergens: ["gluten", "soy"] },
   { cat: "Small plates", name: "Smashed cucumber", desc: "Sesame, garlic and rice vinegar.", price: 550, art: "salad|top:cucumber|top:scallion", prep: 4, diet: ["vegan"], allergens: ["sesame"] },
+  { cat: "Sweets", name: "Matcha cheesecake", desc: "Baked, with a black sesame base.", price: 700, art: "dessert|#8fa05a", prep: 3, allergens: ["milk", "egg", "gluten", "sesame"] },
+  { cat: "Drinks", name: "Yuzu soda", desc: "Sharp and floral.", price: 500, art: "drink|#e4cf58", prep: 2, diet: ["vegan"] },
