@@ -148,3 +148,5 @@ const kumoItems: SeedItem[] = [
         ["Nori", 80, "top:nori"], ["Narutomaki", 100, "top:naruto"], ["Pickled ginger", 60, "top:ginger"]]],
     ] },
   { cat: "Ramen", name: "Tonkotsu classic", desc: "Eighteen-hour pork broth, chashu, egg and spring onion.", price: 1650, art: "ramen|noodle:ramen|broth:tonkotsu|top:chashu|top:egg|top:scallion|top:nori", prep: 12, sizes: bowlSizes, groups: [bowlExtras], flags: ["popular", "featured", "chef"], allergens: ["gluten", "soy", "egg"] },
+  { cat: "Ramen", name: "Red miso", desc: "Deep miso broth with shiitake and pickled ginger.", price: 1550, art: "ramen|noodle:ramen|broth:miso|top:mushroom|top:egg|top:ginger|top:scallion", prep: 12, sizes: bowlSizes, groups: [bowlExtras], flags: ["popular"], allergens: ["gluten", "soy", "egg"] },
+  { cat: "Ramen", name: "Shoyu udon", desc: "Clear soy broth, thick udon and narutomaki.", price: 1400, art: "ramen|noodle:udon|broth:shoyu|top:naruto|top:scallion|top:nori", prep: 10, sizes: bowlSizes, groups: [bowlExtras], flags: ["chef"], allergens: ["gluten", "soy", "fish"], discount: 10 },
