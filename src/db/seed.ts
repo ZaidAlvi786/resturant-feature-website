@@ -154,3 +154,5 @@ const kumoItems: SeedItem[] = [
   { cat: "Small plates", name: "Smashed cucumber", desc: "Sesame, garlic and rice vinegar.", price: 550, art: "salad|top:cucumber|top:scallion", prep: 4, diet: ["vegan"], allergens: ["sesame"] },
   { cat: "Sweets", name: "Matcha cheesecake", desc: "Baked, with a black sesame base.", price: 700, art: "dessert|#8fa05a", prep: 3, allergens: ["milk", "egg", "gluten", "sesame"] },
   { cat: "Drinks", name: "Yuzu soda", desc: "Sharp and floral.", price: 500, art: "drink|#e4cf58", prep: 2, diet: ["vegan"] },
+];
+
