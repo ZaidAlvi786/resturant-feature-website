@@ -138,3 +138,5 @@ export async function addDemoMenu(db: Db) {
 }
 
 const bowlSizes: [string, number][] = [["Regular", 0], ["Large", 300]];
+const bowlExtras: Group = ["Extras", 0, 4, [["Ajitama egg", 180, "top:egg"], ["Extra chashu", 320, "top:chashu"], ["Nori", 80, "top:nori"], ["Spring onion", 60, "top:scallion"]]];
+const kumoItems: SeedItem[] = [
