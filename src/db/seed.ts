@@ -156,3 +156,5 @@ const kumoItems: SeedItem[] = [
   { cat: "Drinks", name: "Yuzu soda", desc: "Sharp and floral.", price: 500, art: "drink|#e4cf58", prep: 2, diet: ["vegan"] },
 ];
 
+const kumoMore: SeedItem[] = [
+  { cat: "Ramen", name: "Tantanmen", desc: "Creamy sesame and chilli broth with minced pork and egg.", price: 1550, art: "ramen", prep: 13, sizes: bowlSizes, groups: [bowlExtras], flags: ["popular"], allergens: ["gluten", "soy", "egg", "sesame"] },
