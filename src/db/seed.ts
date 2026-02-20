@@ -178,3 +178,5 @@ export async function seed(db: Db) {
   await addStaff(db, forno, "kitchen@forno.test", "Forno Kitchen", "kitchen", password);
 
   const settings = (id: string, s: Record<string, unknown>) =>
+    db.query(
+      `update restaurant_settings set tagline=$2, story=$3, chef_note=$4, address=$5, phone=$6, email=$7, tax_bps=$8, service_bps=$9,
