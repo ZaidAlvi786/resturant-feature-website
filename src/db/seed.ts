@@ -162,3 +162,26 @@ const kumoMore: SeedItem[] = [
   { cat: "Small plates", name: "Edamame", desc: "Steamed soy beans with sea salt.", price: 450, art: "plate", prep: 4, diet: ["vegan"], allergens: ["soy"] },
   { cat: "Small plates", name: "Chicken karaage", desc: "Japanese fried chicken with lemon.", price: 850, art: "plate", prep: 10, flags: ["popular"], allergens: ["gluten", "soy"] },
   { cat: "Small plates", name: "Takoyaki", desc: "Octopus dumplings with sauce and bonito flakes.", price: 750, art: "plate", prep: 10, allergens: ["gluten", "egg", "fish", "molluscs"] },
+  { cat: "Small plates", name: "Pork belly bao", desc: "Braised pork belly and lettuce in a steamed bun.", price: 800, art: "plate", prep: 9, allergens: ["gluten", "soy"] },
+  { cat: "Sweets", name: "Mochi trio", desc: "Three soft rice cakes.", price: 650, art: "plate", prep: 3, diet: ["vegetarian"] },
+  { cat: "Drinks", name: "Iced matcha latte", desc: "Whisked matcha over cold milk and ice.", price: 550, art: "plate", prep: 3, diet: ["vegetarian"], allergens: ["milk"] },
+];
+const kumoCategories: [string, string][] = [["Ramen", "broth"], ["Small plates", "fry"], ["Sweets", "cold"], ["Drinks", "bar"]];
+
+const span = (open: string, close: string) => [{ open, close }];
+const week = [...Array(4).fill(span("12:00", "22:00")), span("12:00", "23:30"), span("12:00", "23:30"), span("13:00", "21:00")];
+
+export async function seed(db: Db) {
+  const password = process.env.SEED_ADMIN_PASSWORD || "local-demo-pass";
+  const forno = await createTenant(db, { slug: "forno", name: "Forno Nove", domains: ["forno.localhost"], ownerEmail: "owner@forno.test", ownerName: "Forno Owner", password, tables: 8 });
+  const kumo = await createTenant(db, { slug: "kumo", name: "Kumo Bowl House", domains: ["kumo.localhost"], ownerEmail: "owner@kumo.test", ownerName: "Kumo Owner", password, tables: 6 });
+  await addStaff(db, forno, "kitchen@forno.test", "Forno Kitchen", "kitchen", password);
+
+  const settings = (id: string, s: Record<string, unknown>) =>
+    db.query(
+      `update restaurant_settings set tagline=$2, story=$3, chef_note=$4, address=$5, phone=$6, email=$7, tax_bps=$8, service_bps=$9,
+        delivery_fee=$10, delivery_enabled=$11, schedule=$12, theme=$13, timezone=$14, last_order_minutes=15 where tenant_id=$1`,
+      [id, s.tagline, s.story, s.chefNote, s.address, s.phone, s.email, s.tax, s.service, s.fee, s.delivery, JSON.stringify(week), JSON.stringify(s.theme), Intl.DateTimeFormat().resolvedOptions().timeZone]);
+
+  await settings(forno, {
+    tagline: "Wood-fired, slow-proved, eaten hot.",
