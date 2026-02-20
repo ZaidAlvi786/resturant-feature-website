@@ -162,3 +162,5 @@ const kumoMore: SeedItem[] = [
   { cat: "Small plates", name: "Edamame", desc: "Steamed soy beans with sea salt.", price: 450, art: "plate", prep: 4, diet: ["vegan"], allergens: ["soy"] },
   { cat: "Small plates", name: "Chicken karaage", desc: "Japanese fried chicken with lemon.", price: 850, art: "plate", prep: 10, flags: ["popular"], allergens: ["gluten", "soy"] },
   { cat: "Small plates", name: "Takoyaki", desc: "Octopus dumplings with sauce and bonito flakes.", price: 750, art: "plate", prep: 10, allergens: ["gluten", "egg", "fish", "molluscs"] },
+  { cat: "Small plates", name: "Pork belly bao", desc: "Braised pork belly and lettuce in a steamed bun.", price: 800, art: "plate", prep: 9, allergens: ["gluten", "soy"] },
+  { cat: "Sweets", name: "Mochi trio", desc: "Three soft rice cakes.", price: 650, art: "plate", prep: 3, diet: ["vegetarian"] },
