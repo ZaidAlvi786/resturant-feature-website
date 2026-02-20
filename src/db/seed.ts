@@ -168,3 +168,5 @@ const kumoMore: SeedItem[] = [
 ];
 const kumoCategories: [string, string][] = [["Ramen", "broth"], ["Small plates", "fry"], ["Sweets", "cold"], ["Drinks", "bar"]];
 
+const span = (open: string, close: string) => [{ open, close }];
+const week = [...Array(4).fill(span("12:00", "22:00")), span("12:00", "23:30"), span("12:00", "23:30"), span("13:00", "21:00")];
