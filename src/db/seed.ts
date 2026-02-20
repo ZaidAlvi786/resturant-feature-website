@@ -176,3 +176,5 @@ export async function seed(db: Db) {
   const forno = await createTenant(db, { slug: "forno", name: "Forno Nove", domains: ["forno.localhost"], ownerEmail: "owner@forno.test", ownerName: "Forno Owner", password, tables: 8 });
   const kumo = await createTenant(db, { slug: "kumo", name: "Kumo Bowl House", domains: ["kumo.localhost"], ownerEmail: "owner@kumo.test", ownerName: "Kumo Owner", password, tables: 6 });
   await addStaff(db, forno, "kitchen@forno.test", "Forno Kitchen", "kitchen", password);
+
+  const settings = (id: string, s: Record<string, unknown>) =>
