@@ -174,3 +174,5 @@ const week = [...Array(4).fill(span("12:00", "22:00")), span("12:00", "23:30"), 
 export async function seed(db: Db) {
   const password = process.env.SEED_ADMIN_PASSWORD || "local-demo-pass";
   const forno = await createTenant(db, { slug: "forno", name: "Forno Nove", domains: ["forno.localhost"], ownerEmail: "owner@forno.test", ownerName: "Forno Owner", password, tables: 8 });
+  const kumo = await createTenant(db, { slug: "kumo", name: "Kumo Bowl House", domains: ["kumo.localhost"], ownerEmail: "owner@kumo.test", ownerName: "Kumo Owner", password, tables: 6 });
+  await addStaff(db, forno, "kitchen@forno.test", "Forno Kitchen", "kitchen", password);
