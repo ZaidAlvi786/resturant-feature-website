@@ -166,3 +166,5 @@ const kumoMore: SeedItem[] = [
   { cat: "Sweets", name: "Mochi trio", desc: "Three soft rice cakes.", price: 650, art: "plate", prep: 3, diet: ["vegetarian"] },
   { cat: "Drinks", name: "Iced matcha latte", desc: "Whisked matcha over cold milk and ice.", price: 550, art: "plate", prep: 3, diet: ["vegetarian"], allergens: ["milk"] },
 ];
+const kumoCategories: [string, string][] = [["Ramen", "broth"], ["Small plates", "fry"], ["Sweets", "cold"], ["Drinks", "bar"]];
+
