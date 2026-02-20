@@ -170,3 +170,5 @@ const kumoCategories: [string, string][] = [["Ramen", "broth"], ["Small plates",
 
 const span = (open: string, close: string) => [{ open, close }];
 const week = [...Array(4).fill(span("12:00", "22:00")), span("12:00", "23:30"), span("12:00", "23:30"), span("13:00", "21:00")];
+
+export async function seed(db: Db) {
