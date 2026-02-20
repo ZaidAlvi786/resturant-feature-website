@@ -183,3 +183,5 @@ export async function seed(db: Db) {
         delivery_fee=$10, delivery_enabled=$11, schedule=$12, theme=$13, timezone=$14, last_order_minutes=15 where tenant_id=$1`,
       [id, s.tagline, s.story, s.chefNote, s.address, s.phone, s.email, s.tax, s.service, s.fee, s.delivery, JSON.stringify(week), JSON.stringify(s.theme), Intl.DateTimeFormat().resolvedOptions().timeZone]);
 
+  await settings(forno, {
+    tagline: "Wood-fired, slow-proved, eaten hot.",
