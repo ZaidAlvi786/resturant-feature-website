@@ -197,3 +197,5 @@ export async function seed(db: Db) {
     chefNote: "Stir the miso from the bottom before your first spoonful.",
     address: "24 Example Lane, Demo City", phone: "+1 555 010 2424", email: "hello@kumo.test",
     tax: 800, service: 0, fee: 0, delivery: false,
+    theme: { bg: "#f1f0f2", surface: "#ffffff", ink: "#18202f", muted: "#646b7a", line: "#dfdee3", accent: "#2b3f8f", accentInk: "#ffffff", display: "bricolage", radius: "20px" },
+  });
