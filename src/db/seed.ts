@@ -201,3 +201,5 @@ export async function seed(db: Db) {
   });
 
   await addMenu(db, forno, fornoCategories, [...fornoItems, ...fornoMore]);
+  await addMenu(db, kumo, kumoCategories, [...kumoItems, ...kumoMore]);
+
