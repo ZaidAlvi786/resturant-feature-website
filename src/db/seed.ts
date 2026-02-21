@@ -203,3 +203,5 @@ export async function seed(db: Db) {
   await addMenu(db, forno, fornoCategories, [...fornoItems, ...fornoMore]);
   await addMenu(db, kumo, kumoCategories, [...kumoItems, ...kumoMore]);
 
+  await db.query("insert into promotions (tenant_id, code, title, kind, value, min_subtotal, banner) values ($1,'FIRSTFIRE','15% off orders over $30','percent',15,3000,true)", [forno]);
+  await db.query(
