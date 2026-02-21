@@ -193,3 +193,5 @@ export async function seed(db: Db) {
   });
   await settings(kumo, {
     tagline: "A quiet counter and a very loud broth.",
+    story: "Kumo means cloud: the one that rises off every bowl. We simmer overnight, cut noodles each morning and serve at a long pale counter where lunch can take ten minutes or an hour.",
+    chefNote: "Stir the miso from the bottom before your first spoonful.",
