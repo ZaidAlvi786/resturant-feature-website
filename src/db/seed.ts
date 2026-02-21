@@ -187,3 +187,5 @@ export async function seed(db: Db) {
     tagline: "Wood-fired, slow-proved, eaten hot.",
     story: "Forno Nove began with one oven and a dough that refuses to be rushed. We prove it for seventy-two hours, stretch it by hand and bake it in ninety seconds. The room is small, the fire is loud and the table is yours for as long as you like.",
     chefNote: "Order the Diavola and do not skip the chilli honey. It is the pizza we eat after closing.",
+    address: "9 Sample Street, Demo City", phone: "+1 555 010 0909", email: "ciao@forno.test",
+    tax: 800, service: 500, fee: 390, delivery: true,
