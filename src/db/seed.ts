@@ -199,3 +199,5 @@ export async function seed(db: Db) {
     tax: 800, service: 0, fee: 0, delivery: false,
     theme: { bg: "#f1f0f2", surface: "#ffffff", ink: "#18202f", muted: "#646b7a", line: "#dfdee3", accent: "#2b3f8f", accentInk: "#ffffff", display: "bricolage", radius: "20px" },
   });
+
+  await addMenu(db, forno, fornoCategories, [...fornoItems, ...fornoMore]);
