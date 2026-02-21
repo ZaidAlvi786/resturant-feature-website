@@ -207,3 +207,5 @@ export async function seed(db: Db) {
   await db.query(
     `insert into promotions (tenant_id, code, title, kind, item_id, banner) select tenant_id, 'GYOZA2', 'Buy one gyoza, get one free', 'bogo', id, true
      from menu_items where tenant_id=$1 and slug='pork-gyoza'`, [kumo]);
+
+  // Placeholder reviews for the demo tenants only, left unpublished so visitors never see them. Real tenants start with none.
