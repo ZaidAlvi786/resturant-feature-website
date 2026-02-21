@@ -189,3 +189,5 @@ export async function seed(db: Db) {
     chefNote: "Order the Diavola and do not skip the chilli honey. It is the pizza we eat after closing.",
     address: "9 Sample Street, Demo City", phone: "+1 555 010 0909", email: "ciao@forno.test",
     tax: 800, service: 500, fee: 390, delivery: true,
+    theme: { bg: "#14110f", surface: "#1f1a17", ink: "#f6efe6", muted: "#b3a598", line: "#372e28", accent: "#e2542c", accentInk: "#ffffff", display: "fraunces", radius: "10px" },
+  });
