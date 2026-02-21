@@ -195,3 +195,5 @@ export async function seed(db: Db) {
     tagline: "A quiet counter and a very loud broth.",
     story: "Kumo means cloud: the one that rises off every bowl. We simmer overnight, cut noodles each morning and serve at a long pale counter where lunch can take ten minutes or an hour.",
     chefNote: "Stir the miso from the bottom before your first spoonful.",
+    address: "24 Example Lane, Demo City", phone: "+1 555 010 2424", email: "hello@kumo.test",
+    tax: 800, service: 0, fee: 0, delivery: false,
