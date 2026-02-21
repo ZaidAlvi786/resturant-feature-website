@@ -205,3 +205,5 @@ export async function seed(db: Db) {
 
   await db.query("insert into promotions (tenant_id, code, title, kind, value, min_subtotal, banner) values ($1,'FIRSTFIRE','15% off orders over $30','percent',15,3000,true)", [forno]);
   await db.query(
+    `insert into promotions (tenant_id, code, title, kind, item_id, banner) select tenant_id, 'GYOZA2', 'Buy one gyoza, get one free', 'bogo', id, true
+     from menu_items where tenant_id=$1 and slug='pork-gyoza'`, [kumo]);
