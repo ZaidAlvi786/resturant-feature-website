@@ -185,3 +185,27 @@ export async function seed(db: Db) {
 
   await settings(forno, {
     tagline: "Wood-fired, slow-proved, eaten hot.",
+    story: "Forno Nove began with one oven and a dough that refuses to be rushed. We prove it for seventy-two hours, stretch it by hand and bake it in ninety seconds. The room is small, the fire is loud and the table is yours for as long as you like.",
+    chefNote: "Order the Diavola and do not skip the chilli honey. It is the pizza we eat after closing.",
+    address: "9 Sample Street, Demo City", phone: "+1 555 010 0909", email: "ciao@forno.test",
+    tax: 800, service: 500, fee: 390, delivery: true,
+    theme: { bg: "#14110f", surface: "#1f1a17", ink: "#f6efe6", muted: "#b3a598", line: "#372e28", accent: "#e2542c", accentInk: "#ffffff", display: "fraunces", radius: "10px" },
+  });
+  await settings(kumo, {
+    tagline: "A quiet counter and a very loud broth.",
+    story: "Kumo means cloud: the one that rises off every bowl. We simmer overnight, cut noodles each morning and serve at a long pale counter where lunch can take ten minutes or an hour.",
+    chefNote: "Stir the miso from the bottom before your first spoonful.",
+    address: "24 Example Lane, Demo City", phone: "+1 555 010 2424", email: "hello@kumo.test",
+    tax: 800, service: 0, fee: 0, delivery: false,
+    theme: { bg: "#f1f0f2", surface: "#ffffff", ink: "#18202f", muted: "#646b7a", line: "#dfdee3", accent: "#2b3f8f", accentInk: "#ffffff", display: "bricolage", radius: "20px" },
+  });
+
+  await addMenu(db, forno, fornoCategories, [...fornoItems, ...fornoMore]);
+  await addMenu(db, kumo, kumoCategories, [...kumoItems, ...kumoMore]);
+
+  await db.query("insert into promotions (tenant_id, code, title, kind, value, min_subtotal, banner) values ($1,'FIRSTFIRE','15% off orders over $30','percent',15,3000,true)", [forno]);
+  await db.query(
+    `insert into promotions (tenant_id, code, title, kind, item_id, banner) select tenant_id, 'GYOZA2', 'Buy one gyoza, get one free', 'bogo', id, true
+     from menu_items where tenant_id=$1 and slug='pork-gyoza'`, [kumo]);
+
+  // Placeholder reviews for the demo tenants only, left unpublished so visitors never see them. Real tenants start with none.
