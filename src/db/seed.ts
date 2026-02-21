@@ -191,3 +191,5 @@ export async function seed(db: Db) {
     tax: 800, service: 500, fee: 390, delivery: true,
     theme: { bg: "#14110f", surface: "#1f1a17", ink: "#f6efe6", muted: "#b3a598", line: "#372e28", accent: "#e2542c", accentInk: "#ffffff", display: "fraunces", radius: "10px" },
   });
+  await settings(kumo, {
+    tagline: "A quiet counter and a very loud broth.",
