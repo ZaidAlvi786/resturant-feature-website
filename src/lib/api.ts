@@ -8,3 +8,5 @@ import type { Role } from "@/modules/types";
 import { AppError } from "./errors";
 
 type Params = Record<string, string>;
+interface Ctx { req: Request; tenant: Tenant; params: Params }
+
