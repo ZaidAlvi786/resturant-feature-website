@@ -213,3 +213,5 @@ export async function seed(db: Db) {
     for (const [author, body] of [["Sample guest A", "This is placeholder review text that shows how guest feedback appears."],
       ["Sample guest B", "Replace these demo entries with real, permitted reviews before launch."],
       ["Sample guest C", "Ratings and quotes here are illustrative only."]])
+      await db.query("insert into reviews (tenant_id, author, rating, body, published) values ($1,$2,5,$3,false)", [tenant, author, body]);
+
