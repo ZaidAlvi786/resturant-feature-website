@@ -209,3 +209,11 @@ export async function seed(db: Db) {
      from menu_items where tenant_id=$1 and slug='pork-gyoza'`, [kumo]);
 
   // Placeholder reviews for the demo tenants only, left unpublished so visitors never see them. Real tenants start with none.
+  for (const tenant of [forno, kumo])
+    for (const [author, body] of [["Sample guest A", "This is placeholder review text that shows how guest feedback appears."],
+      ["Sample guest B", "Replace these demo entries with real, permitted reviews before launch."],
+      ["Sample guest C", "Ratings and quotes here are illustrative only."]])
+      await db.query("insert into reviews (tenant_id, author, rating, body, published) values ($1,$2,5,$3,false)", [tenant, author, body]);
+
+  await addDemoPhotos(db);
+}
