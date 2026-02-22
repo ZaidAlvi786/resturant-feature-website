@@ -4,3 +4,5 @@ import { ZodError, type ZodType } from "zod";
 import { platformQuery } from "@/db/client";
 import { SESSION_COOKIE, staffFromToken, type StaffUser } from "@/modules/auth";
 import { resolveTenant, type Tenant } from "@/modules/tenancy";
+import type { Role } from "@/modules/types";
+import { AppError } from "./errors";
