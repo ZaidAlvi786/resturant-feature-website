@@ -215,3 +215,5 @@ export async function seed(db: Db) {
       ["Sample guest C", "Ratings and quotes here are illustrative only."]])
       await db.query("insert into reviews (tenant_id, author, rating, body, published) values ($1,$2,5,$3,false)", [tenant, author, body]);
 
+  await addDemoPhotos(db);
+}
