@@ -12,3 +12,5 @@ interface Ctx { req: Request; tenant: Tenant; params: Params }
 
 export const managers: Role[] = ["owner", "manager"];
 export const floor: Role[] = ["owner", "manager", "staff"];
+export const everyone: Role[] = ["owner", "manager", "staff", "kitchen"];
+
