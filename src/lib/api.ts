@@ -14,3 +14,5 @@ export const managers: Role[] = ["owner", "manager"];
 export const floor: Role[] = ["owner", "manager", "staff"];
 export const everyone: Role[] = ["owner", "manager", "staff", "kitchen"];
 
+function failure(error: unknown) {
+  if (error instanceof AppError)
