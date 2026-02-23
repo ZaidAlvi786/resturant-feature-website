@@ -10,3 +10,19 @@ import { AppError } from "./errors";
 type Params = Record<string, string>;
 interface Ctx { req: Request; tenant: Tenant; params: Params }
 
+export const managers: Role[] = ["owner", "manager"];
+export const floor: Role[] = ["owner", "manager", "staff"];
+export const everyone: Role[] = ["owner", "manager", "staff", "kitchen"];
+
+function failure(error: unknown) {
+  if (error instanceof AppError)
+    return NextResponse.json({ ok: false, error: { code: error.code, message: error.message } }, { status: error.status });
+  if (error instanceof ZodError) {
+    const issue = error.issues[0];
+    const message = `${issue.path.join(".") || "Request"}: ${issue.message}`;
+    return NextResponse.json({ ok: false, error: { code: "invalid_input", message } }, { status: 400 });
+  }
+  console.error(JSON.stringify({ level: "error", at: new Date().toISOString(), error: String((error as Error)?.stack ?? error) }));
+  return NextResponse.json({ ok: false, error: { code: "server_error", message: "Something went wrong. Please try again." } }, { status: 500 });
+}
+
