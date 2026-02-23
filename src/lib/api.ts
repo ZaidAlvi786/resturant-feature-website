@@ -24,3 +24,5 @@ function failure(error: unknown) {
   }
   console.error(JSON.stringify({ level: "error", at: new Date().toISOString(), error: String((error as Error)?.stack ?? error) }));
   return NextResponse.json({ ok: false, error: { code: "server_error", message: "Something went wrong. Please try again." } }, { status: 500 });
+}
+
