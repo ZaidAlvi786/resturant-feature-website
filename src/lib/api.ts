@@ -16,3 +16,5 @@ export const everyone: Role[] = ["owner", "manager", "staff", "kitchen"];
 
 function failure(error: unknown) {
   if (error instanceof AppError)
+    return NextResponse.json({ ok: false, error: { code: error.code, message: error.message } }, { status: error.status });
+  if (error instanceof ZodError) {
