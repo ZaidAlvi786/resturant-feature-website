@@ -26,3 +26,15 @@ function failure(error: unknown) {
   return NextResponse.json({ ok: false, error: { code: "server_error", message: "Something went wrong. Please try again." } }, { status: 500 });
 }
 
+async function context(req: Request, params: Promise<Params> | undefined): Promise<Ctx> {
+  // Cookie-authenticated mutations must come from the same site.
+  if (req.method !== "GET") {
+    const origin = req.headers.get("origin");
+    if (origin && new URL(origin).host !== req.headers.get("host")) throw new AppError("bad_origin", "Cross-site request blocked.", 403);
+  }
+  const tenant = await resolveTenant(req.headers.get("host"));
+  if (!tenant) throw new AppError("unknown_restaurant", "No restaurant is configured for this address.", 404);
+  return { req, tenant, params: (await params) ?? {} };
+}
+
+type Next = { params: Promise<Params> };
