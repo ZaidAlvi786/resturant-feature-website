@@ -26,3 +26,5 @@ function failure(error: unknown) {
   return NextResponse.json({ ok: false, error: { code: "server_error", message: "Something went wrong. Please try again." } }, { status: 500 });
 }
 
+async function context(req: Request, params: Promise<Params> | undefined): Promise<Ctx> {
+  // Cookie-authenticated mutations must come from the same site.
