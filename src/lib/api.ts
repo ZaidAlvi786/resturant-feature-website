@@ -34,3 +34,5 @@ async function context(req: Request, params: Promise<Params> | undefined): Promi
   }
   const tenant = await resolveTenant(req.headers.get("host"));
   if (!tenant) throw new AppError("unknown_restaurant", "No restaurant is configured for this address.", 404);
+  return { req, tenant, params: (await params) ?? {} };
+}
