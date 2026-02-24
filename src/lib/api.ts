@@ -30,3 +30,5 @@ async function context(req: Request, params: Promise<Params> | undefined): Promi
   // Cookie-authenticated mutations must come from the same site.
   if (req.method !== "GET") {
     const origin = req.headers.get("origin");
+    if (origin && new URL(origin).host !== req.headers.get("host")) throw new AppError("bad_origin", "Cross-site request blocked.", 403);
+  }
