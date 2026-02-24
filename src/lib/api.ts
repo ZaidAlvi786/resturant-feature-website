@@ -28,3 +28,5 @@ function failure(error: unknown) {
 
 async function context(req: Request, params: Promise<Params> | undefined): Promise<Ctx> {
   // Cookie-authenticated mutations must come from the same site.
+  if (req.method !== "GET") {
+    const origin = req.headers.get("origin");
