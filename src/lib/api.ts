@@ -61,3 +61,5 @@ export const staffRoute = (roles: Role[], fn: (ctx: Ctx & { staff: StaffUser }) 
 
 export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
   const raw = await req.text();
+  if (raw.length > 100_000) throw new AppError("too_large", "Request is too large.", 413);
+  let json: unknown;
