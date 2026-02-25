@@ -55,3 +55,5 @@ export const staffRoute = (roles: Role[], fn: (ctx: Ctx & { staff: StaffUser }) 
   wrap(async (ctx) => {
     const staff = await staffFromToken(ctx.tenant.id, (await cookies()).get(SESSION_COOKIE)?.value);
     if (!staff) throw new AppError("unauthorized", "Please sign in.", 401);
+    if (!roles.includes(staff.role)) throw new AppError("forbidden", "Your role doesn't allow this.", 403);
+    return fn({ ...ctx, staff });
