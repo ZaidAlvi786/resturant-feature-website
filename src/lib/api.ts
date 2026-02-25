@@ -38,3 +38,5 @@ async function context(req: Request, params: Promise<Params> | undefined): Promi
 }
 
 type Next = { params: Promise<Params> };
+function wrap(fn: (ctx: Ctx) => Promise<unknown>) {
+  return async (req: Request, next: Next) => {
