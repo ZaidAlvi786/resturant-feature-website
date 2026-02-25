@@ -38,3 +38,28 @@ async function context(req: Request, params: Promise<Params> | undefined): Promi
 }
 
 type Next = { params: Promise<Params> };
+function wrap(fn: (ctx: Ctx) => Promise<unknown>) {
+  return async (req: Request, next: Next) => {
+    try {
+      const result = await fn(await context(req, next?.params));
+      return result instanceof Response ? result : NextResponse.json({ ok: true, data: result ?? null });
+    } catch (error) {
+      return failure(error);
+    }
+  };
+}
+
+export const publicRoute = (fn: (ctx: Ctx) => Promise<unknown>) => wrap(fn);
+
+export const staffRoute = (roles: Role[], fn: (ctx: Ctx & { staff: StaffUser }) => Promise<unknown>) =>
+  wrap(async (ctx) => {
+    const staff = await staffFromToken(ctx.tenant.id, (await cookies()).get(SESSION_COOKIE)?.value);
+    if (!staff) throw new AppError("unauthorized", "Please sign in.", 401);
+    if (!roles.includes(staff.role)) throw new AppError("forbidden", "Your role doesn't allow this.", 403);
+    return fn({ ...ctx, staff });
+  });
+
+export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
+  const raw = await req.text();
+  if (raw.length > 100_000) throw new AppError("too_large", "Request is too large.", 413);
+  let json: unknown;
