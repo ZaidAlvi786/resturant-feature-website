@@ -59,3 +59,5 @@ export const staffRoute = (roles: Role[], fn: (ctx: Ctx & { staff: StaffUser }) 
     return fn({ ...ctx, staff });
   });
 
+export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
+  const raw = await req.text();
