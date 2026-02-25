@@ -51,3 +51,5 @@ function wrap(fn: (ctx: Ctx) => Promise<unknown>) {
 
 export const publicRoute = (fn: (ctx: Ctx) => Promise<unknown>) => wrap(fn);
 
+export const staffRoute = (roles: Role[], fn: (ctx: Ctx & { staff: StaffUser }) => Promise<unknown>) =>
+  wrap(async (ctx) => {
