@@ -49,3 +49,5 @@ function wrap(fn: (ctx: Ctx) => Promise<unknown>) {
   };
 }
 
+export const publicRoute = (fn: (ctx: Ctx) => Promise<unknown>) => wrap(fn);
+
