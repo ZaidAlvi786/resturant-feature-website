@@ -47,3 +47,5 @@ function wrap(fn: (ctx: Ctx) => Promise<unknown>) {
       return failure(error);
     }
   };
+}
+
