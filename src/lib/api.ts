@@ -40,3 +40,6 @@ async function context(req: Request, params: Promise<Params> | undefined): Promi
 type Next = { params: Promise<Params> };
 function wrap(fn: (ctx: Ctx) => Promise<unknown>) {
   return async (req: Request, next: Next) => {
+    try {
+      const result = await fn(await context(req, next?.params));
+      return result instanceof Response ? result : NextResponse.json({ ok: true, data: result ?? null });
