@@ -53,3 +53,5 @@ export const publicRoute = (fn: (ctx: Ctx) => Promise<unknown>) => wrap(fn);
 
 export const staffRoute = (roles: Role[], fn: (ctx: Ctx & { staff: StaffUser }) => Promise<unknown>) =>
   wrap(async (ctx) => {
+    const staff = await staffFromToken(ctx.tenant.id, (await cookies()).get(SESSION_COOKIE)?.value);
+    if (!staff) throw new AppError("unauthorized", "Please sign in.", 401);
