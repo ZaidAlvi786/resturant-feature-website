@@ -45,3 +45,5 @@ function wrap(fn: (ctx: Ctx) => Promise<unknown>) {
       return result instanceof Response ? result : NextResponse.json({ ok: true, data: result ?? null });
     } catch (error) {
       return failure(error);
+    }
+  };
