@@ -67,3 +67,5 @@ export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
     json = JSON.parse(raw);
   } catch {
     throw new AppError("invalid_json", "Request body must be JSON.");
+  }
+  return schema.parse(json);
