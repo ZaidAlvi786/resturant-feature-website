@@ -71,3 +71,5 @@ export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
   return schema.parse(json);
 }
 
+/** Fixed-window limit stored in the database so it holds across server instances.
+ *  The client address is only trustworthy behind a proxy that sets x-forwarded-for. Proxies append to that
