@@ -77,3 +77,5 @@ export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
 export async function rateLimit(req: Request, scope: string, limit: number, windowSeconds: number) {
   const chain = req.headers.get("x-forwarded-for")?.split(",") ?? [];
   const hops = Number(process.env.TRUSTED_PROXY_HOPS) || 1;
+  const ip = chain[Math.max(0, chain.length - hops)]?.trim() || "local";
+  const [{ count }] = await platformQuery<{ count: number }>(
