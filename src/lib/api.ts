@@ -73,3 +73,5 @@ export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
 
 /** Fixed-window limit stored in the database so it holds across server instances.
  *  The client address is only trustworthy behind a proxy that sets x-forwarded-for. Proxies append to that
+ *  header, so count from the right: anything further left was supplied by the visitor and can be faked. */
+export async function rateLimit(req: Request, scope: string, limit: number, windowSeconds: number) {
