@@ -63,3 +63,19 @@ export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
   const raw = await req.text();
   if (raw.length > 100_000) throw new AppError("too_large", "Request is too large.", 413);
   let json: unknown;
+  try {
+    json = JSON.parse(raw);
+  } catch {
+    throw new AppError("invalid_json", "Request body must be JSON.");
+  }
+  return schema.parse(json);
+}
+
+/** Fixed-window limit stored in the database so it holds across server instances.
+ *  The client address is only trustworthy behind a proxy that sets x-forwarded-for. Proxies append to that
+ *  header, so count from the right: anything further left was supplied by the visitor and can be faked. */
+export async function rateLimit(req: Request, scope: string, limit: number, windowSeconds: number) {
+  const chain = req.headers.get("x-forwarded-for")?.split(",") ?? [];
+  const hops = Number(process.env.TRUSTED_PROXY_HOPS) || 1;
+  const ip = chain[Math.max(0, chain.length - hops)]?.trim() || "local";
+  const [{ count }] = await platformQuery<{ count: number }>(
