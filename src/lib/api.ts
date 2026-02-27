@@ -81,3 +81,5 @@ export async function rateLimit(req: Request, scope: string, limit: number, wind
   const [{ count }] = await platformQuery<{ count: number }>(
     `insert into rate_limits (key, count) values ($1, 1) on conflict (key) do update set
        count = case when rate_limits.window_start < now() - make_interval(secs => $2) then 1 else rate_limits.count + 1 end,
+       window_start = case when rate_limits.window_start < now() - make_interval(secs => $2) then now() else rate_limits.window_start end
+     returning count`, [`${scope}:${ip}`, windowSeconds]);
