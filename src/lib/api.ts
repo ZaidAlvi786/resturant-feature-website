@@ -79,3 +79,5 @@ export async function rateLimit(req: Request, scope: string, limit: number, wind
   const hops = Number(process.env.TRUSTED_PROXY_HOPS) || 1;
   const ip = chain[Math.max(0, chain.length - hops)]?.trim() || "local";
   const [{ count }] = await platformQuery<{ count: number }>(
+    `insert into rate_limits (key, count) values ($1, 1) on conflict (key) do update set
+       count = case when rate_limits.window_start < now() - make_interval(secs => $2) then 1 else rate_limits.count + 1 end,
