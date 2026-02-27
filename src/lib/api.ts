@@ -83,3 +83,5 @@ export async function rateLimit(req: Request, scope: string, limit: number, wind
        count = case when rate_limits.window_start < now() - make_interval(secs => $2) then 1 else rate_limits.count + 1 end,
        window_start = case when rate_limits.window_start < now() - make_interval(secs => $2) then now() else rate_limits.window_start end
      returning count`, [`${scope}:${ip}`, windowSeconds]);
+  if (count > limit) throw new AppError("rate_limited", "Too many requests. Please wait a moment and try again.", 429);
+}
