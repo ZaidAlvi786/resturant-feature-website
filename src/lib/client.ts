@@ -6,3 +6,5 @@ export async function api<T = unknown>(url: string, method = "GET", data?: unkno
   const res = await fetch(url, {
     method,
     headers: data && !isForm ? { "Content-Type": "application/json" } : undefined,
+    body: isForm ? data : data === undefined ? undefined : JSON.stringify(data),
+  }).catch(() => { throw new Error("You seem to be offline. Check your connection and try again."); });
