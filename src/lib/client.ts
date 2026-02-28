@@ -10,3 +10,22 @@ export async function api<T = unknown>(url: string, method = "GET", data?: unkno
   }).catch(() => { throw new Error("You seem to be offline. Check your connection and try again."); });
   const json = await res.json().catch(() => null);
   if (!json?.ok) throw Object.assign(new Error(json?.error?.message ?? "Something went wrong."), { code: json?.error?.code, status: res.status });
+  return json.data as T;
+}
+
+export function useApi<T>(url: string | null) {
+  const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState<(Error & { status?: number }) | null>(null);
+  const latest = useRef(0);
+  const reload = useCallback(async () => {
+    if (!url) return;
+    const id = ++latest.current;
+    try {
+      const result = await api<T>(url);
+      if (id === latest.current) { setData(result); setError(null); }
+    } catch (e) {
+      if (id === latest.current) setError(e as Error);
+    }
+  }, [url]);
+  useEffect(() => { void reload(); }, [reload]);
+  return { data, error, reload };
