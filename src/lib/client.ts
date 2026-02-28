@@ -25,3 +25,5 @@ export function useApi<T>(url: string | null) {
       if (id === latest.current) { setData(result); setError(null); }
     } catch (e) {
       if (id === latest.current) setError(e as Error);
+    }
+  }, [url]);
