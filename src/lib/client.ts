@@ -12,3 +12,5 @@ export async function api<T = unknown>(url: string, method = "GET", data?: unkno
   if (!json?.ok) throw Object.assign(new Error(json?.error?.message ?? "Something went wrong."), { code: json?.error?.code, status: res.status });
   return json.data as T;
 }
+
+export function useApi<T>(url: string | null) {
