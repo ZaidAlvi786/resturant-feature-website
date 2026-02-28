@@ -20,3 +20,5 @@ export function useApi<T>(url: string | null) {
   const reload = useCallback(async () => {
     if (!url) return;
     const id = ++latest.current;
+    try {
+      const result = await api<T>(url);
