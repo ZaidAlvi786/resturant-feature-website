@@ -18,3 +18,5 @@ export function useApi<T>(url: string | null) {
   const [error, setError] = useState<(Error & { status?: number }) | null>(null);
   const latest = useRef(0);
   const reload = useCallback(async () => {
+    if (!url) return;
+    const id = ++latest.current;
