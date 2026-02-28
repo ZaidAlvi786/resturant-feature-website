@@ -10,3 +10,5 @@ export async function api<T = unknown>(url: string, method = "GET", data?: unkno
   }).catch(() => { throw new Error("You seem to be offline. Check your connection and try again."); });
   const json = await res.json().catch(() => null);
   if (!json?.ok) throw Object.assign(new Error(json?.error?.message ?? "Something went wrong."), { code: json?.error?.code, status: res.status });
+  return json.data as T;
+}
