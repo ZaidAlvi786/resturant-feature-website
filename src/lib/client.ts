@@ -22,3 +22,4 @@ export function useApi<T>(url: string | null) {
     const id = ++latest.current;
     try {
       const result = await api<T>(url);
+      if (id === latest.current) { setData(result); setError(null); }
