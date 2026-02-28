@@ -16,3 +16,5 @@ export async function api<T = unknown>(url: string, method = "GET", data?: unkno
 export function useApi<T>(url: string | null) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<(Error & { status?: number }) | null>(null);
+  const latest = useRef(0);
+  const reload = useCallback(async () => {
