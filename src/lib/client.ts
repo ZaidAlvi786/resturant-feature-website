@@ -27,3 +27,5 @@ export function useApi<T>(url: string | null) {
       if (id === latest.current) setError(e as Error);
     }
   }, [url]);
+  useEffect(() => { void reload(); }, [reload]);
+  return { data, error, reload };
