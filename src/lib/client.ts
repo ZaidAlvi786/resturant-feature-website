@@ -35,3 +35,5 @@ export function useApi<T>(url: string | null) {
 export function useLive(url: string | null, onChange: (kind?: string) => void) {
   const [connected, setConnected] = useState(true);
   const handler = useRef(onChange);
+  useEffect(() => { handler.current = onChange; }, [onChange]);
+  useEffect(() => {
