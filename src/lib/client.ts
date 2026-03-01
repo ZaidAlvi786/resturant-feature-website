@@ -37,3 +37,5 @@ export function useLive(url: string | null, onChange: (kind?: string) => void) {
   const handler = useRef(onChange);
   useEffect(() => { handler.current = onChange; }, [onChange]);
   useEffect(() => {
+    if (!url) return;
+    const source = new EventSource(url);
