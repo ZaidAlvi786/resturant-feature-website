@@ -31,3 +31,5 @@ export function useApi<T>(url: string | null) {
   return { data, error, reload };
 }
 
+/** Refetch on server events. Also refetches on reconnect so nothing is missed while offline. */
+export function useLive(url: string | null, onChange: (kind?: string) => void) {
