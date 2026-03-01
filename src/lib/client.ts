@@ -29,3 +29,5 @@ export function useApi<T>(url: string | null) {
   }, [url]);
   useEffect(() => { void reload(); }, [reload]);
   return { data, error, reload };
+}
+
