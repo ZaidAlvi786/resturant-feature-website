@@ -45,3 +45,5 @@ export function useLive(url: string | null, onChange: (kind?: string) => void) {
     const poll = setInterval(() => handler.current(), 30_000);
     return () => { source.close(); clearInterval(poll); };
   }, [url]);
+  return connected;
+}
