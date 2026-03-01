@@ -39,3 +39,5 @@ export function useLive(url: string | null, onChange: (kind?: string) => void) {
   useEffect(() => {
     if (!url) return;
     const source = new EventSource(url);
+    source.onopen = () => { setConnected(true); handler.current(); };
+    source.onmessage = (e) => handler.current(JSON.parse(e.data).kind);
