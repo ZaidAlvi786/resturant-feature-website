@@ -29,3 +29,21 @@ export function useApi<T>(url: string | null) {
   }, [url]);
   useEffect(() => { void reload(); }, [reload]);
   return { data, error, reload };
+}
+
+/** Refetch on server events. Also refetches on reconnect so nothing is missed while offline. */
+export function useLive(url: string | null, onChange: (kind?: string) => void) {
+  const [connected, setConnected] = useState(true);
+  const handler = useRef(onChange);
+  useEffect(() => { handler.current = onChange; }, [onChange]);
+  useEffect(() => {
+    if (!url) return;
+    const source = new EventSource(url);
+    source.onopen = () => { setConnected(true); handler.current(); };
+    source.onmessage = (e) => handler.current(JSON.parse(e.data).kind);
+    source.onerror = () => setConnected(false);
+    const poll = setInterval(() => handler.current(), 30_000);
+    return () => { source.close(); clearInterval(poll); };
+  }, [url]);
+  return connected;
+}
