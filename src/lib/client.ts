@@ -43,3 +43,5 @@ export function useLive(url: string | null, onChange: (kind?: string) => void) {
     source.onmessage = (e) => handler.current(JSON.parse(e.data).kind);
     source.onerror = () => setConnected(false);
     const poll = setInterval(() => handler.current(), 30_000);
+    return () => { source.close(); clearInterval(poll); };
+  }, [url]);
