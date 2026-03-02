@@ -6,3 +6,5 @@ const scryptAsync = promisify(scrypt) as (pw: string, salt: Buffer, len: number)
 export const randomToken = (bytes = 24) => randomBytes(bytes).toString("base64url");
 export const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 
+export async function hashPassword(password: string) {
+  const salt = randomBytes(16);
