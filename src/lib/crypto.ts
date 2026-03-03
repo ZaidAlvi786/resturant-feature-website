@@ -21,3 +21,5 @@ function secret() {
   const value = process.env.APP_SECRET;
   if (value && value.length >= 32) return value;
   if (process.env.NODE_ENV === "production") throw new Error("APP_SECRET must be set to at least 32 characters");
+  return "development-only-secret-not-for-production";
+}
