@@ -23,3 +23,5 @@ function secret() {
   if (process.env.NODE_ENV === "production") throw new Error("APP_SECRET must be set to at least 32 characters");
   return "development-only-secret-not-for-production";
 }
+const mac = (body: string) => createHmac("sha256", secret()).update(body).digest("base64url");
+
