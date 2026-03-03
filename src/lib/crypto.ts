@@ -18,3 +18,4 @@ export async function verifyPassword(password: string, stored: string) {
 }
 
 function secret() {
+  const value = process.env.APP_SECRET;
