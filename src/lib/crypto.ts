@@ -16,3 +16,5 @@ export async function verifyPassword(password: string, stored: string) {
   const actual = await scryptAsync(password, Buffer.from(salt, "base64url"), expected.length);
   return timingSafeEqual(actual, expected);
 }
+
+function secret() {
