@@ -8,3 +8,22 @@ export const sha256 = (value: string) => createHash("sha256").update(value).dige
 
 export async function hashPassword(password: string) {
   const salt = randomBytes(16);
+  return `${salt.toString("base64url")}.${(await scryptAsync(password, salt, 64)).toString("base64url")}`;
+}
+export async function verifyPassword(password: string, stored: string) {
+  const [salt, hash] = stored.split(".");
+  const expected = Buffer.from(hash, "base64url");
+  const actual = await scryptAsync(password, Buffer.from(salt, "base64url"), expected.length);
+  return timingSafeEqual(actual, expected);
+}
+
+function secret() {
+  const value = process.env.APP_SECRET;
+  if (value && value.length >= 32) return value;
+  if (process.env.NODE_ENV === "production") throw new Error("APP_SECRET must be set to at least 32 characters");
+  return "development-only-secret-not-for-production";
+}
+const mac = (body: string) => createHmac("sha256", secret()).update(body).digest("base64url");
+
+export function sign(payload: object, ttlSeconds: number) {
+  const body = Buffer.from(JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + ttlSeconds })).toString("base64url");
