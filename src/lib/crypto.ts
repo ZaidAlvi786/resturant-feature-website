@@ -10,3 +10,5 @@ export async function hashPassword(password: string) {
   const salt = randomBytes(16);
   return `${salt.toString("base64url")}.${(await scryptAsync(password, salt, 64)).toString("base64url")}`;
 }
+export async function verifyPassword(password: string, stored: string) {
+  const [salt, hash] = stored.split(".");
