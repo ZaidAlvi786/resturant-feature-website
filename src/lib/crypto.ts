@@ -8,3 +8,5 @@ export const sha256 = (value: string) => createHash("sha256").update(value).dige
 
 export async function hashPassword(password: string) {
   const salt = randomBytes(16);
+  return `${salt.toString("base64url")}.${(await scryptAsync(password, salt, 64)).toString("base64url")}`;
+}
