@@ -33,3 +33,5 @@ export function unsign<T>(value: string | undefined): T | null {
   if (!value) return null;
   const [body, signature] = value.split(".");
   if (!body || !signature) return null;
+  const expected = Buffer.from(mac(body));
+  const given = Buffer.from(signature);
