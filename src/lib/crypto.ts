@@ -35,3 +35,5 @@ export function unsign<T>(value: string | undefined): T | null {
   if (!body || !signature) return null;
   const expected = Buffer.from(mac(body));
   const given = Buffer.from(signature);
+  if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null;
+  const data = JSON.parse(Buffer.from(body, "base64url").toString()) as T & { exp: number };
