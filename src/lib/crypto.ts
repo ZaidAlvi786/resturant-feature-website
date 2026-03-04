@@ -29,3 +29,5 @@ export function sign(payload: object, ttlSeconds: number) {
   const body = Buffer.from(JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + ttlSeconds })).toString("base64url");
   return `${body}.${mac(body)}`;
 }
+export function unsign<T>(value: string | undefined): T | null {
+  if (!value) return null;
