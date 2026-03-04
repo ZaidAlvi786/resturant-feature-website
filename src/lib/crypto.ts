@@ -27,3 +27,5 @@ const mac = (body: string) => createHmac("sha256", secret()).update(body).digest
 
 export function sign(payload: object, ttlSeconds: number) {
   const body = Buffer.from(JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + ttlSeconds })).toString("base64url");
+  return `${body}.${mac(body)}`;
+}
