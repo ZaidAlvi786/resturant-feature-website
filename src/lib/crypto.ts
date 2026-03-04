@@ -31,3 +31,5 @@ export function sign(payload: object, ttlSeconds: number) {
 }
 export function unsign<T>(value: string | undefined): T | null {
   if (!value) return null;
+  const [body, signature] = value.split(".");
+  if (!body || !signature) return null;
