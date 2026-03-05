@@ -1,2 +1,4 @@
 /** Email integration boundary. Uses Brevo when BREVO_API_KEY and MAIL_FROM (a sender verified in Brevo) are set.
  *  Otherwise MAIL_WEBHOOK_URL may name a service that accepts { to, subject, text } as JSON
+ *  (with MAIL_WEBHOOK_TOKEN sent as a bearer token). */
+const brevoReady = () => !!process.env.BREVO_API_KEY && !!process.env.MAIL_FROM;
