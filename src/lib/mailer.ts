@@ -10,3 +10,5 @@ async function post(url: string, headers: Record<string, string>, payload: unkno
     headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(10_000),
+  });
+  // The service's explanation (unverified sender, bad key, blocked address) is what makes a failure fixable.
