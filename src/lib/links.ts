@@ -2,3 +2,5 @@
  *  The token sits in the fragment so it never reaches server or proxy logs. */
 export function passwordLink(req: Request, token: string) {
   const proto = process.env.NODE_ENV === "production" ? "https" : "http";
+  return `${proto}://${req.headers.get("host")}/admin/set-password#token=${token}`;
+}

@@ -1,0 +1,17 @@
+/** Email integration boundary. Uses Brevo when BREVO_API_KEY and MAIL_FROM (a sender verified in Brevo) are set.
+ *  Otherwise MAIL_WEBHOOK_URL may name a service that accepts { to, subject, text } as JSON
+ *  (with MAIL_WEBHOOK_TOKEN sent as a bearer token). */
+const brevoReady = () => !!process.env.BREVO_API_KEY && !!process.env.MAIL_FROM;
+export const mailConfigured = () => brevoReady() || !!process.env.MAIL_WEBHOOK_URL || process.env.NODE_ENV !== "production";
+
+async function post(url: string, headers: Record<string, string>, payload: unknown) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10_000),
+  });
+  // The service's explanation (unverified sender, bad key, blocked address) is what makes a failure fixable.
+  if (!res.ok) throw new Error(`Mail service responded ${res.status}: ${(await res.text().catch(() => "")).slice(0, 200)}`);
+}
+
