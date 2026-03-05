@@ -2,3 +2,5 @@
  *  Otherwise MAIL_WEBHOOK_URL may name a service that accepts { to, subject, text } as JSON
  *  (with MAIL_WEBHOOK_TOKEN sent as a bearer token). */
 const brevoReady = () => !!process.env.BREVO_API_KEY && !!process.env.MAIL_FROM;
+export const mailConfigured = () => brevoReady() || !!process.env.MAIL_WEBHOOK_URL || process.env.NODE_ENV !== "production";
+
