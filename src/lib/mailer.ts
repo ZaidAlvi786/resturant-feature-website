@@ -6,3 +6,5 @@ export const mailConfigured = () => brevoReady() || !!process.env.MAIL_WEBHOOK_U
 
 async function post(url: string, headers: Record<string, string>, payload: unknown) {
   const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
