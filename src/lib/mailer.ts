@@ -8,3 +8,5 @@ async function post(url: string, headers: Record<string, string>, payload: unkno
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10_000),
