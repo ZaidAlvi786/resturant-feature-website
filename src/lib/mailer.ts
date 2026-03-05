@@ -4,3 +4,5 @@
 const brevoReady = () => !!process.env.BREVO_API_KEY && !!process.env.MAIL_FROM;
 export const mailConfigured = () => brevoReady() || !!process.env.MAIL_WEBHOOK_URL || process.env.NODE_ENV !== "production";
 
+async function post(url: string, headers: Record<string, string>, payload: unknown) {
+  const res = await fetch(url, {
