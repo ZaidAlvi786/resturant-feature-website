@@ -12,3 +12,5 @@ async function post(url: string, headers: Record<string, string>, payload: unkno
     signal: AbortSignal.timeout(10_000),
   });
   // The service's explanation (unverified sender, bad key, blocked address) is what makes a failure fixable.
+  if (!res.ok) throw new Error(`Mail service responded ${res.status}: ${(await res.text().catch(() => "")).slice(0, 200)}`);
+}
