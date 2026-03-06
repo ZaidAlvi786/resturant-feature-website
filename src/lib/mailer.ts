@@ -19,3 +19,5 @@ export async function sendMail(message: { to: string; subject: string; text: str
   if (brevoReady())
     return post("https://api.brevo.com/v3/smtp/email", { "api-key": process.env.BREVO_API_KEY!, Accept: "application/json" }, {
       sender: { email: process.env.MAIL_FROM, name: process.env.MAIL_FROM_NAME || "Staff accounts" },
+      to: [{ email: message.to }],
+      subject: message.subject,
