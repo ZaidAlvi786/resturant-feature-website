@@ -23,3 +23,5 @@ export async function sendMail(message: { to: string; subject: string; text: str
       subject: message.subject,
       textContent: message.text,
     });
+  const url = process.env.MAIL_WEBHOOK_URL;
+  if (url) {
