@@ -25,3 +25,5 @@ export async function sendMail(message: { to: string; subject: string; text: str
     });
   const url = process.env.MAIL_WEBHOOK_URL;
   if (url) {
+    const token = process.env.MAIL_WEBHOOK_TOKEN;
+    return post(url, token ? { Authorization: `Bearer ${token}` } : {}, message);
