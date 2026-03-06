@@ -15,3 +15,19 @@ async function post(url: string, headers: Record<string, string>, payload: unkno
   if (!res.ok) throw new Error(`Mail service responded ${res.status}: ${(await res.text().catch(() => "")).slice(0, 200)}`);
 }
 
+export async function sendMail(message: { to: string; subject: string; text: string }) {
+  if (brevoReady())
+    return post("https://api.brevo.com/v3/smtp/email", { "api-key": process.env.BREVO_API_KEY!, Accept: "application/json" }, {
+      sender: { email: process.env.MAIL_FROM, name: process.env.MAIL_FROM_NAME || "Staff accounts" },
+      to: [{ email: message.to }],
+      subject: message.subject,
+      textContent: message.text,
+    });
+  const url = process.env.MAIL_WEBHOOK_URL;
+  if (url) {
+    const token = process.env.MAIL_WEBHOOK_TOKEN;
+    return post(url, token ? { Authorization: `Bearer ${token}` } : {}, message);
+  }
+  // Development only: show the message in the server console. Never log reset links in production.
+  if (process.env.NODE_ENV !== "production") console.log(`[mail] To: ${message.to}\n${message.subject}\n${message.text}`);
+}
