@@ -17,3 +17,5 @@ async function post(url: string, headers: Record<string, string>, payload: unkno
 
 export async function sendMail(message: { to: string; subject: string; text: string }) {
   if (brevoReady())
+    return post("https://api.brevo.com/v3/smtp/email", { "api-key": process.env.BREVO_API_KEY!, Accept: "application/json" }, {
+      sender: { email: process.env.MAIL_FROM, name: process.env.MAIL_FROM_NAME || "Staff accounts" },
