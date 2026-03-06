@@ -29,3 +29,5 @@ export async function sendMail(message: { to: string; subject: string; text: str
     return post(url, token ? { Authorization: `Bearer ${token}` } : {}, message);
   }
   // Development only: show the message in the server console. Never log reset links in production.
+  if (process.env.NODE_ENV !== "production") console.log(`[mail] To: ${message.to}\n${message.subject}\n${message.text}`);
+}
