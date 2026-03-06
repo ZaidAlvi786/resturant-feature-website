@@ -15,3 +15,5 @@ async function post(url: string, headers: Record<string, string>, payload: unkno
   if (!res.ok) throw new Error(`Mail service responded ${res.status}: ${(await res.text().catch(() => "")).slice(0, 200)}`);
 }
 
+export async function sendMail(message: { to: string; subject: string; text: string }) {
+  if (brevoReady())
