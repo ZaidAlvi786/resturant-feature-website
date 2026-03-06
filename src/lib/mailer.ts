@@ -27,3 +27,5 @@ export async function sendMail(message: { to: string; subject: string; text: str
   if (url) {
     const token = process.env.MAIL_WEBHOOK_TOKEN;
     return post(url, token ? { Authorization: `Bearer ${token}` } : {}, message);
+  }
+  // Development only: show the message in the server console. Never log reset links in production.
