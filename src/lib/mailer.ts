@@ -21,3 +21,5 @@ export async function sendMail(message: { to: string; subject: string; text: str
       sender: { email: process.env.MAIL_FROM, name: process.env.MAIL_FROM_NAME || "Staff accounts" },
       to: [{ email: message.to }],
       subject: message.subject,
+      textContent: message.text,
+    });
