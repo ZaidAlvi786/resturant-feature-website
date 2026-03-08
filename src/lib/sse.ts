@@ -6,3 +6,5 @@ export async function eventStream(req: Request, matches: (e: AppEvent) => boolea
   let cleanup = () => {};
   const stream = new ReadableStream({
     async start(controller) {
+      const send = (chunk: string) => { try { controller.enqueue(encoder.encode(chunk)); } catch { cleanup(); } };
+      const unsubscribe = await subscribe((event) => matches(event) && send(`data: ${JSON.stringify({ kind: event.kind })}\n\n`));
