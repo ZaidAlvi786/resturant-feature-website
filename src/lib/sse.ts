@@ -10,3 +10,4 @@ export async function eventStream(req: Request, matches: (e: AppEvent) => boolea
       const unsubscribe = await subscribe((event) => matches(event) && send(`data: ${JSON.stringify({ kind: event.kind })}\n\n`));
       const heartbeat = setInterval(async () => {
         if (await stillAllowed()) return send(": ping\n\n");
+        cleanup();
