@@ -7,3 +7,5 @@ import { resolveTenant } from "@/modules/tenancy";
 export const pageTenant = cache(async () => {
   const tenant = await resolveTenant((await headers()).get("host"));
   if (!tenant) notFound();
+  return tenant;
+});
