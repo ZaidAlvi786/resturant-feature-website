@@ -11,3 +11,5 @@ export async function eventStream(req: Request, matches: (e: AppEvent) => boolea
       const heartbeat = setInterval(async () => {
         if (await stillAllowed()) return send(": ping\n\n");
         cleanup();
+        controller.close();
+      }, 25_000);
