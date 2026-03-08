@@ -4,3 +4,5 @@ import { subscribe, type AppEvent } from "@/modules/events";
 export async function eventStream(req: Request, matches: (e: AppEvent) => boolean, stillAllowed: () => Promise<boolean>) {
   const encoder = new TextEncoder();
   let cleanup = () => {};
+  const stream = new ReadableStream({
+    async start(controller) {
