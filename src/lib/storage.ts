@@ -8,3 +8,5 @@ const root = path.join(process.cwd(), ".data", "uploads");
 const types: Record<string, { mime: string; magic: (b: Buffer) => boolean }> = {
   jpg: { mime: "image/jpeg", magic: (b) => b[0] === 0xff && b[1] === 0xd8 },
   png: { mime: "image/png", magic: (b) => b.subarray(1, 4).toString() === "PNG" },
+  webp: { mime: "image/webp", magic: (b) => b.subarray(8, 12).toString() === "WEBP" },
+};
