@@ -15,3 +15,5 @@ export async function eventStream(req: Request, matches: (e: AppEvent) => boolea
       }, 25_000);
       cleanup = () => { clearInterval(heartbeat); unsubscribe(); };
       req.signal.addEventListener("abort", () => cleanup());
+      send("retry: 3000\n\n: connected\n\n");
+    },
