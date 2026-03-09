@@ -1,0 +1,12 @@
+/** Storage boundary. Local disk here; swap these two functions for S3 or Supabase Storage in serverless hosting. */
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { randomToken } from "./crypto";
+import { AppError } from "./errors";
+
+const root = path.join(process.cwd(), ".data", "uploads");
+const types: Record<string, { mime: string; magic: (b: Buffer) => boolean }> = {
+  jpg: { mime: "image/jpeg", magic: (b) => b[0] === 0xff && b[1] === 0xd8 },
+  png: { mime: "image/png", magic: (b) => b.subarray(1, 4).toString() === "PNG" },
+  webp: { mime: "image/webp", magic: (b) => b.subarray(8, 12).toString() === "WEBP" },
+};

@@ -13,3 +13,13 @@ export async function eventStream(req: Request, matches: (e: AppEvent) => boolea
         cleanup();
         controller.close();
       }, 25_000);
+      cleanup = () => { clearInterval(heartbeat); unsubscribe(); };
+      req.signal.addEventListener("abort", () => cleanup());
+      send("retry: 3000\n\n: connected\n\n");
+    },
+    cancel: () => cleanup(),
+  });
+  return new Response(stream, {
+    headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", Connection: "keep-alive", "X-Accel-Buffering": "no" },
+  });
+}
