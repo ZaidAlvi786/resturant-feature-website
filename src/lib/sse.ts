@@ -17,3 +17,5 @@ export async function eventStream(req: Request, matches: (e: AppEvent) => boolea
       req.signal.addEventListener("abort", () => cleanup());
       send("retry: 3000\n\n: connected\n\n");
     },
+    cancel: () => cleanup(),
+  });
