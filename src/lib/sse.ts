@@ -13,3 +13,5 @@ export async function eventStream(req: Request, matches: (e: AppEvent) => boolea
         cleanup();
         controller.close();
       }, 25_000);
+      cleanup = () => { clearInterval(heartbeat); unsubscribe(); };
+      req.signal.addEventListener("abort", () => cleanup());
