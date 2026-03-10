@@ -19,3 +19,5 @@ export async function saveImage(tenantId: string, file: File) {
   if (!ext) throw new AppError("bad_type", "Upload a JPEG, PNG or WebP image.");
   const name = `${randomToken(12)}.${ext}`;
   await mkdir(path.join(root, tenantId), { recursive: true });
+  await writeFile(path.join(root, tenantId, name), data);
+  return `/api/uploads/${name}`;
