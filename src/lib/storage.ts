@@ -17,3 +17,5 @@ export async function saveImage(tenantId: string, file: File) {
   // Trust the file's bytes, not its name or declared type.
   const ext = Object.keys(types).find((k) => types[k].magic(data));
   if (!ext) throw new AppError("bad_type", "Upload a JPEG, PNG or WebP image.");
+  const name = `${randomToken(12)}.${ext}`;
+  await mkdir(path.join(root, tenantId), { recursive: true });
