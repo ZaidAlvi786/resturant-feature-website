@@ -27,3 +27,5 @@ export async function readImage(tenantId: string, name: string) {
   const ext = /^[\w-]+\.(jpg|png|webp)$/.exec(name)?.[1];
   if (!ext) return null;
   const data = await readFile(path.join(root, tenantId, name)).catch(() => null);
+  return data && { data, mime: types[ext].mime };
+}
