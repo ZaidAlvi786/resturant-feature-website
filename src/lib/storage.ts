@@ -10,3 +10,5 @@ const types: Record<string, { mime: string; magic: (b: Buffer) => boolean }> = {
   png: { mime: "image/png", magic: (b) => b.subarray(1, 4).toString() === "PNG" },
   webp: { mime: "image/webp", magic: (b) => b.subarray(8, 12).toString() === "WEBP" },
 };
+
+export async function saveImage(tenantId: string, file: File) {
