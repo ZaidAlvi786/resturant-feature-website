@@ -21,3 +21,5 @@ export async function saveImage(tenantId: string, file: File) {
   await mkdir(path.join(root, tenantId), { recursive: true });
   await writeFile(path.join(root, tenantId, name), data);
   return `/api/uploads/${name}`;
+}
+
