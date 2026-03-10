@@ -14,3 +14,4 @@ const types: Record<string, { mime: string; magic: (b: Buffer) => boolean }> = {
 export async function saveImage(tenantId: string, file: File) {
   if (file.size > 5_000_000) throw new AppError("too_large", "Images must be under 5 MB.", 413);
   const data = Buffer.from(await file.arrayBuffer());
+  // Trust the file's bytes, not its name or declared type.
