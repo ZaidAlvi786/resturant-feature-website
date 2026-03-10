@@ -15,3 +15,5 @@ export async function saveImage(tenantId: string, file: File) {
   if (file.size > 5_000_000) throw new AppError("too_large", "Images must be under 5 MB.", 413);
   const data = Buffer.from(await file.arrayBuffer());
   // Trust the file's bytes, not its name or declared type.
+  const ext = Object.keys(types).find((k) => types[k].magic(data));
+  if (!ext) throw new AppError("bad_type", "Upload a JPEG, PNG or WebP image.");
