@@ -11,3 +11,5 @@ export interface TableSession { tenantId: string; tableId: string; qrId: string 
 export async function currentTable(tenantId: string) {
   const data = unsign<TableSession>((await cookies()).get(TABLE_COOKIE)?.value);
   if (!data || data.tenantId !== tenantId) return null;
+  const [q] = await platformQuery<{ token: string }>("select token from table_qr_codes where id=$1 and tenant_id=$2", [data.qrId, tenantId]);
+  const table = q && (await resolveQr(tenantId, q.token));
