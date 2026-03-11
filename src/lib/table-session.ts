@@ -13,3 +13,5 @@ export async function currentTable(tenantId: string) {
   if (!data || data.tenantId !== tenantId) return null;
   const [q] = await platformQuery<{ token: string }>("select token from table_qr_codes where id=$1 and tenant_id=$2", [data.qrId, tenantId]);
   const table = q && (await resolveQr(tenantId, q.token));
+  return table ? { tableId: table.tableId, qrId: table.qrId, number: table.number } : null;
+}
