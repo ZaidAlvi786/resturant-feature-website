@@ -7,3 +7,5 @@ export const TABLE_COOKIE = "table_session";
 export const TABLE_TTL = 60 * 60 * 4;
 export interface TableSession { tenantId: string; tableId: string; qrId: string }
 
+/** The current visitor's table, if their signed cookie still points at a live QR code of this tenant. */
+export async function currentTable(tenantId: string) {
