@@ -12,3 +12,5 @@ let decoyHash: Promise<string> | undefined;
 export async function signIn(tenantId: string, email: string, password: string) {
   const [user] = await platformQuery<{ id: string; passwordHash: string }>(
     `select u.id, u.password_hash as "passwordHash" from users u join memberships m on m.user_id=u.id
+     where u.email=$1 and m.tenant_id=$2`, [email.toLowerCase(), tenantId]);
+  // Hash even when the account is missing so response time doesn't reveal which emails exist.
