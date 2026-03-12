@@ -14,3 +14,5 @@ export async function signIn(tenantId: string, email: string, password: string) 
     `select u.id, u.password_hash as "passwordHash" from users u join memberships m on m.user_id=u.id
      where u.email=$1 and m.tenant_id=$2`, [email.toLowerCase(), tenantId]);
   // Hash even when the account is missing so response time doesn't reveal which emails exist.
+  const ok = await verifyPassword(password, user?.passwordHash ?? (await (decoyHash ??= hashPassword(randomToken()))));
+  if (!user || !ok) throw new AppError("invalid_credentials", "Email or password is incorrect.", 401);
