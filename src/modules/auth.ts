@@ -10,3 +10,5 @@ export interface StaffUser { userId: string; name: string; email: string; role: 
 let decoyHash: Promise<string> | undefined;
 
 export async function signIn(tenantId: string, email: string, password: string) {
+  const [user] = await platformQuery<{ id: string; passwordHash: string }>(
+    `select u.id, u.password_hash as "passwordHash" from users u join memberships m on m.user_id=u.id
