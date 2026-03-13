@@ -17,3 +17,5 @@ export async function signIn(tenantId: string, email: string, password: string) 
   const ok = await verifyPassword(password, user?.passwordHash ?? (await (decoyHash ??= hashPassword(randomToken()))));
   if (!user || !ok) throw new AppError("invalid_credentials", "Email or password is incorrect.", 401);
   const token = randomToken(32);
+  await platformQuery("delete from sessions where expires_at < now()");
+  await platformQuery("insert into sessions (token_hash, user_id, expires_at) values ($1,$2, now() + make_interval(secs => $3))",
