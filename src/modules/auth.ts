@@ -17,3 +17,19 @@ export async function signIn(tenantId: string, email: string, password: string) 
   const ok = await verifyPassword(password, user?.passwordHash ?? (await (decoyHash ??= hashPassword(randomToken()))));
   if (!user || !ok) throw new AppError("invalid_credentials", "Email or password is incorrect.", 401);
   const token = randomToken(32);
+  await platformQuery("delete from sessions where expires_at < now()");
+  await platformQuery("insert into sessions (token_hash, user_id, expires_at) values ($1,$2, now() + make_interval(secs => $3))",
+    [sha256(token), user.id, SESSION_TTL]);
+  return token;
+}
+
+/** A session is only valid for a tenant the user is a member of. */
+export async function staffFromToken(tenantId: string, token: string | undefined): Promise<StaffUser | null> {
+  if (!token) return null;
+  const [user] = await platformQuery<StaffUser>(
+    `select u.id as "userId", u.name, u.email, m.role from sessions s join users u on u.id=s.user_id
+     join memberships m on m.user_id=u.id and m.tenant_id=$2 where s.token_hash=$1 and s.expires_at > now()`,
+    [sha256(token), tenantId]);
+  return user ?? null;
+}
+export const signOut = (token: string) => platformQuery("delete from sessions where token_hash=$1", [sha256(token)]);
