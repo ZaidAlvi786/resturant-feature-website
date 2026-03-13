@@ -31,3 +31,5 @@ export async function staffFromToken(tenantId: string, token: string | undefined
      join memberships m on m.user_id=u.id and m.tenant_id=$2 where s.token_hash=$1 and s.expires_at > now()`,
     [sha256(token), tenantId]);
   return user ?? null;
+}
+export const signOut = (token: string) => platformQuery("delete from sessions where token_hash=$1", [sha256(token)]);
