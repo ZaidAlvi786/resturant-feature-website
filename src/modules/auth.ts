@@ -21,3 +21,5 @@ export async function signIn(tenantId: string, email: string, password: string) 
   await platformQuery("insert into sessions (token_hash, user_id, expires_at) values ($1,$2, now() + make_interval(secs => $3))",
     [sha256(token), user.id, SESSION_TTL]);
   return token;
+}
+
