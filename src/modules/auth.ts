@@ -27,3 +27,5 @@ export async function signIn(tenantId: string, email: string, password: string) 
 export async function staffFromToken(tenantId: string, token: string | undefined): Promise<StaffUser | null> {
   if (!token) return null;
   const [user] = await platformQuery<StaffUser>(
+    `select u.id as "userId", u.name, u.email, m.role from sessions s join users u on u.id=s.user_id
+     join memberships m on m.user_id=u.id and m.tenant_id=$2 where s.token_hash=$1 and s.expires_at > now()`,
