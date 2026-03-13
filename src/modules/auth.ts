@@ -25,3 +25,5 @@ export async function signIn(tenantId: string, email: string, password: string) 
 
 /** A session is only valid for a tenant the user is a member of. */
 export async function staffFromToken(tenantId: string, token: string | undefined): Promise<StaffUser | null> {
+  if (!token) return null;
+  const [user] = await platformQuery<StaffUser>(
