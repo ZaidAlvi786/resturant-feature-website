@@ -18,3 +18,5 @@ export function createPromo(tenantId: string, userId: string, p: {
   return withTenant(tenantId, async (db) => {
     const [row] = await db.query<{ id: string }>(
       `insert into promotions (tenant_id, code, title, kind, value, item_id, min_subtotal, ends_at, banner)
+       values ($1,$2,$3,$4,$5,$6,$7,($8::date + 1),$9) on conflict (tenant_id, code) do nothing returning id`,
+      [tenantId, p.code, p.title, p.kind, p.value, p.itemId, p.minSubtotal, p.endsAt, p.banner]);
