@@ -10,3 +10,5 @@ export interface PromoRow {
 export const listPromos = (tenantId: string, publicOnly = false) =>
   withTenant(tenantId, (db) => db.query<PromoRow>(
     `select id, code, title, kind, value, min_subtotal as "minSubtotal", used_count as "usedCount", active, banner, ends_at as "endsAt"
+     from promotions ${publicOnly ? "where active and banner and (ends_at is null or ends_at > now())" : ""} order by active desc, code`));
+
