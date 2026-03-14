@@ -16,3 +16,5 @@ export function createPromo(tenantId: string, userId: string, p: {
   code: string; title: string; kind: string; value: number; itemId: string | null; minSubtotal: number; endsAt: string | null; banner: boolean;
 }) {
   return withTenant(tenantId, async (db) => {
+    const [row] = await db.query<{ id: string }>(
+      `insert into promotions (tenant_id, code, title, kind, value, item_id, min_subtotal, ends_at, banner)
