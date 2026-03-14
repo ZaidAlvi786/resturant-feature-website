@@ -14,3 +14,5 @@ export const listPromos = (tenantId: string, publicOnly = false) =>
 
 export function createPromo(tenantId: string, userId: string, p: {
   code: string; title: string; kind: string; value: number; itemId: string | null; minSubtotal: number; endsAt: string | null; banner: boolean;
+}) {
+  return withTenant(tenantId, async (db) => {
