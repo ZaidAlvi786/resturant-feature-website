@@ -8,3 +8,5 @@ export interface PromoRow {
   active: boolean; banner: boolean; endsAt: string | null;
 }
 export const listPromos = (tenantId: string, publicOnly = false) =>
+  withTenant(tenantId, (db) => db.query<PromoRow>(
+    `select id, code, title, kind, value, min_subtotal as "minSubtotal", used_count as "usedCount", active, banner, ends_at as "endsAt"
