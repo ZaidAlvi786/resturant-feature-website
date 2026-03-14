@@ -4,3 +4,19 @@ import { AppError, notFound } from "@/lib/errors";
 import { audit, readSettings } from "./settings";
 
 export interface PromoRow {
+  id: string; code: string; title: string; kind: string; value: number; minSubtotal: number; usedCount: number;
+  active: boolean; banner: boolean; endsAt: string | null;
+}
+export const listPromos = (tenantId: string, publicOnly = false) =>
+  withTenant(tenantId, (db) => db.query<PromoRow>(
+    `select id, code, title, kind, value, min_subtotal as "minSubtotal", used_count as "usedCount", active, banner, ends_at as "endsAt"
+     from promotions ${publicOnly ? "where active and banner and (ends_at is null or ends_at > now())" : ""} order by active desc, code`));
+
+export function createPromo(tenantId: string, userId: string, p: {
+  code: string; title: string; kind: string; value: number; itemId: string | null; minSubtotal: number; endsAt: string | null; banner: boolean;
+}) {
+  return withTenant(tenantId, async (db) => {
+    const [row] = await db.query<{ id: string }>(
+      `insert into promotions (tenant_id, code, title, kind, value, item_id, min_subtotal, ends_at, banner)
+       values ($1,$2,$3,$4,$5,$6,$7,($8::date + 1),$9) on conflict (tenant_id, code) do nothing returning id`,
+      [tenantId, p.code, p.title, p.kind, p.value, p.itemId, p.minSubtotal, p.endsAt, p.banner]);
