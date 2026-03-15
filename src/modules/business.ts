@@ -26,3 +26,5 @@ export function createPromo(tenantId: string, userId: string, p: {
 }
 export function setPromoActive(tenantId: string, userId: string, id: string, active: boolean) {
   return withTenant(tenantId, async (db) => {
+    const rows = await db.query("update promotions set active=$2 where id=$1 returning id", [id, active]);
+    if (!rows.length) throw notFound("Promotion");
