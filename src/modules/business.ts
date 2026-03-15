@@ -30,3 +30,5 @@ export function setPromoActive(tenantId: string, userId: string, id: string, act
     if (!rows.length) throw notFound("Promotion");
     await audit(db, tenantId, userId, "promotion.toggle", "promotion", id, { active });
   });
+}
+
