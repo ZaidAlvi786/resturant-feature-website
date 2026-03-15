@@ -22,3 +22,5 @@ export function createPromo(tenantId: string, userId: string, p: {
       [tenantId, p.code, p.title, p.kind, p.value, p.itemId, p.minSubtotal, p.endsAt, p.banner]);
     if (!row) throw new AppError("code_exists", "That code already exists.", 409);
     await audit(db, tenantId, userId, "promotion.create", "promotion", row.id, { code: p.code });
+  });
+}
