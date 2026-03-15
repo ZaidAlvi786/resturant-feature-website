@@ -24,3 +24,5 @@ export function createPromo(tenantId: string, userId: string, p: {
     await audit(db, tenantId, userId, "promotion.create", "promotion", row.id, { code: p.code });
   });
 }
+export function setPromoActive(tenantId: string, userId: string, id: string, active: boolean) {
+  return withTenant(tenantId, async (db) => {
