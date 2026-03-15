@@ -38,3 +38,5 @@ export const listReviews = (tenantId: string) =>
 
 export function getAnalytics(tenantId: string, days: number) {
   return withTenant(tenantId, async (db) => {
+    const { timezone, currency } = await readSettings(db);
+    // Revenue counts orders the restaurant accepted and did not later cancel.
