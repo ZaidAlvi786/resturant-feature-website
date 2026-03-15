@@ -34,3 +34,5 @@ export function setPromoActive(tenantId: string, userId: string, id: string, act
 
 export const listReviews = (tenantId: string) =>
   withTenant(tenantId, (db) => db.query<{ author: string; rating: number; body: string }>(
+    "select author, rating, body from reviews where published limit 6"));
+
