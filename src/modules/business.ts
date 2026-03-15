@@ -20,3 +20,23 @@ export function createPromo(tenantId: string, userId: string, p: {
       `insert into promotions (tenant_id, code, title, kind, value, item_id, min_subtotal, ends_at, banner)
        values ($1,$2,$3,$4,$5,$6,$7,($8::date + 1),$9) on conflict (tenant_id, code) do nothing returning id`,
       [tenantId, p.code, p.title, p.kind, p.value, p.itemId, p.minSubtotal, p.endsAt, p.banner]);
+    if (!row) throw new AppError("code_exists", "That code already exists.", 409);
+    await audit(db, tenantId, userId, "promotion.create", "promotion", row.id, { code: p.code });
+  });
+}
+export function setPromoActive(tenantId: string, userId: string, id: string, active: boolean) {
+  return withTenant(tenantId, async (db) => {
+    const rows = await db.query("update promotions set active=$2 where id=$1 returning id", [id, active]);
+    if (!rows.length) throw notFound("Promotion");
+    await audit(db, tenantId, userId, "promotion.toggle", "promotion", id, { active });
+  });
+}
+
+export const listReviews = (tenantId: string) =>
+  withTenant(tenantId, (db) => db.query<{ author: string; rating: number; body: string }>(
+    "select author, rating, body from reviews where published limit 6"));
+
+export function getAnalytics(tenantId: string, days: number) {
+  return withTenant(tenantId, async (db) => {
+    const { timezone, currency } = await readSettings(db);
+    // Revenue counts orders the restaurant accepted and did not later cancel.
