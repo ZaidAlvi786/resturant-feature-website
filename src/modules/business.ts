@@ -40,3 +40,25 @@ export function getAnalytics(tenantId: string, days: number) {
   return withTenant(tenantId, async (db) => {
     const { timezone, currency } = await readSettings(db);
     // Revenue counts orders the restaurant accepted and did not later cancel.
+    const sold = `status not in ('pending','rejected','cancelled')`;
+    const daily = await db.query<{ day: string; orders: number; revenue: number }>(
+      `select to_char(d::date,'YYYY-MM-DD') as day, count(o.id)::int as orders, coalesce(sum(o.total),0)::int as revenue
+       from generate_series((now() at time zone $1)::date - ($2::int - 1), (now() at time zone $1)::date, interval '1 day') d
+       left join orders o on (o.created_at at time zone $1)::date = d::date and o.${sold}
+       group by d order by d`, [timezone, days]);
+    const since = `(o.created_at at time zone $1)::date > (now() at time zone $1)::date - $2::int and o.${sold}`;
+    const dishes = await db.query<{ name: string; quantity: number; revenue: number }>(
+      `select i.name, sum(i.quantity)::int as quantity, sum(i.line_total)::int as revenue from order_items i
+       join orders o on o.id=i.order_id where ${since} group by i.name order by quantity desc limit 8`, [timezone, days]);
+    const categories = await db.query<{ name: string; revenue: number }>(
+      `select i.category_name as name, sum(i.line_total)::int as revenue from order_items i
+       join orders o on o.id=i.order_id where ${since} group by 1 order by 2 desc`, [timezone, days]);
+    const revenue = daily.reduce((s, d) => s + d.revenue, 0);
+    const orders = daily.reduce((s, d) => s + d.orders, 0);
+    return { currency, daily, dishes, categories, revenue, orders, average: orders ? Math.round(revenue / orders) : 0 };
+  });
+}
+
+export function getOverview(tenantId: string) {
+  return withTenant(tenantId, async (db) => {
+    const { timezone, currency } = await readSettings(db);
