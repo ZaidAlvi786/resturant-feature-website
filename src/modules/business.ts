@@ -40,3 +40,5 @@ export function getAnalytics(tenantId: string, days: number) {
   return withTenant(tenantId, async (db) => {
     const { timezone, currency } = await readSettings(db);
     // Revenue counts orders the restaurant accepted and did not later cancel.
+    const sold = `status not in ('pending','rejected','cancelled')`;
+    const daily = await db.query<{ day: string; orders: number; revenue: number }>(
