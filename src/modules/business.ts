@@ -58,3 +58,5 @@ export function getAnalytics(tenantId: string, days: number) {
     return { currency, daily, dishes, categories, revenue, orders, average: orders ? Math.round(revenue / orders) : 0 };
   });
 }
+
+export function getOverview(tenantId: string) {
