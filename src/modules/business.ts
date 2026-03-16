@@ -54,3 +54,5 @@ export function getAnalytics(tenantId: string, days: number) {
       `select i.category_name as name, sum(i.line_total)::int as revenue from order_items i
        join orders o on o.id=i.order_id where ${since} group by 1 order by 2 desc`, [timezone, days]);
     const revenue = daily.reduce((s, d) => s + d.revenue, 0);
+    const orders = daily.reduce((s, d) => s + d.orders, 0);
+    return { currency, daily, dishes, categories, revenue, orders, average: orders ? Math.round(revenue / orders) : 0 };
