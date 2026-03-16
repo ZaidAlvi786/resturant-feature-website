@@ -50,3 +50,5 @@ export function getAnalytics(tenantId: string, days: number) {
     const dishes = await db.query<{ name: string; quantity: number; revenue: number }>(
       `select i.name, sum(i.quantity)::int as quantity, sum(i.line_total)::int as revenue from order_items i
        join orders o on o.id=i.order_id where ${since} group by i.name order by quantity desc limit 8`, [timezone, days]);
+    const categories = await db.query<{ name: string; revenue: number }>(
+      `select i.category_name as name, sum(i.line_total)::int as revenue from order_items i
