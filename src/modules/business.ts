@@ -42,3 +42,5 @@ export function getAnalytics(tenantId: string, days: number) {
     // Revenue counts orders the restaurant accepted and did not later cancel.
     const sold = `status not in ('pending','rejected','cancelled')`;
     const daily = await db.query<{ day: string; orders: number; revenue: number }>(
+      `select to_char(d::date,'YYYY-MM-DD') as day, count(o.id)::int as orders, coalesce(sum(o.total),0)::int as revenue
+       from generate_series((now() at time zone $1)::date - ($2::int - 1), (now() at time zone $1)::date, interval '1 day') d
