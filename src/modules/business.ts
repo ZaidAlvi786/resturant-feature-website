@@ -48,3 +48,5 @@ export function getAnalytics(tenantId: string, days: number) {
        group by d order by d`, [timezone, days]);
     const since = `(o.created_at at time zone $1)::date > (now() at time zone $1)::date - $2::int and o.${sold}`;
     const dishes = await db.query<{ name: string; quantity: number; revenue: number }>(
+      `select i.name, sum(i.quantity)::int as quantity, sum(i.line_total)::int as revenue from order_items i
+       join orders o on o.id=i.order_id where ${since} group by i.name order by quantity desc limit 8`, [timezone, days]);
