@@ -56,3 +56,5 @@ export function getAnalytics(tenantId: string, days: number) {
     const revenue = daily.reduce((s, d) => s + d.revenue, 0);
     const orders = daily.reduce((s, d) => s + d.orders, 0);
     return { currency, daily, dishes, categories, revenue, orders, average: orders ? Math.round(revenue / orders) : 0 };
+  });
+}
