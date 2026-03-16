@@ -46,3 +46,5 @@ export function getAnalytics(tenantId: string, days: number) {
        from generate_series((now() at time zone $1)::date - ($2::int - 1), (now() at time zone $1)::date, interval '1 day') d
        left join orders o on (o.created_at at time zone $1)::date = d::date and o.${sold}
        group by d order by d`, [timezone, days]);
+    const since = `(o.created_at at time zone $1)::date > (now() at time zone $1)::date - $2::int and o.${sold}`;
+    const dishes = await db.query<{ name: string; quantity: number; revenue: number }>(
