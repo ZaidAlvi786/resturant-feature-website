@@ -52,3 +52,5 @@ export function getAnalytics(tenantId: string, days: number) {
        join orders o on o.id=i.order_id where ${since} group by i.name order by quantity desc limit 8`, [timezone, days]);
     const categories = await db.query<{ name: string; revenue: number }>(
       `select i.category_name as name, sum(i.line_total)::int as revenue from order_items i
+       join orders o on o.id=i.order_id where ${since} group by 1 order by 2 desc`, [timezone, days]);
+    const revenue = daily.reduce((s, d) => s + d.revenue, 0);
