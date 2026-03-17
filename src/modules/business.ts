@@ -62,3 +62,5 @@ export function getAnalytics(tenantId: string, days: number) {
 export function getOverview(tenantId: string) {
   return withTenant(tenantId, async (db) => {
     const { timezone, currency } = await readSettings(db);
+    const [today] = await db.query<{ total: number; revenue: number; average: number; completed: number }>(
+      `select count(*)::int as total,
