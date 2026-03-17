@@ -66,3 +66,5 @@ export function getOverview(tenantId: string) {
       `select count(*)::int as total,
         coalesce(sum(total) filter (where status not in ('pending','rejected','cancelled')),0)::int as revenue,
         coalesce(round(avg(total) filter (where status not in ('pending','rejected','cancelled'))),0)::int as average,
+        count(*) filter (where status='completed')::int as completed
+       from orders where (created_at at time zone $1)::date = (now() at time zone $1)::date`, [timezone]);
