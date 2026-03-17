@@ -76,3 +76,5 @@ export function getOverview(tenantId: string) {
         (select count(*)::int from dining_tables where not archived) as tables
        from orders where status in ('pending','confirmed','preparing','ready','served')`);
     const popular = await db.query<{ name: string; quantity: number }>(
+      `select i.name, sum(i.quantity)::int as quantity from order_items i join orders o on o.id=i.order_id
+       where o.created_at > now() - interval '30 days' and o.status not in ('pending','rejected','cancelled')
