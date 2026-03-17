@@ -64,3 +64,5 @@ export function getOverview(tenantId: string) {
     const { timezone, currency } = await readSettings(db);
     const [today] = await db.query<{ total: number; revenue: number; average: number; completed: number }>(
       `select count(*)::int as total,
+        coalesce(sum(total) filter (where status not in ('pending','rejected','cancelled')),0)::int as revenue,
+        coalesce(round(avg(total) filter (where status not in ('pending','rejected','cancelled'))),0)::int as average,
