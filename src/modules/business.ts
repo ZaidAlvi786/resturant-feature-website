@@ -72,3 +72,5 @@ export function getOverview(tenantId: string) {
       `select count(*) filter (where status='pending')::int as pending,
         count(*) filter (where status='confirmed')::int as confirmed,
         count(*) filter (where status='preparing')::int as preparing,
+        count(distinct table_id) filter (where status in ('pending','confirmed','preparing','ready','served'))::int as occupied,
+        (select count(*)::int from dining_tables where not archived) as tables
