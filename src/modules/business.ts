@@ -78,3 +78,5 @@ export function getOverview(tenantId: string) {
     const popular = await db.query<{ name: string; quantity: number }>(
       `select i.name, sum(i.quantity)::int as quantity from order_items i join orders o on o.id=i.order_id
        where o.created_at > now() - interval '30 days' and o.status not in ('pending','rejected','cancelled')
+       group by i.name order by 2 desc limit 5`);
+    return { currency, today, open, popular };
