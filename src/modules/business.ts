@@ -70,3 +70,5 @@ export function getOverview(tenantId: string) {
        from orders where (created_at at time zone $1)::date = (now() at time zone $1)::date`, [timezone]);
     const [open] = await db.query<{ pending: number; confirmed: number; preparing: number; occupied: number; tables: number }>(
       `select count(*) filter (where status='pending')::int as pending,
+        count(*) filter (where status='confirmed')::int as confirmed,
+        count(*) filter (where status='preparing')::int as preparing,
