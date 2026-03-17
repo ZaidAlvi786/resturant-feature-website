@@ -62,3 +62,21 @@ export function getAnalytics(tenantId: string, days: number) {
 export function getOverview(tenantId: string) {
   return withTenant(tenantId, async (db) => {
     const { timezone, currency } = await readSettings(db);
+    const [today] = await db.query<{ total: number; revenue: number; average: number; completed: number }>(
+      `select count(*)::int as total,
+        coalesce(sum(total) filter (where status not in ('pending','rejected','cancelled')),0)::int as revenue,
+        coalesce(round(avg(total) filter (where status not in ('pending','rejected','cancelled'))),0)::int as average,
+        count(*) filter (where status='completed')::int as completed
+       from orders where (created_at at time zone $1)::date = (now() at time zone $1)::date`, [timezone]);
+    const [open] = await db.query<{ pending: number; confirmed: number; preparing: number; occupied: number; tables: number }>(
+      `select count(*) filter (where status='pending')::int as pending,
+        count(*) filter (where status='confirmed')::int as confirmed,
+        count(*) filter (where status='preparing')::int as preparing,
+        count(distinct table_id) filter (where status in ('pending','confirmed','preparing','ready','served'))::int as occupied,
+        (select count(*)::int from dining_tables where not archived) as tables
+       from orders where status in ('pending','confirmed','preparing','ready','served')`);
+    const popular = await db.query<{ name: string; quantity: number }>(
+      `select i.name, sum(i.quantity)::int as quantity from order_items i join orders o on o.id=i.order_id
+       where o.created_at > now() - interval '30 days' and o.status not in ('pending','rejected','cancelled')
+       group by i.name order by 2 desc limit 5`);
+    return { currency, today, open, popular };
