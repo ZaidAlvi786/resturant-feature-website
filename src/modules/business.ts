@@ -68,3 +68,5 @@ export function getOverview(tenantId: string) {
         coalesce(round(avg(total) filter (where status not in ('pending','rejected','cancelled'))),0)::int as average,
         count(*) filter (where status='completed')::int as completed
        from orders where (created_at at time zone $1)::date = (now() at time zone $1)::date`, [timezone]);
+    const [open] = await db.query<{ pending: number; confirmed: number; preparing: number; occupied: number; tables: number }>(
+      `select count(*) filter (where status='pending')::int as pending,
