@@ -8,3 +8,5 @@ const hub = globalThis as unknown as { __events?: { listeners: Set<Listener>; re
 hub.__events ??= { listeners: new Set(), ready: null };
 const state = hub.__events;
 
+/** NOTIFY is transactional: listeners hear it only if the surrounding transaction commits. */
+export async function publish(db: Db, event: AppEvent) {
