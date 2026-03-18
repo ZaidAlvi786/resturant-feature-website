@@ -15,3 +15,5 @@ export async function publish(db: Db, event: AppEvent) {
 
 export async function subscribe(listener: Listener): Promise<() => void> {
   state.ready ??= getDriver()
+    .then((d) => d.listen("app_events", (payload) => {
+      const event = JSON.parse(payload) as AppEvent;
