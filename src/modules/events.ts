@@ -12,3 +12,4 @@ const state = hub.__events;
 export async function publish(db: Db, event: AppEvent) {
   await db.query("select pg_notify('app_events', $1)", [JSON.stringify(event)]);
 }
+
