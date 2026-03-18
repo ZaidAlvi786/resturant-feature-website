@@ -2,3 +2,5 @@
 import { getDriver, type Db } from "@/db/client";
 
 export interface AppEvent { tenantId: string; orderId?: string; kind: "order.created" | "order.updated" | "reservation.created" }
+type Listener = (e: AppEvent) => void;
+
