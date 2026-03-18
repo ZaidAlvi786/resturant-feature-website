@@ -6,3 +6,5 @@ type Listener = (e: AppEvent) => void;
 
 const hub = globalThis as unknown as { __events?: { listeners: Set<Listener>; ready: Promise<void> | null } };
 hub.__events ??= { listeners: new Set(), ready: null };
+const state = hub.__events;
+
