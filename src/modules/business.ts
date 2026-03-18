@@ -80,3 +80,5 @@ export function getOverview(tenantId: string) {
        where o.created_at > now() - interval '30 days' and o.status not in ('pending','rejected','cancelled')
        group by i.name order by 2 desc limit 5`);
     return { currency, today, open, popular };
+  });
+}
