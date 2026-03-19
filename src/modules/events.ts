@@ -17,3 +17,13 @@ export async function subscribe(listener: Listener): Promise<() => void> {
   state.ready ??= getDriver()
     .then((d) => d.listen("app_events", (payload) => {
       const event = JSON.parse(payload) as AppEvent;
+      for (const l of state.listeners) l(event);
+    }))
+    .catch((error) => {
+      state.ready = null;
+      throw error;
+    });
+  await state.ready;
+  state.listeners.add(listener);
+  return () => void state.listeners.delete(listener);
+}
