@@ -19,3 +19,5 @@ export async function subscribe(listener: Listener): Promise<() => void> {
       const event = JSON.parse(payload) as AppEvent;
       for (const l of state.listeners) l(event);
     }))
+    .catch((error) => {
+      state.ready = null;
