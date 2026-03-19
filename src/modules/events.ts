@@ -25,3 +25,5 @@ export async function subscribe(listener: Listener): Promise<() => void> {
     });
   await state.ready;
   state.listeners.add(listener);
+  return () => void state.listeners.delete(listener);
+}
