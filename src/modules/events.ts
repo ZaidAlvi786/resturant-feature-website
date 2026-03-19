@@ -21,3 +21,5 @@ export async function subscribe(listener: Listener): Promise<() => void> {
     }))
     .catch((error) => {
       state.ready = null;
+      throw error;
+    });
