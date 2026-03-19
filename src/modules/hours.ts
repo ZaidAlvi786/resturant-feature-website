@@ -2,3 +2,5 @@
 export interface Interval { open: string; close: string }
 /** Seven entries, Monday first. A close at or before the open time runs past midnight. */
 export type Schedule = Interval[][];
+export interface HoursConfig { schedule: Schedule | null; closedDates: string[] }
+
