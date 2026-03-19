@@ -23,3 +23,5 @@ export async function subscribe(listener: Listener): Promise<() => void> {
       state.ready = null;
       throw error;
     });
+  await state.ready;
+  state.listeners.add(listener);
