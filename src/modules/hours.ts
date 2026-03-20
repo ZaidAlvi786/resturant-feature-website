@@ -12,3 +12,5 @@ export const addDays = (date: string, days: number) => new Date(Date.parse(`${da
 export const weekday = (date: string) => (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7;
 
 /** Wall-clock date and time of an instant in a time zone. */
+export function zoned(instant: Date, timeZone: string) {
+  const p = Object.fromEntries(
