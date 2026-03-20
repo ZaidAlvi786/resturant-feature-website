@@ -16,3 +16,5 @@ export function zoned(instant: Date, timeZone: string) {
   const p = Object.fromEntries(
     new Intl.DateTimeFormat("en-CA", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
       .formatToParts(instant).map((x) => [x.type, x.value]));
+  const time = `${p.hour}:${p.minute}`;
+  return { date: `${p.year}-${p.month}-${p.day}`, time, minutes: toMinutes(time) };
