@@ -14,3 +14,5 @@ export const weekday = (date: string) => (new Date(`${date}T00:00:00Z`).getUTCDa
 /** Wall-clock date and time of an instant in a time zone. */
 export function zoned(instant: Date, timeZone: string) {
   const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+      .formatToParts(instant).map((x) => [x.type, x.value]));
