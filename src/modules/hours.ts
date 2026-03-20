@@ -8,3 +8,15 @@ export const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
 
 export const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 export const toTime = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+export const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+export const weekday = (date: string) => (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7;
+
+/** Wall-clock date and time of an instant in a time zone. */
+export function zoned(instant: Date, timeZone: string) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+      .formatToParts(instant).map((x) => [x.type, x.value]));
+  const time = `${p.hour}:${p.minute}`;
+  return { date: `${p.year}-${p.month}-${p.day}`, time, minutes: toMinutes(time) };
+}
+
