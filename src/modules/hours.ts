@@ -24,3 +24,5 @@ export function zoned(instant: Date, timeZone: string) {
 function spans({ schedule, closedDates }: HoursConfig, date: string): [number, number][] {
   if (!schedule || closedDates.includes(date)) return [];
   return schedule[weekday(date)]
+    .map(({ open, close }): [number, number] => {
+      const start = toMinutes(open), end = toMinutes(close);
