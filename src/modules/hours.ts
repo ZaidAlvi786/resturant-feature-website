@@ -20,3 +20,25 @@ export function zoned(instant: Date, timeZone: string) {
   return { date: `${p.year}-${p.month}-${p.day}`, time, minutes: toMinutes(time) };
 }
 
+/** Opening spans of one service day, in minutes from its midnight. `end` can exceed 1440. */
+function spans({ schedule, closedDates }: HoursConfig, date: string): [number, number][] {
+  if (!schedule || closedDates.includes(date)) return [];
+  return schedule[weekday(date)]
+    .map(({ open, close }): [number, number] => {
+      const start = toMinutes(open), end = toMinutes(close);
+      return [start, end <= start ? end + 1440 : end];
+    })
+    .sort((a, b) => a[0] - b[0]);
+}
+
+export function isOpenAt(config: HoursConfig, date: string, minutes: number, lastOrderMinutes = 0) {
+  if (!config.schedule) return !config.closedDates.includes(date);
+  const within = (day: string, at: number) => spans(config, day).some(([start, end]) => at >= start && at < end - lastOrderMinutes);
+  // The previous day's service may still be running after midnight.
+  return within(date, minutes) || within(addDays(date, -1), minutes + 1440);
+}
+
+export function nextOpening(config: HoursConfig, date: string, minutes: number) {
+  for (let offset = 0; offset <= 14; offset++) {
+    const day = addDays(date, offset);
+    const span = spans(config, day).find(([start]) => offset > 0 || start > minutes);
