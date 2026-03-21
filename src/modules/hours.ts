@@ -30,3 +30,5 @@ function spans({ schedule, closedDates }: HoursConfig, date: string): [number, n
     })
     .sort((a, b) => a[0] - b[0]);
 }
+
+export function isOpenAt(config: HoursConfig, date: string, minutes: number, lastOrderMinutes = 0) {
