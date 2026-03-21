@@ -36,3 +36,5 @@ export function isOpenAt(config: HoursConfig, date: string, minutes: number, las
   const within = (day: string, at: number) => spans(config, day).some(([start, end]) => at >= start && at < end - lastOrderMinutes);
   // The previous day's service may still be running after midnight.
   return within(date, minutes) || within(addDays(date, -1), minutes + 1440);
+}
+
