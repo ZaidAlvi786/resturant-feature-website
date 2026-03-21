@@ -26,3 +26,5 @@ function spans({ schedule, closedDates }: HoursConfig, date: string): [number, n
   return schedule[weekday(date)]
     .map(({ open, close }): [number, number] => {
       const start = toMinutes(open), end = toMinutes(close);
+      return [start, end <= start ? end + 1440 : end];
+    })
