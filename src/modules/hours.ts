@@ -28,3 +28,5 @@ function spans({ schedule, closedDates }: HoursConfig, date: string): [number, n
       const start = toMinutes(open), end = toMinutes(close);
       return [start, end <= start ? end + 1440 : end];
     })
+    .sort((a, b) => a[0] - b[0]);
+}
