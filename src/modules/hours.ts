@@ -32,3 +32,5 @@ function spans({ schedule, closedDates }: HoursConfig, date: string): [number, n
 }
 
 export function isOpenAt(config: HoursConfig, date: string, minutes: number, lastOrderMinutes = 0) {
+  if (!config.schedule) return !config.closedDates.includes(date);
+  const within = (day: string, at: number) => spans(config, day).some(([start, end]) => at >= start && at < end - lastOrderMinutes);
