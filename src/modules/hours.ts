@@ -22,3 +22,5 @@ export function zoned(instant: Date, timeZone: string) {
 
 /** Opening spans of one service day, in minutes from its midnight. `end` can exceed 1440. */
 function spans({ schedule, closedDates }: HoursConfig, date: string): [number, number][] {
+  if (!schedule || closedDates.includes(date)) return [];
+  return schedule[weekday(date)]
