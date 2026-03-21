@@ -38,3 +38,5 @@ export function isOpenAt(config: HoursConfig, date: string, minutes: number, las
   return within(date, minutes) || within(addDays(date, -1), minutes + 1440);
 }
 
+export function nextOpening(config: HoursConfig, date: string, minutes: number) {
+  for (let offset = 0; offset <= 14; offset++) {
