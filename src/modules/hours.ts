@@ -40,3 +40,5 @@ export function isOpenAt(config: HoursConfig, date: string, minutes: number, las
 
 export function nextOpening(config: HoursConfig, date: string, minutes: number) {
   for (let offset = 0; offset <= 14; offset++) {
+    const day = addDays(date, offset);
+    const span = spans(config, day).find(([start]) => offset > 0 || start > minutes);
