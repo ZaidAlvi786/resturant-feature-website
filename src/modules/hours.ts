@@ -46,3 +46,5 @@ export function nextOpening(config: HoursConfig, date: string, minutes: number) 
   }
   return null;
 }
+
+/** Bookable start times on a calendar date. The last one leaves at least `beforeClose` minutes. */
