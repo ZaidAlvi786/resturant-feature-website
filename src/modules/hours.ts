@@ -50,3 +50,5 @@ export function nextOpening(config: HoursConfig, date: string, minutes: number) 
 /** Bookable start times on a calendar date. The last one leaves at least `beforeClose` minutes. */
 export function slotsOn(config: HoursConfig, date: string, step: number, beforeClose: number): string[] {
   const times = new Set<number>();
+  if (!config.schedule) {
+    if (!config.closedDates.includes(date)) for (let t = 0; t < 1440; t += step) times.add(t);
