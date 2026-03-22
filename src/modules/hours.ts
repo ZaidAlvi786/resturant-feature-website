@@ -42,3 +42,17 @@ export function nextOpening(config: HoursConfig, date: string, minutes: number) 
   for (let offset = 0; offset <= 14; offset++) {
     const day = addDays(date, offset);
     const span = spans(config, day).find(([start]) => offset > 0 || start > minutes);
+    if (span) return { date: day, time: toTime(span[0]) };
+  }
+  return null;
+}
+
+/** Bookable start times on a calendar date. The last one leaves at least `beforeClose` minutes. */
+export function slotsOn(config: HoursConfig, date: string, step: number, beforeClose: number): string[] {
+  const times = new Set<number>();
+  if (!config.schedule) {
+    if (!config.closedDates.includes(date)) for (let t = 0; t < 1440; t += step) times.add(t);
+  } else {
+    for (const [dayOffset, shift] of [[0, 0], [-1, 1440]]) {
+      for (const [start, end] of spans(config, addDays(date, dayOffset))) {
+        for (let t = start; t <= end - Math.max(beforeClose, step); t += step) {
