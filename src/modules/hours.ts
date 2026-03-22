@@ -54,3 +54,5 @@ export function slotsOn(config: HoursConfig, date: string, step: number, beforeC
     if (!config.closedDates.includes(date)) for (let t = 0; t < 1440; t += step) times.add(t);
   } else {
     for (const [dayOffset, shift] of [[0, 0], [-1, 1440]]) {
+      for (const [start, end] of spans(config, addDays(date, dayOffset))) {
+        for (let t = start; t <= end - Math.max(beforeClose, step); t += step) {
