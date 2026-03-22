@@ -44,3 +44,5 @@ export function nextOpening(config: HoursConfig, date: string, minutes: number) 
     const span = spans(config, day).find(([start]) => offset > 0 || start > minutes);
     if (span) return { date: day, time: toTime(span[0]) };
   }
+  return null;
+}
