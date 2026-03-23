@@ -62,3 +62,5 @@ export function slotsOn(config: HoursConfig, date: string, step: number, beforeC
       }
     }
   }
+  return [...times].sort((a, b) => a - b).map(toTime);
+}
