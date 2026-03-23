@@ -58,3 +58,5 @@ export function slotsOn(config: HoursConfig, date: string, step: number, beforeC
         for (let t = start; t <= end - Math.max(beforeClose, step); t += step) {
           const onDate = t - shift;
           if (onDate >= 0 && onDate < 1440) times.add(onDate);
+        }
+      }
