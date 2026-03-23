@@ -56,3 +56,19 @@ export function slotsOn(config: HoursConfig, date: string, step: number, beforeC
     for (const [dayOffset, shift] of [[0, 0], [-1, 1440]]) {
       for (const [start, end] of spans(config, addDays(date, dayOffset))) {
         for (let t = start; t <= end - Math.max(beforeClose, step); t += step) {
+          const onDate = t - shift;
+          if (onDate >= 0 && onDate < 1440) times.add(onDate);
+        }
+      }
+    }
+  }
+  return [...times].sort((a, b) => a - b).map(toTime);
+}
+
+/** "Monday - Thursday: 12:00 - 22:00" rows for display. */
+export function summarise(schedule: Schedule): { day: string; open: string }[] {
+  const rows: { from: number; to: number; open: string }[] = [];
+  schedule.forEach((intervals, day) => {
+    const open = intervals.map((i) => `${i.open} - ${i.close}`).join(", ") || "Closed";
+    const last = rows.at(-1);
+    if (last?.open === open) last.to = day;
