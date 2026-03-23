@@ -68,3 +68,5 @@ export function slotsOn(config: HoursConfig, date: string, step: number, beforeC
 /** "Monday - Thursday: 12:00 - 22:00" rows for display. */
 export function summarise(schedule: Schedule): { day: string; open: string }[] {
   const rows: { from: number; to: number; open: string }[] = [];
+  schedule.forEach((intervals, day) => {
+    const open = intervals.map((i) => `${i.open} - ${i.close}`).join(", ") || "Closed";
