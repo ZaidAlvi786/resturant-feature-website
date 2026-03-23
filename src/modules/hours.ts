@@ -60,3 +60,5 @@ export function slotsOn(config: HoursConfig, date: string, step: number, beforeC
           if (onDate >= 0 && onDate < 1440) times.add(onDate);
         }
       }
+    }
+  }
