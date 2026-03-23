@@ -64,3 +64,5 @@ export function slotsOn(config: HoursConfig, date: string, step: number, beforeC
   }
   return [...times].sort((a, b) => a - b).map(toTime);
 }
+
+/** "Monday - Thursday: 12:00 - 22:00" rows for display. */
