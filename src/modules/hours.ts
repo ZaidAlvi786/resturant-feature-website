@@ -74,3 +74,5 @@ export function summarise(schedule: Schedule): { day: string; open: string }[] {
     if (last?.open === open) last.to = day;
     else rows.push({ from: day, to: day, open });
   });
+  return rows.map((r) => ({ day: r.from === r.to ? dayNames[r.from] : `${dayNames[r.from]} - ${dayNames[r.to]}`, open: r.open }));
+}
