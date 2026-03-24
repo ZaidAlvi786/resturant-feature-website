@@ -76,3 +76,5 @@ export function summarise(schedule: Schedule): { day: string; open: string }[] {
   });
   return rows.map((r) => ({ day: r.from === r.to ? dayNames[r.from] : `${dayNames[r.from]} - ${dayNames[r.to]}`, open: r.open }));
 }
+
+export function openStatus(config: HoursConfig & { timezone: string; lastOrderMinutes: number }, instant: Date) {
