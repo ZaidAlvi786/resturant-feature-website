@@ -72,3 +72,15 @@ export function summarise(schedule: Schedule): { day: string; open: string }[] {
     const open = intervals.map((i) => `${i.open} - ${i.close}`).join(", ") || "Closed";
     const last = rows.at(-1);
     if (last?.open === open) last.to = day;
+    else rows.push({ from: day, to: day, open });
+  });
+  return rows.map((r) => ({ day: r.from === r.to ? dayNames[r.from] : `${dayNames[r.from]} - ${dayNames[r.to]}`, open: r.open }));
+}
+
+export function openStatus(config: HoursConfig & { timezone: string; lastOrderMinutes: number }, instant: Date) {
+  const now = zoned(instant, config.timezone);
+  if (isOpenAt(config, now.date, now.minutes, config.lastOrderMinutes)) return { open: true as const, message: "" };
+  const next = nextOpening(config, now.date, now.minutes);
+  const when = !next ? "" : next.date === now.date ? ` Opens today at ${next.time}.` : ` Opens ${dayNames[weekday(next.date)]} at ${next.time}.`;
+  return { open: false as const, message: `We're not taking orders right now.${when}` };
+}
