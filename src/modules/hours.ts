@@ -72,3 +72,5 @@ export function summarise(schedule: Schedule): { day: string; open: string }[] {
     const open = intervals.map((i) => `${i.open} - ${i.close}`).join(", ") || "Closed";
     const last = rows.at(-1);
     if (last?.open === open) last.to = day;
+    else rows.push({ from: day, to: day, open });
+  });
