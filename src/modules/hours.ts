@@ -78,3 +78,5 @@ export function summarise(schedule: Schedule): { day: string; open: string }[] {
 }
 
 export function openStatus(config: HoursConfig & { timezone: string; lastOrderMinutes: number }, instant: Date) {
+  const now = zoned(instant, config.timezone);
+  if (isOpenAt(config, now.date, now.minutes, config.lastOrderMinutes)) return { open: true as const, message: "" };
