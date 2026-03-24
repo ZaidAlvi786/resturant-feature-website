@@ -82,3 +82,5 @@ export function openStatus(config: HoursConfig & { timezone: string; lastOrderMi
   if (isOpenAt(config, now.date, now.minutes, config.lastOrderMinutes)) return { open: true as const, message: "" };
   const next = nextOpening(config, now.date, now.minutes);
   const when = !next ? "" : next.date === now.date ? ` Opens today at ${next.time}.` : ` Opens ${dayNames[weekday(next.date)]} at ${next.time}.`;
+  return { open: false as const, message: `We're not taking orders right now.${when}` };
+}
