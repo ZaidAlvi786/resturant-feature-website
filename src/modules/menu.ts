@@ -20,3 +20,5 @@ export async function readMenu(db: Db): Promise<Menu> {
   const options = await db.query<AddOn & { groupId: string }>(
     `select id, group_id as "groupId", name, price, layer, available from add_ons order by sort`);
   return {
+    categories,
+    items: rows.map((item) => ({
