@@ -4,3 +4,5 @@ import { randomToken } from "@/lib/crypto";
 import { audit } from "./settings";
 import type { ItemInput } from "./schemas";
 import type { AddOn, Menu, MenuItem, Variant } from "./types";
+
+export async function readMenu(db: Db): Promise<Menu> {
