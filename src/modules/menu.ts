@@ -16,3 +16,5 @@ export async function readMenu(db: Db): Promise<Menu> {
   const variants = await db.query<Variant & { itemId: string }>(
     `select id, item_id as "itemId", name, price_delta as "priceDelta", is_default as "isDefault" from menu_item_variants order by sort`);
   const groups = await db.query<{ id: string; itemId: string; name: string; min: number; max: number }>(
+    `select id, item_id as "itemId", name, min_select as "min", max_select as "max" from add_on_groups order by sort`);
+  const options = await db.query<AddOn & { groupId: string }>(
