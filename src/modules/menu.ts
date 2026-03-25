@@ -1,0 +1,24 @@
+import { withTenant, type Db } from "@/db/client";
+import { notFound } from "@/lib/errors";
+import { randomToken } from "@/lib/crypto";
+import { audit } from "./settings";
+import type { ItemInput } from "./schemas";
+import type { AddOn, Menu, MenuItem, Variant } from "./types";
+
+export async function readMenu(db: Db): Promise<Menu> {
+  const categories = await db.query<{ id: string; name: string }>(
+    "select id, name from menu_categories where not archived order by sort, name");
+  const rows = await db.query<Omit<MenuItem, "variants" | "groups" | "images">>(
+    `select id, category_id as "categoryId", slug, name, description, price, discount_percent as "discountPercent", art, builder,
+       ingredients, allergens, diet, prep_minutes as "prepMinutes", available, featured, popular, chef_pick as "chefPick"
+     from menu_items where not archived order by sort, created_at, name`);
+  const images = await db.query<{ itemId: string; url: string }>(`select item_id as "itemId", url from menu_item_images order by sort`);
+  const variants = await db.query<Variant & { itemId: string }>(
+    `select id, item_id as "itemId", name, price_delta as "priceDelta", is_default as "isDefault" from menu_item_variants order by sort`);
+  const groups = await db.query<{ id: string; itemId: string; name: string; min: number; max: number }>(
+    `select id, item_id as "itemId", name, min_select as "min", max_select as "max" from add_on_groups order by sort`);
+  const options = await db.query<AddOn & { groupId: string }>(
+    `select id, group_id as "groupId", name, price, layer, available from add_ons order by sort`);
+  return {
+    categories,
+    items: rows.map((item) => ({
