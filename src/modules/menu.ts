@@ -12,3 +12,5 @@ export async function readMenu(db: Db): Promise<Menu> {
     `select id, category_id as "categoryId", slug, name, description, price, discount_percent as "discountPercent", art, builder,
        ingredients, allergens, diet, prep_minutes as "prepMinutes", available, featured, popular, chef_pick as "chefPick"
      from menu_items where not archived order by sort, created_at, name`);
+  const images = await db.query<{ itemId: string; url: string }>(`select item_id as "itemId", url from menu_item_images order by sort`);
+  const variants = await db.query<Variant & { itemId: string }>(
