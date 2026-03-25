@@ -14,3 +14,5 @@ export async function readMenu(db: Db): Promise<Menu> {
      from menu_items where not archived order by sort, created_at, name`);
   const images = await db.query<{ itemId: string; url: string }>(`select item_id as "itemId", url from menu_item_images order by sort`);
   const variants = await db.query<Variant & { itemId: string }>(
+    `select id, item_id as "itemId", name, price_delta as "priceDelta", is_default as "isDefault" from menu_item_variants order by sort`);
+  const groups = await db.query<{ id: string; itemId: string; name: string; min: number; max: number }>(
