@@ -10,3 +10,5 @@ export async function readMenu(db: Db): Promise<Menu> {
     "select id, name from menu_categories where not archived order by sort, name");
   const rows = await db.query<Omit<MenuItem, "variants" | "groups" | "images">>(
     `select id, category_id as "categoryId", slug, name, description, price, discount_percent as "discountPercent", art, builder,
+       ingredients, allergens, diet, prep_minutes as "prepMinutes", available, featured, popular, chef_pick as "chefPick"
+     from menu_items where not archived order by sort, created_at, name`);
