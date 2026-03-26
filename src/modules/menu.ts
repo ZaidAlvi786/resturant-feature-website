@@ -24,3 +24,5 @@ export async function readMenu(db: Db): Promise<Menu> {
     items: rows.map((item) => ({
       ...item,
       images: images.filter((i) => i.itemId === item.id).map((i) => i.url),
+      variants: variants.filter((v) => v.itemId === item.id),
+      groups: groups.filter((g) => g.itemId === item.id).map((g) => ({ ...g, options: options.filter((o) => o.groupId === g.id) })),
