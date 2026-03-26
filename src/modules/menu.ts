@@ -36,3 +36,5 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 export function saveItem(tenantId: string, userId: string, input: ItemInput, id?: string) {
   return withTenant(tenantId, async (db) => {
     const values = [input.categoryId, input.name, input.description, input.price, input.discountPercent, input.art,
+      input.ingredients, input.allergens, input.diet, input.prepMinutes, input.available, input.featured, input.popular,
+      input.chefPick, input.builder];
