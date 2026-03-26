@@ -34,3 +34,5 @@ export const getMenu = (tenantId: string) => withTenant(tenantId, readMenu);
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
 
 export function saveItem(tenantId: string, userId: string, input: ItemInput, id?: string) {
+  return withTenant(tenantId, async (db) => {
+    const values = [input.categoryId, input.name, input.description, input.price, input.discountPercent, input.art,
