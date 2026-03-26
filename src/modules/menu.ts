@@ -38,3 +38,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
     const values = [input.categoryId, input.name, input.description, input.price, input.discountPercent, input.art,
       input.ingredients, input.allergens, input.diet, input.prepMinutes, input.available, input.featured, input.popular,
       input.chefPick, input.builder];
+    let itemId = id;
+    if (id) {
