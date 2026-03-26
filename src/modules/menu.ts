@@ -22,3 +22,23 @@ export async function readMenu(db: Db): Promise<Menu> {
   return {
     categories,
     items: rows.map((item) => ({
+      ...item,
+      images: images.filter((i) => i.itemId === item.id).map((i) => i.url),
+      variants: variants.filter((v) => v.itemId === item.id),
+      groups: groups.filter((g) => g.itemId === item.id).map((g) => ({ ...g, options: options.filter((o) => o.groupId === g.id) })),
+    })),
+  };
+}
+export const getMenu = (tenantId: string) => withTenant(tenantId, readMenu);
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
+
+export function saveItem(tenantId: string, userId: string, input: ItemInput, id?: string) {
+  return withTenant(tenantId, async (db) => {
+    const values = [input.categoryId, input.name, input.description, input.price, input.discountPercent, input.art,
+      input.ingredients, input.allergens, input.diet, input.prepMinutes, input.available, input.featured, input.popular,
+      input.chefPick, input.builder];
+    let itemId = id;
+    if (id) {
+      const updated = await db.query(
+        `update menu_items set category_id=$1, name=$2, description=$3, price=$4, discount_percent=$5, art=$6, ingredients=$7,
