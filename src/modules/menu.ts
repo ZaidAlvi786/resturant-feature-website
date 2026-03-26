@@ -40,3 +40,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
       input.chefPick, input.builder];
     let itemId = id;
     if (id) {
+      const updated = await db.query(
+        `update menu_items set category_id=$1, name=$2, description=$3, price=$4, discount_percent=$5, art=$6, ingredients=$7,
