@@ -30,3 +30,5 @@ export async function readMenu(db: Db): Promise<Menu> {
   };
 }
 export const getMenu = (tenantId: string) => withTenant(tenantId, readMenu);
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
