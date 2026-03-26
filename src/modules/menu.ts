@@ -28,3 +28,5 @@ export async function readMenu(db: Db): Promise<Menu> {
       groups: groups.filter((g) => g.itemId === item.id).map((g) => ({ ...g, options: options.filter((o) => o.groupId === g.id) })),
     })),
   };
+}
+export const getMenu = (tenantId: string) => withTenant(tenantId, readMenu);
