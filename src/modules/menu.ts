@@ -46,3 +46,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
          where id=$16 and not archived returning id`, [...values, id]);
       if (!updated.length) throw notFound("Menu item");
       for (const table of ["menu_item_images", "menu_item_variants", "add_on_groups"])
+        await db.query(`delete from ${table} where item_id=$1`, [id]);
+    } else {
