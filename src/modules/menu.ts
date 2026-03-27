@@ -60,3 +60,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
     for (const [i, v] of input.variants.entries())
       await db.query("insert into menu_item_variants (tenant_id, item_id, name, price_delta, is_default, sort) values ($1,$2,$3,$4,$5,$6)",
         [tenantId, itemId, v.name, v.priceDelta, v.isDefault, i]);
+    for (const [i, g] of input.groups.entries()) {
+      const [group] = await db.query<{ id: string }>(
