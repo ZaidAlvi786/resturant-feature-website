@@ -50,3 +50,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
     } else {
       const [row] = await db.query<{ id: string }>(
         `insert into menu_items (category_id, name, description, price, discount_percent, art, ingredients, allergens, diet,
+         prep_minutes, available, featured, popular, chef_pick, builder, tenant_id, slug)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) returning id`,
