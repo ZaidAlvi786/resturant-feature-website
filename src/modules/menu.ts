@@ -58,3 +58,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
     for (const [i, url] of input.images.entries())
       await db.query("insert into menu_item_images (tenant_id, item_id, url, sort) values ($1,$2,$3,$4)", [tenantId, itemId, url, i]);
     for (const [i, v] of input.variants.entries())
+      await db.query("insert into menu_item_variants (tenant_id, item_id, name, price_delta, is_default, sort) values ($1,$2,$3,$4,$5,$6)",
+        [tenantId, itemId, v.name, v.priceDelta, v.isDefault, i]);
