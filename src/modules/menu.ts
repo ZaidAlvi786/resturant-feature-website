@@ -44,3 +44,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
         `update menu_items set category_id=$1, name=$2, description=$3, price=$4, discount_percent=$5, art=$6, ingredients=$7,
          allergens=$8, diet=$9, prep_minutes=$10, available=$11, featured=$12, popular=$13, chef_pick=$14, builder=$15
          where id=$16 and not archived returning id`, [...values, id]);
+      if (!updated.length) throw notFound("Menu item");
+      for (const table of ["menu_item_images", "menu_item_variants", "add_on_groups"])
