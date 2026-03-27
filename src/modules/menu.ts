@@ -62,3 +62,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
         [tenantId, itemId, v.name, v.priceDelta, v.isDefault, i]);
     for (const [i, g] of input.groups.entries()) {
       const [group] = await db.query<{ id: string }>(
+        "insert into add_on_groups (tenant_id, item_id, name, min_select, max_select, sort) values ($1,$2,$3,$4,$5,$6) returning id",
+        [tenantId, itemId, g.name, g.min, g.max, i]);
