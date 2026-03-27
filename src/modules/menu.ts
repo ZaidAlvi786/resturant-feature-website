@@ -48,3 +48,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
       for (const table of ["menu_item_images", "menu_item_variants", "add_on_groups"])
         await db.query(`delete from ${table} where item_id=$1`, [id]);
     } else {
+      const [row] = await db.query<{ id: string }>(
+        `insert into menu_items (category_id, name, description, price, discount_percent, art, ingredients, allergens, diet,
