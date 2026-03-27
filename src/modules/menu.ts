@@ -42,3 +42,27 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
     if (id) {
       const updated = await db.query(
         `update menu_items set category_id=$1, name=$2, description=$3, price=$4, discount_percent=$5, art=$6, ingredients=$7,
+         allergens=$8, diet=$9, prep_minutes=$10, available=$11, featured=$12, popular=$13, chef_pick=$14, builder=$15
+         where id=$16 and not archived returning id`, [...values, id]);
+      if (!updated.length) throw notFound("Menu item");
+      for (const table of ["menu_item_images", "menu_item_variants", "add_on_groups"])
+        await db.query(`delete from ${table} where item_id=$1`, [id]);
+    } else {
+      const [row] = await db.query<{ id: string }>(
+        `insert into menu_items (category_id, name, description, price, discount_percent, art, ingredients, allergens, diet,
+         prep_minutes, available, featured, popular, chef_pick, builder, tenant_id, slug)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) returning id`,
+        [...values, tenantId, `${slugify(input.name)}-${randomToken(3).toLowerCase().replace(/_/g, "x")}`]);
+      itemId = row.id;
+    }
+    for (const [i, url] of input.images.entries())
+      await db.query("insert into menu_item_images (tenant_id, item_id, url, sort) values ($1,$2,$3,$4)", [tenantId, itemId, url, i]);
+    for (const [i, v] of input.variants.entries())
+      await db.query("insert into menu_item_variants (tenant_id, item_id, name, price_delta, is_default, sort) values ($1,$2,$3,$4,$5,$6)",
+        [tenantId, itemId, v.name, v.priceDelta, v.isDefault, i]);
+    for (const [i, g] of input.groups.entries()) {
+      const [group] = await db.query<{ id: string }>(
+        "insert into add_on_groups (tenant_id, item_id, name, min_select, max_select, sort) values ($1,$2,$3,$4,$5,$6) returning id",
+        [tenantId, itemId, g.name, g.min, g.max, i]);
+      for (const [j, o] of g.options.entries())
+        await db.query("insert into add_ons (tenant_id, group_id, name, price, layer, available, sort) values ($1,$2,$3,$4,$5,$6,$7)",
