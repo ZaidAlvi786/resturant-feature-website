@@ -54,3 +54,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
          values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) returning id`,
         [...values, tenantId, `${slugify(input.name)}-${randomToken(3).toLowerCase().replace(/_/g, "x")}`]);
       itemId = row.id;
+    }
+    for (const [i, url] of input.images.entries())
