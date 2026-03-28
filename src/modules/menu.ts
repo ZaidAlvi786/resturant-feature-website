@@ -72,3 +72,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
     return { id: itemId! };
   });
 }
+
+export function patchItem(tenantId: string, userId: string, id: string, patch: { available?: boolean; featured?: boolean; archived?: boolean }) {
