@@ -74,3 +74,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
 }
 
 export function patchItem(tenantId: string, userId: string, id: string, patch: { available?: boolean; featured?: boolean; archived?: boolean }) {
+  return withTenant(tenantId, async (db) => {
+    const rows = await db.query(
