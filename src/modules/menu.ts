@@ -70,3 +70,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
     }
     await audit(db, tenantId, userId, id ? "menu_item.update" : "menu_item.create", "menu_item", itemId!, { price: input.price });
     return { id: itemId! };
+  });
+}
