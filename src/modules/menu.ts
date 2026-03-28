@@ -68,3 +68,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
         await db.query("insert into add_ons (tenant_id, group_id, name, price, layer, available, sort) values ($1,$2,$3,$4,$5,$6,$7)",
           [tenantId, group.id, o.name, o.price, o.layer, o.available, j]);
     }
+    await audit(db, tenantId, userId, id ? "menu_item.update" : "menu_item.create", "menu_item", itemId!, { price: input.price });
+    return { id: itemId! };
