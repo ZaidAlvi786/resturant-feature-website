@@ -66,3 +66,5 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
         [tenantId, itemId, g.name, g.min, g.max, i]);
       for (const [j, o] of g.options.entries())
         await db.query("insert into add_ons (tenant_id, group_id, name, price, layer, available, sort) values ($1,$2,$3,$4,$5,$6,$7)",
+          [tenantId, group.id, o.name, o.price, o.layer, o.available, j]);
+    }
