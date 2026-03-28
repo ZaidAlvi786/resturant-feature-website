@@ -66,3 +66,15 @@ export function saveItem(tenantId: string, userId: string, input: ItemInput, id?
         [tenantId, itemId, g.name, g.min, g.max, i]);
       for (const [j, o] of g.options.entries())
         await db.query("insert into add_ons (tenant_id, group_id, name, price, layer, available, sort) values ($1,$2,$3,$4,$5,$6,$7)",
+          [tenantId, group.id, o.name, o.price, o.layer, o.available, j]);
+    }
+    await audit(db, tenantId, userId, id ? "menu_item.update" : "menu_item.create", "menu_item", itemId!, { price: input.price });
+    return { id: itemId! };
+  });
+}
+
+export function patchItem(tenantId: string, userId: string, id: string, patch: { available?: boolean; featured?: boolean; archived?: boolean }) {
+  return withTenant(tenantId, async (db) => {
+    const rows = await db.query(
+      `update menu_items set available=coalesce($2,available), featured=coalesce($3,featured), archived=coalesce($4,archived)
+       where id=$1 returning id`, [id, patch.available ?? null, patch.featured ?? null, patch.archived ?? null]);
