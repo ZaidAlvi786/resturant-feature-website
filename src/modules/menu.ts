@@ -78,3 +78,5 @@ export function patchItem(tenantId: string, userId: string, id: string, patch: {
     const rows = await db.query(
       `update menu_items set available=coalesce($2,available), featured=coalesce($3,featured), archived=coalesce($4,archived)
        where id=$1 returning id`, [id, patch.available ?? null, patch.featured ?? null, patch.archived ?? null]);
+    if (!rows.length) throw notFound("Menu item");
+    await audit(db, tenantId, userId, "menu_item.patch", "menu_item", id, patch);
