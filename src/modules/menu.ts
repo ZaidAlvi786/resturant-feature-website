@@ -78,3 +78,17 @@ export function patchItem(tenantId: string, userId: string, id: string, patch: {
     const rows = await db.query(
       `update menu_items set available=coalesce($2,available), featured=coalesce($3,featured), archived=coalesce($4,archived)
        where id=$1 returning id`, [id, patch.available ?? null, patch.featured ?? null, patch.archived ?? null]);
+    if (!rows.length) throw notFound("Menu item");
+    await audit(db, tenantId, userId, "menu_item.patch", "menu_item", id, patch);
+  });
+}
+
+export function createCategory(tenantId: string, userId: string, name: string) {
+  return withTenant(tenantId, async (db) => {
+    const [row] = await db.query<{ id: string }>(
+      `insert into menu_categories (tenant_id, name, sort) values ($1,$2,(select coalesce(max(sort),0)+1 from menu_categories))
+       on conflict (tenant_id, name) do update set archived=false returning id`, [tenantId, name]);
+    await audit(db, tenantId, userId, "category.create", "menu_category", row.id, { name });
+    return row;
+  });
+}

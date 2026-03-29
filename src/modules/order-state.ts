@@ -1,0 +1,10 @@
+import type { OrderStatus, OrderType, Role } from "./types";
+
+const transitions: Record<OrderStatus, OrderStatus[]> = {
+  pending: ["confirmed", "rejected", "cancelled"],
+  confirmed: ["preparing", "cancelled"],
+  preparing: ["ready", "cancelled"],
+  ready: ["served"],
+  served: ["completed"],
+  completed: [],
+  rejected: [],
