@@ -82,3 +82,5 @@ export function patchItem(tenantId: string, userId: string, id: string, patch: {
     await audit(db, tenantId, userId, "menu_item.patch", "menu_item", id, patch);
   });
 }
+
+export function createCategory(tenantId: string, userId: string, name: string) {
