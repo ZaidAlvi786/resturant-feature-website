@@ -90,3 +90,5 @@ export function createCategory(tenantId: string, userId: string, name: string) {
        on conflict (tenant_id, name) do update set archived=false returning id`, [tenantId, name]);
     await audit(db, tenantId, userId, "category.create", "menu_category", row.id, { name });
     return row;
+  });
+}
