@@ -84,3 +84,5 @@ export function patchItem(tenantId: string, userId: string, id: string, patch: {
 }
 
 export function createCategory(tenantId: string, userId: string, name: string) {
+  return withTenant(tenantId, async (db) => {
+    const [row] = await db.query<{ id: string }>(
