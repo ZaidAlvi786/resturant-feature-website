@@ -88,3 +88,5 @@ export function createCategory(tenantId: string, userId: string, name: string) {
     const [row] = await db.query<{ id: string }>(
       `insert into menu_categories (tenant_id, name, sort) values ($1,$2,(select coalesce(max(sort),0)+1 from menu_categories))
        on conflict (tenant_id, name) do update set archived=false returning id`, [tenantId, name]);
+    await audit(db, tenantId, userId, "category.create", "menu_category", row.id, { name });
+    return row;
