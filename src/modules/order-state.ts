@@ -6,3 +6,5 @@ const transitions: Record<OrderStatus, OrderStatus[]> = {
   preparing: ["ready", "cancelled"],
   ready: ["served"],
   served: ["completed"],
+  completed: [],
+  rejected: [],
