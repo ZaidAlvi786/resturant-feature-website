@@ -80,3 +80,5 @@ export function patchItem(tenantId: string, userId: string, id: string, patch: {
        where id=$1 returning id`, [id, patch.available ?? null, patch.featured ?? null, patch.archived ?? null]);
     if (!rows.length) throw notFound("Menu item");
     await audit(db, tenantId, userId, "menu_item.patch", "menu_item", id, patch);
+  });
+}
