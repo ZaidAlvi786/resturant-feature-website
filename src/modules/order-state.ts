@@ -16,3 +16,5 @@ const kitchenMoves: Partial<Record<OrderStatus, OrderStatus[]>> = {
   preparing: ["ready"],
 };
 
+export function allowedNext(from: OrderStatus, role: Role): OrderStatus[] {
+  return role === "kitchen" ? (kitchenMoves[from] ?? []) : transitions[from];
