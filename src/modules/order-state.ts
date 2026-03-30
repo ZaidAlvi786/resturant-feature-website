@@ -24,3 +24,5 @@ export const isOpen = (s: OrderStatus) => transitions[s].length > 0;
 
 export function statusLabel(status: OrderStatus, type: OrderType): string {
   const served = { dine_in: "Served", takeaway: "Collected", delivery: "Delivered" }[type];
+  const ready = { dine_in: "Ready to serve", takeaway: "Ready for pickup", delivery: "Ready to dispatch" }[type];
+  return {
