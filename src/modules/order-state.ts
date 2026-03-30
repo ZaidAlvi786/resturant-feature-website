@@ -20,3 +20,5 @@ export function allowedNext(from: OrderStatus, role: Role): OrderStatus[] {
   return role === "kitchen" ? (kitchenMoves[from] ?? []) : transitions[from];
 }
 export const canTransition = (from: OrderStatus, to: OrderStatus, role: Role) => allowedNext(from, role).includes(to);
+export const isOpen = (s: OrderStatus) => transitions[s].length > 0;
+
