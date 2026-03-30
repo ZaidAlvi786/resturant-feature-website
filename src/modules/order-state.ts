@@ -22,3 +22,5 @@ export function allowedNext(from: OrderStatus, role: Role): OrderStatus[] {
 export const canTransition = (from: OrderStatus, to: OrderStatus, role: Role) => allowedNext(from, role).includes(to);
 export const isOpen = (s: OrderStatus) => transitions[s].length > 0;
 
+export function statusLabel(status: OrderStatus, type: OrderType): string {
+  const served = { dine_in: "Served", takeaway: "Collected", delivery: "Delivered" }[type];
