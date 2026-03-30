@@ -8,3 +8,5 @@ const transitions: Record<OrderStatus, OrderStatus[]> = {
   served: ["completed"],
   completed: [],
   rejected: [],
+  cancelled: [],
+};
