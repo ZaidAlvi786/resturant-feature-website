@@ -10,3 +10,5 @@ const transitions: Record<OrderStatus, OrderStatus[]> = {
   rejected: [],
   cancelled: [],
 };
+
+const kitchenMoves: Partial<Record<OrderStatus, OrderStatus[]>> = {
