@@ -12,3 +12,5 @@ const transitions: Record<OrderStatus, OrderStatus[]> = {
 };
 
 const kitchenMoves: Partial<Record<OrderStatus, OrderStatus[]>> = {
+  confirmed: ["preparing"],
+  preparing: ["ready"],
