@@ -8,3 +8,5 @@ import { readMenu } from "./menu";
 import { canTransition } from "./order-state";
 import { priceLine, totalsFor } from "./pricing";
 import { audit, readSettings } from "./settings";
+import type { CartLine, OrderStatus, OrderType, PricedLine, Promo, Role, Settings, Totals } from "./types";
+
