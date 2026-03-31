@@ -28,3 +28,5 @@ export function statusLabel(status: OrderStatus, type: OrderType): string {
   return {
     pending: "Awaiting confirmation", confirmed: "Confirmed", preparing: "Preparing", ready,
     served, completed: "Completed", rejected: "Rejected", cancelled: "Cancelled",
+  }[status];
+}
