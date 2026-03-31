@@ -10,3 +10,5 @@ import { priceLine, totalsFor } from "./pricing";
 import { audit, readSettings } from "./settings";
 import type { CartLine, OrderStatus, OrderType, PricedLine, Promo, Role, Settings, Totals } from "./types";
 
+export interface TableContext { tableId: string; qrId: string }
+export interface OrderRequest {
