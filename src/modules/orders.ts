@@ -12,3 +12,5 @@ import type { CartLine, OrderStatus, OrderType, PricedLine, Promo, Role, Setting
 
 export interface TableContext { tableId: string; qrId: string }
 export interface OrderRequest {
+  type: OrderType; lines: CartLine[]; promoCode?: string; idempotencyKey: string;
+  customerName?: string; customerPhone?: string; deliveryAddress?: string; notes?: string;
