@@ -1,0 +1,16 @@
+import { withTenant, type Db } from "@/db/client";
+import { AppError, notFound } from "@/lib/errors";
+import { randomToken } from "@/lib/crypto";
+import { clock } from "@/lib/clock";
+import { publish } from "./events";
+import { openStatus } from "./hours";
+import { readMenu } from "./menu";
+import { canTransition } from "./order-state";
+import { priceLine, totalsFor } from "./pricing";
+import { audit, readSettings } from "./settings";
+import type { CartLine, OrderStatus, OrderType, PricedLine, Promo, Role, Settings, Totals } from "./types";
+
+export interface TableContext { tableId: string; qrId: string }
+export interface OrderRequest {
+  type: OrderType; lines: CartLine[]; promoCode?: string; idempotencyKey: string;
+  customerName?: string; customerPhone?: string; deliveryAddress?: string; notes?: string;
