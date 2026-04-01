@@ -14,3 +14,23 @@ export interface TableContext { tableId: string; qrId: string }
 export interface OrderRequest {
   type: OrderType; lines: CartLine[]; promoCode?: string; idempotencyKey: string;
   customerName?: string; customerPhone?: string; deliveryAddress?: string; notes?: string;
+}
+
+async function findPromo(db: Db, code: string | undefined, subtotal: number, lock: boolean): Promise<Promo | null> {
+  if (!code) return null;
+  const [promo] = await db.query<Promo>(
+    `select code, title, kind, value, item_id as "itemId", min_subtotal as "minSubtotal" from promotions
+     where code=$1 and active and (starts_at is null or starts_at <= now()) and (ends_at is null or ends_at > now())
+       and (max_uses is null or used_count < max_uses) ${lock ? "for update" : ""}`, [code.trim().toUpperCase()]);
+  if (!promo) throw new AppError("invalid_promo", "That code isn't valid right now.");
+  if (subtotal < promo.minSubtotal) throw new AppError("invalid_promo", "Your order is below the minimum for that code.");
+  return promo;
+}
+
+function assertOrderingOpen(settings: Settings, type: OrderType) {
+  if (settings.orderingPaused) throw new AppError("ordering_paused", "Online ordering is paused right now. Please ask a member of staff.", 409);
+  const enabled = { dine_in: settings.dineInEnabled, takeaway: settings.takeawayEnabled, delivery: settings.deliveryEnabled }[type];
+  if (!enabled) throw new AppError("type_disabled", "That order type isn't available.", 409);
+  const hours = openStatus(settings, clock.now());
+  if (!hours.open) throw new AppError("closed", hours.message, 409);
+}
