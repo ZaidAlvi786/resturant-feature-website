@@ -22,3 +22,5 @@ async function findPromo(db: Db, code: string | undefined, subtotal: number, loc
     `select code, title, kind, value, item_id as "itemId", min_subtotal as "minSubtotal" from promotions
      where code=$1 and active and (starts_at is null or starts_at <= now()) and (ends_at is null or ends_at > now())
        and (max_uses is null or used_count < max_uses) ${lock ? "for update" : ""}`, [code.trim().toUpperCase()]);
+  if (!promo) throw new AppError("invalid_promo", "That code isn't valid right now.");
+  if (subtotal < promo.minSubtotal) throw new AppError("invalid_promo", "Your order is below the minimum for that code.");
