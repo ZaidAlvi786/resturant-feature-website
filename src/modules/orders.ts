@@ -24,3 +24,5 @@ async function findPromo(db: Db, code: string | undefined, subtotal: number, loc
        and (max_uses is null or used_count < max_uses) ${lock ? "for update" : ""}`, [code.trim().toUpperCase()]);
   if (!promo) throw new AppError("invalid_promo", "That code isn't valid right now.");
   if (subtotal < promo.minSubtotal) throw new AppError("invalid_promo", "Your order is below the minimum for that code.");
+  return promo;
+}
