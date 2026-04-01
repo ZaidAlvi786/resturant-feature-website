@@ -20,3 +20,5 @@ async function findPromo(db: Db, code: string | undefined, subtotal: number, loc
   if (!code) return null;
   const [promo] = await db.query<Promo>(
     `select code, title, kind, value, item_id as "itemId", min_subtotal as "minSubtotal" from promotions
+     where code=$1 and active and (starts_at is null or starts_at <= now()) and (ends_at is null or ends_at > now())
+       and (max_uses is null or used_count < max_uses) ${lock ? "for update" : ""}`, [code.trim().toUpperCase()]);
