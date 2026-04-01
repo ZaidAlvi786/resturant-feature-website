@@ -30,3 +30,5 @@ async function findPromo(db: Db, code: string | undefined, subtotal: number, loc
 function assertOrderingOpen(settings: Settings, type: OrderType) {
   if (settings.orderingPaused) throw new AppError("ordering_paused", "Online ordering is paused right now. Please ask a member of staff.", 409);
   const enabled = { dine_in: settings.dineInEnabled, takeaway: settings.takeawayEnabled, delivery: settings.deliveryEnabled }[type];
+  if (!enabled) throw new AppError("type_disabled", "That order type isn't available.", 409);
+  const hours = openStatus(settings, clock.now());
