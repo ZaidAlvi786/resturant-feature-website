@@ -18,3 +18,5 @@ export interface OrderRequest {
 
 async function findPromo(db: Db, code: string | undefined, subtotal: number, lock: boolean): Promise<Promo | null> {
   if (!code) return null;
+  const [promo] = await db.query<Promo>(
+    `select code, title, kind, value, item_id as "itemId", min_subtotal as "minSubtotal" from promotions
