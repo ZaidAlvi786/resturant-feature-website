@@ -26,3 +26,5 @@ async function findPromo(db: Db, code: string | undefined, subtotal: number, loc
   if (subtotal < promo.minSubtotal) throw new AppError("invalid_promo", "Your order is below the minimum for that code.");
   return promo;
 }
+
+function assertOrderingOpen(settings: Settings, type: OrderType) {
