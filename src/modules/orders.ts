@@ -32,3 +32,5 @@ function assertOrderingOpen(settings: Settings, type: OrderType) {
   const enabled = { dine_in: settings.dineInEnabled, takeaway: settings.takeawayEnabled, delivery: settings.deliveryEnabled }[type];
   if (!enabled) throw new AppError("type_disabled", "That order type isn't available.", 409);
   const hours = openStatus(settings, clock.now());
+  if (!hours.open) throw new AppError("closed", hours.message, 409);
+}
