@@ -16,3 +16,5 @@ export interface OrderRequest {
   customerName?: string; customerPhone?: string; deliveryAddress?: string; notes?: string;
 }
 
+async function findPromo(db: Db, code: string | undefined, subtotal: number, lock: boolean): Promise<Promo | null> {
+  if (!code) return null;
