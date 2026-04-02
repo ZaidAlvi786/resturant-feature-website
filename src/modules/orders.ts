@@ -36,3 +36,5 @@ function assertOrderingOpen(settings: Settings, type: OrderType) {
 }
 
 async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: string | undefined, lock: boolean) {
+  const settings = await readSettings(db);
+  assertOrderingOpen(settings, type);
