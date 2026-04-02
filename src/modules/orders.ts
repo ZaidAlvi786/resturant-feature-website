@@ -34,3 +34,5 @@ function assertOrderingOpen(settings: Settings, type: OrderType) {
   const hours = openStatus(settings, clock.now());
   if (!hours.open) throw new AppError("closed", hours.message, 409);
 }
+
+async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: string | undefined, lock: boolean) {
