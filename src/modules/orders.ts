@@ -42,3 +42,5 @@ async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: stri
   const priced = lines.map((l) => priceLine(menu, l));
   const subtotal = priced.reduce((s, l) => s + l.lineTotal, 0);
   const promo = await findPromo(db, promoCode, subtotal, lock);
+  return { settings, lines: priced, promo, totals: totalsFor(priced, settings, type, promo) };
+}
