@@ -34,3 +34,17 @@ function assertOrderingOpen(settings: Settings, type: OrderType) {
   const hours = openStatus(settings, clock.now());
   if (!hours.open) throw new AppError("closed", hours.message, 409);
 }
+
+async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: string | undefined, lock: boolean) {
+  const settings = await readSettings(db);
+  assertOrderingOpen(settings, type);
+  const menu = await readMenu(db);
+  const priced = lines.map((l) => priceLine(menu, l));
+  const subtotal = priced.reduce((s, l) => s + l.lineTotal, 0);
+  const promo = await findPromo(db, promoCode, subtotal, lock);
+  return { settings, lines: priced, promo, totals: totalsFor(priced, settings, type, promo) };
+}
+
+export function quoteOrder(tenantId: string, input: { type: OrderType; lines: CartLine[]; promoCode?: string }) {
+  return withTenant(tenantId, async (db) => {
+    const q = await price(db, input.type, input.lines, input.promoCode, false);
