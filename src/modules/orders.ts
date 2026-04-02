@@ -44,3 +44,5 @@ async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: stri
   const promo = await findPromo(db, promoCode, subtotal, lock);
   return { settings, lines: priced, promo, totals: totalsFor(priced, settings, type, promo) };
 }
+
+export function quoteOrder(tenantId: string, input: { type: OrderType; lines: CartLine[]; promoCode?: string }) {
