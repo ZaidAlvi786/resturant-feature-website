@@ -40,3 +40,5 @@ async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: stri
   assertOrderingOpen(settings, type);
   const menu = await readMenu(db);
   const priced = lines.map((l) => priceLine(menu, l));
+  const subtotal = priced.reduce((s, l) => s + l.lineTotal, 0);
+  const promo = await findPromo(db, promoCode, subtotal, lock);
