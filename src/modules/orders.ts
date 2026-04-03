@@ -63,3 +63,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
       `select number, tracking_token as "trackingToken" from orders where idempotency_key=$1`, [input.idempotencyKey]);
     if (existing) return { ...existing, duplicate: true };
 
+    let tableRow: { id: string; number: number } | null = null;
+    if (input.type === "dine_in") {
