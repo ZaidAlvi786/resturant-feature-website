@@ -61,3 +61,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
       [tenantId]);
     const [existing] = await db.query<{ number: number; trackingToken: string }>(
       `select number, tracking_token as "trackingToken" from orders where idempotency_key=$1`, [input.idempotencyKey]);
+    if (existing) return { ...existing, duplicate: true };
+
