@@ -48,3 +48,5 @@ async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: stri
 export function quoteOrder(tenantId: string, input: { type: OrderType; lines: CartLine[]; promoCode?: string }) {
   return withTenant(tenantId, async (db) => {
     const q = await price(db, input.type, input.lines, input.promoCode, false);
+    return { lines: q.lines, totals: q.totals, currency: q.settings.currency, promo: q.promo && { code: q.promo.code, title: q.promo.title } };
+  });
