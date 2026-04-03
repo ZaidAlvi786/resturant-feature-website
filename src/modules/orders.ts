@@ -67,3 +67,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     if (input.type === "dine_in") {
       if (!table) throw new AppError("no_table", "Scan the QR code on your table to order dine-in.", 403);
       [tableRow] = await db.query<{ id: string; number: number }>(
+        `select t.id, t.number from dining_tables t join table_qr_codes q on q.table_id=t.id
+         where t.id=$1 and q.id=$2 and q.active and q.revoked_at is null and not t.archived`, [table.tableId, table.qrId]);
