@@ -48,3 +48,24 @@ async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: stri
 export function quoteOrder(tenantId: string, input: { type: OrderType; lines: CartLine[]; promoCode?: string }) {
   return withTenant(tenantId, async (db) => {
     const q = await price(db, input.type, input.lines, input.promoCode, false);
+    return { lines: q.lines, totals: q.totals, currency: q.settings.currency, promo: q.promo && { code: q.promo.code, title: q.promo.title } };
+  });
+}
+
+/** `table` comes from the signed QR cookie, never from the request body. */
+export function createOrder(tenantId: string, input: OrderRequest, table: TableContext | null) {
+  return withTenant(tenantId, async (db) => {
+    // Serialises order numbering per tenant, which also makes the duplicate check race-free.
+    await db.query(
+      `insert into order_counters (tenant_id) values ($1) on conflict (tenant_id) do update set last_number = order_counters.last_number`,
+      [tenantId]);
+    const [existing] = await db.query<{ number: number; trackingToken: string }>(
+      `select number, tracking_token as "trackingToken" from orders where idempotency_key=$1`, [input.idempotencyKey]);
+    if (existing) return { ...existing, duplicate: true };
+
+    let tableRow: { id: string; number: number } | null = null;
+    if (input.type === "dine_in") {
+      if (!table) throw new AppError("no_table", "Scan the QR code on your table to order dine-in.", 403);
+      [tableRow] = await db.query<{ id: string; number: number }>(
+        `select t.id, t.number from dining_tables t join table_qr_codes q on q.table_id=t.id
+         where t.id=$1 and q.id=$2 and q.active and q.revoked_at is null and not t.archived`, [table.tableId, table.qrId]);
