@@ -57,3 +57,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
   return withTenant(tenantId, async (db) => {
     // Serialises order numbering per tenant, which also makes the duplicate check race-free.
     await db.query(
+      `insert into order_counters (tenant_id) values ($1) on conflict (tenant_id) do update set last_number = order_counters.last_number`,
+      [tenantId]);
