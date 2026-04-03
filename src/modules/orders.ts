@@ -53,3 +53,5 @@ export function quoteOrder(tenantId: string, input: { type: OrderType; lines: Ca
 }
 
 /** `table` comes from the signed QR cookie, never from the request body. */
+export function createOrder(tenantId: string, input: OrderRequest, table: TableContext | null) {
+  return withTenant(tenantId, async (db) => {
