@@ -65,3 +65,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
 
     let tableRow: { id: string; number: number } | null = null;
     if (input.type === "dine_in") {
+      if (!table) throw new AppError("no_table", "Scan the QR code on your table to order dine-in.", 403);
+      [tableRow] = await db.query<{ id: string; number: number }>(
