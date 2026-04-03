@@ -59,3 +59,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     await db.query(
       `insert into order_counters (tenant_id) values ($1) on conflict (tenant_id) do update set last_number = order_counters.last_number`,
       [tenantId]);
+    const [existing] = await db.query<{ number: number; trackingToken: string }>(
+      `select number, tracking_token as "trackingToken" from orders where idempotency_key=$1`, [input.idempotencyKey]);
