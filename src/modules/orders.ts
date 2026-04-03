@@ -50,3 +50,6 @@ export function quoteOrder(tenantId: string, input: { type: OrderType; lines: Ca
     const q = await price(db, input.type, input.lines, input.promoCode, false);
     return { lines: q.lines, totals: q.totals, currency: q.settings.currency, promo: q.promo && { code: q.promo.code, title: q.promo.title } };
   });
+}
+
+/** `table` comes from the signed QR cookie, never from the request body. */
