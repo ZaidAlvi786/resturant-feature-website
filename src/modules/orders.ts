@@ -79,3 +79,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     if (q.promo && q.totals.discount > 0) await db.query("update promotions set used_count = used_count + 1 where code=$1", [q.promo.code]);
 
     let customerId: string | null = null;
+    if (input.customerPhone && input.customerName) {
+      // Never overwrite an existing customer's details from an unverified phone number.
