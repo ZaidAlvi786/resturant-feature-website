@@ -75,3 +75,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     }
     if (input.type === "delivery" && !input.deliveryAddress) throw new AppError("address_required", "Add a delivery address.");
 
+    const q = await price(db, input.type, input.lines, input.promoCode, true);
+    if (q.promo && q.totals.discount > 0) await db.query("update promotions set used_count = used_count + 1 where code=$1", [q.promo.code]);
