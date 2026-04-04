@@ -69,3 +69,17 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
       [tableRow] = await db.query<{ id: string; number: number }>(
         `select t.id, t.number from dining_tables t join table_qr_codes q on q.table_id=t.id
          where t.id=$1 and q.id=$2 and q.active and q.revoked_at is null and not t.archived`, [table.tableId, table.qrId]);
+      if (!tableRow) throw new AppError("qr_revoked", "This table's QR code is no longer active. Please ask a member of staff.", 403);
+    } else if (!input.customerName || !input.customerPhone) {
+      throw new AppError("contact_required", "Add your name and phone number.");
+    }
+    if (input.type === "delivery" && !input.deliveryAddress) throw new AppError("address_required", "Add a delivery address.");
+
+    const q = await price(db, input.type, input.lines, input.promoCode, true);
+    if (q.promo && q.totals.discount > 0) await db.query("update promotions set used_count = used_count + 1 where code=$1", [q.promo.code]);
+
+    let customerId: string | null = null;
+    if (input.customerPhone && input.customerName) {
+      // Never overwrite an existing customer's details from an unverified phone number.
+      const [c] = await db.query<{ id: string }>(
+        `insert into customers (tenant_id, name, phone) values ($1,$2,$3)
