@@ -69,3 +69,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
       [tableRow] = await db.query<{ id: string; number: number }>(
         `select t.id, t.number from dining_tables t join table_qr_codes q on q.table_id=t.id
          where t.id=$1 and q.id=$2 and q.active and q.revoked_at is null and not t.archived`, [table.tableId, table.qrId]);
+      if (!tableRow) throw new AppError("qr_revoked", "This table's QR code is no longer active. Please ask a member of staff.", 403);
+    } else if (!input.customerName || !input.customerPhone) {
