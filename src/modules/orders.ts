@@ -73,3 +73,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     } else if (!input.customerName || !input.customerPhone) {
       throw new AppError("contact_required", "Add your name and phone number.");
     }
+    if (input.type === "delivery" && !input.deliveryAddress) throw new AppError("address_required", "Add a delivery address.");
+
