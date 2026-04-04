@@ -71,3 +71,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
          where t.id=$1 and q.id=$2 and q.active and q.revoked_at is null and not t.archived`, [table.tableId, table.qrId]);
       if (!tableRow) throw new AppError("qr_revoked", "This table's QR code is no longer active. Please ask a member of staff.", 403);
     } else if (!input.customerName || !input.customerPhone) {
+      throw new AppError("contact_required", "Add your name and phone number.");
+    }
