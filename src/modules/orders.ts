@@ -83,3 +83,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
       // Never overwrite an existing customer's details from an unverified phone number.
       const [c] = await db.query<{ id: string }>(
         `insert into customers (tenant_id, name, phone) values ($1,$2,$3)
+         on conflict (tenant_id, phone) do update set phone = excluded.phone returning id`,
+        [tenantId, input.customerName, input.customerPhone]);
