@@ -93,3 +93,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     const trackingToken = randomToken();
     const t: Totals = q.totals;
     const [order] = await db.query<{ id: string }>(
+      `insert into orders (tenant_id, number, type, table_id, table_number, customer_id, customer_name, customer_phone,
+        delivery_address, notes, currency, subtotal, discount, service_charge, tax, delivery_fee, total, promo_code,
