@@ -87,3 +87,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
         [tenantId, input.customerName, input.customerPhone]);
       customerId = c.id;
     }
+
+    const [{ number }] = await db.query<{ number: number }>(
