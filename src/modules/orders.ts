@@ -83,3 +83,15 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
       // Never overwrite an existing customer's details from an unverified phone number.
       const [c] = await db.query<{ id: string }>(
         `insert into customers (tenant_id, name, phone) values ($1,$2,$3)
+         on conflict (tenant_id, phone) do update set phone = excluded.phone returning id`,
+        [tenantId, input.customerName, input.customerPhone]);
+      customerId = c.id;
+    }
+
+    const [{ number }] = await db.query<{ number: number }>(
+      "update order_counters set last_number = last_number + 1 where tenant_id=$1 returning last_number as number", [tenantId]);
+    const trackingToken = randomToken();
+    const t: Totals = q.totals;
+    const [order] = await db.query<{ id: string }>(
+      `insert into orders (tenant_id, number, type, table_id, table_number, customer_id, customer_name, customer_phone,
+        delivery_address, notes, currency, subtotal, discount, service_charge, tax, delivery_fee, total, promo_code,
