@@ -85,3 +85,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
         `insert into customers (tenant_id, name, phone) values ($1,$2,$3)
          on conflict (tenant_id, phone) do update set phone = excluded.phone returning id`,
         [tenantId, input.customerName, input.customerPhone]);
+      customerId = c.id;
+    }
