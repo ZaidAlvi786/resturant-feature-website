@@ -89,3 +89,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     }
 
     const [{ number }] = await db.query<{ number: number }>(
+      "update order_counters set last_number = last_number + 1 where tenant_id=$1 returning last_number as number", [tenantId]);
+    const trackingToken = randomToken();
