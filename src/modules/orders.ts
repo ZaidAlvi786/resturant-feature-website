@@ -99,3 +99,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
        returning id`,
       [tenantId, number, input.type, tableRow?.id ?? null, tableRow?.number ?? null, customerId, input.customerName || null,
         input.customerPhone || null, input.type === "delivery" ? input.deliveryAddress : null, input.notes || null,
+        q.settings.currency, t.subtotal, t.discount, t.serviceCharge, t.tax, t.deliveryFee, t.total,
+        q.promo?.code ?? null, trackingToken, input.idempotencyKey]);
