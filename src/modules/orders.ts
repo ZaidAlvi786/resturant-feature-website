@@ -107,3 +107,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
       [tenantId, JSON.stringify({ orderId: order.id, number })]);
     await publish(db, { tenantId, orderId: order.id, kind: "order.created" });
     return { number, trackingToken, duplicate: false };
+  });
+}
