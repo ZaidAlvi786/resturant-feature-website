@@ -109,3 +109,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     return { number, trackingToken, duplicate: false };
   });
 }
+
+async function insertLines(db: Db, tenantId: string, orderId: string, lines: PricedLine[]) {
