@@ -95,3 +95,27 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     const [order] = await db.query<{ id: string }>(
       `insert into orders (tenant_id, number, type, table_id, table_number, customer_id, customer_name, customer_phone,
         delivery_address, notes, currency, subtotal, discount, service_charge, tax, delivery_fee, total, promo_code,
+        tracking_token, idempotency_key) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
+       returning id`,
+      [tenantId, number, input.type, tableRow?.id ?? null, tableRow?.number ?? null, customerId, input.customerName || null,
+        input.customerPhone || null, input.type === "delivery" ? input.deliveryAddress : null, input.notes || null,
+        q.settings.currency, t.subtotal, t.discount, t.serviceCharge, t.tax, t.deliveryFee, t.total,
+        q.promo?.code ?? null, trackingToken, input.idempotencyKey]);
+    await insertLines(db, tenantId, order.id, q.lines);
+    await db.query("insert into order_status_history (tenant_id, order_id, status) values ($1,$2,'pending')", [tenantId, order.id]);
+    await db.query("insert into notifications (tenant_id, kind, payload) values ($1,'order.created',$2)",
+      [tenantId, JSON.stringify({ orderId: order.id, number })]);
+    await publish(db, { tenantId, orderId: order.id, kind: "order.created" });
+    return { number, trackingToken, duplicate: false };
+  });
+}
+
+async function insertLines(db: Db, tenantId: string, orderId: string, lines: PricedLine[]) {
+  for (const [i, l] of lines.entries()) {
+    const [row] = await db.query<{ id: string }>(
+      `insert into order_items (tenant_id, order_id, item_id, name, category_name, variant_name, unit_price, quantity, line_total, notes, sort)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id`,
+      [tenantId, orderId, l.itemId, l.name, l.categoryName, l.variantName, l.unitPrice, l.quantity, l.lineTotal, l.notes, i]);
+    for (const m of l.modifiers)
+      await db.query("insert into order_item_modifiers (tenant_id, order_item_id, group_name, name, price) values ($1,$2,$3,$4,$5)",
+        [tenantId, row.id, m.group, m.name, m.price]);
