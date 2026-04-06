@@ -101,3 +101,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
         input.customerPhone || null, input.type === "delivery" ? input.deliveryAddress : null, input.notes || null,
         q.settings.currency, t.subtotal, t.discount, t.serviceCharge, t.tax, t.deliveryFee, t.total,
         q.promo?.code ?? null, trackingToken, input.idempotencyKey]);
+    await insertLines(db, tenantId, order.id, q.lines);
+    await db.query("insert into order_status_history (tenant_id, order_id, status) values ($1,$2,'pending')", [tenantId, order.id]);
