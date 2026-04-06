@@ -105,3 +105,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     await db.query("insert into order_status_history (tenant_id, order_id, status) values ($1,$2,'pending')", [tenantId, order.id]);
     await db.query("insert into notifications (tenant_id, kind, payload) values ($1,'order.created',$2)",
       [tenantId, JSON.stringify({ orderId: order.id, number })]);
+    await publish(db, { tenantId, orderId: order.id, kind: "order.created" });
+    return { number, trackingToken, duplicate: false };
