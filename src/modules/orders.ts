@@ -95,3 +95,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     const [order] = await db.query<{ id: string }>(
       `insert into orders (tenant_id, number, type, table_id, table_number, customer_id, customer_name, customer_phone,
         delivery_address, notes, currency, subtotal, discount, service_charge, tax, delivery_fee, total, promo_code,
+        tracking_token, idempotency_key) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
+       returning id`,
