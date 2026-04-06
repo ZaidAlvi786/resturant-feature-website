@@ -113,3 +113,5 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
 async function insertLines(db: Db, tenantId: string, orderId: string, lines: PricedLine[]) {
   for (const [i, l] of lines.entries()) {
     const [row] = await db.query<{ id: string }>(
+      `insert into order_items (tenant_id, order_id, item_id, name, category_name, variant_name, unit_price, quantity, line_total, notes, sort)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id`,
