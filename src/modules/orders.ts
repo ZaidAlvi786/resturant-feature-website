@@ -125,3 +125,5 @@ async function insertLines(db: Db, tenantId: string, orderId: string, lines: Pri
 export interface OrderView extends Totals {
   id: string; number: number; type: OrderType; status: OrderStatus; tableNumber: number | null;
   customerName: string | null; customerPhone: string | null; deliveryAddress: string | null; notes: string | null;
+  currency: string; estimatedMinutes: number | null; statusReason: string | null; createdAt: string;
+  items: { name: string; variantName: string | null; quantity: number; lineTotal: number; notes: string | null; modifiers: string[] }[];
