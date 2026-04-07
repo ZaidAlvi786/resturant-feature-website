@@ -121,3 +121,5 @@ async function insertLines(db: Db, tenantId: string, orderId: string, lines: Pri
         [tenantId, row.id, m.group, m.name, m.price]);
   }
 }
+
+export interface OrderView extends Totals {
