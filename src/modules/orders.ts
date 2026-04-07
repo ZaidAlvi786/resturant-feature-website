@@ -129,3 +129,5 @@ export interface OrderView extends Totals {
   items: { name: string; variantName: string | null; quantity: number; lineTotal: number; notes: string | null; modifiers: string[] }[];
   history: { status: OrderStatus; at: string }[];
 }
+
+const orderColumns = `id, number, type, status, table_number as "tableNumber", customer_name as "customerName",
