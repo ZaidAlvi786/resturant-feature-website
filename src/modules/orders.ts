@@ -119,3 +119,5 @@ async function insertLines(db: Db, tenantId: string, orderId: string, lines: Pri
     for (const m of l.modifiers)
       await db.query("insert into order_item_modifiers (tenant_id, order_item_id, group_name, name, price) values ($1,$2,$3,$4,$5)",
         [tenantId, row.id, m.group, m.name, m.price]);
+  }
+}
