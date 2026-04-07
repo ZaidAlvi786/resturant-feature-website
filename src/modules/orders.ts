@@ -133,3 +133,5 @@ export interface OrderView extends Totals {
 const orderColumns = `id, number, type, status, table_number as "tableNumber", customer_name as "customerName",
   customer_phone as "customerPhone", delivery_address as "deliveryAddress", notes, currency, subtotal, discount,
   service_charge as "serviceCharge", tax, delivery_fee as "deliveryFee", total, estimated_minutes as "estimatedMinutes",
+  status_reason as "statusReason", created_at as "createdAt"`;
+
