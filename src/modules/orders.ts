@@ -137,3 +137,5 @@ const orderColumns = `id, number, type, status, table_number as "tableNumber", c
 
 async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): Promise<OrderView[]> {
   if (!orders.length) return [];
+  const ids = orders.map((o) => o.id);
+  const items = await db.query<OrderView["items"][number] & { id: string; orderId: string }>(
