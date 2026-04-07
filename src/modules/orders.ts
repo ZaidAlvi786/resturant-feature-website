@@ -127,3 +127,5 @@ export interface OrderView extends Totals {
   customerName: string | null; customerPhone: string | null; deliveryAddress: string | null; notes: string | null;
   currency: string; estimatedMinutes: number | null; statusReason: string | null; createdAt: string;
   items: { name: string; variantName: string | null; quantity: number; lineTotal: number; notes: string | null; modifiers: string[] }[];
+  history: { status: OrderStatus; at: string }[];
+}
