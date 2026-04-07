@@ -135,3 +135,5 @@ const orderColumns = `id, number, type, status, table_number as "tableNumber", c
   service_charge as "serviceCharge", tax, delivery_fee as "deliveryFee", total, estimated_minutes as "estimatedMinutes",
   status_reason as "statusReason", created_at as "createdAt"`;
 
+async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): Promise<OrderView[]> {
+  if (!orders.length) return [];
