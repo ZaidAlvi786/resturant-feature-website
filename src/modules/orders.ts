@@ -119,3 +119,25 @@ async function insertLines(db: Db, tenantId: string, orderId: string, lines: Pri
     for (const m of l.modifiers)
       await db.query("insert into order_item_modifiers (tenant_id, order_item_id, group_name, name, price) values ($1,$2,$3,$4,$5)",
         [tenantId, row.id, m.group, m.name, m.price]);
+  }
+}
+
+export interface OrderView extends Totals {
+  id: string; number: number; type: OrderType; status: OrderStatus; tableNumber: number | null;
+  customerName: string | null; customerPhone: string | null; deliveryAddress: string | null; notes: string | null;
+  currency: string; estimatedMinutes: number | null; statusReason: string | null; createdAt: string;
+  items: { name: string; variantName: string | null; quantity: number; lineTotal: number; notes: string | null; modifiers: string[] }[];
+  history: { status: OrderStatus; at: string }[];
+}
+
+const orderColumns = `id, number, type, status, table_number as "tableNumber", customer_name as "customerName",
+  customer_phone as "customerPhone", delivery_address as "deliveryAddress", notes, currency, subtotal, discount,
+  service_charge as "serviceCharge", tax, delivery_fee as "deliveryFee", total, estimated_minutes as "estimatedMinutes",
+  status_reason as "statusReason", created_at as "createdAt"`;
+
+async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): Promise<OrderView[]> {
+  if (!orders.length) return [];
+  const ids = orders.map((o) => o.id);
+  const items = await db.query<OrderView["items"][number] & { id: string; orderId: string }>(
+    `select id, order_id as "orderId", name, variant_name as "variantName", quantity, line_total as "lineTotal", notes
+     from order_items where order_id = any($1::uuid[]) order by sort`, [ids]);
