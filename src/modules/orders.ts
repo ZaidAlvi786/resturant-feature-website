@@ -123,3 +123,5 @@ async function insertLines(db: Db, tenantId: string, orderId: string, lines: Pri
 }
 
 export interface OrderView extends Totals {
+  id: string; number: number; type: OrderType; status: OrderStatus; tableNumber: number | null;
+  customerName: string | null; customerPhone: string | null; deliveryAddress: string | null; notes: string | null;
