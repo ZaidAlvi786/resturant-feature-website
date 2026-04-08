@@ -147,3 +147,5 @@ async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): 
   const history = await db.query<{ orderId: string; status: OrderStatus; at: string }>(
     `select order_id as "orderId", status, created_at as at from order_status_history where order_id = any($1::uuid[]) order by created_at`, [ids]);
   return orders.map((o) => ({
+    ...o,
+    items: items.filter((i) => i.orderId === o.id).map((i) => ({
