@@ -157,3 +157,6 @@ async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): 
 }
 
 /** Customer view, addressed only by the unguessable tracking token. Staff-only fields are removed. */
+export function getTrackedOrder(tenantId: string, token: string) {
+  return withTenant(tenantId, async (db) => {
+    const rows = await db.query<Omit<OrderView, "items" | "history">>(`select ${orderColumns} from orders where tracking_token=$1`, [token]);
