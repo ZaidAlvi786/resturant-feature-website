@@ -141,3 +141,22 @@ async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): 
   const items = await db.query<OrderView["items"][number] & { id: string; orderId: string }>(
     `select id, order_id as "orderId", name, variant_name as "variantName", quantity, line_total as "lineTotal", notes
      from order_items where order_id = any($1::uuid[]) order by sort`, [ids]);
+  const modifiers = await db.query<{ orderItemId: string; name: string }>(
+    `select m.order_item_id as "orderItemId", m.name from order_item_modifiers m join order_items i on i.id=m.order_item_id
+     where i.order_id = any($1::uuid[])`, [ids]);
+  const history = await db.query<{ orderId: string; status: OrderStatus; at: string }>(
+    `select order_id as "orderId", status, created_at as at from order_status_history where order_id = any($1::uuid[]) order by created_at`, [ids]);
+  return orders.map((o) => ({
+    ...o,
+    items: items.filter((i) => i.orderId === o.id).map((i) => ({
+      name: i.name, variantName: i.variantName, quantity: i.quantity, lineTotal: i.lineTotal, notes: i.notes,
+      modifiers: modifiers.filter((m) => m.orderItemId === i.id).map((m) => m.name),
+    })),
+    history: history.filter((h) => h.orderId === o.id).map((h) => ({ status: h.status, at: h.at })),
+  }));
+}
+
+/** Customer view, addressed only by the unguessable tracking token. Staff-only fields are removed. */
+export function getTrackedOrder(tenantId: string, token: string) {
+  return withTenant(tenantId, async (db) => {
+    const rows = await db.query<Omit<OrderView, "items" | "history">>(`select ${orderColumns} from orders where tracking_token=$1`, [token]);
