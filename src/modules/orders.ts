@@ -155,3 +155,5 @@ async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): 
     history: history.filter((h) => h.orderId === o.id).map((h) => ({ status: h.status, at: h.at })),
   }));
 }
+
+/** Customer view, addressed only by the unguessable tracking token. Staff-only fields are removed. */
