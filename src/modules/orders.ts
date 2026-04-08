@@ -141,3 +141,5 @@ async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): 
   const items = await db.query<OrderView["items"][number] & { id: string; orderId: string }>(
     `select id, order_id as "orderId", name, variant_name as "variantName", quantity, line_total as "lineTotal", notes
      from order_items where order_id = any($1::uuid[]) order by sort`, [ids]);
+  const modifiers = await db.query<{ orderItemId: string; name: string }>(
+    `select m.order_item_id as "orderItemId", m.name from order_item_modifiers m join order_items i on i.id=m.order_item_id
