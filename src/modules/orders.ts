@@ -153,3 +153,5 @@ async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): 
       modifiers: modifiers.filter((m) => m.orderItemId === i.id).map((m) => m.name),
     })),
     history: history.filter((h) => h.orderId === o.id).map((h) => ({ status: h.status, at: h.at })),
+  }));
+}
