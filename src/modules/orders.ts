@@ -162,3 +162,5 @@ export function getTrackedOrder(tenantId: string, token: string) {
     const rows = await db.query<Omit<OrderView, "items" | "history">>(`select ${orderColumns} from orders where tracking_token=$1`, [token]);
     if (!rows.length) throw notFound("Order");
     const [order] = await hydrate(db, rows);
+    return { ...order, customerPhone: null, deliveryAddress: null };
+  });
