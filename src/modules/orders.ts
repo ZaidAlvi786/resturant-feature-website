@@ -168,3 +168,5 @@ export function getTrackedOrder(tenantId: string, token: string) {
 
 export function cancelByCustomer(tenantId: string, token: string) {
   return withTenant(tenantId, async (db) => {
+    const [order] = await db.query<{ id: string }>(
+      "update orders set status='cancelled', updated_at=now() where tracking_token=$1 and status='pending' returning id", [token]);
