@@ -164,3 +164,5 @@ export function getTrackedOrder(tenantId: string, token: string) {
     const [order] = await hydrate(db, rows);
     return { ...order, customerPhone: null, deliveryAddress: null };
   });
+}
+
