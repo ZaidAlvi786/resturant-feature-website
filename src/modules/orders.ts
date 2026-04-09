@@ -166,3 +166,5 @@ export function getTrackedOrder(tenantId: string, token: string) {
   });
 }
 
+export function cancelByCustomer(tenantId: string, token: string) {
+  return withTenant(tenantId, async (db) => {
