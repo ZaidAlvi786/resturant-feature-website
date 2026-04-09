@@ -174,3 +174,5 @@ export function cancelByCustomer(tenantId: string, token: string) {
     await db.query("insert into order_status_history (tenant_id, order_id, status, note) values ($1,$2,'cancelled','Cancelled by customer')", [tenantId, order.id]);
     await publish(db, { tenantId, orderId: order.id, kind: "order.updated" });
   });
+}
+
