@@ -178,3 +178,5 @@ export function cancelByCustomer(tenantId: string, token: string) {
 
 export interface OrderFilter { status?: OrderStatus; type?: OrderType; from?: string; to?: string; open?: boolean }
 
+export function listOrders(tenantId: string, f: OrderFilter = {}) {
+  return withTenant(tenantId, async (db) => {
