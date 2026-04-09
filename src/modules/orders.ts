@@ -170,3 +170,5 @@ export function cancelByCustomer(tenantId: string, token: string) {
   return withTenant(tenantId, async (db) => {
     const [order] = await db.query<{ id: string }>(
       "update orders set status='cancelled', updated_at=now() where tracking_token=$1 and status='pending' returning id", [token]);
+    if (!order) throw new AppError("too_late", "The restaurant has already started on this order. Please ask a member of staff.", 409);
+    await db.query("insert into order_status_history (tenant_id, order_id, status, note) values ($1,$2,'cancelled','Cancelled by customer')", [tenantId, order.id]);
