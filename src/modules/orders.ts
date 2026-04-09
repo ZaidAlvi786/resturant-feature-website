@@ -176,3 +176,5 @@ export function cancelByCustomer(tenantId: string, token: string) {
   });
 }
 
+export interface OrderFilter { status?: OrderStatus; type?: OrderType; from?: string; to?: string; open?: boolean }
+
