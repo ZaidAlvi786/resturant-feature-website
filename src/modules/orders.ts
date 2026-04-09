@@ -160,3 +160,27 @@ async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): 
 export function getTrackedOrder(tenantId: string, token: string) {
   return withTenant(tenantId, async (db) => {
     const rows = await db.query<Omit<OrderView, "items" | "history">>(`select ${orderColumns} from orders where tracking_token=$1`, [token]);
+    if (!rows.length) throw notFound("Order");
+    const [order] = await hydrate(db, rows);
+    return { ...order, customerPhone: null, deliveryAddress: null };
+  });
+}
+
+export function cancelByCustomer(tenantId: string, token: string) {
+  return withTenant(tenantId, async (db) => {
+    const [order] = await db.query<{ id: string }>(
+      "update orders set status='cancelled', updated_at=now() where tracking_token=$1 and status='pending' returning id", [token]);
+    if (!order) throw new AppError("too_late", "The restaurant has already started on this order. Please ask a member of staff.", 409);
+    await db.query("insert into order_status_history (tenant_id, order_id, status, note) values ($1,$2,'cancelled','Cancelled by customer')", [tenantId, order.id]);
+    await publish(db, { tenantId, orderId: order.id, kind: "order.updated" });
+  });
+}
+
+export interface OrderFilter { status?: OrderStatus; type?: OrderType; from?: string; to?: string; open?: boolean }
+
+export function listOrders(tenantId: string, f: OrderFilter = {}) {
+  return withTenant(tenantId, async (db) => {
+    const { timezone } = await readSettings(db);
+    const rows = await db.query<Omit<OrderView, "items" | "history">>(
+      `select ${orderColumns} from orders where
+        ($1::text is null or status=$1) and ($2::text is null or type=$2)
