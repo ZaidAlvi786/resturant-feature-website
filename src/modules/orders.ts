@@ -180,3 +180,5 @@ export interface OrderFilter { status?: OrderStatus; type?: OrderType; from?: st
 
 export function listOrders(tenantId: string, f: OrderFilter = {}) {
   return withTenant(tenantId, async (db) => {
+    const { timezone } = await readSettings(db);
+    const rows = await db.query<Omit<OrderView, "items" | "history">>(
