@@ -182,3 +182,5 @@ export function listOrders(tenantId: string, f: OrderFilter = {}) {
   return withTenant(tenantId, async (db) => {
     const { timezone } = await readSettings(db);
     const rows = await db.query<Omit<OrderView, "items" | "history">>(
+      `select ${orderColumns} from orders where
+        ($1::text is null or status=$1) and ($2::text is null or type=$2)
