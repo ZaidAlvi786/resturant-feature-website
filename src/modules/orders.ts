@@ -198,3 +198,5 @@ export function changeStatus(
   change: { status: OrderStatus; reason?: string; estimatedMinutes?: number },
 ) {
   return withTenant(tenantId, async (db) => {
+    const [order] = await db.query<{ status: OrderStatus }>("select status from orders where id=$1 for update", [orderId]);
+    if (!order) throw notFound("Order");
