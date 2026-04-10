@@ -200,3 +200,5 @@ export function changeStatus(
   return withTenant(tenantId, async (db) => {
     const [order] = await db.query<{ status: OrderStatus }>("select status from orders where id=$1 for update", [orderId]);
     if (!order) throw notFound("Order");
+    if (!canTransition(order.status, change.status, actor.role))
+      throw new AppError("invalid_transition", `An order that is ${order.status} can't be moved to ${change.status} by your role.`, 409);
