@@ -184,3 +184,5 @@ export function listOrders(tenantId: string, f: OrderFilter = {}) {
     const rows = await db.query<Omit<OrderView, "items" | "history">>(
       `select ${orderColumns} from orders where
         ($1::text is null or status=$1) and ($2::text is null or type=$2)
+        and ($3::date is null or (created_at at time zone $5)::date >= $3::date)
+        and ($4::date is null or (created_at at time zone $5)::date <= $4::date)
