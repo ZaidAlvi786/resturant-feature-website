@@ -192,3 +192,5 @@ export function listOrders(tenantId: string, f: OrderFilter = {}) {
     return hydrate(db, rows);
   });
 }
+
+export function changeStatus(
