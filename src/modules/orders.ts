@@ -190,3 +190,5 @@ export function listOrders(tenantId: string, f: OrderFilter = {}) {
        order by created_at desc limit 200`,
       [f.status ?? null, f.type ?? null, f.from ?? null, f.to ?? null, timezone, f.open ?? false]);
     return hydrate(db, rows);
+  });
+}
