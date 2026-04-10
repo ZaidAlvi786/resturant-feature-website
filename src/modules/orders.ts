@@ -196,3 +196,5 @@ export function listOrders(tenantId: string, f: OrderFilter = {}) {
 export function changeStatus(
   tenantId: string, actor: { userId: string; role: Role }, orderId: string,
   change: { status: OrderStatus; reason?: string; estimatedMinutes?: number },
+) {
+  return withTenant(tenantId, async (db) => {
