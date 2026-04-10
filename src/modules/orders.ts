@@ -188,3 +188,5 @@ export function listOrders(tenantId: string, f: OrderFilter = {}) {
         and ($4::date is null or (created_at at time zone $5)::date <= $4::date)
         and (not $6::boolean or status in ('pending','confirmed','preparing','ready','served'))
        order by created_at desc limit 200`,
+      [f.status ?? null, f.type ?? null, f.from ?? null, f.to ?? null, timezone, f.open ?? false]);
+    return hydrate(db, rows);
