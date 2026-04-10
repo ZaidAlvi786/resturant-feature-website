@@ -184,3 +184,21 @@ export function listOrders(tenantId: string, f: OrderFilter = {}) {
     const rows = await db.query<Omit<OrderView, "items" | "history">>(
       `select ${orderColumns} from orders where
         ($1::text is null or status=$1) and ($2::text is null or type=$2)
+        and ($3::date is null or (created_at at time zone $5)::date >= $3::date)
+        and ($4::date is null or (created_at at time zone $5)::date <= $4::date)
+        and (not $6::boolean or status in ('pending','confirmed','preparing','ready','served'))
+       order by created_at desc limit 200`,
+      [f.status ?? null, f.type ?? null, f.from ?? null, f.to ?? null, timezone, f.open ?? false]);
+    return hydrate(db, rows);
+  });
+}
+
+export function changeStatus(
+  tenantId: string, actor: { userId: string; role: Role }, orderId: string,
+  change: { status: OrderStatus; reason?: string; estimatedMinutes?: number },
+) {
+  return withTenant(tenantId, async (db) => {
+    const [order] = await db.query<{ status: OrderStatus }>("select status from orders where id=$1 for update", [orderId]);
+    if (!order) throw notFound("Order");
+    if (!canTransition(order.status, change.status, actor.role))
+      throw new AppError("invalid_transition", `An order that is ${order.status} can't be moved to ${change.status} by your role.`, 409);
