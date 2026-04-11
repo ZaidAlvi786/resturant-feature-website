@@ -8,3 +8,5 @@ export const basePrice = (item: Pick<MenuItem, "price" | "discountPercent">) =>
 
 export function unitPrice(item: MenuItem, variantId: string | null | undefined, addOnIds: string[]) {
   const variant = item.variants.find((v) => v.id === variantId);
+  const extras = item.groups.flatMap((g) => g.options).filter((o) => addOnIds.includes(o.id));
+  return basePrice(item) + (variant?.priceDelta ?? 0) + extras.reduce((sum, o) => sum + o.price, 0);
