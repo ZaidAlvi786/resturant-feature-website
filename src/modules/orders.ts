@@ -208,3 +208,5 @@ export function changeStatus(
       [orderId, change.status, change.reason ?? null, change.estimatedMinutes ?? null]);
     await db.query("insert into order_status_history (tenant_id, order_id, status, actor_user_id, note) values ($1,$2,$3,$4,$5)",
       [tenantId, orderId, change.status, actor.userId, change.reason ?? null]);
+    await audit(db, tenantId, actor.userId, "order.status", "order", orderId, { from: order.status, to: change.status });
+    await publish(db, { tenantId, orderId, kind: "order.updated" });
