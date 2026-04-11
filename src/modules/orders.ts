@@ -210,3 +210,5 @@ export function changeStatus(
       [tenantId, orderId, change.status, actor.userId, change.reason ?? null]);
     await audit(db, tenantId, actor.userId, "order.status", "order", orderId, { from: order.status, to: change.status });
     await publish(db, { tenantId, orderId, kind: "order.updated" });
+  });
+}
