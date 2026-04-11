@@ -202,3 +202,5 @@ export function changeStatus(
     if (!order) throw notFound("Order");
     if (!canTransition(order.status, change.status, actor.role))
       throw new AppError("invalid_transition", `An order that is ${order.status} can't be moved to ${change.status} by your role.`, 409);
+    if (change.status === "rejected" && !change.reason) throw new AppError("reason_required", "Give a reason for rejecting the order.");
+    await db.query(
