@@ -6,3 +6,5 @@ import type { CartLine, Menu, MenuItem, OrderType, PricedLine, Promo, Settings, 
 export const basePrice = (item: Pick<MenuItem, "price" | "discountPercent">) =>
   item.price - Math.round((item.price * item.discountPercent) / 100);
 
+export function unitPrice(item: MenuItem, variantId: string | null | undefined, addOnIds: string[]) {
+  const variant = item.variants.find((v) => v.id === variantId);
