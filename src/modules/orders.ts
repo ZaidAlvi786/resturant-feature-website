@@ -206,3 +206,5 @@ export function changeStatus(
     await db.query(
       `update orders set status=$2, status_reason=coalesce($3,status_reason), estimated_minutes=coalesce($4,estimated_minutes), updated_at=now() where id=$1`,
       [orderId, change.status, change.reason ?? null, change.estimatedMinutes ?? null]);
+    await db.query("insert into order_status_history (tenant_id, order_id, status, actor_user_id, note) values ($1,$2,$3,$4,$5)",
+      [tenantId, orderId, change.status, actor.userId, change.reason ?? null]);
