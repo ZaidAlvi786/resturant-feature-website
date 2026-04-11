@@ -204,3 +204,5 @@ export function changeStatus(
       throw new AppError("invalid_transition", `An order that is ${order.status} can't be moved to ${change.status} by your role.`, 409);
     if (change.status === "rejected" && !change.reason) throw new AppError("reason_required", "Give a reason for rejecting the order.");
     await db.query(
+      `update orders set status=$2, status_reason=coalesce($3,status_reason), estimated_minutes=coalesce($4,estimated_minutes), updated_at=now() where id=$1`,
+      [orderId, change.status, change.reason ?? null, change.estimatedMinutes ?? null]);
