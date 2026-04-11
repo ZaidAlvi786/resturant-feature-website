@@ -202,3 +202,13 @@ export function changeStatus(
     if (!order) throw notFound("Order");
     if (!canTransition(order.status, change.status, actor.role))
       throw new AppError("invalid_transition", `An order that is ${order.status} can't be moved to ${change.status} by your role.`, 409);
+    if (change.status === "rejected" && !change.reason) throw new AppError("reason_required", "Give a reason for rejecting the order.");
+    await db.query(
+      `update orders set status=$2, status_reason=coalesce($3,status_reason), estimated_minutes=coalesce($4,estimated_minutes), updated_at=now() where id=$1`,
+      [orderId, change.status, change.reason ?? null, change.estimatedMinutes ?? null]);
+    await db.query("insert into order_status_history (tenant_id, order_id, status, actor_user_id, note) values ($1,$2,$3,$4,$5)",
+      [tenantId, orderId, change.status, actor.userId, change.reason ?? null]);
+    await audit(db, tenantId, actor.userId, "order.status", "order", orderId, { from: order.status, to: change.status });
+    await publish(db, { tenantId, orderId, kind: "order.updated" });
+  });
+}
