@@ -26,3 +26,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
   const modifiers: PricedLine["modifiers"] = [];
   for (const group of item.groups) {
     const picked = group.options.filter((o) => chosen.has(o.id));
+    if (picked.some((o) => !o.available)) throw new AppError("item_unavailable", `An option for ${item.name} is sold out.`, 409);
+    if (picked.length < group.min) throw new AppError("invalid_selection", `${item.name}: choose at least ${group.min} from ${group.name}.`);
