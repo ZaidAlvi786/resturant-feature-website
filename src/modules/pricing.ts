@@ -12,3 +12,5 @@ export function unitPrice(item: MenuItem, variantId: string | null | undefined, 
   return basePrice(item) + (variant?.priceDelta ?? 0) + extras.reduce((sum, o) => sum + o.price, 0);
 }
 
+export function priceLine(menu: Menu, line: CartLine): PricedLine {
+  const item = menu.items.find((i) => i.id === line.itemId);
