@@ -16,3 +16,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
   const item = menu.items.find((i) => i.id === line.itemId);
   if (!item) throw new AppError("item_unavailable", "An item in your cart is no longer on the menu. Remove it and try again.", 409);
   if (!item.available) throw new AppError("item_unavailable", `${item.name} is currently unavailable.`, 409);
+
+  const variant = item.variants.find((v) => v.id === line.variantId);
