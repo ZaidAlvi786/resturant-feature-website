@@ -12,3 +12,23 @@ export function unitPrice(item: MenuItem, variantId: string | null | undefined, 
   return basePrice(item) + (variant?.priceDelta ?? 0) + extras.reduce((sum, o) => sum + o.price, 0);
 }
 
+export function priceLine(menu: Menu, line: CartLine): PricedLine {
+  const item = menu.items.find((i) => i.id === line.itemId);
+  if (!item) throw new AppError("item_unavailable", "An item in your cart is no longer on the menu. Remove it and try again.", 409);
+  if (!item.available) throw new AppError("item_unavailable", `${item.name} is currently unavailable.`, 409);
+
+  const variant = item.variants.find((v) => v.id === line.variantId);
+  if (item.variants.length > 0 && !variant) throw new AppError("invalid_selection", `Choose a size for ${item.name}.`);
+  if (item.variants.length === 0 && line.variantId) throw new AppError("invalid_selection", `${item.name} has no sizes.`);
+
+  const chosen = new Set(line.addOnIds);
+  if (chosen.size !== line.addOnIds.length) throw new AppError("invalid_selection", "Duplicate option selected.");
+  const modifiers: PricedLine["modifiers"] = [];
+  for (const group of item.groups) {
+    const picked = group.options.filter((o) => chosen.has(o.id));
+    if (picked.some((o) => !o.available)) throw new AppError("item_unavailable", `An option for ${item.name} is sold out.`, 409);
+    if (picked.length < group.min) throw new AppError("invalid_selection", `${item.name}: choose at least ${group.min} from ${group.name}.`);
+    if (picked.length > group.max) throw new AppError("invalid_selection", `${item.name}: choose at most ${group.max} from ${group.name}.`);
+    for (const o of picked) {
+      modifiers.push({ group: group.name, name: o.name, price: o.price });
+      chosen.delete(o.id);
