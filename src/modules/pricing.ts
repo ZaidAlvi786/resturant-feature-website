@@ -30,3 +30,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
     if (picked.length < group.min) throw new AppError("invalid_selection", `${item.name}: choose at least ${group.min} from ${group.name}.`);
     if (picked.length > group.max) throw new AppError("invalid_selection", `${item.name}: choose at most ${group.max} from ${group.name}.`);
     for (const o of picked) {
+      modifiers.push({ group: group.name, name: o.name, price: o.price });
+      chosen.delete(o.id);
