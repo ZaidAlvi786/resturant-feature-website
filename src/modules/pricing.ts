@@ -18,3 +18,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
   if (!item.available) throw new AppError("item_unavailable", `${item.name} is currently unavailable.`, 409);
 
   const variant = item.variants.find((v) => v.id === line.variantId);
+  if (item.variants.length > 0 && !variant) throw new AppError("invalid_selection", `Choose a size for ${item.name}.`);
+  if (item.variants.length === 0 && line.variantId) throw new AppError("invalid_selection", `${item.name} has no sizes.`);
