@@ -22,3 +22,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
   if (item.variants.length === 0 && line.variantId) throw new AppError("invalid_selection", `${item.name} has no sizes.`);
 
   const chosen = new Set(line.addOnIds);
+  if (chosen.size !== line.addOnIds.length) throw new AppError("invalid_selection", "Duplicate option selected.");
+  const modifiers: PricedLine["modifiers"] = [];
