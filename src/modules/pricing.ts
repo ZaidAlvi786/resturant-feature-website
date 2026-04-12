@@ -24,3 +24,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
   const chosen = new Set(line.addOnIds);
   if (chosen.size !== line.addOnIds.length) throw new AppError("invalid_selection", "Duplicate option selected.");
   const modifiers: PricedLine["modifiers"] = [];
+  for (const group of item.groups) {
+    const picked = group.options.filter((o) => chosen.has(o.id));
