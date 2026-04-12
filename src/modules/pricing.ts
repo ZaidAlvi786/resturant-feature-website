@@ -20,3 +20,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
   const variant = item.variants.find((v) => v.id === line.variantId);
   if (item.variants.length > 0 && !variant) throw new AppError("invalid_selection", `Choose a size for ${item.name}.`);
   if (item.variants.length === 0 && line.variantId) throw new AppError("invalid_selection", `${item.name} has no sizes.`);
+
+  const chosen = new Set(line.addOnIds);
