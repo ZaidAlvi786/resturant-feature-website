@@ -38,3 +38,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
 
   const unit = basePrice(item) + (variant?.priceDelta ?? 0) + modifiers.reduce((s, m) => s + m.price, 0);
   return {
+    itemId: item.id,
+    name: item.name,
