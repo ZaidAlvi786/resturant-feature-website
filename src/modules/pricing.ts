@@ -32,3 +32,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
     for (const o of picked) {
       modifiers.push({ group: group.name, name: o.name, price: o.price });
       chosen.delete(o.id);
+    }
+  }
