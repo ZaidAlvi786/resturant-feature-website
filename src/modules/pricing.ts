@@ -46,3 +46,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
     quantity: line.quantity,
     lineTotal: unit * line.quantity,
     notes: line.notes?.trim() || null,
+    modifiers,
+    prepMinutes: item.prepMinutes,
