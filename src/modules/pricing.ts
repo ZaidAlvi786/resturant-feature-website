@@ -32,3 +32,19 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
     for (const o of picked) {
       modifiers.push({ group: group.name, name: o.name, price: o.price });
       chosen.delete(o.id);
+    }
+  }
+  if (chosen.size) throw new AppError("invalid_selection", `Unknown option for ${item.name}. Customise it again.`, 409);
+
+  const unit = basePrice(item) + (variant?.priceDelta ?? 0) + modifiers.reduce((s, m) => s + m.price, 0);
+  return {
+    itemId: item.id,
+    name: item.name,
+    categoryName: menu.categories.find((c) => c.id === item.categoryId)?.name ?? "",
+    variantName: variant?.name ?? null,
+    unitPrice: unit,
+    quantity: line.quantity,
+    lineTotal: unit * line.quantity,
+    notes: line.notes?.trim() || null,
+    modifiers,
+    prepMinutes: item.prepMinutes,
