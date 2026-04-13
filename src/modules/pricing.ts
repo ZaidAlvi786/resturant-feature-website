@@ -40,3 +40,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
   return {
     itemId: item.id,
     name: item.name,
+    categoryName: menu.categories.find((c) => c.id === item.categoryId)?.name ?? "",
+    variantName: variant?.name ?? null,
