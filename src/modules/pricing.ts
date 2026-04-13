@@ -34,3 +34,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
       chosen.delete(o.id);
     }
   }
+  if (chosen.size) throw new AppError("invalid_selection", `Unknown option for ${item.name}. Customise it again.`, 409);
+
