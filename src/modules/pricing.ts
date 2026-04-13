@@ -36,3 +36,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
   }
   if (chosen.size) throw new AppError("invalid_selection", `Unknown option for ${item.name}. Customise it again.`, 409);
 
+  const unit = basePrice(item) + (variant?.priceDelta ?? 0) + modifiers.reduce((s, m) => s + m.price, 0);
+  return {
