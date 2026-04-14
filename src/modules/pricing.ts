@@ -68,3 +68,5 @@ export function totalsFor(
   settings: Pick<Settings, "taxBps" | "serviceBps" | "deliveryFee">,
   type: OrderType,
   promo: Promo | null,
+): Totals {
+  const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
