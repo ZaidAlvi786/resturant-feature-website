@@ -48,3 +48,25 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
     notes: line.notes?.trim() || null,
     modifiers,
     prepMinutes: item.prepMinutes,
+  };
+}
+
+export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo | null): number {
+  if (!promo || subtotal < promo.minSubtotal) return 0;
+  if (promo.kind === "percent") return Math.round((subtotal * promo.value) / 100);
+  if (promo.kind === "fixed") return Math.min(promo.value, subtotal);
+  // Buy one get one: every second unit of the item is free, cheapest units first.
+  const units = lines
+    .filter((l) => l.itemId === promo.itemId)
+    .flatMap((l) => Array<number>(l.quantity).fill(l.unitPrice))
+    .sort((a, b) => a - b);
+  return units.slice(0, Math.floor(units.length / 2)).reduce((s, p) => s + p, 0);
+}
+
+export function totalsFor(
+  lines: PricedLine[],
+  settings: Pick<Settings, "taxBps" | "serviceBps" | "deliveryFee">,
+  type: OrderType,
+  promo: Promo | null,
+): Totals {
+  const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
