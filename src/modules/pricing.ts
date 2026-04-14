@@ -50,3 +50,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
     prepMinutes: item.prepMinutes,
   };
 }
+
+export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo | null): number {
