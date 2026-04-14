@@ -62,3 +62,5 @@ export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo 
     .sort((a, b) => a - b);
   return units.slice(0, Math.floor(units.length / 2)).reduce((s, p) => s + p, 0);
 }
+
+export function totalsFor(
