@@ -58,3 +58,5 @@ export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo 
   // Buy one get one: every second unit of the item is free, cheapest units first.
   const units = lines
     .filter((l) => l.itemId === promo.itemId)
+    .flatMap((l) => Array<number>(l.quantity).fill(l.unitPrice))
+    .sort((a, b) => a - b);
