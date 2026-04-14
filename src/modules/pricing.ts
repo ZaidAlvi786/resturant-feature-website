@@ -52,3 +52,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
 }
 
 export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo | null): number {
+  if (!promo || subtotal < promo.minSubtotal) return 0;
+  if (promo.kind === "percent") return Math.round((subtotal * promo.value) / 100);
