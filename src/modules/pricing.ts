@@ -64,3 +64,5 @@ export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo 
 }
 
 export function totalsFor(
+  lines: PricedLine[],
+  settings: Pick<Settings, "taxBps" | "serviceBps" | "deliveryFee">,
