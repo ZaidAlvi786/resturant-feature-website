@@ -54,3 +54,5 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
 export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo | null): number {
   if (!promo || subtotal < promo.minSubtotal) return 0;
   if (promo.kind === "percent") return Math.round((subtotal * promo.value) / 100);
+  if (promo.kind === "fixed") return Math.min(promo.value, subtotal);
+  // Buy one get one: every second unit of the item is free, cheapest units first.
