@@ -56,3 +56,5 @@ export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo 
   if (promo.kind === "percent") return Math.round((subtotal * promo.value) / 100);
   if (promo.kind === "fixed") return Math.min(promo.value, subtotal);
   // Buy one get one: every second unit of the item is free, cheapest units first.
+  const units = lines
+    .filter((l) => l.itemId === promo.itemId)
