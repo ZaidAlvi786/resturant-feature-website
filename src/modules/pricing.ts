@@ -60,3 +60,5 @@ export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo 
     .filter((l) => l.itemId === promo.itemId)
     .flatMap((l) => Array<number>(l.quantity).fill(l.unitPrice))
     .sort((a, b) => a - b);
+  return units.slice(0, Math.floor(units.length / 2)).reduce((s, p) => s + p, 0);
+}
