@@ -4,3 +4,5 @@ import { AppError, notFound } from "@/lib/errors";
 import { publish } from "./events";
 import { addDays, slotsOn, toMinutes, zoned } from "./hours";
 import { audit, readSettings } from "./settings";
+import type { Settings } from "./types";
+
