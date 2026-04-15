@@ -6,3 +6,5 @@ import { addDays, slotsOn, toMinutes, zoned } from "./hours";
 import { audit, readSettings } from "./settings";
 import type { Settings } from "./types";
 
+export interface Reservation { id: string; name: string; phone: string; date: string; time: string; guests: number; note: string | null; status: string }
+export interface Slot { time: string; available: boolean }
