@@ -70,3 +70,5 @@ export function totalsFor(
   promo: Promo | null,
 ): Totals {
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
+  const discount = discountFor(lines, subtotal, promo);
+  const serviceCharge = type === "dine_in" ? bps(subtotal - discount, settings.serviceBps) : 0;
