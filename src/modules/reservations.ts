@@ -12,3 +12,5 @@ interface Booking { start: number; guests: number }
 
 /** Minutes on a continuous timeline, so sittings that cross midnight still overlap correctly. */
 const stamp = (date: string, time: string) => Date.parse(`${date}T00:00:00Z`) / 60_000 + toMinutes(time);
+
+/** Most guests seated at once during [start, start + length). Occupancy only rises when a booking starts. */
