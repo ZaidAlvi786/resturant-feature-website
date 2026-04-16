@@ -28,3 +28,5 @@ async function capacityOf(db: Db, settings: Settings) {
 async function availability(db: Db, settings: Settings, date: string, guests: number): Promise<Slot[]> {
   const now = zoned(clock.now(), settings.timezone);
   if (date < now.date || date > addDays(now.date, 180) || guests > settings.maxParty) return [];
+  const capacity = await capacityOf(db, settings);
+  // Requests hold their seats until staff decline them, so two parties are never promised the same chairs.
