@@ -14,3 +14,5 @@ interface Booking { start: number; guests: number }
 const stamp = (date: string, time: string) => Date.parse(`${date}T00:00:00Z`) / 60_000 + toMinutes(time);
 
 /** Most guests seated at once during [start, start + length). Occupancy only rises when a booking starts. */
+export function peakGuests(bookings: Booking[], start: number, length: number) {
+  const points = [start, ...bookings.map((b) => b.start).filter((s) => s > start && s < start + length)];
