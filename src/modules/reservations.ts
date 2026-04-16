@@ -24,3 +24,5 @@ async function capacityOf(db: Db, settings: Settings) {
   const [{ seats }] = await db.query<{ seats: number }>("select coalesce(sum(seats),0)::int as seats from dining_tables where not archived");
   return seats;
 }
+
+async function availability(db: Db, settings: Settings, date: string, guests: number): Promise<Slot[]> {
