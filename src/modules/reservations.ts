@@ -10,3 +10,27 @@ export interface Reservation { id: string; name: string; phone: string; date: st
 export interface Slot { time: string; available: boolean }
 interface Booking { start: number; guests: number }
 
+/** Minutes on a continuous timeline, so sittings that cross midnight still overlap correctly. */
+const stamp = (date: string, time: string) => Date.parse(`${date}T00:00:00Z`) / 60_000 + toMinutes(time);
+
+/** Most guests seated at once during [start, start + length). Occupancy only rises when a booking starts. */
+export function peakGuests(bookings: Booking[], start: number, length: number) {
+  const points = [start, ...bookings.map((b) => b.start).filter((s) => s > start && s < start + length)];
+  return Math.max(...points.map((p) => bookings.reduce((sum, b) => (b.start <= p && p < b.start + length ? sum + b.guests : sum), 0)));
+}
+
+async function capacityOf(db: Db, settings: Settings) {
+  if (settings.seatCapacity) return settings.seatCapacity;
+  const [{ seats }] = await db.query<{ seats: number }>("select coalesce(sum(seats),0)::int as seats from dining_tables where not archived");
+  return seats;
+}
+
+async function availability(db: Db, settings: Settings, date: string, guests: number): Promise<Slot[]> {
+  const now = zoned(clock.now(), settings.timezone);
+  if (date < now.date || date > addDays(now.date, 180) || guests > settings.maxParty) return [];
+  const capacity = await capacityOf(db, settings);
+  // Requests hold their seats until staff decline them, so two parties are never promised the same chairs.
+  const rows = await db.query<{ date: string; time: string; guests: number }>(
+    `select to_char(date,'YYYY-MM-DD') as date, time, guests from reservations
+     where status in ('requested','confirmed') and date between $1::date - 1 and $1::date + 1`, [date]);
+  const bookings = rows.map((r) => ({ start: stamp(r.date, r.time), guests: r.guests }));
