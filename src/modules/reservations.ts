@@ -22,3 +22,5 @@ export function peakGuests(bookings: Booking[], start: number, length: number) {
 async function capacityOf(db: Db, settings: Settings) {
   if (settings.seatCapacity) return settings.seatCapacity;
   const [{ seats }] = await db.query<{ seats: number }>("select coalesce(sum(seats),0)::int as seats from dining_tables where not archived");
+  return seats;
+}
