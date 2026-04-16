@@ -10,3 +10,5 @@ export interface Reservation { id: string; name: string; phone: string; date: st
 export interface Slot { time: string; available: boolean }
 interface Booking { start: number; guests: number }
 
+/** Minutes on a continuous timeline, so sittings that cross midnight still overlap correctly. */
+const stamp = (date: string, time: string) => Date.parse(`${date}T00:00:00Z`) / 60_000 + toMinutes(time);
