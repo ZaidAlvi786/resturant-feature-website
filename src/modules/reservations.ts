@@ -32,3 +32,5 @@ async function availability(db: Db, settings: Settings, date: string, guests: nu
   // Requests hold their seats until staff decline them, so two parties are never promised the same chairs.
   const rows = await db.query<{ date: string; time: string; guests: number }>(
     `select to_char(date,'YYYY-MM-DD') as date, time, guests from reservations
+     where status in ('requested','confirmed') and date between $1::date - 1 and $1::date + 1`, [date]);
+  const bookings = rows.map((r) => ({ start: stamp(r.date, r.time), guests: r.guests }));
