@@ -16,3 +16,5 @@ const stamp = (date: string, time: string) => Date.parse(`${date}T00:00:00Z`) / 
 /** Most guests seated at once during [start, start + length). Occupancy only rises when a booking starts. */
 export function peakGuests(bookings: Booking[], start: number, length: number) {
   const points = [start, ...bookings.map((b) => b.start).filter((s) => s > start && s < start + length)];
+  return Math.max(...points.map((p) => bookings.reduce((sum, b) => (b.start <= p && p < b.start + length ? sum + b.guests : sum), 0)));
+}
