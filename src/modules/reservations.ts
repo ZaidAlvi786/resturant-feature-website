@@ -30,3 +30,5 @@ async function availability(db: Db, settings: Settings, date: string, guests: nu
   if (date < now.date || date > addDays(now.date, 180) || guests > settings.maxParty) return [];
   const capacity = await capacityOf(db, settings);
   // Requests hold their seats until staff decline them, so two parties are never promised the same chairs.
+  const rows = await db.query<{ date: string; time: string; guests: number }>(
+    `select to_char(date,'YYYY-MM-DD') as date, time, guests from reservations
