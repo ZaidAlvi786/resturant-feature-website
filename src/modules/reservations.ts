@@ -34,3 +34,19 @@ async function availability(db: Db, settings: Settings, date: string, guests: nu
     `select to_char(date,'YYYY-MM-DD') as date, time, guests from reservations
      where status in ('requested','confirmed') and date between $1::date - 1 and $1::date + 1`, [date]);
   const bookings = rows.map((r) => ({ start: stamp(r.date, r.time), guests: r.guests }));
+  return slotsOn(settings, date, settings.slotMinutes, settings.lastOrderMinutes)
+    .filter((time) => date > now.date || time > now.time)
+    .map((time) => ({ time, available: peakGuests(bookings, stamp(date, time), settings.diningMinutes) + guests <= capacity }));
+}
+
+async function openSettings(db: Db) {
+  const settings = await readSettings(db);
+  if (!settings.reservationsEnabled) throw new AppError("disabled", "Online reservations are not available.", 409);
+  return settings;
+}
+
+export function getAvailability(tenantId: string, date: string, guests: number) {
+  return withTenant(tenantId, async (db) => {
+    const settings = await openSettings(db);
+    return { slots: await availability(db, settings, date, guests), maxParty: settings.maxParty };
+  });
