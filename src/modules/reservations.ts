@@ -36,3 +36,5 @@ async function availability(db: Db, settings: Settings, date: string, guests: nu
   const bookings = rows.map((r) => ({ start: stamp(r.date, r.time), guests: r.guests }));
   return slotsOn(settings, date, settings.slotMinutes, settings.lastOrderMinutes)
     .filter((time) => date > now.date || time > now.time)
+    .map((time) => ({ time, available: peakGuests(bookings, stamp(date, time), settings.diningMinutes) + guests <= capacity }));
+}
