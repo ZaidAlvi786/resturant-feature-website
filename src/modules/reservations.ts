@@ -44,3 +44,5 @@ async function openSettings(db: Db) {
   if (!settings.reservationsEnabled) throw new AppError("disabled", "Online reservations are not available.", 409);
   return settings;
 }
+
+export function getAvailability(tenantId: string, date: string, guests: number) {
