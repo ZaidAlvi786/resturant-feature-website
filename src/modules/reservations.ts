@@ -48,3 +48,5 @@ async function openSettings(db: Db) {
 export function getAvailability(tenantId: string, date: string, guests: number) {
   return withTenant(tenantId, async (db) => {
     const settings = await openSettings(db);
+    return { slots: await availability(db, settings, date, guests), maxParty: settings.maxParty };
+  });
