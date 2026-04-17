@@ -42,3 +42,5 @@ async function availability(db: Db, settings: Settings, date: string, guests: nu
 async function openSettings(db: Db) {
   const settings = await readSettings(db);
   if (!settings.reservationsEnabled) throw new AppError("disabled", "Online reservations are not available.", 409);
+  return settings;
+}
