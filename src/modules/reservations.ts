@@ -34,3 +34,5 @@ async function availability(db: Db, settings: Settings, date: string, guests: nu
     `select to_char(date,'YYYY-MM-DD') as date, time, guests from reservations
      where status in ('requested','confirmed') and date between $1::date - 1 and $1::date + 1`, [date]);
   const bookings = rows.map((r) => ({ start: stamp(r.date, r.time), guests: r.guests }));
+  return slotsOn(settings, date, settings.slotMinutes, settings.lastOrderMinutes)
+    .filter((time) => date > now.date || time > now.time)
