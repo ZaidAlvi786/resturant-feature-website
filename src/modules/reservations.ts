@@ -38,3 +38,5 @@ async function availability(db: Db, settings: Settings, date: string, guests: nu
     .filter((time) => date > now.date || time > now.time)
     .map((time) => ({ time, available: peakGuests(bookings, stamp(date, time), settings.diningMinutes) + guests <= capacity }));
 }
+
+async function openSettings(db: Db) {
