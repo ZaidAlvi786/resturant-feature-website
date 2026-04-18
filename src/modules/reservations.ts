@@ -52,3 +52,5 @@ export function getAvailability(tenantId: string, date: string, guests: number) 
   });
 }
 
+export function createReservation(tenantId: string, r: Omit<Reservation, "id" | "status" | "note"> & { note?: string }) {
+  return withTenant(tenantId, async (db) => {
