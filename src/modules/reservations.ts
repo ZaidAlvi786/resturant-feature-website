@@ -64,3 +64,5 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
     if (!slot.available) throw new AppError("fully_booked", "That time is fully booked. Please choose another.", 409);
     const [row] = await db.query<{ id: string }>(
       "insert into reservations (tenant_id, name, phone, date, time, guests, note) values ($1,$2,$3,$4,$5,$6,$7) returning id",
+      [tenantId, r.name, r.phone, r.date, r.time, r.guests, r.note || null]);
+    await db.query("insert into notifications (tenant_id, kind, payload) values ($1,'reservation.created',$2)",
