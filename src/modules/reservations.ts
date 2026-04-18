@@ -58,3 +58,5 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
     await db.query("select 1 from restaurant_settings for update");
     const settings = await openSettings(db);
     if (r.guests > settings.maxParty)
+      throw new AppError("party_too_large", `For more than ${settings.maxParty} guests, please call us.`, 409);
+    const slot = (await availability(db, settings, r.date, r.guests)).find((s) => s.time === r.time);
