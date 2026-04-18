@@ -54,3 +54,5 @@ export function getAvailability(tenantId: string, date: string, guests: number) 
 
 export function createReservation(tenantId: string, r: Omit<Reservation, "id" | "status" | "note"> & { note?: string }) {
   return withTenant(tenantId, async (db) => {
+    // Serialises bookings per restaurant so simultaneous requests can't both take the last seats.
+    await db.query("select 1 from restaurant_settings for update");
