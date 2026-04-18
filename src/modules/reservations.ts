@@ -50,3 +50,5 @@ export function getAvailability(tenantId: string, date: string, guests: number) 
     const settings = await openSettings(db);
     return { slots: await availability(db, settings, date, guests), maxParty: settings.maxParty };
   });
+}
+
