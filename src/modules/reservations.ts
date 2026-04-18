@@ -56,3 +56,5 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
   return withTenant(tenantId, async (db) => {
     // Serialises bookings per restaurant so simultaneous requests can't both take the last seats.
     await db.query("select 1 from restaurant_settings for update");
+    const settings = await openSettings(db);
+    if (r.guests > settings.maxParty)
