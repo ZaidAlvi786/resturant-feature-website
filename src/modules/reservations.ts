@@ -66,3 +66,5 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
       "insert into reservations (tenant_id, name, phone, date, time, guests, note) values ($1,$2,$3,$4,$5,$6,$7) returning id",
       [tenantId, r.name, r.phone, r.date, r.time, r.guests, r.note || null]);
     await db.query("insert into notifications (tenant_id, kind, payload) values ($1,'reservation.created',$2)",
+      [tenantId, JSON.stringify({ reservationId: row.id })]);
+    await publish(db, { tenantId, kind: "reservation.created" });
