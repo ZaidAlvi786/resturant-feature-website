@@ -60,3 +60,5 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
     if (r.guests > settings.maxParty)
       throw new AppError("party_too_large", `For more than ${settings.maxParty} guests, please call us.`, 409);
     const slot = (await availability(db, settings, r.date, r.guests)).find((s) => s.time === r.time);
+    if (!slot) throw new AppError("closed", "We don't take bookings at that date and time. Choose one of the listed times.", 409);
+    if (!slot.available) throw new AppError("fully_booked", "That time is fully booked. Please choose another.", 409);
