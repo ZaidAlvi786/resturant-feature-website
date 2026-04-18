@@ -50,3 +50,25 @@ export function getAvailability(tenantId: string, date: string, guests: number) 
     const settings = await openSettings(db);
     return { slots: await availability(db, settings, date, guests), maxParty: settings.maxParty };
   });
+}
+
+export function createReservation(tenantId: string, r: Omit<Reservation, "id" | "status" | "note"> & { note?: string }) {
+  return withTenant(tenantId, async (db) => {
+    // Serialises bookings per restaurant so simultaneous requests can't both take the last seats.
+    await db.query("select 1 from restaurant_settings for update");
+    const settings = await openSettings(db);
+    if (r.guests > settings.maxParty)
+      throw new AppError("party_too_large", `For more than ${settings.maxParty} guests, please call us.`, 409);
+    const slot = (await availability(db, settings, r.date, r.guests)).find((s) => s.time === r.time);
+    if (!slot) throw new AppError("closed", "We don't take bookings at that date and time. Choose one of the listed times.", 409);
+    if (!slot.available) throw new AppError("fully_booked", "That time is fully booked. Please choose another.", 409);
+    const [row] = await db.query<{ id: string }>(
+      "insert into reservations (tenant_id, name, phone, date, time, guests, note) values ($1,$2,$3,$4,$5,$6,$7) returning id",
+      [tenantId, r.name, r.phone, r.date, r.time, r.guests, r.note || null]);
+    await db.query("insert into notifications (tenant_id, kind, payload) values ($1,'reservation.created',$2)",
+      [tenantId, JSON.stringify({ reservationId: row.id })]);
+    await publish(db, { tenantId, kind: "reservation.created" });
+    return row;
+  });
+}
+
