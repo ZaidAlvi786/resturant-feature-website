@@ -80,3 +80,5 @@ export const listReservations = (tenantId: string) =>
 /** A declined or cancelled booking stays that way: reviving it would skip the capacity check. */
 export function setReservationStatus(tenantId: string, userId: string, id: string, status: "confirmed" | "declined" | "cancelled") {
   return withTenant(tenantId, async (db) => {
+    const from = status === "cancelled" ? ["requested", "confirmed"] : ["requested"];
+    const rows = await db.query("update reservations set status=$2 where id=$1 and status = any($3::text[]) returning id", [id, status, from]);
