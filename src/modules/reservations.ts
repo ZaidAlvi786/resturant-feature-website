@@ -78,3 +78,5 @@ export const listReservations = (tenantId: string) =>
      where date >= current_date - 1 order by date, time limit 200`));
 
 /** A declined or cancelled booking stays that way: reviving it would skip the capacity check. */
+export function setReservationStatus(tenantId: string, userId: string, id: string, status: "confirmed" | "declined" | "cancelled") {
+  return withTenant(tenantId, async (db) => {
