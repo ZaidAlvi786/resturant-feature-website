@@ -84,3 +84,5 @@ export function setReservationStatus(tenantId: string, userId: string, id: strin
     const rows = await db.query("update reservations set status=$2 where id=$1 and status = any($3::text[]) returning id", [id, status, from]);
     if (!rows.length) {
       const [exists] = await db.query("select 1 from reservations where id=$1", [id]);
+      if (!exists) throw notFound("Reservation");
+      throw new AppError("invalid_transition", "That reservation has already been dealt with.", 409);
