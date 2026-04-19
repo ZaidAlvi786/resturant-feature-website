@@ -74,3 +74,5 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
 
 export const listReservations = (tenantId: string) =>
   withTenant(tenantId, (db) => db.query<Reservation>(
+    `select id, name, phone, to_char(date,'YYYY-MM-DD') as date, time, guests, note, status from reservations
+     where date >= current_date - 1 order by date, time limit 200`));
