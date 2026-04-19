@@ -72,3 +72,5 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
   });
 }
 
+export const listReservations = (tenantId: string) =>
+  withTenant(tenantId, (db) => db.query<Reservation>(
