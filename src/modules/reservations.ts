@@ -82,3 +82,5 @@ export function setReservationStatus(tenantId: string, userId: string, id: strin
   return withTenant(tenantId, async (db) => {
     const from = status === "cancelled" ? ["requested", "confirmed"] : ["requested"];
     const rows = await db.query("update reservations set status=$2 where id=$1 and status = any($3::text[]) returning id", [id, status, from]);
+    if (!rows.length) {
+      const [exists] = await db.query("select 1 from reservations where id=$1", [id]);
