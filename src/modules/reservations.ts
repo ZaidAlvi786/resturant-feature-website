@@ -72,3 +72,21 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
   });
 }
 
+export const listReservations = (tenantId: string) =>
+  withTenant(tenantId, (db) => db.query<Reservation>(
+    `select id, name, phone, to_char(date,'YYYY-MM-DD') as date, time, guests, note, status from reservations
+     where date >= current_date - 1 order by date, time limit 200`));
+
+/** A declined or cancelled booking stays that way: reviving it would skip the capacity check. */
+export function setReservationStatus(tenantId: string, userId: string, id: string, status: "confirmed" | "declined" | "cancelled") {
+  return withTenant(tenantId, async (db) => {
+    const from = status === "cancelled" ? ["requested", "confirmed"] : ["requested"];
+    const rows = await db.query("update reservations set status=$2 where id=$1 and status = any($3::text[]) returning id", [id, status, from]);
+    if (!rows.length) {
+      const [exists] = await db.query("select 1 from reservations where id=$1", [id]);
+      if (!exists) throw notFound("Reservation");
+      throw new AppError("invalid_transition", "That reservation has already been dealt with.", 409);
+    }
+    await audit(db, tenantId, userId, `reservation.${status}`, "reservation", id);
+  });
+}
