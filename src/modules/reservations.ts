@@ -88,3 +88,5 @@ export function setReservationStatus(tenantId: string, userId: string, id: strin
       throw new AppError("invalid_transition", "That reservation has already been dealt with.", 409);
     }
     await audit(db, tenantId, userId, `reservation.${status}`, "reservation", id);
+  });
+}
