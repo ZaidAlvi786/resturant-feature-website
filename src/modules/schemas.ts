@@ -10,3 +10,5 @@ export const cartLine = z.object({
   quantity: z.number().int().min(1).max(50),
   notes: text(200).optional(),
 });
+export const orderType = z.enum(["dine_in", "takeaway", "delivery"]);
+export const quoteInput = z.object({ type: orderType, lines: z.array(cartLine).min(1).max(40), promoCode: text(30).optional() });
