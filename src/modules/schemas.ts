@@ -20,3 +20,5 @@ export const orderInput = quoteInput.extend({
   notes: text(300).optional(),
 });
 export const orderStatus = z.enum(["pending", "confirmed", "preparing", "ready", "served", "completed", "rejected", "cancelled"]);
+export const statusChange = z.object({
+  status: orderStatus,
