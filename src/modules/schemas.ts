@@ -4,3 +4,23 @@ const uuid = z.uuid();
 const text = (max: number) => z.string().trim().max(max);
 
 export const cartLine = z.object({
+  itemId: uuid,
+  variantId: uuid.nullish(),
+  addOnIds: z.array(uuid).max(40),
+  quantity: z.number().int().min(1).max(50),
+  notes: text(200).optional(),
+});
+export const orderType = z.enum(["dine_in", "takeaway", "delivery"]);
+export const quoteInput = z.object({ type: orderType, lines: z.array(cartLine).min(1).max(40), promoCode: text(30).optional() });
+export const orderInput = quoteInput.extend({
+  idempotencyKey: z.string().min(16).max(64),
+  customerName: text(80).optional(),
+  customerPhone: text(30).optional(),
+  deliveryAddress: text(300).optional(),
+  notes: text(300).optional(),
+});
+export const orderStatus = z.enum(["pending", "confirmed", "preparing", "ready", "served", "completed", "rejected", "cancelled"]);
+export const statusChange = z.object({
+  status: orderStatus,
+  reason: text(200).optional(),
+  estimatedMinutes: z.number().int().min(1).max(240).optional(),
