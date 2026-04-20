@@ -8,3 +8,5 @@ export const cartLine = z.object({
   variantId: uuid.nullish(),
   addOnIds: z.array(uuid).max(40),
   quantity: z.number().int().min(1).max(50),
+  notes: text(200).optional(),
+});
