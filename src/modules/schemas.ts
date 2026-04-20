@@ -22,3 +22,5 @@ export const orderInput = quoteInput.extend({
 export const orderStatus = z.enum(["pending", "confirmed", "preparing", "ready", "served", "completed", "rejected", "cancelled"]);
 export const statusChange = z.object({
   status: orderStatus,
+  reason: text(200).optional(),
+  estimatedMinutes: z.number().int().min(1).max(240).optional(),
