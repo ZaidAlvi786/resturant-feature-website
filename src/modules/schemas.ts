@@ -18,3 +18,5 @@ export const orderInput = quoteInput.extend({
   customerPhone: text(30).optional(),
   deliveryAddress: text(300).optional(),
   notes: text(300).optional(),
+});
+export const orderStatus = z.enum(["pending", "confirmed", "preparing", "ready", "served", "completed", "rejected", "cancelled"]);
