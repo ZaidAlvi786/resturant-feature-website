@@ -16,3 +16,5 @@ export const orderInput = quoteInput.extend({
   idempotencyKey: z.string().min(16).max(64),
   customerName: text(80).optional(),
   customerPhone: text(30).optional(),
+  deliveryAddress: text(300).optional(),
+  notes: text(300).optional(),
