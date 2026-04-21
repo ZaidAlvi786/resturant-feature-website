@@ -46,3 +46,5 @@ export const changePasswordInput = z.object({ current: z.string().min(1).max(200
 
 /** An uploaded image, or a bundled demo photo. Never an external address. */
 const imagePath = z.string().regex(/^\/(api\/uploads|demo)\/[\w./-]+$/);
+
+const money = z.number().int().min(0).max(10_000_000);
