@@ -30,3 +30,5 @@ export const reservationInput = z.object({
   phone: text(30).min(5),
   date: z.iso.date(),
   time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  guests: z.number().int().min(1).max(30),
+  note: text(300).optional(),
