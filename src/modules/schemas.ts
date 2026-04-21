@@ -24,3 +24,27 @@ export const statusChange = z.object({
   status: orderStatus,
   reason: text(200).optional(),
   estimatedMinutes: z.number().int().min(1).max(240).optional(),
+});
+export const reservationInput = z.object({
+  name: text(80).min(1),
+  phone: text(30).min(5),
+  date: z.iso.date(),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  guests: z.number().int().min(1).max(30),
+  note: text(300).optional(),
+});
+export const loginInput = z.object({ email: z.email().max(120), password: z.string().min(1).max(200) });
+
+export const newPassword = z.string().min(10, "Use at least 10 characters").max(200);
+const role = z.enum(["owner", "manager", "staff", "kitchen"]);
+const email = z.email().max(120).transform((e) => e.toLowerCase());
+export const staffInput = z.object({ email, name: text(80).min(1), role });
+export const roleInput = z.object({ role });
+export const forgotInput = z.object({ email });
+export const setPasswordInput = z.object({ token: z.string().min(20).max(100), password: newPassword });
+export const changePasswordInput = z.object({ current: z.string().min(1).max(200), password: newPassword });
+
+/** An uploaded image, or a bundled demo photo. Never an external address. */
+const imagePath = z.string().regex(/^\/(api\/uploads|demo)\/[\w./-]+$/);
+
+const money = z.number().int().min(0).max(10_000_000);
