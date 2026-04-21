@@ -44,3 +44,5 @@ export const forgotInput = z.object({ email });
 export const setPasswordInput = z.object({ token: z.string().min(20).max(100), password: newPassword });
 export const changePasswordInput = z.object({ current: z.string().min(1).max(200), password: newPassword });
 
+/** An uploaded image, or a bundled demo photo. Never an external address. */
+const imagePath = z.string().regex(/^\/(api\/uploads|demo)\/[\w./-]+$/);
