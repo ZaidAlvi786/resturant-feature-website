@@ -32,3 +32,5 @@ export const reservationInput = z.object({
   time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
   guests: z.number().int().min(1).max(30),
   note: text(300).optional(),
+});
+export const loginInput = z.object({ email: z.email().max(120), password: z.string().min(1).max(200) });
