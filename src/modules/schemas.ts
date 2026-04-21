@@ -34,3 +34,5 @@ export const reservationInput = z.object({
   note: text(300).optional(),
 });
 export const loginInput = z.object({ email: z.email().max(120), password: z.string().min(1).max(200) });
+
+export const newPassword = z.string().min(10, "Use at least 10 characters").max(200);
