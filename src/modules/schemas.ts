@@ -36,3 +36,5 @@ export const reservationInput = z.object({
 export const loginInput = z.object({ email: z.email().max(120), password: z.string().min(1).max(200) });
 
 export const newPassword = z.string().min(10, "Use at least 10 characters").max(200);
+const role = z.enum(["owner", "manager", "staff", "kitchen"]);
+const email = z.email().max(120).transform((e) => e.toLowerCase());
