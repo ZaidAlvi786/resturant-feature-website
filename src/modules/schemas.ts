@@ -24,3 +24,5 @@ export const statusChange = z.object({
   status: orderStatus,
   reason: text(200).optional(),
   estimatedMinutes: z.number().int().min(1).max(240).optional(),
+});
+export const reservationInput = z.object({
