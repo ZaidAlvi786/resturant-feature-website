@@ -26,3 +26,5 @@ export const statusChange = z.object({
   estimatedMinutes: z.number().int().min(1).max(240).optional(),
 });
 export const reservationInput = z.object({
+  name: text(80).min(1),
+  phone: text(30).min(5),
