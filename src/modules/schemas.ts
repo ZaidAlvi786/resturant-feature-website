@@ -38,3 +38,5 @@ export const loginInput = z.object({ email: z.email().max(120), password: z.stri
 export const newPassword = z.string().min(10, "Use at least 10 characters").max(200);
 const role = z.enum(["owner", "manager", "staff", "kitchen"]);
 const email = z.email().max(120).transform((e) => e.toLowerCase());
+export const staffInput = z.object({ email, name: text(80).min(1), role });
+export const roleInput = z.object({ role });
