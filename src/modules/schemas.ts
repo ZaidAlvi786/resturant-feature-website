@@ -40,3 +40,5 @@ const role = z.enum(["owner", "manager", "staff", "kitchen"]);
 const email = z.email().max(120).transform((e) => e.toLowerCase());
 export const staffInput = z.object({ email, name: text(80).min(1), role });
 export const roleInput = z.object({ role });
+export const forgotInput = z.object({ email });
+export const setPasswordInput = z.object({ token: z.string().min(20).max(100), password: newPassword });
