@@ -28,3 +28,5 @@ export const statusChange = z.object({
 export const reservationInput = z.object({
   name: text(80).min(1),
   phone: text(30).min(5),
+  date: z.iso.date(),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
