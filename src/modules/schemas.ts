@@ -42,3 +42,5 @@ export const staffInput = z.object({ email, name: text(80).min(1), role });
 export const roleInput = z.object({ role });
 export const forgotInput = z.object({ email });
 export const setPasswordInput = z.object({ token: z.string().min(20).max(100), password: newPassword });
+export const changePasswordInput = z.object({ current: z.string().min(1).max(200), password: newPassword });
+
