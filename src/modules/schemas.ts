@@ -56,3 +56,5 @@ export const itemInput = z.object({
   discountPercent: z.number().int().min(0).max(90),
   art: text(200),
   images: z.array(imagePath).max(6),
+  ingredients: z.array(text(40)).max(30),
+  allergens: z.array(text(40)).max(20),
