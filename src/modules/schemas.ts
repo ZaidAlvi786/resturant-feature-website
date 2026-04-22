@@ -63,3 +63,5 @@ export const itemInput = z.object({
   available: z.boolean(),
   featured: z.boolean(),
   popular: z.boolean(),
+  chefPick: z.boolean(),
+  builder: z.boolean(),
