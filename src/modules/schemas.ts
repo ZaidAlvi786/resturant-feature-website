@@ -48,3 +48,22 @@ export const changePasswordInput = z.object({ current: z.string().min(1).max(200
 const imagePath = z.string().regex(/^\/(api\/uploads|demo)\/[\w./-]+$/);
 
 const money = z.number().int().min(0).max(10_000_000);
+export const itemInput = z.object({
+  categoryId: uuid,
+  name: text(80).min(1),
+  description: text(400),
+  price: money,
+  discountPercent: z.number().int().min(0).max(90),
+  art: text(200),
+  images: z.array(imagePath).max(6),
+  ingredients: z.array(text(40)).max(30),
+  allergens: z.array(text(40)).max(20),
+  diet: z.array(text(30)).max(10),
+  prepMinutes: z.number().int().min(1).max(240).nullable(),
+  available: z.boolean(),
+  featured: z.boolean(),
+  popular: z.boolean(),
+  chefPick: z.boolean(),
+  builder: z.boolean(),
+  variants: z.array(z.object({ name: text(40).min(1), priceDelta: z.number().int().min(-100_000).max(100_000), isDefault: z.boolean() })).max(8),
+  groups: z.array(
