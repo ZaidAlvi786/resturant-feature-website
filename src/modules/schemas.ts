@@ -58,3 +58,5 @@ export const itemInput = z.object({
   images: z.array(imagePath).max(6),
   ingredients: z.array(text(40)).max(30),
   allergens: z.array(text(40)).max(20),
+  diet: z.array(text(30)).max(10),
+  prepMinutes: z.number().int().min(1).max(240).nullable(),
