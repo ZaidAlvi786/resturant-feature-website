@@ -54,3 +54,5 @@ export const itemInput = z.object({
   description: text(400),
   price: money,
   discountPercent: z.number().int().min(0).max(90),
+  art: text(200),
+  images: z.array(imagePath).max(6),
