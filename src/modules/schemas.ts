@@ -52,3 +52,5 @@ export const itemInput = z.object({
   categoryId: uuid,
   name: text(80).min(1),
   description: text(400),
+  price: money,
+  discountPercent: z.number().int().min(0).max(90),
