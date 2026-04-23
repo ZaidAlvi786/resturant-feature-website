@@ -69,3 +69,5 @@ export const itemInput = z.object({
   groups: z.array(
     z.object({
       name: text(40).min(1),
+      min: z.number().int().min(0).max(20),
+      max: z.number().int().min(1).max(20),
