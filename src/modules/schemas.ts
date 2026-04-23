@@ -67,3 +67,23 @@ export const itemInput = z.object({
   builder: z.boolean(),
   variants: z.array(z.object({ name: text(40).min(1), priceDelta: z.number().int().min(-100_000).max(100_000), isDefault: z.boolean() })).max(8),
   groups: z.array(
+    z.object({
+      name: text(40).min(1),
+      min: z.number().int().min(0).max(20),
+      max: z.number().int().min(1).max(20),
+      options: z.array(z.object({ name: text(60).min(1), price: money, layer: text(60).nullable(), available: z.boolean() })).min(1).max(30),
+    }).refine((g) => g.min <= g.max && g.min <= g.options.length, "Minimum selection is larger than allowed"),
+  ).max(8),
+});
+export type ItemInput = z.infer<typeof itemInput>;
+
+export const promoInput = z.object({
+  code: text(30).min(3).regex(/^[A-Za-z0-9]+$/).transform((s) => s.toUpperCase()),
+  title: text(80).min(1),
+  kind: z.enum(["percent", "fixed", "bogo"]),
+  value: money,
+  itemId: uuid.nullable(),
+  minSubtotal: money,
+  endsAt: z.iso.date().nullable(),
+  banner: z.boolean(),
+})
