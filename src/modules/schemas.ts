@@ -75,3 +75,5 @@ export const itemInput = z.object({
     }).refine((g) => g.min <= g.max && g.min <= g.options.length, "Minimum selection is larger than allowed"),
   ).max(8),
 });
+export type ItemInput = z.infer<typeof itemInput>;
+
