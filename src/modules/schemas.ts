@@ -81,3 +81,5 @@ export const promoInput = z.object({
   code: text(30).min(3).regex(/^[A-Za-z0-9]+$/).transform((s) => s.toUpperCase()),
   title: text(80).min(1),
   kind: z.enum(["percent", "fixed", "bogo"]),
+  value: money,
+  itemId: uuid.nullable(),
