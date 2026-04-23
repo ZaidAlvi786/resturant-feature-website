@@ -67,3 +67,5 @@ export const itemInput = z.object({
   builder: z.boolean(),
   variants: z.array(z.object({ name: text(40).min(1), priceDelta: z.number().int().min(-100_000).max(100_000), isDefault: z.boolean() })).max(8),
   groups: z.array(
+    z.object({
+      name: text(40).min(1),
