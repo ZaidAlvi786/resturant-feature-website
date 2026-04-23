@@ -85,3 +85,5 @@ export const promoInput = z.object({
   itemId: uuid.nullable(),
   minSubtotal: money,
   endsAt: z.iso.date().nullable(),
+  banner: z.boolean(),
+})
