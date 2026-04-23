@@ -83,3 +83,5 @@ export const promoInput = z.object({
   kind: z.enum(["percent", "fixed", "bogo"]),
   value: money,
   itemId: uuid.nullable(),
+  minSubtotal: money,
+  endsAt: z.iso.date().nullable(),
