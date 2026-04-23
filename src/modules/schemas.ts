@@ -73,3 +73,5 @@ export const itemInput = z.object({
       max: z.number().int().min(1).max(20),
       options: z.array(z.object({ name: text(60).min(1), price: money, layer: text(60).nullable(), available: z.boolean() })).min(1).max(30),
     }).refine((g) => g.min <= g.max && g.min <= g.options.length, "Minimum selection is larger than allowed"),
+  ).max(8),
+});
