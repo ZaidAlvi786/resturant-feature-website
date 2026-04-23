@@ -77,3 +77,5 @@ export const itemInput = z.object({
 });
 export type ItemInput = z.infer<typeof itemInput>;
 
+export const promoInput = z.object({
+  code: text(30).min(3).regex(/^[A-Za-z0-9]+$/).transform((s) => s.toUpperCase()),
