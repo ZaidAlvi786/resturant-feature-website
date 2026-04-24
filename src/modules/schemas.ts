@@ -95,3 +95,5 @@ const daySchedule = z.array(z.object({ open: clockTime, close: clockTime })).max
   const spans = day.map((i) => [i.open, i.close <= i.open ? "99:99" : i.close]).sort();
   return spans.every(([start], n) => n === 0 || start >= spans[n - 1][1]);
 }, "Opening periods on the same day must not overlap");
+
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
