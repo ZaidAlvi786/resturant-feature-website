@@ -87,3 +87,21 @@ export const promoInput = z.object({
   endsAt: z.iso.date().nullable(),
   banner: z.boolean(),
 })
+  .refine((p) => p.kind !== "percent" || (p.value >= 1 && p.value <= 100), "Percentage must be 1-100")
+  .refine((p) => p.kind !== "bogo" || p.itemId, "Choose the item for buy-one-get-one");
+
+const clockTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:MM");
+const daySchedule = z.array(z.object({ open: clockTime, close: clockTime })).max(3).refine((day) => {
+  const spans = day.map((i) => [i.open, i.close <= i.open ? "99:99" : i.close]).sort();
+  return spans.every(([start], n) => n === 0 || start >= spans[n - 1][1]);
+}, "Opening periods on the same day must not overlap");
+
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+export const settingsInput = z.object({
+  name: text(80).min(1), tagline: text(120), story: text(1200), chefNote: text(600),
+  address: text(200), phone: text(40), email: text(120),
+  currency: z.string().regex(/^[A-Z]{3}$/),
+  timezone: text(60).refine((tz) => Intl.supportedValuesOf("timeZone").includes(tz) || tz === "UTC", "Unknown time zone"),
+  taxBps: z.number().int().min(0).max(5000),
+  serviceBps: z.number().int().min(0).max(5000),
+  deliveryFee: money,
