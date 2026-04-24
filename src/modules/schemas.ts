@@ -89,3 +89,5 @@ export const promoInput = z.object({
 })
   .refine((p) => p.kind !== "percent" || (p.value >= 1 && p.value <= 100), "Percentage must be 1-100")
   .refine((p) => p.kind !== "bogo" || p.itemId, "Choose the item for buy-one-get-one");
+
+const clockTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:MM");
