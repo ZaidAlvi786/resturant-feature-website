@@ -99,3 +99,5 @@ const daySchedule = z.array(z.object({ open: clockTime, close: clockTime })).max
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 export const settingsInput = z.object({
   name: text(80).min(1), tagline: text(120), story: text(1200), chefNote: text(600),
+  address: text(200), phone: text(40), email: text(120),
+  currency: z.string().regex(/^[A-Z]{3}$/),
