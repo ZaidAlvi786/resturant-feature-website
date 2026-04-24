@@ -97,3 +97,5 @@ const daySchedule = z.array(z.object({ open: clockTime, close: clockTime })).max
 }, "Opening periods on the same day must not overlap");
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+export const settingsInput = z.object({
+  name: text(80).min(1), tagline: text(120), story: text(1200), chefNote: text(600),
