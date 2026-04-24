@@ -91,3 +91,5 @@ export const promoInput = z.object({
   .refine((p) => p.kind !== "bogo" || p.itemId, "Choose the item for buy-one-get-one");
 
 const clockTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:MM");
+const daySchedule = z.array(z.object({ open: clockTime, close: clockTime })).max(3).refine((day) => {
+  const spans = day.map((i) => [i.open, i.close <= i.open ? "99:99" : i.close]).sort();
