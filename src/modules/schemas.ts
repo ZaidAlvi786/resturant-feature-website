@@ -101,3 +101,5 @@ export const settingsInput = z.object({
   name: text(80).min(1), tagline: text(120), story: text(1200), chefNote: text(600),
   address: text(200), phone: text(40), email: text(120),
   currency: z.string().regex(/^[A-Z]{3}$/),
+  timezone: text(60).refine((tz) => Intl.supportedValuesOf("timeZone").includes(tz) || tz === "UTC", "Unknown time zone"),
+  taxBps: z.number().int().min(0).max(5000),
