@@ -103,3 +103,5 @@ export const settingsInput = z.object({
   currency: z.string().regex(/^[A-Z]{3}$/),
   timezone: text(60).refine((tz) => Intl.supportedValuesOf("timeZone").includes(tz) || tz === "UTC", "Unknown time zone"),
   taxBps: z.number().int().min(0).max(5000),
+  serviceBps: z.number().int().min(0).max(5000),
+  deliveryFee: money,
