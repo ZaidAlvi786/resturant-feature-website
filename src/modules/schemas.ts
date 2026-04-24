@@ -93,3 +93,5 @@ export const promoInput = z.object({
 const clockTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:MM");
 const daySchedule = z.array(z.object({ open: clockTime, close: clockTime })).max(3).refine((day) => {
   const spans = day.map((i) => [i.open, i.close <= i.open ? "99:99" : i.close]).sort();
+  return spans.every(([start], n) => n === 0 || start >= spans[n - 1][1]);
+}, "Opening periods on the same day must not overlap");
