@@ -87,3 +87,5 @@ export const promoInput = z.object({
   endsAt: z.iso.date().nullable(),
   banner: z.boolean(),
 })
+  .refine((p) => p.kind !== "percent" || (p.value >= 1 && p.value <= 100), "Percentage must be 1-100")
+  .refine((p) => p.kind !== "bogo" || p.itemId, "Choose the item for buy-one-get-one");
