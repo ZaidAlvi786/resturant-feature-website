@@ -113,3 +113,5 @@ export const settingsInput = z.object({
     bg: hex, surface: hex, ink: hex, muted: hex, line: hex, accent: hex, accentInk: hex,
     display: z.enum(["fraunces", "bricolage", "inter"]),
     radius: z.enum(["2px", "10px", "20px"]),
+  }),
+  schedule: z.array(daySchedule).length(7).nullable(),
