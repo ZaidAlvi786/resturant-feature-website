@@ -117,3 +117,5 @@ export const settingsInput = z.object({
   schedule: z.array(daySchedule).length(7).nullable(),
   closedDates: z.array(z.iso.date()).max(100),
   lastOrderMinutes: z.number().int().min(0).max(180),
+  slotMinutes: z.union([z.literal(15), z.literal(30), z.literal(60)]),
+  diningMinutes: z.number().int().min(30).max(300),
