@@ -105,3 +105,5 @@ export const settingsInput = z.object({
   taxBps: z.number().int().min(0).max(5000),
   serviceBps: z.number().int().min(0).max(5000),
   deliveryFee: money,
+  dineInEnabled: z.boolean(), takeawayEnabled: z.boolean(), deliveryEnabled: z.boolean(),
+  reservationsEnabled: z.boolean(), orderingPaused: z.boolean(),
