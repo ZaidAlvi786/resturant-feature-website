@@ -111,3 +111,5 @@ export const settingsInput = z.object({
   socials: z.record(z.string().max(20), z.url({ protocol: /^https?$/ }).max(200)),
   theme: z.object({
     bg: hex, surface: hex, ink: hex, muted: hex, line: hex, accent: hex, accentInk: hex,
+    display: z.enum(["fraunces", "bricolage", "inter"]),
+    radius: z.enum(["2px", "10px", "20px"]),
