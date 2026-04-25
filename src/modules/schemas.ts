@@ -109,3 +109,5 @@ export const settingsInput = z.object({
   reservationsEnabled: z.boolean(), orderingPaused: z.boolean(),
   hours: z.array(z.object({ day: text(30), open: text(40) })).max(10),
   socials: z.record(z.string().max(20), z.url({ protocol: /^https?$/ }).max(200)),
+  theme: z.object({
+    bg: hex, surface: hex, ink: hex, muted: hex, line: hex, accent: hex, accentInk: hex,
