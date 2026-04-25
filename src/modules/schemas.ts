@@ -115,3 +115,5 @@ export const settingsInput = z.object({
     radius: z.enum(["2px", "10px", "20px"]),
   }),
   schedule: z.array(daySchedule).length(7).nullable(),
+  closedDates: z.array(z.iso.date()).max(100),
+  lastOrderMinutes: z.number().int().min(0).max(180),
