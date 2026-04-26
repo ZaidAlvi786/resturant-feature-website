@@ -123,3 +123,5 @@ export const settingsInput = z.object({
   maxParty: z.number().int().min(1).max(30),
   logoUrl: imagePath.nullable(),
   coverUrl: imagePath.nullable(),
+});
+export const tableInput = z.object({ number: z.number().int().min(1).max(999), seats: z.number().int().min(1).max(40) });
