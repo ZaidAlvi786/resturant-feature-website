@@ -119,3 +119,5 @@ export const settingsInput = z.object({
   lastOrderMinutes: z.number().int().min(0).max(180),
   slotMinutes: z.union([z.literal(15), z.literal(30), z.literal(60)]),
   diningMinutes: z.number().int().min(30).max(300),
+  seatCapacity: z.number().int().min(1).max(2000).nullable(),
+  maxParty: z.number().int().min(1).max(30),
