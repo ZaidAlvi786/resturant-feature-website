@@ -121,3 +121,5 @@ export const settingsInput = z.object({
   diningMinutes: z.number().int().min(30).max(300),
   seatCapacity: z.number().int().min(1).max(2000).nullable(),
   maxParty: z.number().int().min(1).max(30),
+  logoUrl: imagePath.nullable(),
+  coverUrl: imagePath.nullable(),
