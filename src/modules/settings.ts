@@ -4,3 +4,5 @@ import type { Settings } from "./types";
 
 const columns = `name, tagline, story, chef_note as "chefNote", address, phone, email, currency, timezone,
   tax_bps as "taxBps", service_bps as "serviceBps", delivery_fee as "deliveryFee",
+  dine_in_enabled as "dineInEnabled", takeaway_enabled as "takeawayEnabled", delivery_enabled as "deliveryEnabled",
+  reservations_enabled as "reservationsEnabled", ordering_paused as "orderingPaused",
