@@ -8,3 +8,5 @@ const columns = `name, tagline, story, chef_note as "chefNote", address, phone, 
   reservations_enabled as "reservationsEnabled", ordering_paused as "orderingPaused",
   hours, socials, theme, logo_url as "logoUrl", cover_url as "coverUrl",
   schedule, closed_dates as "closedDates", last_order_minutes as "lastOrderMinutes", slot_minutes as "slotMinutes",
+  dining_minutes as "diningMinutes", seat_capacity as "seatCapacity", max_party as "maxParty"`;
+
