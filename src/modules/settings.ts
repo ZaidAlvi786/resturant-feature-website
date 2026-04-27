@@ -12,3 +12,5 @@ const columns = `name, tagline, story, chef_note as "chefNote", address, phone, 
 
 export async function readSettings(db: Db): Promise<Settings> {
   const [row] = await db.query<Settings>(`select ${columns} from restaurant_settings`);
+  if (!row) throw notFound("Restaurant");
+  return row;
