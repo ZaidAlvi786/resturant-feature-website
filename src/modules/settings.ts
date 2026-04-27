@@ -19,3 +19,5 @@ export const getSettings = (tenantId: string) => withTenant(tenantId, readSettin
 
 export function updateSettings(tenantId: string, userId: string, s: Settings) {
   return withTenant(tenantId, async (db) => {
+    await db.query(
+      `update restaurant_settings set name=$1, tagline=$2, story=$3, chef_note=$4, address=$5, phone=$6, email=$7,
