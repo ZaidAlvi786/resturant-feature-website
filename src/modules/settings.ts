@@ -21,3 +21,5 @@ export function updateSettings(tenantId: string, userId: string, s: Settings) {
   return withTenant(tenantId, async (db) => {
     await db.query(
       `update restaurant_settings set name=$1, tagline=$2, story=$3, chef_note=$4, address=$5, phone=$6, email=$7,
+       currency=$8, timezone=$9, tax_bps=$10, service_bps=$11, delivery_fee=$12, dine_in_enabled=$13,
+       takeaway_enabled=$14, delivery_enabled=$15, reservations_enabled=$16, ordering_paused=$17,
