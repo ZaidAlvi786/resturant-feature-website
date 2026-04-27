@@ -10,3 +10,5 @@ const columns = `name, tagline, story, chef_note as "chefNote", address, phone, 
   schedule, closed_dates as "closedDates", last_order_minutes as "lastOrderMinutes", slot_minutes as "slotMinutes",
   dining_minutes as "diningMinutes", seat_capacity as "seatCapacity", max_party as "maxParty"`;
 
+export async function readSettings(db: Db): Promise<Settings> {
+  const [row] = await db.query<Settings>(`select ${columns} from restaurant_settings`);
