@@ -18,3 +18,4 @@ export async function readSettings(db: Db): Promise<Settings> {
 export const getSettings = (tenantId: string) => withTenant(tenantId, readSettings);
 
 export function updateSettings(tenantId: string, userId: string, s: Settings) {
+  return withTenant(tenantId, async (db) => {
