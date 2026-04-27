@@ -10,3 +10,18 @@ const columns = `name, tagline, story, chef_note as "chefNote", address, phone, 
   schedule, closed_dates as "closedDates", last_order_minutes as "lastOrderMinutes", slot_minutes as "slotMinutes",
   dining_minutes as "diningMinutes", seat_capacity as "seatCapacity", max_party as "maxParty"`;
 
+export async function readSettings(db: Db): Promise<Settings> {
+  const [row] = await db.query<Settings>(`select ${columns} from restaurant_settings`);
+  if (!row) throw notFound("Restaurant");
+  return row;
+}
+export const getSettings = (tenantId: string) => withTenant(tenantId, readSettings);
+
+export function updateSettings(tenantId: string, userId: string, s: Settings) {
+  return withTenant(tenantId, async (db) => {
+    await db.query(
+      `update restaurant_settings set name=$1, tagline=$2, story=$3, chef_note=$4, address=$5, phone=$6, email=$7,
+       currency=$8, timezone=$9, tax_bps=$10, service_bps=$11, delivery_fee=$12, dine_in_enabled=$13,
+       takeaway_enabled=$14, delivery_enabled=$15, reservations_enabled=$16, ordering_paused=$17,
+       hours=$18, socials=$19, theme=$20, logo_url=$21, cover_url=$22, schedule=$23, closed_dates=$24, last_order_minutes=$25,
+       slot_minutes=$26, dining_minutes=$27, seat_capacity=$28, max_party=$29, updated_at=now()`,
