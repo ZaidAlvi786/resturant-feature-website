@@ -14,3 +14,5 @@ export async function readSettings(db: Db): Promise<Settings> {
   const [row] = await db.query<Settings>(`select ${columns} from restaurant_settings`);
   if (!row) throw notFound("Restaurant");
   return row;
+}
+export const getSettings = (tenantId: string) => withTenant(tenantId, readSettings);
