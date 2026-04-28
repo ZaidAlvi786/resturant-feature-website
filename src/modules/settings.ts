@@ -33,3 +33,5 @@ export function updateSettings(tenantId: string, userId: string, s: Settings) {
     );
     await audit(db, tenantId, userId, "settings.update", "restaurant_settings", tenantId);
   });
+}
+
