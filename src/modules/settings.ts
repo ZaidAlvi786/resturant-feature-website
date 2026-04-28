@@ -31,3 +31,5 @@ export function updateSettings(tenantId: string, userId: string, s: Settings) {
         s.schedule && JSON.stringify(s.schedule), JSON.stringify(s.closedDates), s.lastOrderMinutes, s.slotMinutes,
         s.diningMinutes, s.seatCapacity, s.maxParty],
     );
+    await audit(db, tenantId, userId, "settings.update", "restaurant_settings", tenantId);
+  });
