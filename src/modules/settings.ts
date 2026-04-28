@@ -27,3 +27,5 @@ export function updateSettings(tenantId: string, userId: string, s: Settings) {
        slot_minutes=$26, dining_minutes=$27, seat_capacity=$28, max_party=$29, updated_at=now()`,
       [s.name, s.tagline, s.story, s.chefNote, s.address, s.phone, s.email, s.currency, s.timezone, s.taxBps,
         s.serviceBps, s.deliveryFee, s.dineInEnabled, s.takeawayEnabled, s.deliveryEnabled, s.reservationsEnabled,
+        s.orderingPaused, JSON.stringify(s.hours), JSON.stringify(s.socials), JSON.stringify(s.theme), s.logoUrl, s.coverUrl,
+        s.schedule && JSON.stringify(s.schedule), JSON.stringify(s.closedDates), s.lastOrderMinutes, s.slotMinutes,
