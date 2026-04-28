@@ -29,3 +29,5 @@ export function updateSettings(tenantId: string, userId: string, s: Settings) {
         s.serviceBps, s.deliveryFee, s.dineInEnabled, s.takeawayEnabled, s.deliveryEnabled, s.reservationsEnabled,
         s.orderingPaused, JSON.stringify(s.hours), JSON.stringify(s.socials), JSON.stringify(s.theme), s.logoUrl, s.coverUrl,
         s.schedule && JSON.stringify(s.schedule), JSON.stringify(s.closedDates), s.lastOrderMinutes, s.slotMinutes,
+        s.diningMinutes, s.seatCapacity, s.maxParty],
+    );
