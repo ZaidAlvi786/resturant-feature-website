@@ -4,3 +4,5 @@
  *  to take over an account another restaurant relies on:
  *  - managers can only add new emails, never attach an existing account (the operator does that from the command line);
  *  - a link a manager generates works only while the account belongs to that restaurant alone. */
+import { platformQuery, platformTransaction, type Db } from "@/db/client";
+import { hashPassword, randomToken, sha256, verifyPassword } from "@/lib/crypto";
