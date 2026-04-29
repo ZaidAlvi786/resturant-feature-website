@@ -37,3 +37,5 @@ export function updateSettings(tenantId: string, userId: string, s: Settings) {
 
 export async function audit(db: Db, tenantId: string, userId: string | null, action: string, entity: string, entityId: string, detail: object = {}) {
   await db.query("insert into audit_logs (tenant_id, actor_user_id, action, entity, entity_id, detail) values ($1,$2,$3,$4,$5,$6)",
+    [tenantId, userId, action, entity, entityId, JSON.stringify(detail)]);
+}
