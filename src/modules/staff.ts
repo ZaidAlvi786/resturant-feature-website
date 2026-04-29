@@ -8,3 +8,5 @@ import { platformQuery, platformTransaction, type Db } from "@/db/client";
 import { hashPassword, randomToken, sha256, verifyPassword } from "@/lib/crypto";
 import { AppError, notFound } from "@/lib/errors";
 import { sendMail } from "@/lib/mailer";
+import { audit } from "./settings";
+import type { Role } from "./types";
