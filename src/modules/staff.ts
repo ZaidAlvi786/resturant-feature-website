@@ -20,3 +20,5 @@ export interface Actor { userId: string; role: Role }
 /** Owners manage anyone; managers manage floor and kitchen accounts only. */
 export const canManage = (actor: Role, target: Role) => actor === "owner" || (actor === "manager" && (target === "staff" || target === "kitchen"));
 
+export const listStaff = (tenantId: string) =>
+  platformQuery<StaffMember>(
