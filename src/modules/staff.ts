@@ -24,3 +24,5 @@ export const listStaff = (tenantId: string) =>
   platformQuery<StaffMember>(
     `select u.id, u.name, u.email, m.role, u.password_set_at is null as pending,
        exists (select 1 from memberships o where o.user_id=u.id and o.tenant_id<>$1) as shared
+     from memberships m join users u on u.id=m.user_id where m.tenant_id=$1 order by u.name, u.email`, [tenantId]);
+
