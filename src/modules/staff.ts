@@ -14,3 +14,5 @@ import type { Role } from "./types";
 export const INVITE_HOURS = 72;
 export const RESET_HOURS = 1;
 
+export interface StaffMember { id: string; name: string; email: string; role: Role; pending: boolean; shared: boolean }
+export interface Actor { userId: string; role: Role }
