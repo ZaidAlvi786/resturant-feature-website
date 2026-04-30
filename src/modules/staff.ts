@@ -10,3 +10,19 @@ import { AppError, notFound } from "@/lib/errors";
 import { sendMail } from "@/lib/mailer";
 import { audit } from "./settings";
 import type { Role } from "./types";
+
+export const INVITE_HOURS = 72;
+export const RESET_HOURS = 1;
+
+export interface StaffMember { id: string; name: string; email: string; role: Role; pending: boolean; shared: boolean }
+export interface Actor { userId: string; role: Role }
+
+/** Owners manage anyone; managers manage floor and kitchen accounts only. */
+export const canManage = (actor: Role, target: Role) => actor === "owner" || (actor === "manager" && (target === "staff" || target === "kitchen"));
+
+export const listStaff = (tenantId: string) =>
+  platformQuery<StaffMember>(
+    `select u.id, u.name, u.email, m.role, u.password_set_at is null as pending,
+       exists (select 1 from memberships o where o.user_id=u.id and o.tenant_id<>$1) as shared
+     from memberships m join users u on u.id=m.user_id where m.tenant_id=$1 order by u.name, u.email`, [tenantId]);
+
