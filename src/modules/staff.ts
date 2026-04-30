@@ -12,3 +12,5 @@ import { audit } from "./settings";
 import type { Role } from "./types";
 
 export const INVITE_HOURS = 72;
+export const RESET_HOURS = 1;
+
