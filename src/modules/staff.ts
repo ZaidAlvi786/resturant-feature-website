@@ -16,3 +16,5 @@ export const RESET_HOURS = 1;
 
 export interface StaffMember { id: string; name: string; email: string; role: Role; pending: boolean; shared: boolean }
 export interface Actor { userId: string; role: Role }
+
+/** Owners manage anyone; managers manage floor and kitchen accounts only. */
