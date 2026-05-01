@@ -26,3 +26,28 @@ export const listStaff = (tenantId: string) =>
        exists (select 1 from memberships o where o.user_id=u.id and o.tenant_id<>$1) as shared
      from memberships m join users u on u.id=m.user_id where m.tenant_id=$1 order by u.name, u.email`, [tenantId]);
 
+/** Locks the restaurant's memberships and re-reads the actor's role, so concurrent changes can't leave it ownerless. */
+async function lockMembers(db: Db, tenantId: string, actor: Actor) {
+  const rows = await db.query<{ userId: string; role: Role }>(
+    `select user_id as "userId", role from memberships where tenant_id=$1 for update`, [tenantId]);
+  const me = rows.find((r) => r.userId === actor.userId);
+  if (!me || (me.role !== "owner" && me.role !== "manager")) throw new AppError("forbidden", "Your role doesn't allow this.", 403);
+  return { members: rows, actorRole: me.role };
+}
+
+async function targetOf(db: Db, tenantId: string, actor: Actor, userId: string) {
+  const { members, actorRole } = await lockMembers(db, tenantId, actor);
+  const target = members.find((m) => m.userId === userId);
+  if (!target) throw notFound("Staff member");
+  if (userId === actor.userId) throw new AppError("self", "You can't change your own access. Ask another owner.", 409);
+  if (!canManage(actorRole, target.role)) throw new AppError("forbidden", "Your role can't manage this account.", 403);
+  return { actorRole, target };
+}
+
+async function issueToken(db: Db, userId: string, issuerTenantId: string | null, hours: number) {
+  const token = randomToken(32);
+  // One live link per issuer: asking again retires the previous one.
+  await db.query("delete from password_tokens where user_id=$1 and issuer_tenant_id is not distinct from $2", [userId, issuerTenantId]);
+  await db.query(
+    "insert into password_tokens (token_hash, user_id, issuer_tenant_id, expires_at) values ($1,$2,$3, now() + make_interval(hours => $4))",
+    [sha256(token), userId, issuerTenantId, hours]);
