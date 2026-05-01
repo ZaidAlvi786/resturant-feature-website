@@ -26,3 +26,5 @@ export const listStaff = (tenantId: string) =>
        exists (select 1 from memberships o where o.user_id=u.id and o.tenant_id<>$1) as shared
      from memberships m join users u on u.id=m.user_id where m.tenant_id=$1 order by u.name, u.email`, [tenantId]);
 
+/** Locks the restaurant's memberships and re-reads the actor's role, so concurrent changes can't leave it ownerless. */
+async function lockMembers(db: Db, tenantId: string, actor: Actor) {
