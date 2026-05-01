@@ -28,3 +28,5 @@ export const listStaff = (tenantId: string) =>
 
 /** Locks the restaurant's memberships and re-reads the actor's role, so concurrent changes can't leave it ownerless. */
 async function lockMembers(db: Db, tenantId: string, actor: Actor) {
+  const rows = await db.query<{ userId: string; role: Role }>(
+    `select user_id as "userId", role from memberships where tenant_id=$1 for update`, [tenantId]);
