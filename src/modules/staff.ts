@@ -39,3 +39,5 @@ async function targetOf(db: Db, tenantId: string, actor: Actor, userId: string) 
   const { members, actorRole } = await lockMembers(db, tenantId, actor);
   const target = members.find((m) => m.userId === userId);
   if (!target) throw notFound("Staff member");
+  if (userId === actor.userId) throw new AppError("self", "You can't change your own access. Ask another owner.", 409);
+  if (!canManage(actorRole, target.role)) throw new AppError("forbidden", "Your role can't manage this account.", 403);
