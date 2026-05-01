@@ -30,3 +30,5 @@ export const listStaff = (tenantId: string) =>
 async function lockMembers(db: Db, tenantId: string, actor: Actor) {
   const rows = await db.query<{ userId: string; role: Role }>(
     `select user_id as "userId", role from memberships where tenant_id=$1 for update`, [tenantId]);
+  const me = rows.find((r) => r.userId === actor.userId);
+  if (!me || (me.role !== "owner" && me.role !== "manager")) throw new AppError("forbidden", "Your role doesn't allow this.", 403);
