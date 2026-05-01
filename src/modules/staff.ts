@@ -49,3 +49,5 @@ async function issueToken(db: Db, userId: string, issuerTenantId: string | null,
   // One live link per issuer: asking again retires the previous one.
   await db.query("delete from password_tokens where user_id=$1 and issuer_tenant_id is not distinct from $2", [userId, issuerTenantId]);
   await db.query(
+    "insert into password_tokens (token_hash, user_id, issuer_tenant_id, expires_at) values ($1,$2,$3, now() + make_interval(hours => $4))",
+    [sha256(token), userId, issuerTenantId, hours]);
