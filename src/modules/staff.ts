@@ -43,3 +43,5 @@ async function targetOf(db: Db, tenantId: string, actor: Actor, userId: string) 
   if (!canManage(actorRole, target.role)) throw new AppError("forbidden", "Your role can't manage this account.", 403);
   return { actorRole, target };
 }
+
+async function issueToken(db: Db, userId: string, issuerTenantId: string | null, hours: number) {
