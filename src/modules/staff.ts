@@ -37,3 +37,5 @@ async function lockMembers(db: Db, tenantId: string, actor: Actor) {
 
 async function targetOf(db: Db, tenantId: string, actor: Actor, userId: string) {
   const { members, actorRole } = await lockMembers(db, tenantId, actor);
+  const target = members.find((m) => m.userId === userId);
+  if (!target) throw notFound("Staff member");
