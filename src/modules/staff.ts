@@ -47,3 +47,5 @@ async function targetOf(db: Db, tenantId: string, actor: Actor, userId: string) 
 async function issueToken(db: Db, userId: string, issuerTenantId: string | null, hours: number) {
   const token = randomToken(32);
   // One live link per issuer: asking again retires the previous one.
+  await db.query("delete from password_tokens where user_id=$1 and issuer_tenant_id is not distinct from $2", [userId, issuerTenantId]);
+  await db.query(
