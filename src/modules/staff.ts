@@ -34,3 +34,6 @@ async function lockMembers(db: Db, tenantId: string, actor: Actor) {
   if (!me || (me.role !== "owner" && me.role !== "manager")) throw new AppError("forbidden", "Your role doesn't allow this.", 403);
   return { members: rows, actorRole: me.role };
 }
+
+async function targetOf(db: Db, tenantId: string, actor: Actor, userId: string) {
+  const { members, actorRole } = await lockMembers(db, tenantId, actor);
