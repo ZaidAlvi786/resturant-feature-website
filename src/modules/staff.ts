@@ -59,3 +59,5 @@ export async function addMember(tenantId: string, actor: Actor, input: { email: 
   return platformTransaction(async (db) => {
     const { actorRole } = await lockMembers(db, tenantId, actor);
     if (!canManage(actorRole, input.role)) throw new AppError("forbidden", "Your role can't create that kind of account.", 403);
+    const [user] = await db.query<{ id: string }>(
+      "insert into users (email, name, password_hash) values ($1,$2,$3) on conflict (email) do nothing returning id",
