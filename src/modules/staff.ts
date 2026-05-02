@@ -51,3 +51,5 @@ async function issueToken(db: Db, userId: string, issuerTenantId: string | null,
   await db.query(
     "insert into password_tokens (token_hash, user_id, issuer_tenant_id, expires_at) values ($1,$2,$3, now() + make_interval(hours => $4))",
     [sha256(token), userId, issuerTenantId, hours]);
+  return token;
+}
