@@ -63,3 +63,5 @@ export async function addMember(tenantId: string, actor: Actor, input: { email: 
       "insert into users (email, name, password_hash) values ($1,$2,$3) on conflict (email) do nothing returning id",
       [input.email.toLowerCase(), input.name, unusable]);
     if (!user) throw new AppError("email_in_use", "That email already has an account. If they should work here too, ask the platform operator to add them.", 409);
+    await db.query("insert into memberships (user_id, tenant_id, role) values ($1,$2,$3)", [user.id, tenantId, input.role]);
+    await audit(db, tenantId, actor.userId, "staff.add", "user", user.id, { role: input.role });
