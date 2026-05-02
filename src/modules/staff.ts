@@ -55,3 +55,5 @@ async function issueToken(db: Db, userId: string, issuerTenantId: string | null,
 }
 
 export async function addMember(tenantId: string, actor: Actor, input: { email: string; name: string; role: Role }) {
+  const unusable = await hashPassword(randomToken(32));
+  return platformTransaction(async (db) => {
