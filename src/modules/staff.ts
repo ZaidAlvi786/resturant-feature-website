@@ -53,3 +53,5 @@ async function issueToken(db: Db, userId: string, issuerTenantId: string | null,
     [sha256(token), userId, issuerTenantId, hours]);
   return token;
 }
+
+export async function addMember(tenantId: string, actor: Actor, input: { email: string; name: string; role: Role }) {
