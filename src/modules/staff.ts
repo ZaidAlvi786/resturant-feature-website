@@ -65,3 +65,5 @@ export async function addMember(tenantId: string, actor: Actor, input: { email: 
     if (!user) throw new AppError("email_in_use", "That email already has an account. If they should work here too, ask the platform operator to add them.", 409);
     await db.query("insert into memberships (user_id, tenant_id, role) values ($1,$2,$3)", [user.id, tenantId, input.role]);
     await audit(db, tenantId, actor.userId, "staff.add", "user", user.id, { role: input.role });
+    return { id: user.id, token: await issueToken(db, user.id, tenantId, INVITE_HOURS) };
+  });
