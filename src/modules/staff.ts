@@ -51,3 +51,23 @@ async function issueToken(db: Db, userId: string, issuerTenantId: string | null,
   await db.query(
     "insert into password_tokens (token_hash, user_id, issuer_tenant_id, expires_at) values ($1,$2,$3, now() + make_interval(hours => $4))",
     [sha256(token), userId, issuerTenantId, hours]);
+  return token;
+}
+
+export async function addMember(tenantId: string, actor: Actor, input: { email: string; name: string; role: Role }) {
+  const unusable = await hashPassword(randomToken(32));
+  return platformTransaction(async (db) => {
+    const { actorRole } = await lockMembers(db, tenantId, actor);
+    if (!canManage(actorRole, input.role)) throw new AppError("forbidden", "Your role can't create that kind of account.", 403);
+    const [user] = await db.query<{ id: string }>(
+      "insert into users (email, name, password_hash) values ($1,$2,$3) on conflict (email) do nothing returning id",
+      [input.email.toLowerCase(), input.name, unusable]);
+    if (!user) throw new AppError("email_in_use", "That email already has an account. If they should work here too, ask the platform operator to add them.", 409);
+    await db.query("insert into memberships (user_id, tenant_id, role) values ($1,$2,$3)", [user.id, tenantId, input.role]);
+    await audit(db, tenantId, actor.userId, "staff.add", "user", user.id, { role: input.role });
+    return { id: user.id, token: await issueToken(db, user.id, tenantId, INVITE_HOURS) };
+  });
+}
+
+export function changeRole(tenantId: string, actor: Actor, userId: string, role: Role) {
+  return platformTransaction(async (db) => {
