@@ -67,3 +67,5 @@ export async function addMember(tenantId: string, actor: Actor, input: { email: 
     await audit(db, tenantId, actor.userId, "staff.add", "user", user.id, { role: input.role });
     return { id: user.id, token: await issueToken(db, user.id, tenantId, INVITE_HOURS) };
   });
+}
+
