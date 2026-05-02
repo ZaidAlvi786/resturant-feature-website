@@ -69,3 +69,5 @@ export async function addMember(tenantId: string, actor: Actor, input: { email: 
   });
 }
 
+export function changeRole(tenantId: string, actor: Actor, userId: string, role: Role) {
+  return platformTransaction(async (db) => {
