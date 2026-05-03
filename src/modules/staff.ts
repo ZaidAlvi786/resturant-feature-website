@@ -71,3 +71,21 @@ export async function addMember(tenantId: string, actor: Actor, input: { email: 
 
 export function changeRole(tenantId: string, actor: Actor, userId: string, role: Role) {
   return platformTransaction(async (db) => {
+    const { actorRole, target } = await targetOf(db, tenantId, actor, userId);
+    if (!canManage(actorRole, role)) throw new AppError("forbidden", "Your role can't grant that access.", 403);
+    await db.query("update memberships set role=$3 where tenant_id=$1 and user_id=$2", [tenantId, userId, role]);
+    // A pending link was issued for the old role: retire it.
+    await db.query("delete from password_tokens where user_id=$1 and issuer_tenant_id=$2", [userId, tenantId]);
+    await audit(db, tenantId, actor.userId, "staff.role", "user", userId, { from: target.role, to: role });
+  });
+}
+
+export function removeMember(tenantId: string, actor: Actor, userId: string) {
+  return platformTransaction(async (db) => {
+    await targetOf(db, tenantId, actor, userId);
+    await db.query("delete from memberships where tenant_id=$1 and user_id=$2", [tenantId, userId]);
+    await db.query("delete from password_tokens where user_id=$1 and issuer_tenant_id=$2", [userId, tenantId]);
+    // An account with no restaurant left is deleted, taking its sessions and links with it.
+    await db.query("delete from users where id=$1 and not exists (select 1 from memberships where user_id=$1)", [userId]);
+    await audit(db, tenantId, actor.userId, "staff.remove", "user", userId);
+  });
