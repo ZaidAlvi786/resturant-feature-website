@@ -75,3 +75,5 @@ export function changeRole(tenantId: string, actor: Actor, userId: string, role:
     if (!canManage(actorRole, role)) throw new AppError("forbidden", "Your role can't grant that access.", 403);
     await db.query("update memberships set role=$3 where tenant_id=$1 and user_id=$2", [tenantId, userId, role]);
     // A pending link was issued for the old role: retire it.
+    await db.query("delete from password_tokens where user_id=$1 and issuer_tenant_id=$2", [userId, tenantId]);
+    await audit(db, tenantId, actor.userId, "staff.role", "user", userId, { from: target.role, to: role });
