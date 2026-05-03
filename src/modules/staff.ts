@@ -83,3 +83,5 @@ export function changeRole(tenantId: string, actor: Actor, userId: string, role:
 export function removeMember(tenantId: string, actor: Actor, userId: string) {
   return platformTransaction(async (db) => {
     await targetOf(db, tenantId, actor, userId);
+    await db.query("delete from memberships where tenant_id=$1 and user_id=$2", [tenantId, userId]);
+    await db.query("delete from password_tokens where user_id=$1 and issuer_tenant_id=$2", [userId, tenantId]);
