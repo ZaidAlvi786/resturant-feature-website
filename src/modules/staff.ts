@@ -73,3 +73,5 @@ export function changeRole(tenantId: string, actor: Actor, userId: string, role:
   return platformTransaction(async (db) => {
     const { actorRole, target } = await targetOf(db, tenantId, actor, userId);
     if (!canManage(actorRole, role)) throw new AppError("forbidden", "Your role can't grant that access.", 403);
+    await db.query("update memberships set role=$3 where tenant_id=$1 and user_id=$2", [tenantId, userId, role]);
+    // A pending link was issued for the old role: retire it.
