@@ -71,3 +71,5 @@ export async function addMember(tenantId: string, actor: Actor, input: { email: 
 
 export function changeRole(tenantId: string, actor: Actor, userId: string, role: Role) {
   return platformTransaction(async (db) => {
+    const { actorRole, target } = await targetOf(db, tenantId, actor, userId);
+    if (!canManage(actorRole, role)) throw new AppError("forbidden", "Your role can't grant that access.", 403);
