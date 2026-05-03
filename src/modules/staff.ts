@@ -79,3 +79,5 @@ export function changeRole(tenantId: string, actor: Actor, userId: string, role:
     await audit(db, tenantId, actor.userId, "staff.role", "user", userId, { from: target.role, to: role });
   });
 }
+
+export function removeMember(tenantId: string, actor: Actor, userId: string) {
