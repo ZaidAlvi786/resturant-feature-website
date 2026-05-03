@@ -87,3 +87,5 @@ export function removeMember(tenantId: string, actor: Actor, userId: string) {
     await db.query("delete from password_tokens where user_id=$1 and issuer_tenant_id=$2", [userId, tenantId]);
     // An account with no restaurant left is deleted, taking its sessions and links with it.
     await db.query("delete from users where id=$1 and not exists (select 1 from memberships where user_id=$1)", [userId]);
+    await audit(db, tenantId, actor.userId, "staff.remove", "user", userId);
+  });
