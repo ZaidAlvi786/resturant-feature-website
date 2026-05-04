@@ -103,3 +103,5 @@ export function createResetLink(tenantId: string, actor: Actor, userId: string) 
 }
 
 /** Self-service. Says nothing about whether the address exists. `linkFor` must build the URL from a registered host. */
+export async function requestReset(tenantId: string, email: string, linkFor: (token: string) => string) {
+  const token = await platformTransaction(async (db) => {
