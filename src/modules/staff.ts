@@ -101,3 +101,5 @@ export function createResetLink(tenantId: string, actor: Actor, userId: string) 
     return { token: await issueToken(db, userId, tenantId, INVITE_HOURS) };
   });
 }
+
+/** Self-service. Says nothing about whether the address exists. `linkFor` must build the URL from a registered host. */
