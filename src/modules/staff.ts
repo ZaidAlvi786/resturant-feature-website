@@ -99,3 +99,5 @@ export function createResetLink(tenantId: string, actor: Actor, userId: string) 
     if (other) throw new AppError("shared_account", "This account is also used at another restaurant. They need to use “Forgot password” themselves.", 409);
     await audit(db, tenantId, actor.userId, "staff.reset_link", "user", userId);
     return { token: await issueToken(db, userId, tenantId, INVITE_HOURS) };
+  });
+}
