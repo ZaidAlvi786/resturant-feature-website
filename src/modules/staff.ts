@@ -89,3 +89,26 @@ export function removeMember(tenantId: string, actor: Actor, userId: string) {
     await db.query("delete from users where id=$1 and not exists (select 1 from memberships where user_id=$1)", [userId]);
     await audit(db, tenantId, actor.userId, "staff.remove", "user", userId);
   });
+}
+
+/** A one-time link for a manager to hand to a colleague. */
+export function createResetLink(tenantId: string, actor: Actor, userId: string) {
+  return platformTransaction(async (db) => {
+    await targetOf(db, tenantId, actor, userId);
+    const [other] = await db.query("select 1 from memberships where user_id=$1 and tenant_id<>$2", [userId, tenantId]);
+    if (other) throw new AppError("shared_account", "This account is also used at another restaurant. They need to use “Forgot password” themselves.", 409);
+    await audit(db, tenantId, actor.userId, "staff.reset_link", "user", userId);
+    return { token: await issueToken(db, userId, tenantId, INVITE_HOURS) };
+  });
+}
+
+/** Self-service. Says nothing about whether the address exists. `linkFor` must build the URL from a registered host. */
+export async function requestReset(tenantId: string, email: string, linkFor: (token: string) => string) {
+  const token = await platformTransaction(async (db) => {
+    const [user] = await db.query<{ id: string }>(
+      "select u.id from users u join memberships m on m.user_id=u.id where u.email=$1 and m.tenant_id=$2", [email.toLowerCase(), tenantId]);
+    return user ? issueToken(db, user.id, null, RESET_HOURS) : null;
+  });
+  if (!token) return;
+  // Not awaited, so response time doesn't reveal whether an email was sent.
+  void sendMail({
