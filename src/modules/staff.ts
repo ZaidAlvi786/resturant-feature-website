@@ -95,3 +95,5 @@ export function removeMember(tenantId: string, actor: Actor, userId: string) {
 export function createResetLink(tenantId: string, actor: Actor, userId: string) {
   return platformTransaction(async (db) => {
     await targetOf(db, tenantId, actor, userId);
+    const [other] = await db.query("select 1 from memberships where user_id=$1 and tenant_id<>$2", [userId, tenantId]);
+    if (other) throw new AppError("shared_account", "This account is also used at another restaurant. They need to use “Forgot password” themselves.", 409);
