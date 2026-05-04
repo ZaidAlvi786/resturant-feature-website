@@ -109,3 +109,6 @@ export async function requestReset(tenantId: string, email: string, linkFor: (to
       "select u.id from users u join memberships m on m.user_id=u.id where u.email=$1 and m.tenant_id=$2", [email.toLowerCase(), tenantId]);
     return user ? issueToken(db, user.id, null, RESET_HOURS) : null;
   });
+  if (!token) return;
+  // Not awaited, so response time doesn't reveal whether an email was sent.
+  void sendMail({
