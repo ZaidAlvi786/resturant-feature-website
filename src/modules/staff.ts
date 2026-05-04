@@ -91,3 +91,5 @@ export function removeMember(tenantId: string, actor: Actor, userId: string) {
   });
 }
 
+/** A one-time link for a manager to hand to a colleague. */
+export function createResetLink(tenantId: string, actor: Actor, userId: string) {
