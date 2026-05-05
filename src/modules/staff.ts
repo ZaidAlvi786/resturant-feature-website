@@ -122,3 +122,5 @@ export async function setPasswordWithToken(tenantId: string, token: string, pass
   await platformTransaction(async (db) => {
     const invalid = new AppError("invalid_link", "This link has expired or was already used. Ask for a new one.", 410);
     const [row] = await db.query<{ userId: string; issuer: string | null }>(
+      `delete from password_tokens where token_hash=$1 and expires_at > now() returning user_id as "userId", issuer_tenant_id as issuer`, [sha256(token)]);
+    if (!row) throw invalid;
