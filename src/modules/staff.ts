@@ -116,3 +116,5 @@ export async function requestReset(tenantId: string, email: string, linkFor: (to
     text: `Choose a new password here. The link works once and expires in ${RESET_HOURS} hour.\n\n${linkFor(token)}\n\nIf you didn't ask for this, ignore this message.`,
   }).catch((error) => console.error(JSON.stringify({ level: "error", event: "mail_failed", error: String(error) })));
 }
+
+export async function setPasswordWithToken(tenantId: string, token: string, password: string) {
