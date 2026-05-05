@@ -124,3 +124,5 @@ export async function setPasswordWithToken(tenantId: string, token: string, pass
     const [row] = await db.query<{ userId: string; issuer: string | null }>(
       `delete from password_tokens where token_hash=$1 and expires_at > now() returning user_id as "userId", issuer_tenant_id as issuer`, [sha256(token)]);
     if (!row) throw invalid;
+    const memberships = await db.query<{ tenantId: string }>(`select tenant_id as "tenantId" from memberships where user_id=$1`, [row.userId]);
+    if (!memberships.some((m) => m.tenantId === tenantId)) throw invalid;
