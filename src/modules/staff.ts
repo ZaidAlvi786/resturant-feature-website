@@ -112,3 +112,21 @@ export async function requestReset(tenantId: string, email: string, linkFor: (to
   if (!token) return;
   // Not awaited, so response time doesn't reveal whether an email was sent.
   void sendMail({
+    to: email, subject: "Reset your password",
+    text: `Choose a new password here. The link works once and expires in ${RESET_HOURS} hour.\n\n${linkFor(token)}\n\nIf you didn't ask for this, ignore this message.`,
+  }).catch((error) => console.error(JSON.stringify({ level: "error", event: "mail_failed", error: String(error) })));
+}
+
+export async function setPasswordWithToken(tenantId: string, token: string, password: string) {
+  const hash = await hashPassword(password);
+  await platformTransaction(async (db) => {
+    const invalid = new AppError("invalid_link", "This link has expired or was already used. Ask for a new one.", 410);
+    const [row] = await db.query<{ userId: string; issuer: string | null }>(
+      `delete from password_tokens where token_hash=$1 and expires_at > now() returning user_id as "userId", issuer_tenant_id as issuer`, [sha256(token)]);
+    if (!row) throw invalid;
+    const memberships = await db.query<{ tenantId: string }>(`select tenant_id as "tenantId" from memberships where user_id=$1`, [row.userId]);
+    if (!memberships.some((m) => m.tenantId === tenantId)) throw invalid;
+    if (row.issuer && memberships.some((m) => m.tenantId !== row.issuer)) throw invalid;
+    await replacePassword(db, row.userId, hash);
+    await audit(db, tenantId, row.userId, "password.set", "user", row.userId);
+  });
