@@ -126,3 +126,5 @@ export async function setPasswordWithToken(tenantId: string, token: string, pass
     if (!row) throw invalid;
     const memberships = await db.query<{ tenantId: string }>(`select tenant_id as "tenantId" from memberships where user_id=$1`, [row.userId]);
     if (!memberships.some((m) => m.tenantId === tenantId)) throw invalid;
+    if (row.issuer && memberships.some((m) => m.tenantId !== row.issuer)) throw invalid;
+    await replacePassword(db, row.userId, hash);
