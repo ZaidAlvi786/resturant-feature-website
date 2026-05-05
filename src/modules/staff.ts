@@ -128,3 +128,5 @@ export async function setPasswordWithToken(tenantId: string, token: string, pass
     if (!memberships.some((m) => m.tenantId === tenantId)) throw invalid;
     if (row.issuer && memberships.some((m) => m.tenantId !== row.issuer)) throw invalid;
     await replacePassword(db, row.userId, hash);
+    await audit(db, tenantId, row.userId, "password.set", "user", row.userId);
+  });
