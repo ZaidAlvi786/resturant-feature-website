@@ -112,3 +112,5 @@ export async function requestReset(tenantId: string, email: string, linkFor: (to
   if (!token) return;
   // Not awaited, so response time doesn't reveal whether an email was sent.
   void sendMail({
+    to: email, subject: "Reset your password",
+    text: `Choose a new password here. The link works once and expires in ${RESET_HOURS} hour.\n\n${linkFor(token)}\n\nIf you didn't ask for this, ignore this message.`,
