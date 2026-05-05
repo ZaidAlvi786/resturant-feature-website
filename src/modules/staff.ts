@@ -118,3 +118,5 @@ export async function requestReset(tenantId: string, email: string, linkFor: (to
 }
 
 export async function setPasswordWithToken(tenantId: string, token: string, password: string) {
+  const hash = await hashPassword(password);
+  await platformTransaction(async (db) => {
