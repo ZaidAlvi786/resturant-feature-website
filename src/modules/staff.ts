@@ -138,3 +138,5 @@ async function replacePassword(db: Db, userId: string, hash: string) {
   await db.query("delete from sessions where user_id=$1", [userId]);
   await db.query("delete from password_tokens where user_id=$1", [userId]);
 }
+
+export async function changeOwnPassword(tenantId: string, userId: string, current: string, password: string) {
