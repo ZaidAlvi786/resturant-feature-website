@@ -130,3 +130,5 @@ export async function setPasswordWithToken(tenantId: string, token: string, pass
     await replacePassword(db, row.userId, hash);
     await audit(db, tenantId, row.userId, "password.set", "user", row.userId);
   });
+}
+
