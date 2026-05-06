@@ -136,3 +136,5 @@ export async function setPasswordWithToken(tenantId: string, token: string, pass
 async function replacePassword(db: Db, userId: string, hash: string) {
   await db.query("update users set password_hash=$2, password_set_at=now() where id=$1", [userId, hash]);
   await db.query("delete from sessions where user_id=$1", [userId]);
+  await db.query("delete from password_tokens where user_id=$1", [userId]);
+}
