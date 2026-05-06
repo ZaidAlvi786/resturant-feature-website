@@ -144,3 +144,5 @@ export async function changeOwnPassword(tenantId: string, userId: string, curren
   if (!user || !(await verifyPassword(current, user.passwordHash))) throw new AppError("invalid_credentials", "Your current password is incorrect.", 403);
   const hash = await hashPassword(password);
   await platformTransaction(async (db) => {
+    await replacePassword(db, userId, hash);
+    await audit(db, tenantId, userId, "password.change", "user", userId);
