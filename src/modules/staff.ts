@@ -132,3 +132,5 @@ export async function setPasswordWithToken(tenantId: string, token: string, pass
   });
 }
 
+/** Ends every session and outstanding link, on every restaurant. */
+async function replacePassword(db: Db, userId: string, hash: string) {
