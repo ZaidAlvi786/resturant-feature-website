@@ -130,3 +130,19 @@ export async function setPasswordWithToken(tenantId: string, token: string, pass
     await replacePassword(db, row.userId, hash);
     await audit(db, tenantId, row.userId, "password.set", "user", row.userId);
   });
+}
+
+/** Ends every session and outstanding link, on every restaurant. */
+async function replacePassword(db: Db, userId: string, hash: string) {
+  await db.query("update users set password_hash=$2, password_set_at=now() where id=$1", [userId, hash]);
+  await db.query("delete from sessions where user_id=$1", [userId]);
+  await db.query("delete from password_tokens where user_id=$1", [userId]);
+}
+
+export async function changeOwnPassword(tenantId: string, userId: string, current: string, password: string) {
+  const [user] = await platformQuery<{ passwordHash: string }>(`select password_hash as "passwordHash" from users where id=$1`, [userId]);
+  if (!user || !(await verifyPassword(current, user.passwordHash))) throw new AppError("invalid_credentials", "Your current password is incorrect.", 403);
+  const hash = await hashPassword(password);
+  await platformTransaction(async (db) => {
+    await replacePassword(db, userId, hash);
+    await audit(db, tenantId, userId, "password.change", "user", userId);
