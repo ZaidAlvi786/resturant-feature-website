@@ -146,3 +146,5 @@ export async function changeOwnPassword(tenantId: string, userId: string, curren
   await platformTransaction(async (db) => {
     await replacePassword(db, userId, hash);
     await audit(db, tenantId, userId, "password.change", "user", userId);
+  });
+}
