@@ -4,3 +4,5 @@ import { randomToken } from "@/lib/crypto";
 import { audit } from "./settings";
 
 export interface TableRow { id: string; number: number; seats: number; token: string; active: boolean; openOrders: number }
+
+export function listTables(tenantId: string) {
