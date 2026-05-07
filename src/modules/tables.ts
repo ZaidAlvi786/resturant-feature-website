@@ -8,3 +8,5 @@ export interface TableRow { id: string; number: number; seats: number; token: st
 export function listTables(tenantId: string) {
   return withTenant(tenantId, (db) => db.query<TableRow>(
     `select t.id, t.number, t.seats, q.token, q.active,
+       (select count(*)::int from orders o where o.table_id=t.id and o.status in ('pending','confirmed','preparing','ready','served')) as "openOrders"
+     from dining_tables t join table_qr_codes q on q.table_id=t.id and q.revoked_at is null
