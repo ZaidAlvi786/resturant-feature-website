@@ -24,3 +24,5 @@ export function createTable(tenantId: string, userId: string, number: number, se
     if (id) await db.query("update dining_tables set archived=false, seats=$2 where id=$1", [id, seats]);
     else [{ id }] = await db.query<{ id: string }>("insert into dining_tables (tenant_id, number, seats) values ($1,$2,$3) returning id", [tenantId, number, seats]);
     await issueQr(db, tenantId, id!);
+    await audit(db, tenantId, userId, "table.create", "table", id!, { number });
+  });
