@@ -14,3 +14,5 @@ export function listTables(tenantId: string) {
 }
 
 const issueQr = (db: Db, tenantId: string, tableId: string) =>
+  db.query("insert into table_qr_codes (tenant_id, table_id, token) values ($1,$2,$3)", [tenantId, tableId, randomToken(16)]);
+
