@@ -10,3 +10,21 @@ export function listTables(tenantId: string) {
     `select t.id, t.number, t.seats, q.token, q.active,
        (select count(*)::int from orders o where o.table_id=t.id and o.status in ('pending','confirmed','preparing','ready','served')) as "openOrders"
      from dining_tables t join table_qr_codes q on q.table_id=t.id and q.revoked_at is null
+     where not t.archived order by t.number`));
+}
+
+const issueQr = (db: Db, tenantId: string, tableId: string) =>
+  db.query("insert into table_qr_codes (tenant_id, table_id, token) values ($1,$2,$3)", [tenantId, tableId, randomToken(16)]);
+
+export function createTable(tenantId: string, userId: string, number: number, seats: number) {
+  return withTenant(tenantId, async (db) => {
+    const [existing] = await db.query<{ id: string; archived: boolean }>("select id, archived from dining_tables where number=$1", [number]);
+    if (existing && !existing.archived) throw new AppError("table_exists", `Table ${number} already exists.`, 409);
+    let id = existing?.id;
+    if (id) await db.query("update dining_tables set archived=false, seats=$2 where id=$1", [id, seats]);
+    else [{ id }] = await db.query<{ id: string }>("insert into dining_tables (tenant_id, number, seats) values ($1,$2,$3) returning id", [tenantId, number, seats]);
+    await issueQr(db, tenantId, id!);
+    await audit(db, tenantId, userId, "table.create", "table", id!, { number });
+  });
+}
+
