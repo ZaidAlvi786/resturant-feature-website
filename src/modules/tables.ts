@@ -22,3 +22,5 @@ export function createTable(tenantId: string, userId: string, number: number, se
     if (existing && !existing.archived) throw new AppError("table_exists", `Table ${number} already exists.`, 409);
     let id = existing?.id;
     if (id) await db.query("update dining_tables set archived=false, seats=$2 where id=$1", [id, seats]);
+    else [{ id }] = await db.query<{ id: string }>("insert into dining_tables (tenant_id, number, seats) values ($1,$2,$3) returning id", [tenantId, number, seats]);
+    await issueQr(db, tenantId, id!);
