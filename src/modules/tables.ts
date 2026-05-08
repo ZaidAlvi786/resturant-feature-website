@@ -20,3 +20,5 @@ export function createTable(tenantId: string, userId: string, number: number, se
   return withTenant(tenantId, async (db) => {
     const [existing] = await db.query<{ id: string; archived: boolean }>("select id, archived from dining_tables where number=$1", [number]);
     if (existing && !existing.archived) throw new AppError("table_exists", `Table ${number} already exists.`, 409);
+    let id = existing?.id;
+    if (id) await db.query("update dining_tables set archived=false, seats=$2 where id=$1", [id, seats]);
