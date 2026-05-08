@@ -26,3 +26,5 @@ export function createTable(tenantId: string, userId: string, number: number, se
     await issueQr(db, tenantId, id!);
     await audit(db, tenantId, userId, "table.create", "table", id!, { number });
   });
+}
+
