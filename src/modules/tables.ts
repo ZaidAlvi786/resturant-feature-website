@@ -28,3 +28,5 @@ export function createTable(tenantId: string, userId: string, number: number, se
   });
 }
 
+export function updateTable(tenantId: string, userId: string, id: string, action: "enable" | "disable" | "rotate" | "archive") {
+  return withTenant(tenantId, async (db) => {
