@@ -44,3 +44,5 @@ export function updateTable(tenantId: string, userId: string, id: string, action
 }
 
 /** Resolve a scanned token. It must belong to the tenant of the host it was opened on. */
+export async function resolveQr(tenantId: string, token: string) {
+  const [row] = await platformQuery<{ qrId: string; tableId: string; number: number }>(
