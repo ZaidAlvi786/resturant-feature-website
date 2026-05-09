@@ -28,3 +28,25 @@ export function createTable(tenantId: string, userId: string, number: number, se
   });
 }
 
+export function updateTable(tenantId: string, userId: string, id: string, action: "enable" | "disable" | "rotate" | "archive") {
+  return withTenant(tenantId, async (db) => {
+    const [table] = await db.query("select id from dining_tables where id=$1", [id]);
+    if (!table) throw notFound("Table");
+    if (action === "enable" || action === "disable")
+      await db.query("update table_qr_codes set active=$2 where table_id=$1 and revoked_at is null", [id, action === "enable"]);
+    else {
+      await db.query("update table_qr_codes set revoked_at=now(), active=false where table_id=$1 and revoked_at is null", [id]);
+      if (action === "rotate") await issueQr(db, tenantId, id);
+      else await db.query("update dining_tables set archived=true where id=$1", [id]);
+    }
+    await audit(db, tenantId, userId, `table.${action}`, "table", id);
+  });
+}
+
+/** Resolve a scanned token. It must belong to the tenant of the host it was opened on. */
+export async function resolveQr(tenantId: string, token: string) {
+  const [row] = await platformQuery<{ qrId: string; tableId: string; number: number }>(
+    `select q.id as "qrId", t.id as "tableId", t.number from table_qr_codes q join dining_tables t on t.id=q.table_id
+     where q.token=$1 and q.tenant_id=$2 and q.active and q.revoked_at is null and not t.archived`, [token, tenantId]);
+  return row ?? null;
+}
