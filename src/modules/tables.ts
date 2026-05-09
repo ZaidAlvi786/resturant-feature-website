@@ -46,3 +46,5 @@ export function updateTable(tenantId: string, userId: string, id: string, action
 /** Resolve a scanned token. It must belong to the tenant of the host it was opened on. */
 export async function resolveQr(tenantId: string, token: string) {
   const [row] = await platformQuery<{ qrId: string; tableId: string; number: number }>(
+    `select q.id as "qrId", t.id as "tableId", t.number from table_qr_codes q join dining_tables t on t.id=q.table_id
+     where q.token=$1 and q.tenant_id=$2 and q.active and q.revoked_at is null and not t.archived`, [token, tenantId]);
