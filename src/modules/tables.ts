@@ -34,3 +34,5 @@ export function updateTable(tenantId: string, userId: string, id: string, action
     if (!table) throw notFound("Table");
     if (action === "enable" || action === "disable")
       await db.query("update table_qr_codes set active=$2 where table_id=$1 and revoked_at is null", [id, action === "enable"]);
+    else {
+      await db.query("update table_qr_codes set revoked_at=now(), active=false where table_id=$1 and revoked_at is null", [id]);
