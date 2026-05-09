@@ -42,3 +42,5 @@ export function updateTable(tenantId: string, userId: string, id: string, action
     await audit(db, tenantId, userId, `table.${action}`, "table", id);
   });
 }
+
+/** Resolve a scanned token. It must belong to the tenant of the host it was opened on. */
