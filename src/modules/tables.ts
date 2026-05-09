@@ -32,3 +32,5 @@ export function updateTable(tenantId: string, userId: string, id: string, action
   return withTenant(tenantId, async (db) => {
     const [table] = await db.query("select id from dining_tables where id=$1", [id]);
     if (!table) throw notFound("Table");
+    if (action === "enable" || action === "disable")
+      await db.query("update table_qr_codes set active=$2 where table_id=$1 and revoked_at is null", [id, action === "enable"]);
