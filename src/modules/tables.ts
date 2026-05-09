@@ -30,3 +30,5 @@ export function createTable(tenantId: string, userId: string, number: number, se
 
 export function updateTable(tenantId: string, userId: string, id: string, action: "enable" | "disable" | "rotate" | "archive") {
   return withTenant(tenantId, async (db) => {
+    const [table] = await db.query("select id from dining_tables where id=$1", [id]);
+    if (!table) throw notFound("Table");
