@@ -40,3 +40,5 @@ export function updateTable(tenantId: string, userId: string, id: string, action
       else await db.query("update dining_tables set archived=true where id=$1", [id]);
     }
     await audit(db, tenantId, userId, `table.${action}`, "table", id);
+  });
+}
