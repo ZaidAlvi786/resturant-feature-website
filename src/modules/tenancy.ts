@@ -6,3 +6,5 @@ export interface Tenant { id: string; slug: string }
 export async function resolveTenant(host: string | null): Promise<Tenant | null> {
   if (!host) return null;
   const domain = host.toLowerCase().replace(/:\d+$/, "");
+  const [match] = await platformQuery<Tenant>(
+    "select t.id, t.slug from tenant_domains d join tenants t on t.id=d.tenant_id where d.domain=$1 and t.active", [domain]);
