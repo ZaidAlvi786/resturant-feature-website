@@ -2,3 +2,5 @@ import { platformQuery } from "@/db/client";
 
 export interface Tenant { id: string; slug: string }
 
+/** Tenant comes from the host name only, never from anything the client can put in a body or query string. */
+export async function resolveTenant(host: string | null): Promise<Tenant | null> {
