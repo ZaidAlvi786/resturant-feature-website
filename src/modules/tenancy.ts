@@ -14,3 +14,5 @@ export async function resolveTenant(host: string | null): Promise<Tenant | null>
       [process.env.DEFAULT_TENANT_SLUG || "forno"]);
     return fallback ?? null;
   }
+  return null;
+}
