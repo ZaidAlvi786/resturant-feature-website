@@ -10,3 +10,5 @@ export async function resolveTenant(host: string | null): Promise<Tenant | null>
     "select t.id, t.slug from tenant_domains d join tenants t on t.id=d.tenant_id where d.domain=$1 and t.active", [domain]);
   if (match) return match;
   if (process.env.NODE_ENV !== "production" && (domain === "localhost" || domain === "127.0.0.1")) {
+    const [fallback] = await platformQuery<Tenant>("select id, slug from tenants where slug=$1 and active",
+      [process.env.DEFAULT_TENANT_SLUG || "forno"]);
