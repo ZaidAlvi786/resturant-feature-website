@@ -1,2 +1,22 @@
 import type { Schedule } from "./hours";
 
+export type Role = "owner" | "manager" | "staff" | "kitchen";
+export type OrderType = "dine_in" | "takeaway" | "delivery";
+export type OrderStatus =
+  | "pending" | "confirmed" | "preparing" | "ready" | "served" | "completed" | "rejected" | "cancelled";
+
+export interface Theme {
+  bg: string; surface: string; ink: string; muted: string; line: string;
+  accent: string; accentInk: string; display: string; radius: string;
+}
+export interface Settings {
+  name: string; tagline: string; story: string; chefNote: string;
+  address: string; phone: string; email: string; currency: string; timezone: string;
+  taxBps: number; serviceBps: number; deliveryFee: number;
+  dineInEnabled: boolean; takeawayEnabled: boolean; deliveryEnabled: boolean;
+  reservationsEnabled: boolean; orderingPaused: boolean;
+  /** Legacy free text, shown only while no schedule is configured. */
+  hours: { day: string; open: string }[];
+  schedule: Schedule | null; closedDates: string[]; lastOrderMinutes: number;
+  slotMinutes: number; diningMinutes: number; seatCapacity: number | null; maxParty: number;
+  socials: Record<string, string>;
