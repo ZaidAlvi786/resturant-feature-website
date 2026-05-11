@@ -18,3 +18,5 @@ export interface Settings {
   /** Legacy free text, shown only while no schedule is configured. */
   hours: { day: string; open: string }[];
   schedule: Schedule | null; closedDates: string[]; lastOrderMinutes: number;
+  slotMinutes: number; diningMinutes: number; seatCapacity: number | null; maxParty: number;
+  socials: Record<string, string>;
