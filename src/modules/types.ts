@@ -12,3 +12,5 @@ export interface Theme {
 export interface Settings {
   name: string; tagline: string; story: string; chefNote: string;
   address: string; phone: string; email: string; currency: string; timezone: string;
+  taxBps: number; serviceBps: number; deliveryFee: number;
+  dineInEnabled: boolean; takeawayEnabled: boolean; deliveryEnabled: boolean;
