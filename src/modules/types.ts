@@ -8,3 +8,5 @@ export type OrderStatus =
 export interface Theme {
   bg: string; surface: string; ink: string; muted: string; line: string;
   accent: string; accentInk: string; display: string; radius: string;
+}
+export interface Settings {
