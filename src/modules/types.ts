@@ -14,3 +14,5 @@ export interface Settings {
   address: string; phone: string; email: string; currency: string; timezone: string;
   taxBps: number; serviceBps: number; deliveryFee: number;
   dineInEnabled: boolean; takeawayEnabled: boolean; deliveryEnabled: boolean;
+  reservationsEnabled: boolean; orderingPaused: boolean;
+  /** Legacy free text, shown only while no schedule is configured. */
