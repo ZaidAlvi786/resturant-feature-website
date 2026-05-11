@@ -16,3 +16,5 @@ export interface Settings {
   dineInEnabled: boolean; takeawayEnabled: boolean; deliveryEnabled: boolean;
   reservationsEnabled: boolean; orderingPaused: boolean;
   /** Legacy free text, shown only while no schedule is configured. */
+  hours: { day: string; open: string }[];
+  schedule: Schedule | null; closedDates: string[]; lastOrderMinutes: number;
