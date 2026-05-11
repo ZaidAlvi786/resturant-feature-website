@@ -10,3 +10,5 @@ export interface Theme {
   accent: string; accentInk: string; display: string; radius: string;
 }
 export interface Settings {
+  name: string; tagline: string; story: string; chefNote: string;
+  address: string; phone: string; email: string; currency: string; timezone: string;
