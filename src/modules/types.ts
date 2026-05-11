@@ -6,3 +6,5 @@ export type OrderStatus =
   | "pending" | "confirmed" | "preparing" | "ready" | "served" | "completed" | "rejected" | "cancelled";
 
 export interface Theme {
+  bg: string; surface: string; ink: string; muted: string; line: string;
+  accent: string; accentInk: string; display: string; radius: string;
