@@ -24,3 +24,5 @@ export interface Settings {
   logoUrl: string | null; coverUrl: string | null;
 }
 export interface Variant { id: string; name: string; priceDelta: number; isDefault: boolean }
+export interface AddOn { id: string; name: string; price: number; layer: string | null; available: boolean }
+export interface AddOnGroup { id: string; name: string; min: number; max: number; options: AddOn[] }
