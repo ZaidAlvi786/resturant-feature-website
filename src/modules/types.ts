@@ -28,3 +28,5 @@ export interface AddOn { id: string; name: string; price: number; layer: string 
 export interface AddOnGroup { id: string; name: string; min: number; max: number; options: AddOn[] }
 export interface MenuItem {
   id: string; categoryId: string; slug: string; name: string; description: string;
+  price: number; discountPercent: number; art: string; images: string[]; builder: boolean;
+  ingredients: string[]; allergens: string[]; diet: string[]; prepMinutes: number | null;
