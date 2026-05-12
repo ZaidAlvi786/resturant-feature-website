@@ -20,3 +20,25 @@ export interface Settings {
   schedule: Schedule | null; closedDates: string[]; lastOrderMinutes: number;
   slotMinutes: number; diningMinutes: number; seatCapacity: number | null; maxParty: number;
   socials: Record<string, string>;
+  theme: Theme;
+  logoUrl: string | null; coverUrl: string | null;
+}
+export interface Variant { id: string; name: string; priceDelta: number; isDefault: boolean }
+export interface AddOn { id: string; name: string; price: number; layer: string | null; available: boolean }
+export interface AddOnGroup { id: string; name: string; min: number; max: number; options: AddOn[] }
+export interface MenuItem {
+  id: string; categoryId: string; slug: string; name: string; description: string;
+  price: number; discountPercent: number; art: string; images: string[]; builder: boolean;
+  ingredients: string[]; allergens: string[]; diet: string[]; prepMinutes: number | null;
+  available: boolean; featured: boolean; popular: boolean; chefPick: boolean;
+  variants: Variant[]; groups: AddOnGroup[];
+}
+export interface Category { id: string; name: string }
+export interface Menu { categories: Category[]; items: MenuItem[] }
+export interface CartLine { itemId: string; variantId?: string | null; addOnIds: string[]; quantity: number; notes?: string }
+export interface Promo {
+  code: string; title: string; kind: "percent" | "fixed" | "bogo"; value: number; itemId: string | null; minSubtotal: number;
+}
+export interface PricedLine {
+  itemId: string; name: string; categoryName: string; variantName: string | null;
+  unitPrice: number; quantity: number; lineTotal: number; notes: string | null;
