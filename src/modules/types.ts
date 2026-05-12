@@ -32,3 +32,5 @@ export interface MenuItem {
   ingredients: string[]; allergens: string[]; diet: string[]; prepMinutes: number | null;
   available: boolean; featured: boolean; popular: boolean; chefPick: boolean;
   variants: Variant[]; groups: AddOnGroup[];
+}
+export interface Category { id: string; name: string }
