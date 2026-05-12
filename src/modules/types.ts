@@ -20,3 +20,5 @@ export interface Settings {
   schedule: Schedule | null; closedDates: string[]; lastOrderMinutes: number;
   slotMinutes: number; diningMinutes: number; seatCapacity: number | null; maxParty: number;
   socials: Record<string, string>;
+  theme: Theme;
+  logoUrl: string | null; coverUrl: string | null;
