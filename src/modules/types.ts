@@ -36,3 +36,5 @@ export interface MenuItem {
 export interface Category { id: string; name: string }
 export interface Menu { categories: Category[]; items: MenuItem[] }
 export interface CartLine { itemId: string; variantId?: string | null; addOnIds: string[]; quantity: number; notes?: string }
+export interface Promo {
+  code: string; title: string; kind: "percent" | "fixed" | "bogo"; value: number; itemId: string | null; minSubtotal: number;
