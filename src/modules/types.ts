@@ -30,3 +30,5 @@ export interface MenuItem {
   id: string; categoryId: string; slug: string; name: string; description: string;
   price: number; discountPercent: number; art: string; images: string[]; builder: boolean;
   ingredients: string[]; allergens: string[]; diet: string[]; prepMinutes: number | null;
+  available: boolean; featured: boolean; popular: boolean; chefPick: boolean;
+  variants: Variant[]; groups: AddOnGroup[];
