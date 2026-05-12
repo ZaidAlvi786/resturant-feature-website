@@ -34,3 +34,5 @@ export interface MenuItem {
   variants: Variant[]; groups: AddOnGroup[];
 }
 export interface Category { id: string; name: string }
+export interface Menu { categories: Category[]; items: MenuItem[] }
+export interface CartLine { itemId: string; variantId?: string | null; addOnIds: string[]; quantity: number; notes?: string }
