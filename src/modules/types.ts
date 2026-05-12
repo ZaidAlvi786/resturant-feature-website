@@ -40,3 +40,5 @@ export interface Promo {
   code: string; title: string; kind: "percent" | "fixed" | "bogo"; value: number; itemId: string | null; minSubtotal: number;
 }
 export interface PricedLine {
+  itemId: string; name: string; categoryName: string; variantName: string | null;
+  unitPrice: number; quantity: number; lineTotal: number; notes: string | null;
