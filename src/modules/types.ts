@@ -22,3 +22,5 @@ export interface Settings {
   socials: Record<string, string>;
   theme: Theme;
   logoUrl: string | null; coverUrl: string | null;
+}
+export interface Variant { id: string; name: string; priceDelta: number; isDefault: boolean }
