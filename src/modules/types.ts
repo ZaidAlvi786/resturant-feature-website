@@ -42,3 +42,5 @@ export interface Promo {
 export interface PricedLine {
   itemId: string; name: string; categoryName: string; variantName: string | null;
   unitPrice: number; quantity: number; lineTotal: number; notes: string | null;
+  modifiers: { group: string; name: string; price: number }[];
+  prepMinutes: number | null;
