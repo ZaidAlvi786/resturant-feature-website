@@ -44,3 +44,5 @@ export interface PricedLine {
   unitPrice: number; quantity: number; lineTotal: number; notes: string | null;
   modifiers: { group: string; name: string; price: number }[];
   prepMinutes: number | null;
+}
+export interface Totals {
