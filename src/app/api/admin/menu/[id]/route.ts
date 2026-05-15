@@ -6,3 +6,4 @@ import { itemInput } from "@/modules/schemas";
 
 export const PUT = staffRoute(managers, async ({ req, tenant, staff, params }) =>
   saveItem(tenant.id, staff.userId, await body(req, itemInput), z.uuid().parse(params.id)));
+
