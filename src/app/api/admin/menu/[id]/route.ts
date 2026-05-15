@@ -13,3 +13,5 @@ export const PATCH = staffRoute(floor, async ({ req, tenant, staff, params }) =>
   // Floor staff may mark an item sold out; anything else needs a manager.
   if (staff.role === "staff" && (changes.featured !== undefined || changes.archived !== undefined))
     throw new AppError("forbidden", "Your role doesn't allow this.", 403);
+  await patchItem(tenant.id, staff.userId, z.uuid().parse(params.id), changes);
+});
