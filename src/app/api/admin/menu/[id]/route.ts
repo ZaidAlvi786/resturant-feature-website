@@ -11,3 +11,5 @@ const patch = z.object({ available: z.boolean().optional(), featured: z.boolean(
 export const PATCH = staffRoute(floor, async ({ req, tenant, staff, params }) => {
   const changes = await body(req, patch);
   // Floor staff may mark an item sold out; anything else needs a manager.
+  if (staff.role === "staff" && (changes.featured !== undefined || changes.archived !== undefined))
+    throw new AppError("forbidden", "Your role doesn't allow this.", 403);
