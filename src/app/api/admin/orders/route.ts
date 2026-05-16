@@ -14,3 +14,5 @@ export const GET = staffRoute(everyone, async ({ req, tenant, staff }) => {
     const orders = await listOrders(tenant.id, { open: true });
     return orders.map((o) => ({ ...o, customerName: null, customerPhone: null, deliveryAddress: null }));
   }
+  return listOrders(tenant.id, f);
+});
