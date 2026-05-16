@@ -8,3 +8,5 @@ const filter = z.object({
   from: z.iso.date().optional(), to: z.iso.date().optional(), open: z.coerce.boolean().optional(),
 });
 export const GET = staffRoute(everyone, async ({ req, tenant, staff }) => {
+  const f = filter.parse(Object.fromEntries([...new URL(req.url).searchParams].filter(([, v]) => v)));
+  // Kitchen accounts only ever see the live queue, without customer contact details.
