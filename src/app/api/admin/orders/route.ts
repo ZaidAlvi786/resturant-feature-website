@@ -12,3 +12,5 @@ export const GET = staffRoute(everyone, async ({ req, tenant, staff }) => {
   // Kitchen accounts only ever see the live queue, without customer contact details.
   if (staff.role === "kitchen") {
     const orders = await listOrders(tenant.id, { open: true });
+    return orders.map((o) => ({ ...o, customerName: null, customerPhone: null, deliveryAddress: null }));
+  }
