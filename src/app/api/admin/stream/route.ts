@@ -5,3 +5,5 @@ import { SESSION_COOKIE, staffFromToken } from "@/modules/auth";
 
 export const dynamic = "force-dynamic";
 export const GET = staffRoute(everyone, async ({ req, tenant }) => {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  // Re-checked on every heartbeat so a signed-out or removed user stops receiving events.
