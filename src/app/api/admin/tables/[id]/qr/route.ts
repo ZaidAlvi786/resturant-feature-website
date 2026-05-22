@@ -13,3 +13,5 @@ export const GET = staffRoute(floor, async ({ req, tenant, params }) => {
   const data = png
     ? new Uint8Array(await QRCode.toBuffer(target, { width: 1024, margin: 2 }))
     : await QRCode.toString(target, { type: "svg", margin: 2 });
+  return new Response(data, {
+    headers: {
