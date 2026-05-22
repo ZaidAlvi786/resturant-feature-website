@@ -15,3 +15,5 @@ export const GET = staffRoute(floor, async ({ req, tenant, params }) => {
     : await QRCode.toString(target, { type: "svg", margin: 2 });
   return new Response(data, {
     headers: {
+      "Content-Type": png ? "image/png" : "image/svg+xml",
+      "Cache-Control": "no-store",
