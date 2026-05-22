@@ -8,3 +8,5 @@ export const GET = staffRoute(floor, async ({ req, tenant, params }) => {
   if (!table) throw notFound("Table");
   const url = new URL(req.url);
   const proto = req.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
+  const target = `${proto}://${req.headers.get("host")}/t/${table.token}`;
+  const png = url.searchParams.get("format") === "png";
