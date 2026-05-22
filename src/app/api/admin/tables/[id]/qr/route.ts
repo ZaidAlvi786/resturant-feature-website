@@ -17,3 +17,5 @@ export const GET = staffRoute(floor, async ({ req, tenant, params }) => {
     headers: {
       "Content-Type": png ? "image/png" : "image/svg+xml",
       "Cache-Control": "no-store",
+      ...(url.searchParams.has("download") && { "Content-Disposition": `attachment; filename="table-${table.number}-qr.${png ? "png" : "svg"}"` }),
+    },
