@@ -9,3 +9,5 @@ export const POST = publicRoute(async ({ req, tenant }) => {
   await rateLimit(req, "forgot", 5, 900);
   const { email } = await body(req, forgotInput);
   if (!mailConfigured()) throw new AppError("mail_unavailable", "Email isn't set up yet. Ask a manager for a reset link.", 503);
+  await requestReset(tenant.id, email, (token) => passwordLink(req, token));
+});
