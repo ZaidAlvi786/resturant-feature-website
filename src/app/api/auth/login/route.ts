@@ -4,3 +4,5 @@ import { SESSION_COOKIE, SESSION_TTL, signIn } from "@/modules/auth";
 import { loginInput } from "@/modules/schemas";
 
 export const POST = publicRoute(async ({ req, tenant }) => {
+  await rateLimit(req, `login:${tenant.id}`, 10, 300);
+  const { email, password } = await body(req, loginInput);
