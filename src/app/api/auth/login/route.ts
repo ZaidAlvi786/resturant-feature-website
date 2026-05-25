@@ -10,3 +10,5 @@ export const POST = publicRoute(async ({ req, tenant }) => {
   res.cookies.set(SESSION_COOKIE, await signIn(tenant.id, email, password), {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: SESSION_TTL, path: "/",
   });
+  return res;
+});
