@@ -8,3 +8,5 @@ export const POST = publicRoute(async ({ req, tenant }) => {
   const { email, password } = await body(req, loginInput);
   const res = NextResponse.json({ ok: true, data: null });
   res.cookies.set(SESSION_COOKIE, await signIn(tenant.id, email, password), {
+    httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: SESSION_TTL, path: "/",
+  });
