@@ -8,3 +8,5 @@ export const POST = publicRoute(async () => {
   if (token) await signOut(token);
   const res = NextResponse.json({ ok: true, data: null });
   res.cookies.delete(SESSION_COOKIE);
+  return res;
+});
