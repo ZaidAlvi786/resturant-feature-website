@@ -2,3 +2,5 @@ import { publicRoute, rateLimit } from "@/lib/api";
 import { eventStream } from "@/lib/sse";
 import { getTrackedOrder } from "@/modules/orders";
 
+export const dynamic = "force-dynamic";
+export const GET = publicRoute(async ({ req, tenant, params }) => {
