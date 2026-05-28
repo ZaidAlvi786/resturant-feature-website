@@ -4,3 +4,4 @@ import { createOrder } from "@/modules/orders";
 import { orderInput } from "@/modules/schemas";
 
 export const POST = publicRoute(async ({ req, tenant }) => {
+  await rateLimit(req, "order", 10, 60);
