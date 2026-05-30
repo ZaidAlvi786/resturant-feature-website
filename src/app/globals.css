@@ -1,2 +1,4 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-bg: var(--bg);
