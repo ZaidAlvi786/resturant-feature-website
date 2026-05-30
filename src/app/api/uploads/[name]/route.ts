@@ -7,3 +7,5 @@ export const GET = publicRoute(async ({ tenant, params }) => {
   if (!image) throw notFound("Image");
   return new Response(new Uint8Array(image.data), {
     headers: { "Content-Type": image.mime, "Cache-Control": "public, max-age=31536000, immutable" },
+  });
+});
