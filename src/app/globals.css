@@ -12,3 +12,5 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-card: var(--radius);
 }
+
+:root { --bg: #f7f5f1; --surface: #fff; --ink: #1c1b19; --muted: #6b6760; --line: #e4e0d8; --accent: #1c1b19; --accent-ink: #fff; --display: "Fraunces Variable", serif; --radius: 10px; }
