@@ -16,3 +16,5 @@
 :root { --bg: #f7f5f1; --surface: #fff; --ink: #1c1b19; --muted: #6b6760; --line: #e4e0d8; --accent: #1c1b19; --accent-ink: #fff; --display: "Fraunces Variable", serif; --radius: 10px; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .splash, .route-bar { display: none !important; } }
+.themed { background: var(--bg); color: var(--ink); min-height: 100dvh; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
