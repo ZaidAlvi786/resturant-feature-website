@@ -22,3 +22,5 @@ button:not(:disabled), [role="button"], summary { cursor: pointer; }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 .themed, .themed * { scrollbar-color: var(--line) transparent; }
 .no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
