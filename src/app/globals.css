@@ -8,3 +8,5 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --font-display: var(--display);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
