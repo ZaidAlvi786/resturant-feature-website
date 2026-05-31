@@ -10,3 +10,5 @@
   --color-accent-ink: var(--accent-ink);
   --font-display: var(--display);
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: var(--radius);
+}
