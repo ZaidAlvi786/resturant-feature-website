@@ -24,3 +24,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-5 text-sm font-semibold transition; }
