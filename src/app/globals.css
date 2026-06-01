@@ -32,3 +32,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .card { @apply rounded-card border border-line bg-surface; }
   .field { @apply min-h-11 w-full rounded-card border border-line bg-surface px-3 text-sm text-ink placeholder:text-muted; }
   textarea.field { @apply py-2; }
+  .label { @apply mb-1 block text-xs font-medium text-muted; }
+  .h-display { @apply font-display font-semibold tracking-tight text-balance; }
