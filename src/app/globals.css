@@ -34,3 +34,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   textarea.field { @apply py-2; }
   .label { @apply mb-1 block text-xs font-medium text-muted; }
   .h-display { @apply font-display font-semibold tracking-tight text-balance; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-accent; }
+}
