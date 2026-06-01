@@ -30,3 +30,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-ghost { @apply border border-line hover:border-ink; }
   .btn-sm { @apply min-h-9 px-3 text-xs; }
   .card { @apply rounded-card border border-line bg-surface; }
+  .field { @apply min-h-11 w-full rounded-card border border-line bg-surface px-3 text-sm text-ink placeholder:text-muted; }
+  textarea.field { @apply py-2; }
