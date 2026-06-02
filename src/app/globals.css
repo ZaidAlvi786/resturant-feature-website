@@ -56,3 +56,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Loading screen, loading bar and hover details. */
 @layer components {
+  .loader { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .loader-ring { transform-origin: 50px 50px; animation: spin 0.9s linear infinite; }
