@@ -50,3 +50,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
   .settle { animation: settle 1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 }
+@keyframes page-in { from { opacity: 0; translate: 0 14px; } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
