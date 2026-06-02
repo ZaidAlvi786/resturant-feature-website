@@ -52,3 +52,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 @keyframes page-in { from { opacity: 0; translate: 0 14px; } }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes settle { from { opacity: 0; transform: scale(1.06); } }
+
