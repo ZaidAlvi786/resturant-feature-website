@@ -54,3 +54,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 @keyframes settle { from { opacity: 0; transform: scale(1.06); } }
 
+/* Loading screen, loading bar and hover details. */
+@layer components {
