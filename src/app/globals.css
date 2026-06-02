@@ -36,3 +36,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .h-display { @apply font-display font-semibold tracking-tight text-balance; }
   .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-accent; }
 }
+
+/* Motion. All of it is switched off by the reduced-motion rule above. */
