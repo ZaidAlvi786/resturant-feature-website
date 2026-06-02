@@ -40,3 +40,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 /* Motion. All of it is switched off by the reduced-motion rule above. */
 @layer components {
   .btn:active:not(:disabled) { transform: scale(0.97); }
+  .photo { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .lift { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s; }
