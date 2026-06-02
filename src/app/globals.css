@@ -44,3 +44,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .lift { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s; }
   @media (hover: hover) {
     .lift:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.55); }
+    .lift:hover .photo { transform: scale(1.06); }
+  }
