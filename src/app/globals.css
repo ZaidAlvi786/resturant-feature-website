@@ -70,3 +70,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .plus { transition: rotate 0.3s ease, scale 0.3s ease; }
   .btn-primary, .shine { position: relative; overflow: hidden; }
   .btn-primary::after, .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%); translate: -110% 0; pointer-events: none; }
+  @media (hover: hover) {
+    .underline-grow:hover { background-size: 100% 2px; }
