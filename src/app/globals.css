@@ -66,3 +66,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .drift { animation: drift 18s ease-in-out infinite alternate; }
 
   .underline-grow { background: linear-gradient(currentColor, currentColor) no-repeat center bottom 2px / 0 2px; transition: background-size 0.3s ease, color 0.3s; }
+  .more span { display: inline-block; transition: translate 0.25s ease; }
+  .plus { transition: rotate 0.3s ease, scale 0.3s ease; }
