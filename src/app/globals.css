@@ -76,3 +76,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     .lift:hover .plus { rotate: 90deg; scale: 1.12; }
     .btn-primary:hover::after, .shine:hover::after { translate: 110% 0; transition: translate 0.7s ease; }
   }
+  /* Cards arrive one by one as they scroll into view. Browsers without scroll timelines just show them. */
+  @supports (animation-timeline: view()) {
