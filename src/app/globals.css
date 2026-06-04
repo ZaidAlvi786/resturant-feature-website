@@ -82,3 +82,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     .stagger > :nth-child(2n) { animation-range: entry 8% entry 68%; }
     .stagger > :nth-child(3n) { animation-range: entry 16% entry 80%; }
   }
+}
+@keyframes spin { to { rotate: 360deg; } }
