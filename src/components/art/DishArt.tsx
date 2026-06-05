@@ -1,2 +1,4 @@
 "use client";
 /** Top-down dish renderings (photo cut-outs over drawn bases), composed from layers so the same renderer drives static cards and the live builder.
+ *  Art string: "<kind>|<layer>|<layer>..." e.g. "pizza|sauce:tomato|top:basil". */
+import { AnimatePresence, motion } from "framer-motion";
