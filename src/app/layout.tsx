@@ -4,3 +4,4 @@ import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
 import type { Viewport } from "next";
 
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
