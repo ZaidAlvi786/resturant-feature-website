@@ -4,3 +4,5 @@
 import { AnimatePresence, motion } from "framer-motion";
 import type { JSX } from "react";
 import { Bowl, Cut, CrustRing, Lighting, Patch, Surface, cutouts, type CutoutName } from "./photo";
+
+function rng(seed: string) {
