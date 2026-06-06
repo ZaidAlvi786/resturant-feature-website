@@ -8,3 +8,5 @@ import { Bowl, Cut, CrustRing, Lighting, Patch, Surface, cutouts, type CutoutNam
 function rng(seed: string) {
   let h = 2166136261;
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
