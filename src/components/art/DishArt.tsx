@@ -6,3 +6,15 @@ import type { JSX } from "react";
 import { Bowl, Cut, CrustRing, Lighting, Patch, Surface, cutouts, type CutoutName } from "./photo";
 
 function rng(seed: string) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+}
+/** Server and browser trig can differ in the last digits, so round everything that reaches the markup. */
+const n2 = (v: number) => Math.round(v * 100) / 100;
+/** Evenly spread, slightly jittered points inside a circle. */
+function scatter(seed: string, count: number, radius: number) {
