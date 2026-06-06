@@ -14,3 +14,5 @@ function rng(seed: string) {
     return ((h ^= h >>> 16) >>> 0) / 4294967296;
   };
 }
+/** Server and browser trig can differ in the last digits, so round everything that reaches the markup. */
+const n2 = (v: number) => Math.round(v * 100) / 100;
