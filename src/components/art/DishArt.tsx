@@ -16,3 +16,5 @@ function rng(seed: string) {
 }
 /** Server and browser trig can differ in the last digits, so round everything that reaches the markup. */
 const n2 = (v: number) => Math.round(v * 100) / 100;
+/** Evenly spread, slightly jittered points inside a circle. */
+function scatter(seed: string, count: number, radius: number) {
