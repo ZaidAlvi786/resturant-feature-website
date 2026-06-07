@@ -18,3 +18,5 @@ function rng(seed: string) {
 const n2 = (v: number) => Math.round(v * 100) / 100;
 /** Evenly spread, slightly jittered points inside a circle. */
 function scatter(seed: string, count: number, radius: number) {
+  const r = rng(seed);
+  const turn = r() * 6.28;
