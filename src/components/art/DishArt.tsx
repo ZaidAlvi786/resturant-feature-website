@@ -18,3 +18,19 @@ function rng(seed: string) {
 const n2 = (v: number) => Math.round(v * 100) / 100;
 /** Evenly spread, slightly jittered points inside a circle. */
 function scatter(seed: string, count: number, radius: number) {
+  const r = rng(seed);
+  const turn = r() * 6.28;
+  return Array.from({ length: count }, (_, i) => {
+    const d = radius * Math.sqrt((i + 0.5) / count) + (r() - 0.5) * 8;
+    const a = turn + i * 2.39996 + (r() - 0.5) * 0.5;
+    return { x: n2(100 + d * Math.cos(a)), y: n2(100 + d * Math.sin(a)), rot: n2(r() * 360), s: n2(0.85 + r() * 0.3) };
+  });
+}
+/** Slightly irregular circle, so sauce and broth don't look computer drawn. */
+function blob(seed: string, radius: number, wobble: number, cx = 100, cy = 100) {
+  const r = rng(seed);
+  const pts = Array.from({ length: 18 }, (_, i) => {
+    const a = (i / 18) * Math.PI * 2;
+    const d = radius + (r() - 0.5) * wobble;
+    return [n2(cx + d * Math.cos(a)), n2(cy + d * Math.sin(a))];
+  });
