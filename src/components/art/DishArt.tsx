@@ -20,3 +20,5 @@ const n2 = (v: number) => Math.round(v * 100) / 100;
 function scatter(seed: string, count: number, radius: number) {
   const r = rng(seed);
   const turn = r() * 6.28;
+  return Array.from({ length: count }, (_, i) => {
+    const d = radius * Math.sqrt((i + 0.5) / count) + (r() - 0.5) * 8;
