@@ -22,3 +22,5 @@ function scatter(seed: string, count: number, radius: number) {
   const turn = r() * 6.28;
   return Array.from({ length: count }, (_, i) => {
     const d = radius * Math.sqrt((i + 0.5) / count) + (r() - 0.5) * 8;
+    const a = turn + i * 2.39996 + (r() - 0.5) * 0.5;
+    return { x: n2(100 + d * Math.cos(a)), y: n2(100 + d * Math.sin(a)), rot: n2(r() * 360), s: n2(0.85 + r() * 0.3) };
