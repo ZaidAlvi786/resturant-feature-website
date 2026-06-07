@@ -32,3 +32,5 @@ function blob(seed: string, radius: number, wobble: number, cx = 100, cy = 100) 
   const pts = Array.from({ length: 18 }, (_, i) => {
     const a = (i / 18) * Math.PI * 2;
     const d = radius + (r() - 0.5) * wobble;
+    return [n2(cx + d * Math.cos(a)), n2(cy + d * Math.sin(a))];
+  });
