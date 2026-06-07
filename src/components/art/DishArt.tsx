@@ -26,3 +26,5 @@ function scatter(seed: string, count: number, radius: number) {
     return { x: n2(100 + d * Math.cos(a)), y: n2(100 + d * Math.sin(a)), rot: n2(r() * 360), s: n2(0.85 + r() * 0.3) };
   });
 }
+/** Slightly irregular circle, so sauce and broth don't look computer drawn. */
+function blob(seed: string, radius: number, wobble: number, cx = 100, cy = 100) {
