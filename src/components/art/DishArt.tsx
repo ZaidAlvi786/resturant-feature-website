@@ -28,3 +28,5 @@ function scatter(seed: string, count: number, radius: number) {
 }
 /** Slightly irregular circle, so sauce and broth don't look computer drawn. */
 function blob(seed: string, radius: number, wobble: number, cx = 100, cy = 100) {
+  const r = rng(seed);
+  const pts = Array.from({ length: 18 }, (_, i) => {
