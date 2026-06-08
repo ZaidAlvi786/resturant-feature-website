@@ -53,3 +53,5 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
   burrata: { n: 1, piece: () => <g><circle r="25" fill="#f4efe2" /><path d="M-15-6Q0-24 15-6" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /><circle r="3" cy="-2" fill="#e3dac2" /></g> },
   cucumber: { n: 12, piece: () => <g><circle r="11" fill="#4d7c38" /><circle r="9" fill="#cfe3a6" /><circle r="3.5" fill="#e6f0c8" /></g> },
   scallion: { n: 18, piece: (i) => <Photo name="scallion" i={i} size={13} /> },
+};
+
