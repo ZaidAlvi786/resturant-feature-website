@@ -49,3 +49,5 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
   basil: { n: 6, piece: (i) => <Photo name="basil" i={i} size={26} /> },
   prosciutto: { n: 7, piece: (i) => <Photo name="prosciutto" i={i} size={27} /> },
   chilli: { n: 22, piece: (i) => <rect width="3" height="2" rx="1" fill={i % 3 ? "#d8331c" : "#f0a13a"} /> },
+  tomato: { n: 7, piece: () => <g><circle r="10" fill="#d93b2b" /><circle r="7" fill="#ea6a4e" /><circle cx="-2" r="1.3" fill="#f7d58a" /><circle cx="3" cy="2" r="1.3" fill="#f7d58a" /><circle cx="1" cy="-3" r="1.3" fill="#f7d58a" /></g> },
+  burrata: { n: 1, piece: () => <g><circle r="25" fill="#f4efe2" /><path d="M-15-6Q0-24 15-6" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /><circle r="3" cy="-2" fill="#e3dac2" /></g> },
