@@ -57,3 +57,5 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
 
 /** Fixed positions so ramen toppings are arranged, not scattered. */
 const bowlSpots: Record<string, [number, number, JSX.Element]> = {
+  chashu: [70, 86, <g key="g">{[[-9, -8, -20], [10, 9, 8]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="chashu" i={0} size={54} /></g>)}</g>],
+  egg: [128, 122, <g key="g">{[[-18, 0, -12], [18, 2, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="egg" i={i} size={39} /></g>)}</g>],
