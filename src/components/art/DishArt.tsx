@@ -51,3 +51,5 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
   chilli: { n: 22, piece: (i) => <rect width="3" height="2" rx="1" fill={i % 3 ? "#d8331c" : "#f0a13a"} /> },
   tomato: { n: 7, piece: () => <g><circle r="10" fill="#d93b2b" /><circle r="7" fill="#ea6a4e" /><circle cx="-2" r="1.3" fill="#f7d58a" /><circle cx="3" cy="2" r="1.3" fill="#f7d58a" /><circle cx="1" cy="-3" r="1.3" fill="#f7d58a" /></g> },
   burrata: { n: 1, piece: () => <g><circle r="25" fill="#f4efe2" /><path d="M-15-6Q0-24 15-6" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /><circle r="3" cy="-2" fill="#e3dac2" /></g> },
+  cucumber: { n: 12, piece: () => <g><circle r="11" fill="#4d7c38" /><circle r="9" fill="#cfe3a6" /><circle r="3.5" fill="#e6f0c8" /></g> },
+  scallion: { n: 18, piece: (i) => <Photo name="scallion" i={i} size={13} /> },
