@@ -36,3 +36,5 @@ function blob(seed: string, radius: number, wobble: number, cx = 100, cy = 100) 
   });
   const mid = (i: number) => [n2((pts[i % 18][0] + pts[(i + 1) % 18][0]) / 2), n2((pts[i % 18][1] + pts[(i + 1) % 18][1]) / 2)];
   return `M${mid(17)} ${pts.map((p, i) => `Q${p} ${mid(i)}`).join(" ")}Z`;
+}
+
