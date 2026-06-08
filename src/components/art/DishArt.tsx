@@ -40,3 +40,5 @@ function blob(seed: string, radius: number, wobble: number, cx = 100, cy = 100) 
 
 type Piece = (i: number) => JSX.Element;
 const Photo = ({ name, i, size }: { name: CutoutName; i: number; size: number }) => <Cut piece={cutouts[name][i % cutouts[name].length]} size={size} />;
+const toppings: Record<string, { n: number; piece: Piece }> = {
+  pepperoni: { n: 11, piece: (i) => <Photo name="pepperoni" i={i} size={23} /> },
