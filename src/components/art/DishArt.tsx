@@ -45,3 +45,5 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
   mushroom: { n: 9, piece: (i) => <Photo name="mushroom" i={i} size={25} /> },
   olive: { n: 12, piece: (i) => <Photo name="olive" i={i} size={12} /> },
   onion: { n: 9, piece: (i) => <Photo name="onion" i={i} size={22} /> },
+  pepper: { n: 9, piece: (i) => <Photo name="pepper" i={i} size={18} /> },
+  basil: { n: 6, piece: (i) => <Photo name="basil" i={i} size={26} /> },
