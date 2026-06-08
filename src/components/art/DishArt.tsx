@@ -34,3 +34,28 @@ function blob(seed: string, radius: number, wobble: number, cx = 100, cy = 100) 
     const d = radius + (r() - 0.5) * wobble;
     return [n2(cx + d * Math.cos(a)), n2(cy + d * Math.sin(a))];
   });
+  const mid = (i: number) => [n2((pts[i % 18][0] + pts[(i + 1) % 18][0]) / 2), n2((pts[i % 18][1] + pts[(i + 1) % 18][1]) / 2)];
+  return `M${mid(17)} ${pts.map((p, i) => `Q${p} ${mid(i)}`).join(" ")}Z`;
+}
+
+type Piece = (i: number) => JSX.Element;
+const Photo = ({ name, i, size }: { name: CutoutName; i: number; size: number }) => <Cut piece={cutouts[name][i % cutouts[name].length]} size={size} />;
+const toppings: Record<string, { n: number; piece: Piece }> = {
+  pepperoni: { n: 11, piece: (i) => <Photo name="pepperoni" i={i} size={23} /> },
+  mushroom: { n: 9, piece: (i) => <Photo name="mushroom" i={i} size={25} /> },
+  olive: { n: 12, piece: (i) => <Photo name="olive" i={i} size={12} /> },
+  onion: { n: 9, piece: (i) => <Photo name="onion" i={i} size={22} /> },
+  pepper: { n: 9, piece: (i) => <Photo name="pepper" i={i} size={18} /> },
+  basil: { n: 6, piece: (i) => <Photo name="basil" i={i} size={26} /> },
+  prosciutto: { n: 7, piece: (i) => <Photo name="prosciutto" i={i} size={27} /> },
+  chilli: { n: 22, piece: (i) => <rect width="3" height="2" rx="1" fill={i % 3 ? "#d8331c" : "#f0a13a"} /> },
+  tomato: { n: 7, piece: () => <g><circle r="10" fill="#d93b2b" /><circle r="7" fill="#ea6a4e" /><circle cx="-2" r="1.3" fill="#f7d58a" /><circle cx="3" cy="2" r="1.3" fill="#f7d58a" /><circle cx="1" cy="-3" r="1.3" fill="#f7d58a" /></g> },
+  burrata: { n: 1, piece: () => <g><circle r="25" fill="#f4efe2" /><path d="M-15-6Q0-24 15-6" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /><circle r="3" cy="-2" fill="#e3dac2" /></g> },
+  cucumber: { n: 12, piece: () => <g><circle r="11" fill="#4d7c38" /><circle r="9" fill="#cfe3a6" /><circle r="3.5" fill="#e6f0c8" /></g> },
+  scallion: { n: 18, piece: (i) => <Photo name="scallion" i={i} size={13} /> },
+};
+
+/** Fixed positions so ramen toppings are arranged, not scattered. */
+const bowlSpots: Record<string, [number, number, JSX.Element]> = {
+  chashu: [70, 86, <g key="g">{[[-9, -8, -20], [10, 9, 8]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="chashu" i={0} size={54} /></g>)}</g>],
+  egg: [128, 122, <g key="g">{[[-18, 0, -12], [18, 2, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="egg" i={i} size={39} /></g>)}</g>],
