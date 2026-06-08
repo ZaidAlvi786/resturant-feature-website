@@ -42,3 +42,6 @@ type Piece = (i: number) => JSX.Element;
 const Photo = ({ name, i, size }: { name: CutoutName; i: number; size: number }) => <Cut piece={cutouts[name][i % cutouts[name].length]} size={size} />;
 const toppings: Record<string, { n: number; piece: Piece }> = {
   pepperoni: { n: 11, piece: (i) => <Photo name="pepperoni" i={i} size={23} /> },
+  mushroom: { n: 9, piece: (i) => <Photo name="mushroom" i={i} size={25} /> },
+  olive: { n: 12, piece: (i) => <Photo name="olive" i={i} size={12} /> },
+  onion: { n: 9, piece: (i) => <Photo name="onion" i={i} size={22} /> },
