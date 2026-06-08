@@ -55,3 +55,5 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
   scallion: { n: 18, piece: (i) => <Photo name="scallion" i={i} size={13} /> },
 };
 
+/** Fixed positions so ramen toppings are arranged, not scattered. */
+const bowlSpots: Record<string, [number, number, JSX.Element]> = {
