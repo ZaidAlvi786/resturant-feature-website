@@ -38,3 +38,5 @@ function blob(seed: string, radius: number, wobble: number, cx = 100, cy = 100) 
   return `M${mid(17)} ${pts.map((p, i) => `Q${p} ${mid(i)}`).join(" ")}Z`;
 }
 
+type Piece = (i: number) => JSX.Element;
+const Photo = ({ name, i, size }: { name: CutoutName; i: number; size: number }) => <Cut piece={cutouts[name][i % cutouts[name].length]} size={size} />;
