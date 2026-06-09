@@ -65,3 +65,5 @@ const bowlSpots: Record<string, [number, number, JSX.Element]> = {
   ginger: [104, 132, <g key="g">{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${i * 4 - 10} ${(i % 3) * 3}q3-9 8 1`} stroke="#d9425f" strokeWidth="3" strokeLinecap="round" fill="none" />)}</g>],
 };
 
+type SurfacePhoto = { file: string; box: [number, number, number]; filter?: string };
+const sauces: Record<string, SurfacePhoto> = {
