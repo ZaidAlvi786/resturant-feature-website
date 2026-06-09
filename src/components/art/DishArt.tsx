@@ -71,3 +71,5 @@ const sauces: Record<string, SurfacePhoto> = {
   cream: { file: "cream-sauce", box: [150, 150, 700], filter: "sepia(.22) brightness(1.18)" },
   pesto: { file: "pesto", box: [450, 430, 260], filter: "brightness(1.1)" },
 };
+/** One photographed broth, tinted per flavour. */
+const brothBase: SurfacePhoto = { file: "udon", box: [520, 200, 160] };
