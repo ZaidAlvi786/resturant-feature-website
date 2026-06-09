@@ -73,3 +73,5 @@ const sauces: Record<string, SurfacePhoto> = {
 };
 /** One photographed broth, tinted per flavour. */
 const brothBase: SurfacePhoto = { file: "udon", box: [520, 200, 160] };
+const brothTint: Record<string, string> = {
+  tonkotsu: "sepia(.55) saturate(1.25) brightness(1.08)",
