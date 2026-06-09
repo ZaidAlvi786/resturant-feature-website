@@ -59,3 +59,5 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
 const bowlSpots: Record<string, [number, number, JSX.Element]> = {
   chashu: [70, 86, <g key="g">{[[-9, -8, -20], [10, 9, 8]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="chashu" i={0} size={54} /></g>)}</g>],
   egg: [128, 122, <g key="g">{[[-18, 0, -12], [18, 2, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="egg" i={i} size={39} /></g>)}</g>],
+  mushroom: [74, 128, <g key="g">{[[-12, -6, -30], [11, 0, 40], [-2, 13, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="mushroom" i={i} size={26} /></g>)}</g>],
+  nori: [140, 70, <g key="g" transform="rotate(24)"><Photo name="nori" i={0} size={46} /></g>],
