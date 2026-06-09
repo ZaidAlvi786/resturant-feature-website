@@ -59,3 +59,21 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
 const bowlSpots: Record<string, [number, number, JSX.Element]> = {
   chashu: [70, 86, <g key="g">{[[-9, -8, -20], [10, 9, 8]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="chashu" i={0} size={54} /></g>)}</g>],
   egg: [128, 122, <g key="g">{[[-18, 0, -12], [18, 2, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="egg" i={i} size={39} /></g>)}</g>],
+  mushroom: [74, 128, <g key="g">{[[-12, -6, -30], [11, 0, 40], [-2, 13, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="mushroom" i={i} size={26} /></g>)}</g>],
+  nori: [140, 70, <g key="g" transform="rotate(24)"><Photo name="nori" i={0} size={46} /></g>],
+  naruto: [110, 64, <g key="g"><path d={blob("naruto", 13, 3, 0, 0)} fill="#fbf7ef" /><path d="M0 0C4-4 9 2 3 6S-9 3-6-4S6-10 8-3" stroke="#e2607c" strokeWidth="2.4" fill="none" /></g>],
+  ginger: [104, 132, <g key="g">{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${i * 4 - 10} ${(i % 3) * 3}q3-9 8 1`} stroke="#d9425f" strokeWidth="3" strokeLinecap="round" fill="none" />)}</g>],
+};
+
+type SurfacePhoto = { file: string; box: [number, number, number]; filter?: string };
+const sauces: Record<string, SurfacePhoto> = {
+  tomato: { file: "tomato-sauce", box: [40, 580, 420], filter: "brightness(.86) saturate(.95)" },
+  cream: { file: "cream-sauce", box: [150, 150, 700], filter: "sepia(.22) brightness(1.18)" },
+  pesto: { file: "pesto", box: [450, 430, 260], filter: "brightness(1.1)" },
+};
+/** One photographed broth, tinted per flavour. */
+const brothBase: SurfacePhoto = { file: "udon", box: [520, 200, 160] };
+const brothTint: Record<string, string> = {
+  tonkotsu: "sepia(.55) saturate(1.25) brightness(1.08)",
+  miso: "saturate(1.5) hue-rotate(-12deg) brightness(.78)",
+  shoyu: "saturate(1.3) hue-rotate(-8deg) brightness(.55)",
