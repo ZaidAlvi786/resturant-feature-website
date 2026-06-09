@@ -69,3 +69,5 @@ type SurfacePhoto = { file: string; box: [number, number, number]; filter?: stri
 const sauces: Record<string, SurfacePhoto> = {
   tomato: { file: "tomato-sauce", box: [40, 580, 420], filter: "brightness(.86) saturate(.95)" },
   cream: { file: "cream-sauce", box: [150, 150, 700], filter: "sepia(.22) brightness(1.18)" },
+  pesto: { file: "pesto", box: [450, 430, 260], filter: "brightness(1.1)" },
+};
