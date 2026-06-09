@@ -61,3 +61,5 @@ const bowlSpots: Record<string, [number, number, JSX.Element]> = {
   egg: [128, 122, <g key="g">{[[-18, 0, -12], [18, 2, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="egg" i={i} size={39} /></g>)}</g>],
   mushroom: [74, 128, <g key="g">{[[-12, -6, -30], [11, 0, 40], [-2, 13, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="mushroom" i={i} size={26} /></g>)}</g>],
   nori: [140, 70, <g key="g" transform="rotate(24)"><Photo name="nori" i={0} size={46} /></g>],
+  naruto: [110, 64, <g key="g"><path d={blob("naruto", 13, 3, 0, 0)} fill="#fbf7ef" /><path d="M0 0C4-4 9 2 3 6S-9 3-6-4S6-10 8-3" stroke="#e2607c" strokeWidth="2.4" fill="none" /></g>],
+  ginger: [104, 132, <g key="g">{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${i * 4 - 10} ${(i % 3) * 3}q3-9 8 1`} stroke="#d9425f" strokeWidth="3" strokeLinecap="round" fill="none" />)}</g>],
