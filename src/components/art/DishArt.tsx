@@ -89,3 +89,5 @@ function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: num
       >
         {children}
       </motion.g>
+    </g>
+  );
