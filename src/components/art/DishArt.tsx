@@ -77,3 +77,5 @@ const brothTint: Record<string, string> = {
   tonkotsu: "sepia(.55) saturate(1.25) brightness(1.08)",
   miso: "saturate(1.5) hue-rotate(-12deg) brightness(.78)",
   shoyu: "saturate(1.3) hue-rotate(-8deg) brightness(.55)",
+  shio: "sepia(.35) saturate(1.35) brightness(1.08) hue-rotate(6deg)",
+};
