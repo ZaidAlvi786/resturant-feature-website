@@ -81,3 +81,5 @@ const brothTint: Record<string, string> = {
 };
 function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: number; x: number; y: number; children: React.ReactNode }) {
   return (
+    <g transform={`translate(${x} ${y})`}>
+      <motion.g
