@@ -77,3 +77,17 @@ const brothTint: Record<string, string> = {
   tonkotsu: "sepia(.55) saturate(1.25) brightness(1.08)",
   miso: "saturate(1.5) hue-rotate(-12deg) brightness(.78)",
   shoyu: "saturate(1.3) hue-rotate(-8deg) brightness(.55)",
+  shio: "sepia(.35) saturate(1.35) brightness(1.08) hue-rotate(6deg)",
+};
+function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: number; x: number; y: number; children: React.ReactNode }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <motion.g
+        initial={animate ? { opacity: 0, y: -46, scale: 1.7 } : false}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 19, delay }}
+      >
+        {children}
+      </motion.g>
+    </g>
+  );
