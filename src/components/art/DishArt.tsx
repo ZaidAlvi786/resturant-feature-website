@@ -87,3 +87,5 @@ function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: num
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 19, delay }}
       >
+        {children}
+      </motion.g>
