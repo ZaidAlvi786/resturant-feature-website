@@ -79,3 +79,5 @@ const brothTint: Record<string, string> = {
   shoyu: "saturate(1.3) hue-rotate(-8deg) brightness(.55)",
   shio: "sepia(.35) saturate(1.35) brightness(1.08) hue-rotate(6deg)",
 };
+function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: number; x: number; y: number; children: React.ReactNode }) {
+  return (
