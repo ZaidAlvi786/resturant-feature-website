@@ -91,3 +91,23 @@ function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: num
       </motion.g>
     </g>
   );
+}
+
+export function DishArt({ art, layers, animate = false, className, label }: {
+  art: string; layers?: string[]; animate?: boolean; className?: string; label?: string;
+}) {
+  const [kind, ...own] = art.split("|");
+  const all = [...own, ...(layers ?? [])];
+  const pick = (prefix: string) => all.filter((l) => l.startsWith(`${prefix}:`)).map((l) => l.slice(prefix.length + 1));
+  const tint = own.find((l) => l.startsWith("#"));
+  const tops = [...new Set(pick("top"))];
+  const fade = { initial: animate ? { opacity: 0, scale: 0.6 } : false, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0 }, transition: { duration: 0.5 } } as const;
+
+  const scattered = (names: string[], radius: number) =>
+    names.map((name) => {
+      const t = toppings[name];
+      if (!t) return null;
+      return (
+        <motion.g key={name} exit={{ opacity: 0 }}>
+          {scatter(name, t.n, t.n === 1 ? 0 : radius).map((p, i) => (
+            <Drop key={i} animate={animate} delay={i * 0.028} x={p.x} y={p.y}>
