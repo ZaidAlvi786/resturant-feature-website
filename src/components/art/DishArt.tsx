@@ -101,3 +101,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
   const pick = (prefix: string) => all.filter((l) => l.startsWith(`${prefix}:`)).map((l) => l.slice(prefix.length + 1));
   const tint = own.find((l) => l.startsWith("#"));
   const tops = [...new Set(pick("top"))];
+  const fade = { initial: animate ? { opacity: 0, scale: 0.6 } : false, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0 }, transition: { duration: 0.5 } } as const;
+
