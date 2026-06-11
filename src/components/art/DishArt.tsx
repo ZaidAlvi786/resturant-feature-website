@@ -99,3 +99,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
   const [kind, ...own] = art.split("|");
   const all = [...own, ...(layers ?? [])];
   const pick = (prefix: string) => all.filter((l) => l.startsWith(`${prefix}:`)).map((l) => l.slice(prefix.length + 1));
+  const tint = own.find((l) => l.startsWith("#"));
+  const tops = [...new Set(pick("top"))];
