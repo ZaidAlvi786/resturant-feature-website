@@ -109,3 +109,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
       if (!t) return null;
       return (
         <motion.g key={name} exit={{ opacity: 0 }}>
+          {scatter(name, t.n, t.n === 1 ? 0 : radius).map((p, i) => (
+            <Drop key={i} animate={animate} delay={i * 0.028} x={p.x} y={p.y}>
