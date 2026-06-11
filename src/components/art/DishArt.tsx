@@ -93,3 +93,5 @@ function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: num
   );
 }
 
+export function DishArt({ art, layers, animate = false, className, label }: {
+  art: string; layers?: string[]; animate?: boolean; className?: string; label?: string;
