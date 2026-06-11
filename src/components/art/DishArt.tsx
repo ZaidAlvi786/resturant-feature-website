@@ -105,3 +105,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
 
   const scattered = (names: string[], radius: number) =>
     names.map((name) => {
+      const t = toppings[name];
+      if (!t) return null;
