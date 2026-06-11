@@ -97,3 +97,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
   art: string; layers?: string[]; animate?: boolean; className?: string; label?: string;
 }) {
   const [kind, ...own] = art.split("|");
+  const all = [...own, ...(layers ?? [])];
+  const pick = (prefix: string) => all.filter((l) => l.startsWith(`${prefix}:`)).map((l) => l.slice(prefix.length + 1));
