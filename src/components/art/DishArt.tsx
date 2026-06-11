@@ -107,3 +107,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     names.map((name) => {
       const t = toppings[name];
       if (!t) return null;
+      return (
+        <motion.g key={name} exit={{ opacity: 0 }}>
