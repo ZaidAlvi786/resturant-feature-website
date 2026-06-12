@@ -115,3 +115,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
             </Drop>
           ))}
         </motion.g>
+      );
+    });
