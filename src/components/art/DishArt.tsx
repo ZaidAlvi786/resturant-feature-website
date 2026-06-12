@@ -121,3 +121,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
   let content: JSX.Element;
   if (kind === "pizza") {
     const crust = pick("crust")[0] ?? "classic";
+    const sauce = pick("sauce")[0];
+    const inner = crust === "thin" ? 81 : 77;
