@@ -111,3 +111,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         <motion.g key={name} exit={{ opacity: 0 }}>
           {scatter(name, t.n, t.n === 1 ? 0 : radius).map((p, i) => (
             <Drop key={i} animate={animate} delay={i * 0.028} x={p.x} y={p.y}>
+              <g style={{ filter: "drop-shadow(0 1px 1px rgb(0 0 0 / .4))" }} transform={`rotate(${p.rot}) scale(${p.s})`}>{t.piece(i)}</g>
+            </Drop>
