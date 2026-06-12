@@ -117,3 +117,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         </motion.g>
       );
     });
+
+  let content: JSX.Element;
