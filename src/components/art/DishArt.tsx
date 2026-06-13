@@ -134,3 +134,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
             <motion.g key={sauce} {...fade}>
               {sauces[sauce] && <Surface d={blob("sauce", inner + 1, 3)} r={inner + 2} {...sauces[sauce]} />}
             </motion.g>
+          )}
+          {cheeses.map((c) => (
