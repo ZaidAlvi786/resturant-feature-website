@@ -123,3 +123,18 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     const crust = pick("crust")[0] ?? "classic";
     const sauce = pick("sauce")[0];
     const inner = crust === "thin" ? 81 : 77;
+    const cheeses = pick("cheese");
+    content = (
+      <>
+        <Surface d={blob("dough", inner + 5, 3)} r={inner + 7} file="dough" box={[210, 300, 560]} filter="sepia(.45) saturate(1.5) brightness(1.04)" />
+        <CrustRing outer={90} inner={inner} />
+        {crust === "cheese" && <circle cx="100" cy="100" r={inner + 5} fill="none" stroke="#ffd45c" strokeWidth="5" strokeDasharray="17 4" opacity=".75" />}
+        <AnimatePresence>
+          {sauce && (
+            <motion.g key={sauce} {...fade}>
+              {sauces[sauce] && <Surface d={blob("sauce", inner + 1, 3)} r={inner + 2} {...sauces[sauce]} />}
+            </motion.g>
+          )}
+          {cheeses.map((c) => (
+            <motion.g key={c} {...fade}>
+              {scatter(c, c === "mozzarella" ? 14 : 8, inner - 20).map((p, i) => (
