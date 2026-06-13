@@ -136,3 +136,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
             </motion.g>
           )}
           {cheeses.map((c) => (
+            <motion.g key={c} {...fade}>
+              {scatter(c, c === "mozzarella" ? 14 : 8, inner - 20).map((p, i) => (
