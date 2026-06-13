@@ -125,3 +125,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     const inner = crust === "thin" ? 81 : 77;
     const cheeses = pick("cheese");
     content = (
+      <>
+        <Surface d={blob("dough", inner + 5, 3)} r={inner + 7} file="dough" box={[210, 300, 560]} filter="sepia(.45) saturate(1.5) brightness(1.04)" />
