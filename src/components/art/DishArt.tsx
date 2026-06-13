@@ -127,3 +127,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     content = (
       <>
         <Surface d={blob("dough", inner + 5, 3)} r={inner + 7} file="dough" box={[210, 300, 560]} filter="sepia(.45) saturate(1.5) brightness(1.04)" />
+        <CrustRing outer={90} inner={inner} />
+        {crust === "cheese" && <circle cx="100" cy="100" r={inner + 5} fill="none" stroke="#ffd45c" strokeWidth="5" strokeDasharray="17 4" opacity=".75" />}
