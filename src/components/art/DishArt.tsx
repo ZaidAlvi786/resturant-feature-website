@@ -131,3 +131,6 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         {crust === "cheese" && <circle cx="100" cy="100" r={inner + 5} fill="none" stroke="#ffd45c" strokeWidth="5" strokeDasharray="17 4" opacity=".75" />}
         <AnimatePresence>
           {sauce && (
+            <motion.g key={sauce} {...fade}>
+              {sauces[sauce] && <Surface d={blob("sauce", inner + 1, 3)} r={inner + 2} {...sauces[sauce]} />}
+            </motion.g>
