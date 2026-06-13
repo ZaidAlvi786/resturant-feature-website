@@ -123,3 +123,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     const crust = pick("crust")[0] ?? "classic";
     const sauce = pick("sauce")[0];
     const inner = crust === "thin" ? 81 : 77;
+    const cheeses = pick("cheese");
+    content = (
