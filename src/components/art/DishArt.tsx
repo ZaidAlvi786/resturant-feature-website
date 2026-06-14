@@ -146,3 +146,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
                 </g>
               ))}
             </motion.g>
+          ))}
+          {scattered(tops, inner - 13)}
