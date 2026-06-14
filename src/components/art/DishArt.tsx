@@ -144,3 +144,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
                   </g>
                   {c === "gorgonzola" && <circle cx={p.x + 2} cy={p.y} r="2" fill="#55766f" opacity=".8" />}
                 </g>
+              ))}
+            </motion.g>
