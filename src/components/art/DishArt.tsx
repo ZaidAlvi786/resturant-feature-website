@@ -140,3 +140,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
               {scatter(c, c === "mozzarella" ? 14 : 8, inner - 20).map((p, i) => (
                 <g key={i}>
                   <g style={{ filter: c === "scamorza" ? "sepia(.55) saturate(1.7)" : c === "gorgonzola" ? "saturate(.35) brightness(1.06)" : undefined }}>
+                    <Patch file="basil-cheese" box={i % 2 ? [190, 545, 105] : [395, 195, 80]} cx={p.x} cy={p.y} r={n2((c === "mozzarella" ? 19 : 13) * p.s)} rotate={p.rot} />
+                  </g>
