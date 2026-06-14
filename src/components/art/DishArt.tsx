@@ -138,3 +138,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
           {cheeses.map((c) => (
             <motion.g key={c} {...fade}>
               {scatter(c, c === "mozzarella" ? 14 : 8, inner - 20).map((p, i) => (
+                <g key={i}>
+                  <g style={{ filter: c === "scamorza" ? "sepia(.55) saturate(1.7)" : c === "gorgonzola" ? "saturate(.35) brightness(1.06)" : undefined }}>
