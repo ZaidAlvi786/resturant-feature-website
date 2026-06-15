@@ -162,3 +162,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
           {broth && (
             <motion.g key={broth} {...fade}>
               <Surface d={blob("broth", 79, 1)} r={80} {...brothBase} filter={brothTint[broth]} />
+              <circle cx="100" cy="100" r="78.5" fill="none" stroke="#000" strokeWidth="2" opacity=".14" />
+              <radialGradient id="broth-depth"><stop offset=".55" stopColor="#3a1800" stopOpacity="0" /><stop offset="1" stopColor="#3a1800" stopOpacity=".38" /></radialGradient>
