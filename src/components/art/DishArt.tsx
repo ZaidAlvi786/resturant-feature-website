@@ -166,3 +166,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
               <radialGradient id="broth-depth"><stop offset=".55" stopColor="#3a1800" stopOpacity="0" /><stop offset="1" stopColor="#3a1800" stopOpacity=".38" /></radialGradient>
               <circle cx="100" cy="100" r="79" fill="url(#broth-depth)" />
               {scatter("oil", 16, 70).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={0.8 + (i % 3) * 0.7} fill="#ffd36b" fillOpacity=".3" stroke="#fff0b8" strokeWidth=".4" strokeOpacity=".7" />)}
+            </motion.g>
+          )}
