@@ -152,3 +152,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         <Lighting r={90} />
       </>
     );
+  } else if (kind === "ramen") {
+    const broth = pick("broth")[0];
