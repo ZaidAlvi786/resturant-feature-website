@@ -160,3 +160,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         <Bowl />
         <AnimatePresence>
           {broth && (
+            <motion.g key={broth} {...fade}>
+              <Surface d={blob("broth", 79, 1)} r={80} {...brothBase} filter={brothTint[broth]} />
