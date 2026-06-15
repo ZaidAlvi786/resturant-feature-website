@@ -156,3 +156,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     const broth = pick("broth")[0];
     const noodle = pick("noodle")[0];
     content = (
+      <>
+        <Bowl />
