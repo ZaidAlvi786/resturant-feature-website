@@ -154,3 +154,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     );
   } else if (kind === "ramen") {
     const broth = pick("broth")[0];
+    const noodle = pick("noodle")[0];
+    content = (
