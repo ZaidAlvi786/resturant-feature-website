@@ -150,3 +150,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
           {scattered(tops, inner - 13)}
         </AnimatePresence>
         <Lighting r={90} />
+      </>
+    );
