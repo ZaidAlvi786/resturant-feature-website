@@ -168,3 +168,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
               {scatter("oil", 16, 70).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={0.8 + (i % 3) * 0.7} fill="#ffd36b" fillOpacity=".3" stroke="#fff0b8" strokeWidth=".4" strokeOpacity=".7" />)}
             </motion.g>
           )}
+          {noodle && (
+            <motion.g key={noodle} {...fade}>
