@@ -186,3 +186,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
   } else if (kind === "gyoza") {
     content = (
       <>
+        <circle cx="100" cy="100" r="88" fill="#2b2f3a" />
+        {[0, 1, 2, 3, 4].map((i) => (
