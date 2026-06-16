@@ -176,3 +176,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
           )}
           {broth && <ellipse key="gloss" cx="72" cy="56" rx="34" ry="13" transform="rotate(-32 72 56)" fill="#fff" opacity=".13" style={{ filter: "blur(4px)" }} />}
           {tops.map((name) => {
+            const spot = bowlSpots[name];
+            if (spot) return <motion.g key={name} exit={{ opacity: 0 }} style={{ filter: "drop-shadow(0 2px 2px rgb(0 0 0 / .45))" }}><Drop animate={animate} delay={0} x={spot[0]} y={spot[1]}>{spot[2]}</Drop></motion.g>;
