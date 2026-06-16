@@ -170,3 +170,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
           )}
           {noodle && (
             <motion.g key={noodle} {...fade}>
+              {/* One large piece of a single photo keeps the strands whole; many small overlapping ones turn to mush. */}
+              <Patch {...(noodle === "udon" ? { file: "udon", box: [120, 400, 390] as [number, number, number] } : { file: "noodles", box: [480, 545, 370] as [number, number, number] })} cx={100} cy={104} r={66} />
