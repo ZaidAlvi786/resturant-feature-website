@@ -180,3 +180,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
             if (spot) return <motion.g key={name} exit={{ opacity: 0 }} style={{ filter: "drop-shadow(0 2px 2px rgb(0 0 0 / .45))" }}><Drop animate={animate} delay={0} x={spot[0]} y={spot[1]}>{spot[2]}</Drop></motion.g>;
             return scattered([name], 34);
           })}
+        </AnimatePresence>
+      </>
