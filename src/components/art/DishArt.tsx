@@ -170,3 +170,25 @@ export function DishArt({ art, layers, animate = false, className, label }: {
           )}
           {noodle && (
             <motion.g key={noodle} {...fade}>
+              {/* One large piece of a single photo keeps the strands whole; many small overlapping ones turn to mush. */}
+              <Patch {...(noodle === "udon" ? { file: "udon", box: [120, 400, 390] as [number, number, number] } : { file: "noodles", box: [480, 545, 370] as [number, number, number] })} cx={100} cy={104} r={66} />
+            </motion.g>
+          )}
+          {broth && <ellipse key="gloss" cx="72" cy="56" rx="34" ry="13" transform="rotate(-32 72 56)" fill="#fff" opacity=".13" style={{ filter: "blur(4px)" }} />}
+          {tops.map((name) => {
+            const spot = bowlSpots[name];
+            if (spot) return <motion.g key={name} exit={{ opacity: 0 }} style={{ filter: "drop-shadow(0 2px 2px rgb(0 0 0 / .45))" }}><Drop animate={animate} delay={0} x={spot[0]} y={spot[1]}>{spot[2]}</Drop></motion.g>;
+            return scattered([name], 34);
+          })}
+        </AnimatePresence>
+      </>
+    );
+  } else if (kind === "gyoza") {
+    content = (
+      <>
+        <circle cx="100" cy="100" r="88" fill="#2b2f3a" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i} transform={`translate(${52 + i * 23} ${108 - (i % 2) * 8}) rotate(${-24 + i * 7})`}>
+            <path d="M-13 18C-24-12-6-42 13-34C20-10 16 14-13 18Z" fill="#f0ddb4" />
+            <path d="M-9 14C-12-4-4-22 8-28C10-8 6 8-9 14Z" fill="#cf8c3f" opacity=".75" />
+            <path d="M-13-4l7 3M-11-16l8 3M-4-27l7 5" stroke="#c9a873" strokeWidth="1.5" />
