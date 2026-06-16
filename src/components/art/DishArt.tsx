@@ -188,3 +188,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
       <>
         <circle cx="100" cy="100" r="88" fill="#2b2f3a" />
         {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i} transform={`translate(${52 + i * 23} ${108 - (i % 2) * 8}) rotate(${-24 + i * 7})`}>
+            <path d="M-13 18C-24-12-6-42 13-34C20-10 16 14-13 18Z" fill="#f0ddb4" />
