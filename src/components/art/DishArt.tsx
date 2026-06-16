@@ -174,3 +174,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
               <Patch {...(noodle === "udon" ? { file: "udon", box: [120, 400, 390] as [number, number, number] } : { file: "noodles", box: [480, 545, 370] as [number, number, number] })} cx={100} cy={104} r={66} />
             </motion.g>
           )}
+          {broth && <ellipse key="gloss" cx="72" cy="56" rx="34" ry="13" transform="rotate(-32 72 56)" fill="#fff" opacity=".13" style={{ filter: "blur(4px)" }} />}
+          {tops.map((name) => {
