@@ -196,3 +196,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         ))}
         <circle cx="146" cy="56" r="17" fill="#14161d" /><circle cx="146" cy="56" r="13" fill="#3a1d10" />
       </>
+    );
+  } else if (kind === "bread") {
