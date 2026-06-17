@@ -202,3 +202,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
       <>
         <circle cx="100" cy="100" r="88" fill="#ded3bf" />
         {scatter("knots", 6, 54).map((p, i) => (
+          <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}>
+            <path d={blob("knot" + i, 24, 7, 0, 0)} fill="#d99a50" />
