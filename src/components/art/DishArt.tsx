@@ -210,3 +210,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         ))}
       </>
     );
+  } else if (kind === "salad") {
+    content = (
