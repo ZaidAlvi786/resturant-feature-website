@@ -204,3 +204,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         {scatter("knots", 6, 54).map((p, i) => (
           <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}>
             <path d={blob("knot" + i, 24, 7, 0, 0)} fill="#d99a50" />
+            <path d="M-16 0C-8-18 14-12 8 2S-10 12-6-2" stroke="#f2c57e" strokeWidth="7" fill="none" strokeLinecap="round" />
+            <circle cx="6" cy="8" r="1.6" fill="#4f8a3a" /><circle cx="-9" cy="-7" r="1.6" fill="#4f8a3a" />
