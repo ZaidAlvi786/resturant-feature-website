@@ -192,3 +192,23 @@ export function DishArt({ art, layers, animate = false, className, label }: {
             <path d="M-13 18C-24-12-6-42 13-34C20-10 16 14-13 18Z" fill="#f0ddb4" />
             <path d="M-9 14C-12-4-4-22 8-28C10-8 6 8-9 14Z" fill="#cf8c3f" opacity=".75" />
             <path d="M-13-4l7 3M-11-16l8 3M-4-27l7 5" stroke="#c9a873" strokeWidth="1.5" />
+          </g>
+        ))}
+        <circle cx="146" cy="56" r="17" fill="#14161d" /><circle cx="146" cy="56" r="13" fill="#3a1d10" />
+      </>
+    );
+  } else if (kind === "bread") {
+    content = (
+      <>
+        <circle cx="100" cy="100" r="88" fill="#ded3bf" />
+        {scatter("knots", 6, 54).map((p, i) => (
+          <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}>
+            <path d={blob("knot" + i, 24, 7, 0, 0)} fill="#d99a50" />
+            <path d="M-16 0C-8-18 14-12 8 2S-10 12-6-2" stroke="#f2c57e" strokeWidth="7" fill="none" strokeLinecap="round" />
+            <circle cx="6" cy="8" r="1.6" fill="#4f8a3a" /><circle cx="-9" cy="-7" r="1.6" fill="#4f8a3a" />
+          </g>
+        ))}
+      </>
+    );
+  } else if (kind === "salad") {
+    content = (
