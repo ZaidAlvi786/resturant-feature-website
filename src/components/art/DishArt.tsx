@@ -194,3 +194,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
             <path d="M-13-4l7 3M-11-16l8 3M-4-27l7 5" stroke="#c9a873" strokeWidth="1.5" />
           </g>
         ))}
+        <circle cx="146" cy="56" r="17" fill="#14161d" /><circle cx="146" cy="56" r="13" fill="#3a1d10" />
+      </>
