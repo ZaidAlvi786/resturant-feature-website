@@ -208,3 +208,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
             <circle cx="6" cy="8" r="1.6" fill="#4f8a3a" /><circle cx="-9" cy="-7" r="1.6" fill="#4f8a3a" />
           </g>
         ))}
+      </>
+    );
