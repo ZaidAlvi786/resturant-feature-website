@@ -200,3 +200,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
   } else if (kind === "bread") {
     content = (
       <>
+        <circle cx="100" cy="100" r="88" fill="#ded3bf" />
+        {scatter("knots", 6, 54).map((p, i) => (
