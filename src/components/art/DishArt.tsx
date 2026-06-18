@@ -212,3 +212,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     );
   } else if (kind === "salad") {
     content = (
+      <>
+        <circle cx="100" cy="100" r="90" fill="#e9e4da" /><circle cx="100" cy="100" r="74" fill="#d8d1c3" />
