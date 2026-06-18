@@ -220,3 +220,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     );
   } else if (kind === "dessert") {
     content = (
+      <>
+        <circle cx="100" cy="100" r="88" fill="#e9e4da" />
