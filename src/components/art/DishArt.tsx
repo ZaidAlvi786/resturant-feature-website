@@ -218,3 +218,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         {scattered(tops, 46)}
       </>
     );
+  } else if (kind === "dessert") {
+    content = (
