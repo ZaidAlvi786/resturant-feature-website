@@ -212,3 +212,16 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     );
   } else if (kind === "salad") {
     content = (
+      <>
+        <circle cx="100" cy="100" r="90" fill="#e9e4da" /><circle cx="100" cy="100" r="74" fill="#d8d1c3" />
+        {scatter("leaves", 26, 58).map((p, i) => <path key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`} d="M0-17C13-10 11 11 0 17C-11 9-13-11 0-17Z" fill={["#5f8f3d", "#7dab4c", "#3f6e31"][i % 3]} />)}
+        {scattered(tops, 46)}
+      </>
+    );
+  } else if (kind === "dessert") {
+    content = (
+      <>
+        <circle cx="100" cy="100" r="88" fill="#e9e4da" />
+        <g transform="rotate(-16 100 100)">
+          <rect x="62" y="62" width="76" height="76" rx="5" fill={tint ?? "#f0dcb4"} />
+          {tint ? <path d="M62 124H138V133Q138 138 133 138H67Q62 138 62 133Z" fill="#2f2a2a" /> : <><rect x="62" y="62" width="76" height="76" rx="5" fill="#6d432a" /><path d="M70 72h60M70 86h60M70 100h60M70 114h60M70 128h60" stroke="#8a5a39" strokeWidth="4" strokeDasharray="3 5" /></>}
