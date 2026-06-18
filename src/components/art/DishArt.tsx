@@ -216,3 +216,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         <circle cx="100" cy="100" r="90" fill="#e9e4da" /><circle cx="100" cy="100" r="74" fill="#d8d1c3" />
         {scatter("leaves", 26, 58).map((p, i) => <path key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`} d="M0-17C13-10 11 11 0 17C-11 9-13-11 0-17Z" fill={["#5f8f3d", "#7dab4c", "#3f6e31"][i % 3]} />)}
         {scattered(tops, 46)}
+      </>
+    );
