@@ -229,3 +229,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         <path d="M140 150c12-2 22-12 22-12" stroke="#b9b2a4" strokeWidth="5" strokeLinecap="round" />
       </>
     );
+  } else if (kind === "drink") {
+    content = (
