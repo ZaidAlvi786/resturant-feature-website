@@ -237,3 +237,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         <g transform="translate(142 62)"><circle r="23" fill={tint ?? "#e9c94a"} /><circle r="19" fill="#fff6cf" />{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path key={i} d="M0 0L-6-15Q0-19 6-15Z" transform={`rotate(${i * 45})`} fill={tint ?? "#e9c94a"} />)}</g>
       </>
     );
+  } else {
+    content = <><circle cx="100" cy="100" r="88" fill="#e9e4da" /><circle cx="100" cy="100" r="62" fill="#d8d1c3" /></>;
