@@ -243,3 +243,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
 
   return (
     <svg viewBox="0 0 200 200" className={className} role="img" aria-label={label ?? `Illustration of ${kind}`}>
+      <ellipse cx="102" cy="108" rx="88" ry="88" fill="#000" opacity=".18" style={{ filter: "blur(6px)" }} />
+      {content}
