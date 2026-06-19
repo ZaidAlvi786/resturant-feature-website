@@ -235,3 +235,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         <circle cx="100" cy="100" r="72" fill="#cfd8dc" opacity=".5" /><circle cx="100" cy="100" r="64" fill={tint ?? "#e9c94a"} />
         {[[76, 84, 12], [112, 116, -20], [112, 76, 34]].map(([x, y, r], i) => <rect key={i} x={x - 16} y={y - 16} width="32" height="32" rx="8" transform={`rotate(${r} ${x} ${y})`} fill="#fff" opacity=".35" stroke="#fff" strokeWidth="2" />)}
         <g transform="translate(142 62)"><circle r="23" fill={tint ?? "#e9c94a"} /><circle r="19" fill="#fff6cf" />{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path key={i} d="M0 0L-6-15Q0-19 6-15Z" transform={`rotate(${i * 45})`} fill={tint ?? "#e9c94a"} />)}</g>
+      </>
+    );
