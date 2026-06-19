@@ -231,3 +231,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     );
   } else if (kind === "drink") {
     content = (
+      <>
+        <circle cx="100" cy="100" r="72" fill="#cfd8dc" opacity=".5" /><circle cx="100" cy="100" r="64" fill={tint ?? "#e9c94a"} />
