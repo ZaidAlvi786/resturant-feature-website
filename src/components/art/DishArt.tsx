@@ -239,3 +239,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     );
   } else {
     content = <><circle cx="100" cy="100" r="88" fill="#e9e4da" /><circle cx="100" cy="100" r="62" fill="#d8d1c3" /></>;
+  }
+
