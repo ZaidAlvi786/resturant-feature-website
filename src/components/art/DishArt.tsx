@@ -225,3 +225,25 @@ export function DishArt({ art, layers, animate = false, className, label }: {
         <g transform="rotate(-16 100 100)">
           <rect x="62" y="62" width="76" height="76" rx="5" fill={tint ?? "#f0dcb4"} />
           {tint ? <path d="M62 124H138V133Q138 138 133 138H67Q62 138 62 133Z" fill="#2f2a2a" /> : <><rect x="62" y="62" width="76" height="76" rx="5" fill="#6d432a" /><path d="M70 72h60M70 86h60M70 100h60M70 114h60M70 128h60" stroke="#8a5a39" strokeWidth="4" strokeDasharray="3 5" /></>}
+        </g>
+        <path d="M140 150c12-2 22-12 22-12" stroke="#b9b2a4" strokeWidth="5" strokeLinecap="round" />
+      </>
+    );
+  } else if (kind === "drink") {
+    content = (
+      <>
+        <circle cx="100" cy="100" r="72" fill="#cfd8dc" opacity=".5" /><circle cx="100" cy="100" r="64" fill={tint ?? "#e9c94a"} />
+        {[[76, 84, 12], [112, 116, -20], [112, 76, 34]].map(([x, y, r], i) => <rect key={i} x={x - 16} y={y - 16} width="32" height="32" rx="8" transform={`rotate(${r} ${x} ${y})`} fill="#fff" opacity=".35" stroke="#fff" strokeWidth="2" />)}
+        <g transform="translate(142 62)"><circle r="23" fill={tint ?? "#e9c94a"} /><circle r="19" fill="#fff6cf" />{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path key={i} d="M0 0L-6-15Q0-19 6-15Z" transform={`rotate(${i * 45})`} fill={tint ?? "#e9c94a"} />)}</g>
+      </>
+    );
+  } else {
+    content = <><circle cx="100" cy="100" r="88" fill="#e9e4da" /><circle cx="100" cy="100" r="62" fill="#d8d1c3" /></>;
+  }
+
+  return (
+    <svg viewBox="0 0 200 200" className={className} role="img" aria-label={label ?? `Illustration of ${kind}`}>
+      <ellipse cx="102" cy="108" rx="88" ry="88" fill="#000" opacity=".18" style={{ filter: "blur(6px)" }} />
+      {content}
+    </svg>
+  );
