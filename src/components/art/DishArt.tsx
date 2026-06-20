@@ -247,3 +247,17 @@ export function DishArt({ art, layers, animate = false, className, label }: {
       {content}
     </svg>
   );
+}
+
+/** Option thumbnail. Ramen toppings are cropped close, or they would be specks in an empty bowl. */
+export function LayerSwatch({ kind, layer, className }: { kind: string; layer: string; className?: string }) {
+  const spot = kind === "ramen" && layer.startsWith("top:") ? bowlSpots[layer.slice(4)] : undefined;
+  if (spot) return <svg viewBox="-32 -27 64 54" className={className} aria-hidden>{spot[2]}</svg>;
+  return <DishArt art={kind} layers={[layer]} className={className} label="" />;
+}
+
+/** Fades a photo in if it is still loading when it appears. Already-loaded ones (and no-script visitors) just show. */
+function fadeIn(el: HTMLImageElement | null) {
+  if (!el || el.complete) return;
+  el.style.opacity = "0";
+  el.onload = el.onerror = () => { el.style.opacity = ""; };
