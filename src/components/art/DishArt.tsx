@@ -253,3 +253,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
 export function LayerSwatch({ kind, layer, className }: { kind: string; layer: string; className?: string }) {
   const spot = kind === "ramen" && layer.startsWith("top:") ? bowlSpots[layer.slice(4)] : undefined;
   if (spot) return <svg viewBox="-32 -27 64 54" className={className} aria-hidden>{spot[2]}</svg>;
+  return <DishArt art={kind} layers={[layer]} className={className} label="" />;
+}
