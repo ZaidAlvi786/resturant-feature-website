@@ -247,3 +247,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
       {content}
     </svg>
   );
+}
+
