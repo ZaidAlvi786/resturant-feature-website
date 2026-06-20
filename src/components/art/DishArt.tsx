@@ -255,3 +255,5 @@ export function LayerSwatch({ kind, layer, className }: { kind: string; layer: s
   if (spot) return <svg viewBox="-32 -27 64 54" className={className} aria-hidden>{spot[2]}</svg>;
   return <DishArt art={kind} layers={[layer]} className={className} label="" />;
 }
+
+/** Fades a photo in if it is still loading when it appears. Already-loaded ones (and no-script visitors) just show. */
