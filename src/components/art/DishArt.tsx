@@ -251,3 +251,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
 
 /** Option thumbnail. Ramen toppings are cropped close, or they would be specks in an empty bowl. */
 export function LayerSwatch({ kind, layer, className }: { kind: string; layer: string; className?: string }) {
+  const spot = kind === "ramen" && layer.startsWith("top:") ? bowlSpots[layer.slice(4)] : undefined;
+  if (spot) return <svg viewBox="-32 -27 64 54" className={className} aria-hidden>{spot[2]}</svg>;
