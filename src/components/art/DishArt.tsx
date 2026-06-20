@@ -249,3 +249,5 @@ export function DishArt({ art, layers, animate = false, className, label }: {
   );
 }
 
+/** Option thumbnail. Ramen toppings are cropped close, or they would be specks in an empty bowl. */
+export function LayerSwatch({ kind, layer, className }: { kind: string; layer: string; className?: string }) {
