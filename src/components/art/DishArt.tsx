@@ -257,3 +257,5 @@ export function LayerSwatch({ kind, layer, className }: { kind: string; layer: s
 }
 
 /** Fades a photo in if it is still loading when it appears. Already-loaded ones (and no-script visitors) just show. */
+function fadeIn(el: HTMLImageElement | null) {
+  if (!el || el.complete) return;
