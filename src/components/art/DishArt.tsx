@@ -261,3 +261,5 @@ function fadeIn(el: HTMLImageElement | null) {
   if (!el || el.complete) return;
   el.style.opacity = "0";
   el.onload = el.onerror = () => { el.style.opacity = ""; };
+}
+
