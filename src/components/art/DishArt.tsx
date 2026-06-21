@@ -263,3 +263,5 @@ function fadeIn(el: HTMLImageElement | null) {
   el.onload = el.onerror = () => { el.style.opacity = ""; };
 }
 
+export function DishImage({ item, className }: { item: { art: string; images: string[]; name: string }; className?: string }) {
+  if (item.images[0])
