@@ -4,3 +4,5 @@ import { useId } from "react";
 
 type Point = [number, number];
 const n2 = (v: number) => Math.round(v * 100) / 100;
+const oval = (cx: number, cy: number, rx: number, ry = rx, tilt = 0): Point[] =>
+  Array.from({ length: 28 }, (_, i) => {
