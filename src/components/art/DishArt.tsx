@@ -267,3 +267,5 @@ export function DishImage({ item, className }: { item: { art: string; images: st
   if (item.images[0])
     // eslint-disable-next-line @next/next/no-img-element
     return <img ref={fadeIn} src={item.images[0]} alt={item.name} loading="lazy" className={`photo aspect-square rounded-card object-cover ${className ?? ""}`} />;
+  return <DishArt art={item.art} label={item.name} className={className} />;
+}
