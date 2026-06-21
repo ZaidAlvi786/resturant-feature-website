@@ -261,3 +261,11 @@ function fadeIn(el: HTMLImageElement | null) {
   if (!el || el.complete) return;
   el.style.opacity = "0";
   el.onload = el.onerror = () => { el.style.opacity = ""; };
+}
+
+export function DishImage({ item, className }: { item: { art: string; images: string[]; name: string }; className?: string }) {
+  if (item.images[0])
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img ref={fadeIn} src={item.images[0]} alt={item.name} loading="lazy" className={`photo aspect-square rounded-card object-cover ${className ?? ""}`} />;
+  return <DishArt art={item.art} label={item.name} className={className} />;
+}
