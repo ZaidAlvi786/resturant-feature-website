@@ -6,3 +6,15 @@ type Point = [number, number];
 const n2 = (v: number) => Math.round(v * 100) / 100;
 const oval = (cx: number, cy: number, rx: number, ry = rx, tilt = 0): Point[] =>
   Array.from({ length: 28 }, (_, i) => {
+    const a = (i / 28) * Math.PI * 2, x = rx * Math.cos(a), y = ry * Math.sin(a), t = (tilt * Math.PI) / 180;
+    return [n2(cx + x * Math.cos(t) - y * Math.sin(t)), n2(cy + x * Math.sin(t) + y * Math.cos(t))];
+  });
+
+/** A curved strip of a sliced ring (onion), from `from` to `to` degrees. */
+const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number): Point[] => {
+  const side = (k: number) => Array.from({ length: 14 }, (_, i): Point => {
+    const a = ((from + ((to - from) * i) / 13) * Math.PI) / 180;
+    return [n2(cx + rx * k * Math.cos(a)), n2(cy + ry * k * Math.sin(a))];
+  });
+  return [...side(1), ...side(0.72).reverse()];
+};
