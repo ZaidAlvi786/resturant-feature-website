@@ -16,3 +16,5 @@ const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: n
     const a = ((from + ((to - from) * i) / 13) * Math.PI) / 180;
     return [n2(cx + rx * k * Math.cos(a)), n2(cy + ry * k * Math.sin(a))];
   });
+  return [...side(1), ...side(0.72).reverse()];
+};
