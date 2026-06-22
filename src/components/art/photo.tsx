@@ -8,3 +8,5 @@ const oval = (cx: number, cy: number, rx: number, ry = rx, tilt = 0): Point[] =>
   Array.from({ length: 28 }, (_, i) => {
     const a = (i / 28) * Math.PI * 2, x = rx * Math.cos(a), y = ry * Math.sin(a), t = (tilt * Math.PI) / 180;
     return [n2(cx + x * Math.cos(t) - y * Math.sin(t)), n2(cy + x * Math.sin(t) + y * Math.cos(t))];
+  });
+
