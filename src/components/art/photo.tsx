@@ -14,3 +14,5 @@ const oval = (cx: number, cy: number, rx: number, ry = rx, tilt = 0): Point[] =>
 const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number): Point[] => {
   const side = (k: number) => Array.from({ length: 14 }, (_, i): Point => {
     const a = ((from + ((to - from) * i) / 13) * Math.PI) / 180;
+    return [n2(cx + rx * k * Math.cos(a)), n2(cy + ry * k * Math.sin(a))];
+  });
