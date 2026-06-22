@@ -10,3 +10,5 @@ const oval = (cx: number, cy: number, rx: number, ry = rx, tilt = 0): Point[] =>
     return [n2(cx + x * Math.cos(t) - y * Math.sin(t)), n2(cy + x * Math.sin(t) + y * Math.cos(t))];
   });
 
+/** A curved strip of a sliced ring (onion), from `from` to `to` degrees. */
+const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number): Point[] => {
