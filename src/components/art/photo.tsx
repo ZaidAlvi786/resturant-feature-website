@@ -18,3 +18,5 @@ const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: n
   });
   return [...side(1), ...side(0.72).reverse()];
 };
+
+export interface Cutout { src: string; points: Point[] }
