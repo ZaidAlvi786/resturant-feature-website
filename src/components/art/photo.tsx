@@ -24,3 +24,5 @@ const cut = (file: string, points: Point[]): Cutout => ({ src: `/ingredients/${f
 
 /** Several cuts per ingredient, so repeated toppings don't look stamped. */
 export const cutouts = {
+  pepperoni: [cut("meats", oval(397, 270, 37)), cut("meats", oval(828, 362, 38)), cut("meats", oval(557, 156, 36)), cut("meats", oval(655, 755, 36))],
+  prosciutto: [
