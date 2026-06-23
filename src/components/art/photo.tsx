@@ -26,3 +26,5 @@ const cut = (file: string, points: Point[]): Cutout => ({ src: `/ingredients/${f
 export const cutouts = {
   pepperoni: [cut("meats", oval(397, 270, 37)), cut("meats", oval(828, 362, 38)), cut("meats", oval(557, 156, 36)), cut("meats", oval(655, 755, 36))],
   prosciutto: [
+    cut("meats", [[84, 398], [126, 386], [172, 404], [174, 440], [160, 484], [92, 478]]),
+    cut("meats", [[398, 618], [456, 590], [494, 648], [480, 692], [436, 694]]),
