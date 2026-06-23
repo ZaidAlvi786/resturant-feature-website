@@ -22,3 +22,5 @@ const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: n
 export interface Cutout { src: string; points: Point[] }
 const cut = (file: string, points: Point[]): Cutout => ({ src: `/ingredients/${file}.jpg`, points });
 
+/** Several cuts per ingredient, so repeated toppings don't look stamped. */
+export const cutouts = {
