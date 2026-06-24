@@ -49,3 +49,5 @@ export const cutouts = {
   olive: [cut("olives", oval(380, 240, 66, 72)), cut("olives", oval(434, 390, 72, 76)), cut("olives", oval(546, 478, 78, 68)), cut("olives", oval(416, 590, 80, 70)), cut("olives", oval(690, 535, 68, 66))],
   pepper: [cut("peppers", oval(246, 448, 76, 53)), cut("peppers", oval(415, 515, 82, 70, -15)), cut("peppers", oval(775, 508, 70, 62)), cut("peppers", oval(882, 746, 80, 66, 10))],
   onion: [cut("onion", arc(575, 295, 190, 208, 130, 310)), cut("onion", arc(619, 696, 210, 190, -40, 130)), cut("onion", arc(206, 264, 156, 162, 200, 370)), cut("onion", arc(303, 560, 148, 140, 20, 190))],
+  scallion: [
+    cut("scallion", [[668, 640], [722, 630], [760, 712], [752, 738], [706, 744], [670, 668]]),
