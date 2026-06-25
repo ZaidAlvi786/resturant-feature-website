@@ -73,3 +73,5 @@ export function Cut({ piece, size }: { piece: Cutout; size: number }) {
       <polygon points={outline} fill="#000" opacity=".2" transform={`translate(${n2(0.7 / scale)} ${n2(1.2 / scale)})`} />
       <image href={piece.src} width="1000" height="1000" preserveAspectRatio="none" clipPath={`url(#${id})`} />
     </svg>
+  );
+}
