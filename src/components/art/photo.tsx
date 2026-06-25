@@ -53,3 +53,25 @@ export const cutouts = {
     cut("scallion", [[668, 640], [722, 630], [760, 712], [752, 738], [706, 744], [670, 668]]),
     cut("scallion", [[655, 610], [760, 482], [780, 520], [690, 630], [664, 640]]),
     cut("scallion", [[398, 600], [414, 540], [514, 478], [508, 596], [468, 662], [400, 706]]),
+    cut("scallion", [[543, 452], [574, 440], [622, 520], [624, 612], [598, 618], [548, 552]]),
+    cut("scallion", [[305, 718], [332, 708], [390, 740], [420, 780], [416, 822], [384, 822], [322, 778]]),
+  ],
+} satisfies Record<string, Cutout[]>;
+
+export type CutoutName = keyof typeof cutouts;
+
+/** One cut-out, centred on the origin and `size` units wide or tall, whichever is larger. */
+export function Cut({ piece, size }: { piece: Cutout; size: number }) {
+  const id = useId();
+  const xs = piece.points.map((p) => p[0]), ys = piece.points.map((p) => p[1]);
+  const x = Math.min(...xs), y = Math.min(...ys), w = n2(Math.max(...xs) - x), h = n2(Math.max(...ys) - y);
+  const scale = size / Math.max(w, h);
+  const outline = piece.points.join(" ");
+  return (
+    <svg x={n2((-w * scale) / 2)} y={n2((-h * scale) / 2)} width={n2(w * scale)} height={n2(h * scale)} viewBox={`${x} ${y} ${w} ${h}`} overflow="visible">
+      <clipPath id={id}><polygon points={outline} /></clipPath>
+      <polygon points={outline} fill="#000" opacity=".2" transform={`translate(${n2(0.7 / scale)} ${n2(1.2 / scale)})`} />
+      <image href={piece.src} width="1000" height="1000" preserveAspectRatio="none" clipPath={`url(#${id})`} />
+    </svg>
+  );
+}
