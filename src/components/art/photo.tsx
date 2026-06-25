@@ -61,3 +61,5 @@ export const cutouts = {
 export type CutoutName = keyof typeof cutouts;
 
 /** One cut-out, centred on the origin and `size` units wide or tall, whichever is larger. */
+export function Cut({ piece, size }: { piece: Cutout; size: number }) {
+  const id = useId();
