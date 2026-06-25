@@ -69,3 +69,5 @@ export function Cut({ piece, size }: { piece: Cutout; size: number }) {
   const outline = piece.points.join(" ");
   return (
     <svg x={n2((-w * scale) / 2)} y={n2((-h * scale) / 2)} width={n2(w * scale)} height={n2(h * scale)} viewBox={`${x} ${y} ${w} ${h}`} overflow="visible">
+      <clipPath id={id}><polygon points={outline} /></clipPath>
+      <polygon points={outline} fill="#000" opacity=".2" transform={`translate(${n2(0.7 / scale)} ${n2(1.2 / scale)})`} />
