@@ -59,3 +59,5 @@ export const cutouts = {
 } satisfies Record<string, Cutout[]>;
 
 export type CutoutName = keyof typeof cutouts;
+
+/** One cut-out, centred on the origin and `size` units wide or tall, whichever is larger. */
