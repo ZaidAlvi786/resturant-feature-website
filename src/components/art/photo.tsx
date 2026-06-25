@@ -67,3 +67,5 @@ export function Cut({ piece, size }: { piece: Cutout; size: number }) {
   const x = Math.min(...xs), y = Math.min(...ys), w = n2(Math.max(...xs) - x), h = n2(Math.max(...ys) - y);
   const scale = size / Math.max(w, h);
   const outline = piece.points.join(" ");
+  return (
+    <svg x={n2((-w * scale) / 2)} y={n2((-h * scale) / 2)} width={n2(w * scale)} height={n2(h * scale)} viewBox={`${x} ${y} ${w} ${h}`} overflow="visible">
