@@ -57,3 +57,5 @@ export const cutouts = {
     cut("scallion", [[305, 718], [332, 708], [390, 740], [420, 780], [416, 822], [384, 822], [322, 778]]),
   ],
 } satisfies Record<string, Cutout[]>;
+
+export type CutoutName = keyof typeof cutouts;
