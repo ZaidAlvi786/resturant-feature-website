@@ -65,3 +65,5 @@ export function Cut({ piece, size }: { piece: Cutout; size: number }) {
   const id = useId();
   const xs = piece.points.map((p) => p[0]), ys = piece.points.map((p) => p[1]);
   const x = Math.min(...xs), y = Math.min(...ys), w = n2(Math.max(...xs) - x), h = n2(Math.max(...ys) - y);
+  const scale = size / Math.max(w, h);
+  const outline = piece.points.join(" ");
