@@ -89,3 +89,5 @@ export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
         <svg x={-r} y={-r} width={r * 2} height={r * 2} viewBox={`${box[0]} ${box[1]} ${box[2]} ${box[2]}`}>
           <image href={`/ingredients/${file}.jpg`} width="1000" height="1000" />
         </svg>
+      </g>
+    </g>
