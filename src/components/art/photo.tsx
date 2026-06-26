@@ -79,3 +79,5 @@ export function Cut({ piece, size }: { piece: Cutout; size: number }) {
 /** A soft-edged patch of texture (noodles, melted cheese) centred on (cx, cy). `box` is the source square. */
 export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
   file: string; box: [number, number, number]; cx: number; cy: number; r: number; rotate?: number; className?: string;
+}) {
+  const id = useId();
