@@ -75,3 +75,19 @@ export function Cut({ piece, size }: { piece: Cutout; size: number }) {
     </svg>
   );
 }
+
+/** A soft-edged patch of texture (noodles, melted cheese) centred on (cx, cy). `box` is the source square. */
+export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
+  file: string; box: [number, number, number]; cx: number; cy: number; r: number; rotate?: number; className?: string;
+}) {
+  const id = useId();
+  return (
+    <g transform={`translate(${cx} ${cy}) rotate(${rotate})`} className={className}>
+      <radialGradient id={`${id}g`}><stop offset=".62" stopColor="#fff" /><stop offset="1" stopColor="#000" /></radialGradient>
+      <mask id={`${id}m`}><circle r={r} fill={`url(#${id}g)`} /></mask>
+      <g mask={`url(#${id}m)`}>
+        <svg x={-r} y={-r} width={r * 2} height={r * 2} viewBox={`${box[0]} ${box[1]} ${box[2]} ${box[2]}`}>
+          <image href={`/ingredients/${file}.jpg`} width="1000" height="1000" />
+        </svg>
+      </g>
+    </g>
