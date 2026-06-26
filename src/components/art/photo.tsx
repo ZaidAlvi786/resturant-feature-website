@@ -85,3 +85,5 @@ export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
     <g transform={`translate(${cx} ${cy}) rotate(${rotate})`} className={className}>
       <radialGradient id={`${id}g`}><stop offset=".62" stopColor="#fff" /><stop offset="1" stopColor="#000" /></radialGradient>
       <mask id={`${id}m`}><circle r={r} fill={`url(#${id}g)`} /></mask>
+      <g mask={`url(#${id}m)`}>
+        <svg x={-r} y={-r} width={r * 2} height={r * 2} viewBox={`${box[0]} ${box[1]} ${box[2]} ${box[2]}`}>
