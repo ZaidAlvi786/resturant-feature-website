@@ -75,3 +75,5 @@ export function Cut({ piece, size }: { piece: Cutout; size: number }) {
     </svg>
   );
 }
+
+/** A soft-edged patch of texture (noodles, melted cheese) centred on (cx, cy). `box` is the source square. */
