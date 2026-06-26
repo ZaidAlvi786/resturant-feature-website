@@ -83,3 +83,5 @@ export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
   const id = useId();
   return (
     <g transform={`translate(${cx} ${cy}) rotate(${rotate})`} className={className}>
+      <radialGradient id={`${id}g`}><stop offset=".62" stopColor="#fff" /><stop offset="1" stopColor="#000" /></radialGradient>
+      <mask id={`${id}m`}><circle r={r} fill={`url(#${id}g)`} /></mask>
