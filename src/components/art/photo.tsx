@@ -81,3 +81,5 @@ export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
   file: string; box: [number, number, number]; cx: number; cy: number; r: number; rotate?: number; className?: string;
 }) {
   const id = useId();
+  return (
+    <g transform={`translate(${cx} ${cy}) rotate(${rotate})`} className={className}>
