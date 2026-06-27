@@ -99,3 +99,5 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
   const id = useId();
   const circle = (r: number) => `M${100 - r} 100a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
   // The source pizza is centred on (493, 515). Only its upper-left quarter has no toppings reaching the rim,
+  // so that quarter is turned four times to make the ring, with soft joins.
+  const quarter = (
