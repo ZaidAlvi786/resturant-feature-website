@@ -107,3 +107,5 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
   );
   return (
     <g>
+      <clipPath id={id}><path d={`${circle(outer)}${circle(inner)}`} clipRule="evenodd" /></clipPath>
+      <filter id={`${id}b`} filterUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><feGaussianBlur stdDeviation="3.5" /></filter>
