@@ -95,3 +95,5 @@ export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
 }
 
 /** The charred rim of a real wood-fired pizza, between radii `inner` and `outer` at the centre of a 200-unit canvas. */
+export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
+  const id = useId();
