@@ -101,3 +101,5 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
   // The source pizza is centred on (493, 515). Only its upper-left quarter has no toppings reaching the rim,
   // so that quarter is turned four times to make the ring, with soft joins.
   const quarter = (
+    <svg x={100 - outer} y={100 - outer} width={outer * 2} height={outer * 2} viewBox="80 118 826 794" preserveAspectRatio="none">
+      <image href="/ingredients/crust.jpg" width="1000" height="1000" />
