@@ -91,3 +91,5 @@ export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
         </svg>
       </g>
     </g>
+  );
+}
