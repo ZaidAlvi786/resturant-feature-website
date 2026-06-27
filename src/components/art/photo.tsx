@@ -111,3 +111,5 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
       <filter id={`${id}b`} filterUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><feGaussianBlur stdDeviation="3.5" /></filter>
       <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="M100 100L-12 110V-12H110Z" fill="#fff" filter={`url(#${id}b)`} /></mask>
       <g clipPath={`url(#${id})`}>
+        {quarter}
+        {[0, 90, 180, 270].map((turn) => <g key={turn} transform={`rotate(${turn} 100 100)`}><g mask={`url(#${id}m)`}>{quarter}</g></g>)}
