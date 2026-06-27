@@ -91,3 +91,27 @@ export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
         </svg>
       </g>
     </g>
+  );
+}
+
+/** The charred rim of a real wood-fired pizza, between radii `inner` and `outer` at the centre of a 200-unit canvas. */
+export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
+  const id = useId();
+  const circle = (r: number) => `M${100 - r} 100a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+  // The source pizza is centred on (493, 515). Only its upper-left quarter has no toppings reaching the rim,
+  // so that quarter is turned four times to make the ring, with soft joins.
+  const quarter = (
+    <svg x={100 - outer} y={100 - outer} width={outer * 2} height={outer * 2} viewBox="80 118 826 794" preserveAspectRatio="none">
+      <image href="/ingredients/crust.jpg" width="1000" height="1000" />
+    </svg>
+  );
+  return (
+    <g>
+      <clipPath id={id}><path d={`${circle(outer)}${circle(inner)}`} clipRule="evenodd" /></clipPath>
+      <filter id={`${id}b`} filterUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><feGaussianBlur stdDeviation="3.5" /></filter>
+      <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="M100 100L-12 110V-12H110Z" fill="#fff" filter={`url(#${id}b)`} /></mask>
+      <g clipPath={`url(#${id})`}>
+        {quarter}
+        {[0, 90, 180, 270].map((turn) => <g key={turn} transform={`rotate(${turn} 100 100)`}><g mask={`url(#${id}m)`}>{quarter}</g></g>)}
+      </g>
+    </g>
