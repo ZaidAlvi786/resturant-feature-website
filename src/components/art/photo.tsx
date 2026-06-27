@@ -113,3 +113,5 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
       <g clipPath={`url(#${id})`}>
         {quarter}
         {[0, 90, 180, 270].map((turn) => <g key={turn} transform={`rotate(${turn} 100 100)`}><g mask={`url(#${id}m)`}>{quarter}</g></g>)}
+      </g>
+    </g>
