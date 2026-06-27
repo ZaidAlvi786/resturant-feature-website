@@ -93,3 +93,5 @@ export function Patch({ file, box, cx, cy, r, rotate = 0, className }: {
     </g>
   );
 }
+
+/** The charred rim of a real wood-fired pizza, between radii `inner` and `outer` at the centre of a 200-unit canvas. */
