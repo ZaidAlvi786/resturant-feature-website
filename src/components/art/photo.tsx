@@ -105,3 +105,5 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
       <image href="/ingredients/crust.jpg" width="1000" height="1000" />
     </svg>
   );
+  return (
+    <g>
