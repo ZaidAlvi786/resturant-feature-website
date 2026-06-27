@@ -103,3 +103,5 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
   const quarter = (
     <svg x={100 - outer} y={100 - outer} width={outer * 2} height={outer * 2} viewBox="80 118 826 794" preserveAspectRatio="none">
       <image href="/ingredients/crust.jpg" width="1000" height="1000" />
+    </svg>
+  );
