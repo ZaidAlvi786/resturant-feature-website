@@ -130,3 +130,5 @@ export function Lighting({ r }: { r: number }) {
     </g>
   );
 }
+
+/** A photographed surface (sauce, broth) filling the shape `d`, which fits a circle of radius `r` at the canvas centre. */
