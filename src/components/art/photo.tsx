@@ -128,3 +128,5 @@ export function Lighting({ r }: { r: number }) {
       </radialGradient>
       <circle cx="100" cy="100" r={r} fill={`url(#${id})`} />
     </g>
+  );
+}
