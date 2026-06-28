@@ -136,3 +136,5 @@ export function Surface({ d, file, box, r, filter }: { d: string; file: string; 
   const id = useId();
   return (
     <g>
+      <clipPath id={id}><path d={d} /></clipPath>
+      <g clipPath={`url(#${id})`}>
