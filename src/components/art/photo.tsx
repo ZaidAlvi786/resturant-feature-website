@@ -132,3 +132,5 @@ export function Lighting({ r }: { r: number }) {
 }
 
 /** A photographed surface (sauce, broth) filling the shape `d`, which fits a circle of radius `r` at the canvas centre. */
+export function Surface({ d, file, box, r, filter }: { d: string; file: string; box: [number, number, number]; r: number; filter?: string }) {
+  const id = useId();
