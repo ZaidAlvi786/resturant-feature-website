@@ -121,3 +121,5 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
 /** One light source over every layer, so pieces cut from different photos sit together. */
 export function Lighting({ r }: { r: number }) {
   const id = useId();
+  return (
+    <g pointerEvents="none">
