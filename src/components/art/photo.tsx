@@ -115,3 +115,26 @@ export function CrustRing({ outer, inner }: { outer: number; inner: number }) {
         {[0, 90, 180, 270].map((turn) => <g key={turn} transform={`rotate(${turn} 100 100)`}><g mask={`url(#${id}m)`}>{quarter}</g></g>)}
       </g>
     </g>
+  );
+}
+
+/** One light source over every layer, so pieces cut from different photos sit together. */
+export function Lighting({ r }: { r: number }) {
+  const id = useId();
+  return (
+    <g pointerEvents="none">
+      <radialGradient id={id} cx=".38" cy=".32" r=".75">
+        <stop offset="0" stopColor="#ffd9a0" stopOpacity=".16" /><stop offset=".55" stopColor="#ffb050" stopOpacity=".04" /><stop offset="1" stopColor="#3a1500" stopOpacity=".32" />
+      </radialGradient>
+      <circle cx="100" cy="100" r={r} fill={`url(#${id})`} />
+    </g>
+  );
+}
+
+/** A photographed surface (sauce, broth) filling the shape `d`, which fits a circle of radius `r` at the canvas centre. */
+export function Surface({ d, file, box, r, filter }: { d: string; file: string; box: [number, number, number]; r: number; filter?: string }) {
+  const id = useId();
+  return (
+    <g>
+      <clipPath id={id}><path d={d} /></clipPath>
+      <g clipPath={`url(#${id})`}>
