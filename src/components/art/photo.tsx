@@ -150,3 +150,5 @@ export function Surface({ d, file, box, r, filter }: { d: string; file: string; 
  *  stretch of rim the spoon handle crosses is replaced by a turned copy of clean rim, and the inside is shaded. */
 export function Bowl() {
   const id = useId();
+  // In the source the rim is centred on (525, 492) with a radius of about 432 pixels. It is shown at radius 96.
+  const rim = (
