@@ -138,3 +138,19 @@ export function Surface({ d, file, box, r, filter }: { d: string; file: string; 
     <g>
       <clipPath id={id}><path d={d} /></clipPath>
       <g clipPath={`url(#${id})`}>
+        <svg x={100 - r} y={100 - r} width={r * 2} height={r * 2} viewBox={`${box[0]} ${box[1]} ${box[2]} ${box[2]}`} style={{ filter }}>
+          <image href={`/ingredients/${file}.jpg`} width="1000" height="1000" />
+        </svg>
+      </g>
+    </g>
+  );
+}
+
+/** A photographed bowl seen from above. The source has a spoon in it, so only the rim is taken from the photo; the
+ *  stretch of rim the spoon handle crosses is replaced by a turned copy of clean rim, and the inside is shaded. */
+export function Bowl() {
+  const id = useId();
+  // In the source the rim is centred on (525, 492) with a radius of about 432 pixels. It is shown at radius 96.
+  const rim = (
+    <svg x="4" y="4" width="192" height="192" viewBox="93 60 864 864">
+      <image href="/ingredients/bowl.jpg" width="1000" height="1000" />
