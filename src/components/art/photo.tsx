@@ -142,3 +142,5 @@ export function Surface({ d, file, box, r, filter }: { d: string; file: string; 
           <image href={`/ingredients/${file}.jpg`} width="1000" height="1000" />
         </svg>
       </g>
+    </g>
+  );
