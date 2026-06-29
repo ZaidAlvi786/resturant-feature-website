@@ -152,3 +152,5 @@ export function Bowl() {
   const id = useId();
   // In the source the rim is centred on (525, 492) with a radius of about 432 pixels. It is shown at radius 96.
   const rim = (
+    <svg x="4" y="4" width="192" height="192" viewBox="93 60 864 864">
+      <image href="/ingredients/bowl.jpg" width="1000" height="1000" />
