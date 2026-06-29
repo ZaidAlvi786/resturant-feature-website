@@ -148,3 +148,5 @@ export function Surface({ d, file, box, r, filter }: { d: string; file: string; 
 
 /** A photographed bowl seen from above. The source has a spoon in it, so only the rim is taken from the photo; the
  *  stretch of rim the spoon handle crosses is replaced by a turned copy of clean rim, and the inside is shaded. */
+export function Bowl() {
+  const id = useId();
