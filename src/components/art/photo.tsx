@@ -144,3 +144,5 @@ export function Surface({ d, file, box, r, filter }: { d: string; file: string; 
       </g>
     </g>
   );
+}
+
