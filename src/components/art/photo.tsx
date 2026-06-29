@@ -138,3 +138,5 @@ export function Surface({ d, file, box, r, filter }: { d: string; file: string; 
     <g>
       <clipPath id={id}><path d={d} /></clipPath>
       <g clipPath={`url(#${id})`}>
+        <svg x={100 - r} y={100 - r} width={r * 2} height={r * 2} viewBox={`${box[0]} ${box[1]} ${box[2]} ${box[2]}`} style={{ filter }}>
+          <image href={`/ingredients/${file}.jpg`} width="1000" height="1000" />
