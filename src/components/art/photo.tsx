@@ -158,3 +158,5 @@ export function Bowl() {
   );
   return (
     <g>
+      <clipPath id={`${id}r`}><circle cx="100" cy="100" r="95.6" /></clipPath>
+      <filter id={`${id}b`}><feGaussianBlur stdDeviation="2.5" /></filter>
