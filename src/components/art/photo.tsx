@@ -154,3 +154,17 @@ export function Bowl() {
   const rim = (
     <svg x="4" y="4" width="192" height="192" viewBox="93 60 864 864">
       <image href="/ingredients/bowl.jpg" width="1000" height="1000" />
+    </svg>
+  );
+  return (
+    <g>
+      <clipPath id={`${id}r`}><circle cx="100" cy="100" r="95.6" /></clipPath>
+      <filter id={`${id}b`}><feGaussianBlur stdDeviation="2.5" /></filter>
+      <mask id={`${id}w`} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="M100 100L77 0H123Z" fill="#fff" filter={`url(#${id}b)`} /></mask>
+      <radialGradient id={`${id}i`}><stop offset="0" stopColor="#dcdddd" /><stop offset=".75" stopColor="#cfd1d1" /><stop offset="1" stopColor="#e4e5e5" /></radialGradient>
+      <g clipPath={`url(#${id}r)`}>
+        {rim}
+        <g mask={`url(#${id}w)`}><g transform="rotate(24 100 100)">{rim}</g></g>
+      </g>
+      <circle cx="100" cy="100" r="81" fill={`url(#${id}i)`} />
+    </g>
