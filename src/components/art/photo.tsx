@@ -166,3 +166,5 @@ export function Bowl() {
         {rim}
         <g mask={`url(#${id}w)`}><g transform="rotate(24 100 100)">{rim}</g></g>
       </g>
+      <circle cx="100" cy="100" r="81" fill={`url(#${id}i)`} />
+    </g>
