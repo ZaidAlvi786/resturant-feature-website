@@ -164,3 +164,5 @@ export function Bowl() {
       <radialGradient id={`${id}i`}><stop offset="0" stopColor="#dcdddd" /><stop offset=".75" stopColor="#cfd1d1" /><stop offset="1" stopColor="#e4e5e5" /></radialGradient>
       <g clipPath={`url(#${id}r)`}>
         {rim}
+        <g mask={`url(#${id}w)`}><g transform="rotate(24 100 100)">{rim}</g></g>
+      </g>
