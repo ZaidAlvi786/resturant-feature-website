@@ -162,3 +162,5 @@ export function Bowl() {
       <filter id={`${id}b`}><feGaussianBlur stdDeviation="2.5" /></filter>
       <mask id={`${id}w`} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="M100 100L77 0H123Z" fill="#fff" filter={`url(#${id}b)`} /></mask>
       <radialGradient id={`${id}i`}><stop offset="0" stopColor="#dcdddd" /><stop offset=".75" stopColor="#cfd1d1" /><stop offset="1" stopColor="#e4e5e5" /></radialGradient>
+      <g clipPath={`url(#${id}r)`}>
+        {rim}
