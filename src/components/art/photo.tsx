@@ -156,3 +156,5 @@ export function Bowl() {
       <image href="/ingredients/bowl.jpg" width="1000" height="1000" />
     </svg>
   );
+  return (
+    <g>
