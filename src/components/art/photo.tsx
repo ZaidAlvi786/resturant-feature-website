@@ -168,3 +168,5 @@ export function Bowl() {
       </g>
       <circle cx="100" cy="100" r="81" fill={`url(#${id}i)`} />
     </g>
+  );
+}
