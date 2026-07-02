@@ -10,3 +10,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | forno/bosco.jpg | photo-1717883235373-ef10b2a745a3 |
 | forno/verde.jpg | photo-1717250180588-8737e18314d3 |
 | forno/garlic-knots.jpg | photo-1769521001327-cbd9c8717cbf |
+| forno/burrata-and-tomato.jpg | photo-1649400454485-b8ad827f929d |
+| forno/tiramisu.jpg | photo-1571877227200-a0d98ea607e9 |
