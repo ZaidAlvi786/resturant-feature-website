@@ -8,3 +8,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | forno/margherita.jpg | photo-1595854341625-f33ee10dbf94 |
 | forno/diavola.jpg | photo-1628840042765-356cda07504e |
 | forno/bosco.jpg | photo-1717883235373-ef10b2a745a3 |
+| forno/verde.jpg | photo-1717250180588-8737e18314d3 |
+| forno/garlic-knots.jpg | photo-1769521001327-cbd9c8717cbf |
