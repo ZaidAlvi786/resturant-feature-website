@@ -8,3 +8,21 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | forno/margherita.jpg | photo-1595854341625-f33ee10dbf94 |
 | forno/diavola.jpg | photo-1628840042765-356cda07504e |
 | forno/bosco.jpg | photo-1717883235373-ef10b2a745a3 |
+| forno/verde.jpg | photo-1717250180588-8737e18314d3 |
+| forno/garlic-knots.jpg | photo-1769521001327-cbd9c8717cbf |
+| forno/burrata-and-tomato.jpg | photo-1649400454485-b8ad827f929d |
+| forno/tiramisu.jpg | photo-1571877227200-a0d98ea607e9 |
+| forno/sicilian-lemonade.jpg | photo-1623084921164-4a8c5c37a912 |
+| forno/blood-orange-soda.jpg | photo-1657313666513-70770d329ef4 |
+| forno/cover.jpg | photo-1622880833523-7cf1c0bd4296 |
+| kumo/build-your-bowl.jpg | photo-1614563637806-1d0e645e0940 |
+| kumo/tonkotsu-classic.jpg | photo-1638866281450-3933540af86a |
+| kumo/red-miso.jpg | photo-1591814468924-caf88d1232e1 |
+| kumo/shoyu-udon.jpg | photo-1707201124182-099f3d98bb90 |
+| kumo/pork-gyoza.jpg | photo-1738681336104-608b4e7dc3b0 |
+| kumo/smashed-cucumber.jpg | photo-1652088083542-dae1576b7232 |
+| kumo/matcha-cheesecake.jpg | photo-1722478347260-5aba978612ff |
+| kumo/yuzu-soda.jpg | photo-1634976245495-443328555f70 |
+| kumo/cover.jpg | photo-1790102563096-64a25de9e9c0 |
+- forno/classic-beef-burger.jpg = photo-1568901346375-23c9450c58cd
+- forno/double-cheeseburger.jpg = photo-1572802419224-296b0aeee0d9
