@@ -24,3 +24,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | kumo/matcha-cheesecake.jpg | photo-1722478347260-5aba978612ff |
 | kumo/yuzu-soda.jpg | photo-1634976245495-443328555f70 |
 | kumo/cover.jpg | photo-1790102563096-64a25de9e9c0 |
+- forno/classic-beef-burger.jpg = photo-1568901346375-23c9450c58cd
+- forno/double-cheeseburger.jpg = photo-1572802419224-296b0aeee0d9
