@@ -20,3 +20,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | kumo/red-miso.jpg | photo-1591814468924-caf88d1232e1 |
 | kumo/shoyu-udon.jpg | photo-1707201124182-099f3d98bb90 |
 | kumo/pork-gyoza.jpg | photo-1738681336104-608b4e7dc3b0 |
+| kumo/smashed-cucumber.jpg | photo-1652088083542-dae1576b7232 |
+| kumo/matcha-cheesecake.jpg | photo-1722478347260-5aba978612ff |
