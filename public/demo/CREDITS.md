@@ -22,3 +22,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | kumo/pork-gyoza.jpg | photo-1738681336104-608b4e7dc3b0 |
 | kumo/smashed-cucumber.jpg | photo-1652088083542-dae1576b7232 |
 | kumo/matcha-cheesecake.jpg | photo-1722478347260-5aba978612ff |
+| kumo/yuzu-soda.jpg | photo-1634976245495-443328555f70 |
+| kumo/cover.jpg | photo-1790102563096-64a25de9e9c0 |
