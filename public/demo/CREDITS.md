@@ -18,3 +18,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | kumo/build-your-bowl.jpg | photo-1614563637806-1d0e645e0940 |
 | kumo/tonkotsu-classic.jpg | photo-1638866281450-3933540af86a |
 | kumo/red-miso.jpg | photo-1591814468924-caf88d1232e1 |
+| kumo/shoyu-udon.jpg | photo-1707201124182-099f3d98bb90 |
+| kumo/pork-gyoza.jpg | photo-1738681336104-608b4e7dc3b0 |
