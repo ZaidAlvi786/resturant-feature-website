@@ -14,3 +14,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | forno/tiramisu.jpg | photo-1571877227200-a0d98ea607e9 |
 | forno/sicilian-lemonade.jpg | photo-1623084921164-4a8c5c37a912 |
 | forno/blood-orange-soda.jpg | photo-1657313666513-70770d329ef4 |
+| forno/cover.jpg | photo-1622880833523-7cf1c0bd4296 |
+| kumo/build-your-bowl.jpg | photo-1614563637806-1d0e645e0940 |
