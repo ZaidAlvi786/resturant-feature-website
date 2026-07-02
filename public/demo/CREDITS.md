@@ -16,3 +16,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | forno/blood-orange-soda.jpg | photo-1657313666513-70770d329ef4 |
 | forno/cover.jpg | photo-1622880833523-7cf1c0bd4296 |
 | kumo/build-your-bowl.jpg | photo-1614563637806-1d0e645e0940 |
+| kumo/tonkotsu-classic.jpg | photo-1638866281450-3933540af86a |
+| kumo/red-miso.jpg | photo-1591814468924-caf88d1232e1 |
