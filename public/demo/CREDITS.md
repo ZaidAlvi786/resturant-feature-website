@@ -12,3 +12,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | forno/garlic-knots.jpg | photo-1769521001327-cbd9c8717cbf |
 | forno/burrata-and-tomato.jpg | photo-1649400454485-b8ad827f929d |
 | forno/tiramisu.jpg | photo-1571877227200-a0d98ea607e9 |
+| forno/sicilian-lemonade.jpg | photo-1623084921164-4a8c5c37a912 |
+| forno/blood-orange-soda.jpg | photo-1657313666513-70770d329ef4 |
