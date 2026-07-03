@@ -28,3 +28,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - forno/double-cheeseburger.jpg = photo-1572802419224-296b0aeee0d9
 - forno/crispy-chicken-burger.jpg = photo-1606755962773-d324e0a13086
 - forno/ham-and-cheese-sandwich.jpg = photo-1553909489-cd47e0907980
+- forno/club-sandwich.jpg = photo-1567234669003-dce7a7a88821
+- forno/classic-fries.jpg = photo-1630384060421-cb20d0e0649d
