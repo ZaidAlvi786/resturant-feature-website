@@ -26,3 +26,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 | kumo/cover.jpg | photo-1790102563096-64a25de9e9c0 |
 - forno/classic-beef-burger.jpg = photo-1568901346375-23c9450c58cd
 - forno/double-cheeseburger.jpg = photo-1572802419224-296b0aeee0d9
+- forno/crispy-chicken-burger.jpg = photo-1606755962773-d324e0a13086
+- forno/ham-and-cheese-sandwich.jpg = photo-1553909489-cd47e0907980
