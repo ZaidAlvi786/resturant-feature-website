@@ -46,3 +46,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - kumo/chicken-karaage.jpg = photo-1700325341795-4793ac3ddb59
 - kumo/takoyaki.jpg = photo-1751094364516-02b351f9c277
 - kumo/pork-belly-bao.jpg = photo-1709203792324-7b3cb7daa458
+- kumo/mochi-trio.jpg = photo-1662499866816-4a0985da9f0b
+- kumo/iced-matcha-latte.jpg = photo-1749280447307-31a68eb38673
