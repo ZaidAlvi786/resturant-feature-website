@@ -42,3 +42,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - forno/avocado-burger.jpg = photo-1520072959219-c595dc870360
 - kumo/tantanmen.jpg = photo-1637024698421-533d83c7b883
 - kumo/spicy-greens-ramen.jpg = photo-1585417791023-a5a6164b2646
+- kumo/edamame.jpg = photo-1557621956-ce58555aa0ce
+- kumo/chicken-karaage.jpg = photo-1700325341795-4793ac3ddb59
