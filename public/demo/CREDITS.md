@@ -34,3 +34,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - forno/buffalo-wings.jpg = photo-1567620832903-9fc6debc209f
 - forno/crispy-wings-platter.jpg = photo-1608039755401-742074f0548d
 - forno/beef-tacos.jpg = photo-1599974579688-8dbdd335c77f
+- forno/chickpea-tacos.jpg = photo-1565299585323-38d6b0865b47
+- forno/bacon-cheeseburger.jpg = photo-1586190848861-99aa4a171e90
