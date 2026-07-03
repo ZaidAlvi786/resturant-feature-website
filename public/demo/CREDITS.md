@@ -44,3 +44,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - kumo/spicy-greens-ramen.jpg = photo-1585417791023-a5a6164b2646
 - kumo/edamame.jpg = photo-1557621956-ce58555aa0ce
 - kumo/chicken-karaage.jpg = photo-1700325341795-4793ac3ddb59
+- kumo/takoyaki.jpg = photo-1751094364516-02b351f9c277
+- kumo/pork-belly-bao.jpg = photo-1709203792324-7b3cb7daa458
