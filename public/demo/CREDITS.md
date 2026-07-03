@@ -36,3 +36,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - forno/beef-tacos.jpg = photo-1599974579688-8dbdd335c77f
 - forno/chickpea-tacos.jpg = photo-1565299585323-38d6b0865b47
 - forno/bacon-cheeseburger.jpg = photo-1586190848861-99aa4a171e90
+- forno/barbecue-bacon-burger.jpg = photo-1610440042657-612c34d95e9f
+- forno/mushroom-swiss-burger.jpg = photo-1683882330182-eb8f64d7231c
