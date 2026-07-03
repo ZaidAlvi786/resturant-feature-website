@@ -30,3 +30,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - forno/ham-and-cheese-sandwich.jpg = photo-1553909489-cd47e0907980
 - forno/club-sandwich.jpg = photo-1567234669003-dce7a7a88821
 - forno/classic-fries.jpg = photo-1630384060421-cb20d0e0649d
+- forno/seasoned-fries-with-ranch.jpg = photo-1598679253544-2c97992403ea
+- forno/buffalo-wings.jpg = photo-1567620832903-9fc6debc209f
