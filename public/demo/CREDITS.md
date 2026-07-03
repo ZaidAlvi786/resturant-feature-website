@@ -40,3 +40,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - forno/mushroom-swiss-burger.jpg = photo-1683882330182-eb8f64d7231c
 - forno/smash-burger.jpg = photo-1607013251379-e6eecfffe234
 - forno/avocado-burger.jpg = photo-1520072959219-c595dc870360
+- kumo/tantanmen.jpg = photo-1637024698421-533d83c7b883
+- kumo/spicy-greens-ramen.jpg = photo-1585417791023-a5a6164b2646
