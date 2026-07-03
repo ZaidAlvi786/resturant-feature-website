@@ -32,3 +32,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - forno/classic-fries.jpg = photo-1630384060421-cb20d0e0649d
 - forno/seasoned-fries-with-ranch.jpg = photo-1598679253544-2c97992403ea
 - forno/buffalo-wings.jpg = photo-1567620832903-9fc6debc209f
+- forno/crispy-wings-platter.jpg = photo-1608039755401-742074f0548d
+- forno/beef-tacos.jpg = photo-1599974579688-8dbdd335c77f
