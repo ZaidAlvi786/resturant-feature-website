@@ -38,3 +38,5 @@ Stock photos from Unsplash (https://unsplash.com/license), used only for the fic
 - forno/bacon-cheeseburger.jpg = photo-1586190848861-99aa4a171e90
 - forno/barbecue-bacon-burger.jpg = photo-1610440042657-612c34d95e9f
 - forno/mushroom-swiss-burger.jpg = photo-1683882330182-eb8f64d7231c
+- forno/smash-burger.jpg = photo-1607013251379-e6eecfffe234
+- forno/avocado-burger.jpg = photo-1520072959219-c595dc870360
