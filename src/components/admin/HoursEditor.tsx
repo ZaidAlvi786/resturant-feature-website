@@ -6,3 +6,5 @@ const emptyWeek = (): Schedule => dayNames.map(() => [{ open: "12:00", close: "2
 export function HoursEditor({ value, onChange }: { value: Schedule | null; onChange(next: Schedule | null): void }) {
   if (!value)
     return (
+      <div className="sm:col-span-2">
+        <p className="mb-2 text-sm text-red-700">No opening hours are set, so orders and bookings are accepted at any time.</p>
