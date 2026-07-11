@@ -18,3 +18,5 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
         <div key={day} className="flex flex-wrap items-center gap-2 text-sm">
           <span className="w-24 font-medium">{dayNames[day]}</span>
           {!intervals.length && <span className="text-muted">Closed</span>}
+          {intervals.map((interval, n) => (
+            <span key={n} className="flex items-center gap-1">
