@@ -14,3 +14,5 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
   const setDay = (day: number, intervals: Schedule[number]) => onChange(value.map((d, i) => (i === day ? intervals : d)));
   return (
     <div className="space-y-2 sm:col-span-2">
+      {value.map((intervals, day) => (
+        <div key={day} className="flex flex-wrap items-center gap-2 text-sm">
