@@ -8,3 +8,17 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
     return (
       <div className="sm:col-span-2">
         <p className="mb-2 text-sm text-red-700">No opening hours are set, so orders and bookings are accepted at any time.</p>
+        <button type="button" className="btn btn-primary btn-sm" onClick={() => onChange(emptyWeek())}>Set opening hours</button>
+      </div>
+    );
+  const setDay = (day: number, intervals: Schedule[number]) => onChange(value.map((d, i) => (i === day ? intervals : d)));
+  return (
+    <div className="space-y-2 sm:col-span-2">
+      {value.map((intervals, day) => (
+        <div key={day} className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="w-24 font-medium">{dayNames[day]}</span>
+          {!intervals.length && <span className="text-muted">Closed</span>}
+          {intervals.map((interval, n) => (
+            <span key={n} className="flex items-center gap-1">
+              {(["open", "close"] as const).map((edge) => (
+                <input key={edge} type="time" required aria-label={`${dayNames[day]} ${edge === "open" ? "opens" : "closes"}`} className="field !min-h-9 w-28" value={interval[edge]}
