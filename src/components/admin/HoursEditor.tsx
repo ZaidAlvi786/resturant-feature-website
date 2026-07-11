@@ -10,3 +10,5 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
         <p className="mb-2 text-sm text-red-700">No opening hours are set, so orders and bookings are accepted at any time.</p>
         <button type="button" className="btn btn-primary btn-sm" onClick={() => onChange(emptyWeek())}>Set opening hours</button>
       </div>
+    );
+  const setDay = (day: number, intervals: Schedule[number]) => onChange(value.map((d, i) => (i === day ? intervals : d)));
