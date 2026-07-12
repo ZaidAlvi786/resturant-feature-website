@@ -26,3 +26,5 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
               ))}
               <button type="button" aria-label={`Remove ${dayNames[day]} period`} className="btn btn-ghost btn-sm" onClick={() => setDay(day, intervals.filter((_, i) => i !== n))}>×</button>
             </span>
+          ))}
+          {intervals.length < 3 && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setDay(day, [...intervals, { open: "17:00", close: "22:00" }])}>Add period</button>}
