@@ -32,3 +32,5 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
       ))}
       <p className="text-xs text-muted">A closing time earlier than the opening time means after midnight.</p>
     </div>
+  );
+}
