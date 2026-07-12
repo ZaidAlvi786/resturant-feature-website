@@ -22,3 +22,5 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
             <span key={n} className="flex items-center gap-1">
               {(["open", "close"] as const).map((edge) => (
                 <input key={edge} type="time" required aria-label={`${dayNames[day]} ${edge === "open" ? "opens" : "closes"}`} className="field !min-h-9 w-28" value={interval[edge]}
+                  onChange={(e) => setDay(day, intervals.map((x, i) => (i === n ? { ...x, [edge]: e.target.value } : x)))} />
+              ))}
