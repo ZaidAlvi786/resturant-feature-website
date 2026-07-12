@@ -24,3 +24,5 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
                 <input key={edge} type="time" required aria-label={`${dayNames[day]} ${edge === "open" ? "opens" : "closes"}`} className="field !min-h-9 w-28" value={interval[edge]}
                   onChange={(e) => setDay(day, intervals.map((x, i) => (i === n ? { ...x, [edge]: e.target.value } : x)))} />
               ))}
+              <button type="button" aria-label={`Remove ${dayNames[day]} period`} className="btn btn-ghost btn-sm" onClick={() => setDay(day, intervals.filter((_, i) => i !== n))}>×</button>
+            </span>
