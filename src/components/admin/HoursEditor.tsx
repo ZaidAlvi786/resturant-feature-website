@@ -28,3 +28,5 @@ export function HoursEditor({ value, onChange }: { value: Schedule | null; onCha
             </span>
           ))}
           {intervals.length < 3 && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setDay(day, [...intervals, { open: "17:00", close: "22:00" }])}>Add period</button>}
+        </div>
+      ))}
