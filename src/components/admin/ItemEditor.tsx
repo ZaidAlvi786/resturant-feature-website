@@ -16,3 +16,5 @@ const textToOptions = (text: string) => text.split("\n").filter((l) => l.trim())
   return { name, price: toMinor(price), layer: rest.find((r) => r.includes(":")) ?? null, available: !rest.includes("sold out") };
 });
 
+export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null; categories: Category[]; onDone(): void }) {
+  const { fail } = useAdmin();
