@@ -6,3 +6,25 @@ import type { Category, MenuItem } from "@/modules/types";
 import { Title, useAction, useAdmin } from "./Shell";
 
 const toMinor = (v: string) => Math.round(Number(v || 0) * 100);
+const list = (v: string) => v.split(",").map((s) => s.trim()).filter(Boolean);
+const artChoices = ["pizza|sauce:tomato|cheese:mozzarella", "ramen|noodle:ramen|broth:shoyu", "salad|top:tomato", "bread", "gyoza", "dessert", "drink|#e9c94a", "plate"];
+
+/** Option lines are "Name, price, layer" so a whole group can be edited as text. */
+const optionsToText = (options: MenuItem["groups"][number]["options"]) => options.map((o) => [o.name, (o.price / 100).toFixed(2), o.layer, o.available ? "" : "sold out"].filter((x, i) => i < 2 || x).join(", ")).join("\n");
+const textToOptions = (text: string) => text.split("\n").filter((l) => l.trim()).map((line) => {
+  const [name, price = "0", ...rest] = line.split(",").map((s) => s.trim());
+  return { name, price: toMinor(price), layer: rest.find((r) => r.includes(":")) ?? null, available: !rest.includes("sold out") };
+});
+
+export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null; categories: Category[]; onDone(): void }) {
+  const { fail } = useAdmin();
+  const { run, busy } = useAction();
+  const [art, setArt] = useState(item?.art ?? "plate");
+  const [images, setImages] = useState(item?.images ?? []);
+  const [sizes, setSizes] = useState((item?.variants ?? []).map((v) => ({ name: v.name, price: (v.priceDelta / 100).toFixed(2), isDefault: v.isDefault })));
+  const [groups, setGroups] = useState((item?.groups ?? []).map((g) => ({ name: g.name, min: g.min, max: g.max, text: optionsToText(g.options) })));
+
+  async function upload(file?: File) {
+    if (!file) return;
+    const form = new FormData();
+    form.set("file", file);
