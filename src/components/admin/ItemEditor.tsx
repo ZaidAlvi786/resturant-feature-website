@@ -26,3 +26,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
 
   async function upload(file?: File) {
     if (!file) return;
+    const form = new FormData();
+    form.set("file", file);
