@@ -22,3 +22,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
   const [art, setArt] = useState(item?.art ?? "plate");
   const [images, setImages] = useState(item?.images ?? []);
   const [sizes, setSizes] = useState((item?.variants ?? []).map((v) => ({ name: v.name, price: (v.priceDelta / 100).toFixed(2), isDefault: v.isDefault })));
+  const [groups, setGroups] = useState((item?.groups ?? []).map((g) => ({ name: g.name, min: g.min, max: g.max, text: optionsToText(g.options) })));
+
