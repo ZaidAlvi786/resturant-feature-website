@@ -12,3 +12,5 @@ const artChoices = ["pizza|sauce:tomato|cheese:mozzarella", "ramen|noodle:ramen|
 /** Option lines are "Name, price, layer" so a whole group can be edited as text. */
 const optionsToText = (options: MenuItem["groups"][number]["options"]) => options.map((o) => [o.name, (o.price / 100).toFixed(2), o.layer, o.available ? "" : "sold out"].filter((x, i) => i < 2 || x).join(", ")).join("\n");
 const textToOptions = (text: string) => text.split("\n").filter((l) => l.trim()).map((line) => {
+  const [name, price = "0", ...rest] = line.split(",").map((s) => s.trim());
+  return { name, price: toMinor(price), layer: rest.find((r) => r.includes(":")) ?? null, available: !rest.includes("sold out") };
