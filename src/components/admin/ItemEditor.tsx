@@ -18,3 +18,5 @@ const textToOptions = (text: string) => text.split("\n").filter((l) => l.trim())
 
 export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null; categories: Category[]; onDone(): void }) {
   const { fail } = useAdmin();
+  const { run, busy } = useAction();
+  const [art, setArt] = useState(item?.art ?? "plate");
