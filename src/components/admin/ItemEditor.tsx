@@ -10,3 +10,5 @@ const list = (v: string) => v.split(",").map((s) => s.trim()).filter(Boolean);
 const artChoices = ["pizza|sauce:tomato|cheese:mozzarella", "ramen|noodle:ramen|broth:shoyu", "salad|top:tomato", "bread", "gyoza", "dessert", "drink|#e9c94a", "plate"];
 
 /** Option lines are "Name, price, layer" so a whole group can be edited as text. */
+const optionsToText = (options: MenuItem["groups"][number]["options"]) => options.map((o) => [o.name, (o.price / 100).toFixed(2), o.layer, o.available ? "" : "sold out"].filter((x, i) => i < 2 || x).join(", ")).join("\n");
+const textToOptions = (text: string) => text.split("\n").filter((l) => l.trim()).map((line) => {
