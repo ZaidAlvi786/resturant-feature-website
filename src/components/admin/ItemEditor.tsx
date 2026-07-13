@@ -14,3 +14,5 @@ const optionsToText = (options: MenuItem["groups"][number]["options"]) => option
 const textToOptions = (text: string) => text.split("\n").filter((l) => l.trim()).map((line) => {
   const [name, price = "0", ...rest] = line.split(",").map((s) => s.trim());
   return { name, price: toMinor(price), layer: rest.find((r) => r.includes(":")) ?? null, available: !rest.includes("sold out") };
+});
+
