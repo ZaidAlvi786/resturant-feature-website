@@ -28,3 +28,17 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
     if (!file) return;
     const form = new FormData();
     form.set("file", file);
+    try { const { url } = await api<{ url: string }>("/api/admin/upload", "POST", form); setImages((all) => [...all, url].slice(0, 6)); }
+    catch (e) { fail(e); }
+  }
+
+  async function save(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const text = (k: string) => String(f.get(k) ?? "");
+    const on = (k: string) => f.get(k) === "on";
+    const ok = await run(item ? `/api/admin/menu/${item.id}` : "/api/admin/menu", item ? "PUT" : "POST", {
+      categoryId: text("categoryId"), name: text("name"), description: text("description"), price: toMinor(text("price")),
+      discountPercent: Number(text("discount") || 0), art, images, ingredients: list(text("ingredients")), allergens: list(text("allergens")),
+      diet: list(text("diet")), prepMinutes: Number(text("prep")) || null, available: on("available"), featured: on("featured"),
+      popular: on("popular"), chefPick: on("chefPick"), builder: on("builder"),
