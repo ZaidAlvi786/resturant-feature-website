@@ -36,3 +36,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const text = (k: string) => String(f.get(k) ?? "");
+    const on = (k: string) => f.get(k) === "on";
+    const ok = await run(item ? `/api/admin/menu/${item.id}` : "/api/admin/menu", item ? "PUT" : "POST", {
