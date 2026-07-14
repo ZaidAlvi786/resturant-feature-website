@@ -34,3 +34,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
 
   async function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const text = (k: string) => String(f.get(k) ?? "");
