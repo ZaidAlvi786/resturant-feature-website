@@ -30,3 +30,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
     form.set("file", file);
     try { const { url } = await api<{ url: string }>("/api/admin/upload", "POST", form); setImages((all) => [...all, url].slice(0, 6)); }
     catch (e) { fail(e); }
+  }
+
