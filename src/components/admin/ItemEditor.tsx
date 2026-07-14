@@ -38,3 +38,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
     const text = (k: string) => String(f.get(k) ?? "");
     const on = (k: string) => f.get(k) === "on";
     const ok = await run(item ? `/api/admin/menu/${item.id}` : "/api/admin/menu", item ? "PUT" : "POST", {
+      categoryId: text("categoryId"), name: text("name"), description: text("description"), price: toMinor(text("price")),
+      discountPercent: Number(text("discount") || 0), art, images, ingredients: list(text("ingredients")), allergens: list(text("allergens")),
