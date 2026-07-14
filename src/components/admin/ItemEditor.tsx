@@ -32,3 +32,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
     catch (e) { fail(e); }
   }
 
+  async function save(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
