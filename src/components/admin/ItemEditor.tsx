@@ -42,3 +42,25 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
       discountPercent: Number(text("discount") || 0), art, images, ingredients: list(text("ingredients")), allergens: list(text("allergens")),
       diet: list(text("diet")), prepMinutes: Number(text("prep")) || null, available: on("available"), featured: on("featured"),
       popular: on("popular"), chefPick: on("chefPick"), builder: on("builder"),
+      variants: sizes.map((s) => ({ name: s.name, priceDelta: toMinor(s.price), isDefault: s.isDefault })),
+      groups: groups.map((g) => ({ name: g.name, min: g.min, max: g.max, options: textToOptions(g.text) })),
+    });
+    if (ok) onDone();
+  }
+
+  const input = (name: string, label: string, value: string | number, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <label className="block"><span className="label">{label}</span><input name={name} defaultValue={value} className="field" {...props} /></label>
+  );
+  return (
+    <form method="post" onSubmit={save} className="max-w-3xl space-y-5">
+      <Title actions={<button type="button" className="btn btn-ghost" onClick={onDone}>Cancel</button>}>{item ? `Edit ${item.name}` : "New item"}</Title>
+      <div className="card grid gap-4 p-4 sm:grid-cols-2">
+        {input("name", "Name", item?.name ?? "", { required: true, maxLength: 80 })}
+        <label className="block"><span className="label">Category</span><select name="categoryId" defaultValue={item?.categoryId ?? categories[0]?.id} className="field">{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+        <label className="block sm:col-span-2"><span className="label">Description</span><textarea name="description" defaultValue={item?.description} rows={2} maxLength={400} className="field" /></label>
+        {input("price", "Price", item ? (item.price / 100).toFixed(2) : "", { type: "number", step: "0.01", min: 0, required: true })}
+        {input("discount", "Discount %", item?.discountPercent ?? 0, { type: "number", min: 0, max: 90 })}
+        {input("prep", "Preparation minutes", item?.prepMinutes ?? "", { type: "number", min: 1, max: 240 })}
+        {input("diet", "Dietary labels (comma separated)", item?.diet.join(", ") ?? "")}
+        {input("ingredients", "Ingredients (comma separated)", item?.ingredients.join(", ") ?? "")}
+        {input("allergens", "Allergens (comma separated)", item?.allergens.join(", ") ?? "")}
