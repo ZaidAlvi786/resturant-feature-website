@@ -44,3 +44,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
       popular: on("popular"), chefPick: on("chefPick"), builder: on("builder"),
       variants: sizes.map((s) => ({ name: s.name, priceDelta: toMinor(s.price), isDefault: s.isDefault })),
       groups: groups.map((g) => ({ name: g.name, min: g.min, max: g.max, options: textToOptions(g.text) })),
+    });
+    if (ok) onDone();
