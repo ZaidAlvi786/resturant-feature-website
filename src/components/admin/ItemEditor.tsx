@@ -54,3 +54,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
   return (
     <form method="post" onSubmit={save} className="max-w-3xl space-y-5">
       <Title actions={<button type="button" className="btn btn-ghost" onClick={onDone}>Cancel</button>}>{item ? `Edit ${item.name}` : "New item"}</Title>
+      <div className="card grid gap-4 p-4 sm:grid-cols-2">
+        {input("name", "Name", item?.name ?? "", { required: true, maxLength: 80 })}
