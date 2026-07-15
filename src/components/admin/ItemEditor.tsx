@@ -60,3 +60,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         <label className="block sm:col-span-2"><span className="label">Description</span><textarea name="description" defaultValue={item?.description} rows={2} maxLength={400} className="field" /></label>
         {input("price", "Price", item ? (item.price / 100).toFixed(2) : "", { type: "number", step: "0.01", min: 0, required: true })}
         {input("discount", "Discount %", item?.discountPercent ?? 0, { type: "number", min: 0, max: 90 })}
+        {input("prep", "Preparation minutes", item?.prepMinutes ?? "", { type: "number", min: 1, max: 240 })}
+        {input("diet", "Dietary labels (comma separated)", item?.diet.join(", ") ?? "")}
