@@ -52,3 +52,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
     <label className="block"><span className="label">{label}</span><input name={name} defaultValue={value} className="field" {...props} /></label>
   );
   return (
+    <form method="post" onSubmit={save} className="max-w-3xl space-y-5">
+      <Title actions={<button type="button" className="btn btn-ghost" onClick={onDone}>Cancel</button>}>{item ? `Edit ${item.name}` : "New item"}</Title>
