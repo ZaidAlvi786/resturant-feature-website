@@ -48,3 +48,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
     if (ok) onDone();
   }
 
+  const input = (name: string, label: string, value: string | number, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <label className="block"><span className="label">{label}</span><input name={name} defaultValue={value} className="field" {...props} /></label>
