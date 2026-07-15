@@ -62,3 +62,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         {input("discount", "Discount %", item?.discountPercent ?? 0, { type: "number", min: 0, max: 90 })}
         {input("prep", "Preparation minutes", item?.prepMinutes ?? "", { type: "number", min: 1, max: 240 })}
         {input("diet", "Dietary labels (comma separated)", item?.diet.join(", ") ?? "")}
+        {input("ingredients", "Ingredients (comma separated)", item?.ingredients.join(", ") ?? "")}
+        {input("allergens", "Allergens (comma separated)", item?.allergens.join(", ") ?? "")}
