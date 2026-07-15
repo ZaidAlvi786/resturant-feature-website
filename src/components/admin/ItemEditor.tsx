@@ -46,3 +46,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
       groups: groups.map((g) => ({ name: g.name, min: g.min, max: g.max, options: textToOptions(g.text) })),
     });
     if (ok) onDone();
+  }
+
