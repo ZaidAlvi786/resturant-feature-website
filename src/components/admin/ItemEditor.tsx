@@ -58,3 +58,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         {input("name", "Name", item?.name ?? "", { required: true, maxLength: 80 })}
         <label className="block"><span className="label">Category</span><select name="categoryId" defaultValue={item?.categoryId ?? categories[0]?.id} className="field">{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         <label className="block sm:col-span-2"><span className="label">Description</span><textarea name="description" defaultValue={item?.description} rows={2} maxLength={400} className="field" /></label>
+        {input("price", "Price", item ? (item.price / 100).toFixed(2) : "", { type: "number", step: "0.01", min: 0, required: true })}
+        {input("discount", "Discount %", item?.discountPercent ?? 0, { type: "number", min: 0, max: 90 })}
