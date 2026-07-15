@@ -42,3 +42,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
       discountPercent: Number(text("discount") || 0), art, images, ingredients: list(text("ingredients")), allergens: list(text("allergens")),
       diet: list(text("diet")), prepMinutes: Number(text("prep")) || null, available: on("available"), featured: on("featured"),
       popular: on("popular"), chefPick: on("chefPick"), builder: on("builder"),
+      variants: sizes.map((s) => ({ name: s.name, priceDelta: toMinor(s.price), isDefault: s.isDefault })),
+      groups: groups.map((g) => ({ name: g.name, min: g.min, max: g.max, options: textToOptions(g.text) })),
