@@ -56,3 +56,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
       <Title actions={<button type="button" className="btn btn-ghost" onClick={onDone}>Cancel</button>}>{item ? `Edit ${item.name}` : "New item"}</Title>
       <div className="card grid gap-4 p-4 sm:grid-cols-2">
         {input("name", "Name", item?.name ?? "", { required: true, maxLength: 80 })}
+        <label className="block"><span className="label">Category</span><select name="categoryId" defaultValue={item?.categoryId ?? categories[0]?.id} className="field">{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+        <label className="block sm:col-span-2"><span className="label">Description</span><textarea name="description" defaultValue={item?.description} rows={2} maxLength={400} className="field" /></label>
