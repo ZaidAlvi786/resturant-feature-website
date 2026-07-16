@@ -72,3 +72,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
       </div>
 
       <div className="card space-y-3 p-4">
+        <h2 className="font-semibold">Photos</h2>
+        <div className="flex flex-wrap items-center gap-3">
