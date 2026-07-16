@@ -86,3 +86,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
           <select aria-label="Illustration" className="field w-auto" value={art} onChange={(e) => setArt(e.target.value)}>
             {!artChoices.includes(art) && <option value={art}>Current</option>}
             {artChoices.map((a) => <option key={a} value={a}>{a.split("|")[0]}</option>)}
+          </select>
+        </div>
