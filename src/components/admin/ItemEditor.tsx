@@ -84,3 +84,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         <div className="flex items-center gap-3">
           <DishArt art={art} className="h-20 w-20" />
           <select aria-label="Illustration" className="field w-auto" value={art} onChange={(e) => setArt(e.target.value)}>
+            {!artChoices.includes(art) && <option value={art}>Current</option>}
+            {artChoices.map((a) => <option key={a} value={a}>{a.split("|")[0]}</option>)}
