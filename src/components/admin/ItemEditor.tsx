@@ -82,3 +82,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         </div>
         <p className="text-xs text-muted">Click a photo to remove it. Without a photo, this illustration is used:</p>
         <div className="flex items-center gap-3">
+          <DishArt art={art} className="h-20 w-20" />
+          <select aria-label="Illustration" className="field w-auto" value={art} onChange={(e) => setArt(e.target.value)}>
