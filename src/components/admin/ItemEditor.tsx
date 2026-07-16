@@ -64,3 +64,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         {input("diet", "Dietary labels (comma separated)", item?.diet.join(", ") ?? "")}
         {input("ingredients", "Ingredients (comma separated)", item?.ingredients.join(", ") ?? "")}
         {input("allergens", "Allergens (comma separated)", item?.allergens.join(", ") ?? "")}
+        <div className="flex flex-wrap gap-4 text-sm sm:col-span-2">
+          {([["available", "Available", item?.available ?? true], ["featured", "Featured", item?.featured], ["popular", "Popular", item?.popular], ["chefPick", "Chef pick", item?.chefPick], ["builder", "Live builder", item?.builder]] as const).map(([name, label, checked]) => (
