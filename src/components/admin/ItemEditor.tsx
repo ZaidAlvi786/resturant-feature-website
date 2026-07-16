@@ -64,3 +64,27 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         {input("diet", "Dietary labels (comma separated)", item?.diet.join(", ") ?? "")}
         {input("ingredients", "Ingredients (comma separated)", item?.ingredients.join(", ") ?? "")}
         {input("allergens", "Allergens (comma separated)", item?.allergens.join(", ") ?? "")}
+        <div className="flex flex-wrap gap-4 text-sm sm:col-span-2">
+          {([["available", "Available", item?.available ?? true], ["featured", "Featured", item?.featured], ["popular", "Popular", item?.popular], ["chefPick", "Chef pick", item?.chefPick], ["builder", "Live builder", item?.builder]] as const).map(([name, label, checked]) => (
+            <label key={name} className="flex items-center gap-2"><input type="checkbox" name={name} defaultChecked={!!checked} />{label}</label>
+          ))}
+        </div>
+      </div>
+
+      <div className="card space-y-3 p-4">
+        <h2 className="font-semibold">Photos</h2>
+        <div className="flex flex-wrap items-center gap-3">
+          {images.map((url) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <button type="button" key={url} title="Remove photo" onClick={() => setImages(images.filter((u) => u !== url))}><img src={url} alt="Dish" className="h-20 w-20 rounded-card object-cover" /></button>
+          ))}
+          <input type="file" aria-label="Upload photo" accept="image/jpeg,image/png,image/webp" onChange={(e) => { void upload(e.target.files?.[0]); e.target.value = ""; }} className="text-sm" />
+        </div>
+        <p className="text-xs text-muted">Click a photo to remove it. Without a photo, this illustration is used:</p>
+        <div className="flex items-center gap-3">
+          <DishArt art={art} className="h-20 w-20" />
+          <select aria-label="Illustration" className="field w-auto" value={art} onChange={(e) => setArt(e.target.value)}>
+            {!artChoices.includes(art) && <option value={art}>Current</option>}
+            {artChoices.map((a) => <option key={a} value={a}>{a.split("|")[0]}</option>)}
+          </select>
+        </div>
