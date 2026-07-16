@@ -80,3 +80,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
           ))}
           <input type="file" aria-label="Upload photo" accept="image/jpeg,image/png,image/webp" onChange={(e) => { void upload(e.target.files?.[0]); e.target.value = ""; }} className="text-sm" />
         </div>
+        <p className="text-xs text-muted">Click a photo to remove it. Without a photo, this illustration is used:</p>
+        <div className="flex items-center gap-3">
