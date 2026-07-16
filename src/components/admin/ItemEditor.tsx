@@ -76,3 +76,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         <div className="flex flex-wrap items-center gap-3">
           {images.map((url) => (
             // eslint-disable-next-line @next/next/no-img-element
+            <button type="button" key={url} title="Remove photo" onClick={() => setImages(images.filter((u) => u !== url))}><img src={url} alt="Dish" className="h-20 w-20 rounded-card object-cover" /></button>
+          ))}
