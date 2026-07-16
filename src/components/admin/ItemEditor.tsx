@@ -68,3 +68,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
           {([["available", "Available", item?.available ?? true], ["featured", "Featured", item?.featured], ["popular", "Popular", item?.popular], ["chefPick", "Chef pick", item?.chefPick], ["builder", "Live builder", item?.builder]] as const).map(([name, label, checked]) => (
             <label key={name} className="flex items-center gap-2"><input type="checkbox" name={name} defaultChecked={!!checked} />{label}</label>
           ))}
+        </div>
+      </div>
