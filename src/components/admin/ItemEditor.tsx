@@ -70,3 +70,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
           ))}
         </div>
       </div>
+
+      <div className="card space-y-3 p-4">
