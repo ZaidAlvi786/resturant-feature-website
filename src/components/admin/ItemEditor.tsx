@@ -90,3 +90,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         </div>
       </div>
 
+      <div className="card space-y-2 p-4">
+        <h2 className="font-semibold">Sizes</h2>
