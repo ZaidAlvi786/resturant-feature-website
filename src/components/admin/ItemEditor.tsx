@@ -88,3 +88,23 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
             {artChoices.map((a) => <option key={a} value={a}>{a.split("|")[0]}</option>)}
           </select>
         </div>
+      </div>
+
+      <div className="card space-y-2 p-4">
+        <h2 className="font-semibold">Sizes</h2>
+        {sizes.map((s, i) => (
+          <div key={i} className="flex flex-wrap items-center gap-2">
+            <input aria-label="Size name" required className="field max-w-48" value={s.name} onChange={(e) => setSizes(sizes.map((x, n) => (n === i ? { ...x, name: e.target.value } : x)))} />
+            <input aria-label="Price difference" type="number" step="0.01" className="field max-w-32" value={s.price} onChange={(e) => setSizes(sizes.map((x, n) => (n === i ? { ...x, price: e.target.value } : x)))} />
+            <label className="flex items-center gap-1 text-xs"><input type="radio" name="defaultSize" checked={s.isDefault} onChange={() => setSizes(sizes.map((x, n) => ({ ...x, isDefault: n === i })))} />Default</label>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSizes(sizes.filter((_, n) => n !== i))}>Remove</button>
+          </div>
+        ))}
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSizes([...sizes, { name: "", price: "0.00", isDefault: !sizes.length }])}>Add size</button>
+      </div>
+
+      <div className="card space-y-4 p-4">
+        <h2 className="font-semibold">Add-ons and options</h2>
+        <p className="text-xs text-muted">One option per line: <code>Name, price</code>, optionally followed by an artwork layer (such as <code>top:basil</code>) or <code>sold out</code>.</p>
+        {groups.map((g, i) => {
+          const set = (patch: Partial<typeof g>) => setGroups(groups.map((x, n) => (n === i ? { ...x, ...patch } : x)));
