@@ -96,3 +96,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
           <div key={i} className="flex flex-wrap items-center gap-2">
             <input aria-label="Size name" required className="field max-w-48" value={s.name} onChange={(e) => setSizes(sizes.map((x, n) => (n === i ? { ...x, name: e.target.value } : x)))} />
             <input aria-label="Price difference" type="number" step="0.01" className="field max-w-32" value={s.price} onChange={(e) => setSizes(sizes.map((x, n) => (n === i ? { ...x, price: e.target.value } : x)))} />
+            <label className="flex items-center gap-1 text-xs"><input type="radio" name="defaultSize" checked={s.isDefault} onChange={() => setSizes(sizes.map((x, n) => ({ ...x, isDefault: n === i })))} />Default</label>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSizes(sizes.filter((_, n) => n !== i))}>Remove</button>
