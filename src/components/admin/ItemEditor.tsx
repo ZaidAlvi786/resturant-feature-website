@@ -92,3 +92,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
 
       <div className="card space-y-2 p-4">
         <h2 className="font-semibold">Sizes</h2>
+        {sizes.map((s, i) => (
+          <div key={i} className="flex flex-wrap items-center gap-2">
