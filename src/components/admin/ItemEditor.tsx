@@ -100,3 +100,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSizes(sizes.filter((_, n) => n !== i))}>Remove</button>
           </div>
         ))}
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSizes([...sizes, { name: "", price: "0.00", isDefault: !sizes.length }])}>Add size</button>
+      </div>
