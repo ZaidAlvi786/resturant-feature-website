@@ -102,3 +102,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         ))}
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSizes([...sizes, { name: "", price: "0.00", isDefault: !sizes.length }])}>Add size</button>
       </div>
+
+      <div className="card space-y-4 p-4">
