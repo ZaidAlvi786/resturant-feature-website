@@ -104,3 +104,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
       </div>
 
       <div className="card space-y-4 p-4">
+        <h2 className="font-semibold">Add-ons and options</h2>
+        <p className="text-xs text-muted">One option per line: <code>Name, price</code>, optionally followed by an artwork layer (such as <code>top:basil</code>) or <code>sold out</code>.</p>
