@@ -88,3 +88,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
             {artChoices.map((a) => <option key={a} value={a}>{a.split("|")[0]}</option>)}
           </select>
         </div>
+      </div>
+
