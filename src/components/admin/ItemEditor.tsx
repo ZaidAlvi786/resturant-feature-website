@@ -116,3 +116,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
                 <label className="flex items-center gap-1 text-xs">Max<input type="number" min={1} max={20} className="field w-16" value={g.max} onChange={(e) => set({ max: Number(e.target.value) })} /></label>
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => setGroups(groups.filter((_, n) => n !== i))}>Remove group</button>
               </div>
+              <textarea aria-label="Options" required rows={4} className="field font-mono" value={g.text} onChange={(e) => set({ text: e.target.value })} />
+            </div>
