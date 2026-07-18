@@ -108,3 +108,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         <p className="text-xs text-muted">One option per line: <code>Name, price</code>, optionally followed by an artwork layer (such as <code>top:basil</code>) or <code>sold out</code>.</p>
         {groups.map((g, i) => {
           const set = (patch: Partial<typeof g>) => setGroups(groups.map((x, n) => (n === i ? { ...x, ...patch } : x)));
+          return (
+            <div key={i} className="space-y-2 rounded-card border border-line p-3">
