@@ -118,3 +118,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
               </div>
               <textarea aria-label="Options" required rows={4} className="field font-mono" value={g.text} onChange={(e) => set({ text: e.target.value })} />
             </div>
+          );
+        })}
