@@ -112,3 +112,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
             <div key={i} className="space-y-2 rounded-card border border-line p-3">
               <div className="flex flex-wrap gap-2">
                 <input aria-label="Group name" required placeholder="Group name" className="field max-w-52" value={g.name} onChange={(e) => set({ name: e.target.value })} />
+                <label className="flex items-center gap-1 text-xs">Min<input type="number" min={0} max={20} className="field w-16" value={g.min} onChange={(e) => set({ min: Number(e.target.value) })} /></label>
+                <label className="flex items-center gap-1 text-xs">Max<input type="number" min={1} max={20} className="field w-16" value={g.max} onChange={(e) => set({ max: Number(e.target.value) })} /></label>
