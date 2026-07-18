@@ -108,3 +108,19 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         <p className="text-xs text-muted">One option per line: <code>Name, price</code>, optionally followed by an artwork layer (such as <code>top:basil</code>) or <code>sold out</code>.</p>
         {groups.map((g, i) => {
           const set = (patch: Partial<typeof g>) => setGroups(groups.map((x, n) => (n === i ? { ...x, ...patch } : x)));
+          return (
+            <div key={i} className="space-y-2 rounded-card border border-line p-3">
+              <div className="flex flex-wrap gap-2">
+                <input aria-label="Group name" required placeholder="Group name" className="field max-w-52" value={g.name} onChange={(e) => set({ name: e.target.value })} />
+                <label className="flex items-center gap-1 text-xs">Min<input type="number" min={0} max={20} className="field w-16" value={g.min} onChange={(e) => set({ min: Number(e.target.value) })} /></label>
+                <label className="flex items-center gap-1 text-xs">Max<input type="number" min={1} max={20} className="field w-16" value={g.max} onChange={(e) => set({ max: Number(e.target.value) })} /></label>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => setGroups(groups.filter((_, n) => n !== i))}>Remove group</button>
+              </div>
+              <textarea aria-label="Options" required rows={4} className="field font-mono" value={g.text} onChange={(e) => set({ text: e.target.value })} />
+            </div>
+          );
+        })}
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setGroups([...groups, { name: "", min: 0, max: 3, text: "" }])}>Add group</button>
+      </div>
+      <button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save item"}</button>
+    </form>
