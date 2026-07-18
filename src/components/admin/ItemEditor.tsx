@@ -122,3 +122,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         })}
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setGroups([...groups, { name: "", min: 0, max: 3, text: "" }])}>Add group</button>
       </div>
+      <button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save item"}</button>
+    </form>
