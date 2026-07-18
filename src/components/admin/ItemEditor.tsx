@@ -110,3 +110,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
           const set = (patch: Partial<typeof g>) => setGroups(groups.map((x, n) => (n === i ? { ...x, ...patch } : x)));
           return (
             <div key={i} className="space-y-2 rounded-card border border-line p-3">
+              <div className="flex flex-wrap gap-2">
+                <input aria-label="Group name" required placeholder="Group name" className="field max-w-52" value={g.name} onChange={(e) => set({ name: e.target.value })} />
