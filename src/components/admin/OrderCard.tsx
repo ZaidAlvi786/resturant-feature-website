@@ -1,0 +1,10 @@
+"use client";
+import { formatMoney } from "@/lib/money";
+import { allowedNext, statusLabel } from "@/modules/order-state";
+import type { OrderView } from "@/modules/orders";
+import type { OrderStatus } from "@/modules/types";
+import { useAction, useAdmin } from "./Shell";
+
+export const statusColor: Record<OrderStatus, string> = {
+  pending: "bg-amber-100 text-amber-900", confirmed: "bg-sky-100 text-sky-900", preparing: "bg-violet-100 text-violet-900",
+  ready: "bg-emerald-100 text-emerald-900", served: "bg-teal-100 text-teal-900", completed: "bg-stone-200 text-stone-800",

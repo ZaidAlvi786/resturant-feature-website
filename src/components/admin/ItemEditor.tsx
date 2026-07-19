@@ -124,3 +124,5 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
       </div>
       <button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save item"}</button>
     </form>
+  );
+}
