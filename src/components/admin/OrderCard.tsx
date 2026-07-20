@@ -10,3 +10,5 @@ export const statusColor: Record<OrderStatus, string> = {
   ready: "bg-emerald-100 text-emerald-900", served: "bg-teal-100 text-teal-900", completed: "bg-stone-200 text-stone-800",
   rejected: "bg-red-100 text-red-900", cancelled: "bg-red-100 text-red-900",
 };
+export const where = (o: OrderView) => (o.tableNumber ? `Table ${o.tableNumber}` : o.type === "delivery" ? "Delivery" : "Pickup");
+const verbs: Partial<Record<OrderStatus, string>> = { confirmed: "Confirm", preparing: "Start preparing", ready: "Mark ready", served: "Mark served", completed: "Complete", rejected: "Reject", cancelled: "Cancel" };
