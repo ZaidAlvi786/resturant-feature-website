@@ -12,3 +12,5 @@ export const statusColor: Record<OrderStatus, string> = {
 };
 export const where = (o: OrderView) => (o.tableNumber ? `Table ${o.tableNumber}` : o.type === "delivery" ? "Delivery" : "Pickup");
 const verbs: Partial<Record<OrderStatus, string>> = { confirmed: "Confirm", preparing: "Start preparing", ready: "Mark ready", served: "Mark served", completed: "Complete", rejected: "Reject", cancelled: "Cancel" };
+
+export function OrderCard({ order, onChange }: { order: OrderView; onChange(): void }) {
