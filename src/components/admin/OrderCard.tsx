@@ -16,3 +16,5 @@ const verbs: Partial<Record<OrderStatus, string>> = { confirmed: "Confirm", prep
 export function OrderCard({ order, onChange }: { order: OrderView; onChange(): void }) {
   const { role, currency } = useAdmin();
   const { run, busy } = useAction(onChange);
+
+  function move(status: OrderStatus) {
