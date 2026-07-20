@@ -8,3 +8,23 @@ import { useAction, useAdmin } from "./Shell";
 export const statusColor: Record<OrderStatus, string> = {
   pending: "bg-amber-100 text-amber-900", confirmed: "bg-sky-100 text-sky-900", preparing: "bg-violet-100 text-violet-900",
   ready: "bg-emerald-100 text-emerald-900", served: "bg-teal-100 text-teal-900", completed: "bg-stone-200 text-stone-800",
+  rejected: "bg-red-100 text-red-900", cancelled: "bg-red-100 text-red-900",
+};
+export const where = (o: OrderView) => (o.tableNumber ? `Table ${o.tableNumber}` : o.type === "delivery" ? "Delivery" : "Pickup");
+const verbs: Partial<Record<OrderStatus, string>> = { confirmed: "Confirm", preparing: "Start preparing", ready: "Mark ready", served: "Mark served", completed: "Complete", rejected: "Reject", cancelled: "Cancel" };
+
+export function OrderCard({ order, onChange }: { order: OrderView; onChange(): void }) {
+  const { role, currency } = useAdmin();
+  const { run, busy } = useAction(onChange);
+
+  function move(status: OrderStatus) {
+    const extra: { reason?: string; estimatedMinutes?: number } = {};
+    if (status === "rejected" || status === "cancelled") {
+      const reason = prompt(status === "rejected" ? "Why is this order rejected? The customer will see this." : "Reason for cancelling (the customer will see this)");
+      if (reason === null || (status === "rejected" && !reason.trim())) return;
+      extra.reason = reason.trim() || undefined;
+    }
+    if (status === "confirmed") {
+      const value = prompt("Estimated minutes (leave empty to show no estimate)", "");
+      if (value === null) return;
+      if (/^\d+$/.test(value.trim()) && Number(value) > 0) extra.estimatedMinutes = Math.min(240, Number(value));
