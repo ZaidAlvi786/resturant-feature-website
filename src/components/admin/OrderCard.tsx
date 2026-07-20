@@ -18,3 +18,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
   const { run, busy } = useAction(onChange);
 
   function move(status: OrderStatus) {
+    const extra: { reason?: string; estimatedMinutes?: number } = {};
+    if (status === "rejected" || status === "cancelled") {
