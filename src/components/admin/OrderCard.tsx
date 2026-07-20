@@ -14,3 +14,5 @@ export const where = (o: OrderView) => (o.tableNumber ? `Table ${o.tableNumber}`
 const verbs: Partial<Record<OrderStatus, string>> = { confirmed: "Confirm", preparing: "Start preparing", ready: "Mark ready", served: "Mark served", completed: "Complete", rejected: "Reject", cancelled: "Cancel" };
 
 export function OrderCard({ order, onChange }: { order: OrderView; onChange(): void }) {
+  const { role, currency } = useAdmin();
+  const { run, busy } = useAction(onChange);
