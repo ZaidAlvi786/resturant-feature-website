@@ -22,3 +22,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
     if (status === "rejected" || status === "cancelled") {
       const reason = prompt(status === "rejected" ? "Why is this order rejected? The customer will see this." : "Reason for cancelling (the customer will see this)");
       if (reason === null || (status === "rejected" && !reason.trim())) return;
+      extra.reason = reason.trim() || undefined;
+    }
