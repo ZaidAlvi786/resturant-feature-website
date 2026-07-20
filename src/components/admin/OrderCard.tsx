@@ -24,3 +24,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       if (reason === null || (status === "rejected" && !reason.trim())) return;
       extra.reason = reason.trim() || undefined;
     }
+    if (status === "confirmed") {
+      const value = prompt("Estimated minutes (leave empty to show no estimate)", "");
