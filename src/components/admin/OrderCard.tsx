@@ -41,3 +41,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
         </div>
         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statusColor[order.status]}`}>{statusLabel(order.status, order.type)}</span>
       </header>
+      {(order.customerName || order.customerPhone) && <p className="text-sm">{order.customerName} {order.customerPhone && <a className="text-muted" href={`tel:${order.customerPhone}`}>{order.customerPhone}</a>}</p>}
+      {order.deliveryAddress && <p className="text-sm text-muted">{order.deliveryAddress}</p>}
