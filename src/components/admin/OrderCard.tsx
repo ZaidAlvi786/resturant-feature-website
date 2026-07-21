@@ -39,3 +39,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
           <p className="text-lg font-bold">#{order.number} · {where(order)}</p>
           <p className="text-xs text-muted">{new Date(order.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</p>
         </div>
+        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statusColor[order.status]}`}>{statusLabel(order.status, order.type)}</span>
+      </header>
