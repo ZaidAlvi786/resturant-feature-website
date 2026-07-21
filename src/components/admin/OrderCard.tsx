@@ -37,3 +37,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       <header className="flex items-start justify-between gap-2">
         <div>
           <p className="text-lg font-bold">#{order.number} · {where(order)}</p>
+          <p className="text-xs text-muted">{new Date(order.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</p>
+        </div>
