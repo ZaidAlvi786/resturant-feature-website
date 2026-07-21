@@ -31,3 +31,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
     }
     void run(`/api/admin/orders/${order.id}`, "PATCH", { status, ...extra });
   }
+
+  return (
