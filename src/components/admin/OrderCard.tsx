@@ -28,3 +28,26 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       const value = prompt("Estimated minutes (leave empty to show no estimate)", "");
       if (value === null) return;
       if (/^\d+$/.test(value.trim()) && Number(value) > 0) extra.estimatedMinutes = Math.min(240, Number(value));
+    }
+    void run(`/api/admin/orders/${order.id}`, "PATCH", { status, ...extra });
+  }
+
+  return (
+    <article className="card flex flex-col gap-3 p-4">
+      <header className="flex items-start justify-between gap-2">
+        <div>
+          <p className="text-lg font-bold">#{order.number} · {where(order)}</p>
+          <p className="text-xs text-muted">{new Date(order.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</p>
+        </div>
+        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statusColor[order.status]}`}>{statusLabel(order.status, order.type)}</span>
+      </header>
+      {(order.customerName || order.customerPhone) && <p className="text-sm">{order.customerName} {order.customerPhone && <a className="text-muted" href={`tel:${order.customerPhone}`}>{order.customerPhone}</a>}</p>}
+      {order.deliveryAddress && <p className="text-sm text-muted">{order.deliveryAddress}</p>}
+      <ul className="flex-1 space-y-1 border-t border-line pt-3 text-sm">
+        {order.items.map((i, n) => (
+          <li key={n}><b>{i.quantity}× {i.name}</b> <span className="text-muted">{[i.variantName, ...i.modifiers].filter(Boolean).join(", ")}</span>{i.notes && <p className="rounded bg-amber-100 px-2 py-0.5 text-amber-900">{i.notes}</p>}</li>
+        ))}
+      </ul>
+      {order.notes && <p className="rounded bg-amber-100 px-2 py-1 text-sm text-amber-900">{order.notes}</p>}
+      {order.statusReason && <p className="text-xs text-muted">Reason: {order.statusReason}</p>}
+      <footer className="flex flex-wrap items-center gap-2">
