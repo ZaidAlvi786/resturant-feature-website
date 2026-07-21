@@ -28,3 +28,4 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       const value = prompt("Estimated minutes (leave empty to show no estimate)", "");
       if (value === null) return;
       if (/^\d+$/.test(value.trim()) && Number(value) > 0) extra.estimatedMinutes = Math.min(240, Number(value));
+    }
