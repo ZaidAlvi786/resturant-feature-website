@@ -43,3 +43,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       </header>
       {(order.customerName || order.customerPhone) && <p className="text-sm">{order.customerName} {order.customerPhone && <a className="text-muted" href={`tel:${order.customerPhone}`}>{order.customerPhone}</a>}</p>}
       {order.deliveryAddress && <p className="text-sm text-muted">{order.deliveryAddress}</p>}
+      <ul className="flex-1 space-y-1 border-t border-line pt-3 text-sm">
+        {order.items.map((i, n) => (
