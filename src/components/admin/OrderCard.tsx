@@ -35,3 +35,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
   return (
     <article className="card flex flex-col gap-3 p-4">
       <header className="flex items-start justify-between gap-2">
+        <div>
+          <p className="text-lg font-bold">#{order.number} · {where(order)}</p>
