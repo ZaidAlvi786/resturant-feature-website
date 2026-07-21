@@ -45,3 +45,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       {order.deliveryAddress && <p className="text-sm text-muted">{order.deliveryAddress}</p>}
       <ul className="flex-1 space-y-1 border-t border-line pt-3 text-sm">
         {order.items.map((i, n) => (
+          <li key={n}><b>{i.quantity}× {i.name}</b> <span className="text-muted">{[i.variantName, ...i.modifiers].filter(Boolean).join(", ")}</span>{i.notes && <p className="rounded bg-amber-100 px-2 py-0.5 text-amber-900">{i.notes}</p>}</li>
+        ))}
