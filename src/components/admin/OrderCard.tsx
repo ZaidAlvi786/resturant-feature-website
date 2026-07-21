@@ -29,3 +29,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       if (value === null) return;
       if (/^\d+$/.test(value.trim()) && Number(value) > 0) extra.estimatedMinutes = Math.min(240, Number(value));
     }
+    void run(`/api/admin/orders/${order.id}`, "PATCH", { status, ...extra });
+  }
