@@ -57,3 +57,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
         ))}
       </footer>
     </article>
+  );
+}
