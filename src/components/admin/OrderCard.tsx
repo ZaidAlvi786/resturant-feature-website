@@ -55,3 +55,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
         {allowedNext(order.status, role).map((s) => (
           <button key={s} disabled={busy} onClick={() => move(s)} className={`btn btn-sm ${s === "rejected" || s === "cancelled" ? "btn-ghost text-red-700" : "btn-primary"}`}>{verbs[s]}</button>
         ))}
+      </footer>
+    </article>
