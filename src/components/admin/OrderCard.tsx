@@ -53,3 +53,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       <footer className="flex flex-wrap items-center gap-2">
         <b className="mr-auto">{formatMoney(order.total, currency)}</b>
         {allowedNext(order.status, role).map((s) => (
+          <button key={s} disabled={busy} onClick={() => move(s)} className={`btn btn-sm ${s === "rejected" || s === "cancelled" ? "btn-ghost text-red-700" : "btn-primary"}`}>{verbs[s]}</button>
+        ))}
