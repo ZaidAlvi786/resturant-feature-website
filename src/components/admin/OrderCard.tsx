@@ -51,3 +51,5 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       {order.notes && <p className="rounded bg-amber-100 px-2 py-1 text-sm text-amber-900">{order.notes}</p>}
       {order.statusReason && <p className="text-xs text-muted">Reason: {order.statusReason}</p>}
       <footer className="flex flex-wrap items-center gap-2">
+        <b className="mr-auto">{formatMoney(order.total, currency)}</b>
+        {allowedNext(order.status, role).map((s) => (
