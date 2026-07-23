@@ -10,3 +10,5 @@ interface AdminContext { role: Role; currency: string; revision: number; fail(er
 const Ctx = createContext<AdminContext | null>(null);
 export const useAdmin = () => useContext(Ctx)!;
 
+const nav: [string, string, Role[]][] = [
+  ["/admin", "Overview", ["owner", "manager", "staff"]],
