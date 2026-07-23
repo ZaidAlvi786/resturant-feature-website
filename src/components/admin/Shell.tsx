@@ -18,3 +18,5 @@ const nav: [string, string, Role[]][] = [
   ["/admin/tables", "Tables & QR", ["owner", "manager", "staff"]],
   ["/admin/reservations", "Reservations", ["owner", "manager", "staff"]],
   ["/admin/promotions", "Promotions", ["owner", "manager"]],
+  ["/admin/analytics", "Analytics", ["owner", "manager"]],
+  ["/admin/staff", "Staff", ["owner", "manager"]],
