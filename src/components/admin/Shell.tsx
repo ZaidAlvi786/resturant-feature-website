@@ -12,3 +12,5 @@ export const useAdmin = () => useContext(Ctx)!;
 
 const nav: [string, string, Role[]][] = [
   ["/admin", "Overview", ["owner", "manager", "staff"]],
+  ["/admin/orders", "Orders", ["owner", "manager", "staff"]],
+  ["/admin/kitchen", "Kitchen", ["owner", "manager", "staff", "kitchen"]],
