@@ -4,3 +4,19 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { api, useLive } from "@/lib/client";
+import type { Role } from "@/modules/types";
+
+interface AdminContext { role: Role; currency: string; revision: number; fail(error: unknown): void }
+const Ctx = createContext<AdminContext | null>(null);
+export const useAdmin = () => useContext(Ctx)!;
+
+const nav: [string, string, Role[]][] = [
+  ["/admin", "Overview", ["owner", "manager", "staff"]],
+  ["/admin/orders", "Orders", ["owner", "manager", "staff"]],
+  ["/admin/kitchen", "Kitchen", ["owner", "manager", "staff", "kitchen"]],
+  ["/admin/menu", "Menu", ["owner", "manager", "staff"]],
+  ["/admin/tables", "Tables & QR", ["owner", "manager", "staff"]],
+  ["/admin/reservations", "Reservations", ["owner", "manager", "staff"]],
+  ["/admin/promotions", "Promotions", ["owner", "manager"]],
+  ["/admin/analytics", "Analytics", ["owner", "manager"]],
+  ["/admin/staff", "Staff", ["owner", "manager"]],
