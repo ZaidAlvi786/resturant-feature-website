@@ -8,3 +8,5 @@ import type { Role } from "@/modules/types";
 
 interface AdminContext { role: Role; currency: string; revision: number; fail(error: unknown): void }
 const Ctx = createContext<AdminContext | null>(null);
+export const useAdmin = () => useContext(Ctx)!;
+
