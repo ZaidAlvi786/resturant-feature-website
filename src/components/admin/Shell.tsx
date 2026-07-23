@@ -6,3 +6,5 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { api, useLive } from "@/lib/client";
 import type { Role } from "@/modules/types";
 
+interface AdminContext { role: Role; currency: string; revision: number; fail(error: unknown): void }
+const Ctx = createContext<AdminContext | null>(null);
