@@ -28,3 +28,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
   const path = usePathname();
   const router = useRouter();
   const [revision, setRevision] = useState(0);
+  const [notice, setNotice] = useState<{ text: string; bad?: boolean } | null>(null);
+  const [sound, setSound] = useState(false);
