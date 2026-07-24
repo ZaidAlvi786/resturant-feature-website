@@ -22,3 +22,5 @@ const nav: [string, string, Role[]][] = [
   ["/admin/staff", "Staff", ["owner", "manager"]],
   ["/admin/settings", "Settings", ["owner", "manager"]],
   ["/admin/account", "My account", ["owner", "manager", "staff", "kitchen"]],
+];
+
