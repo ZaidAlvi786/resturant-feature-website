@@ -26,3 +26,5 @@ const nav: [string, string, Role[]][] = [
 
 export function AdminShell({ children, restaurant, currency, staff }: { children: React.ReactNode; restaurant: string; currency: string; staff: { name: string; role: Role } }) {
   const path = usePathname();
+  const router = useRouter();
+  const [revision, setRevision] = useState(0);
