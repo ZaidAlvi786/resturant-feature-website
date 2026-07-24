@@ -20,3 +20,25 @@ const nav: [string, string, Role[]][] = [
   ["/admin/promotions", "Promotions", ["owner", "manager"]],
   ["/admin/analytics", "Analytics", ["owner", "manager"]],
   ["/admin/staff", "Staff", ["owner", "manager"]],
+  ["/admin/settings", "Settings", ["owner", "manager"]],
+  ["/admin/account", "My account", ["owner", "manager", "staff", "kitchen"]],
+];
+
+export function AdminShell({ children, restaurant, currency, staff }: { children: React.ReactNode; restaurant: string; currency: string; staff: { name: string; role: Role } }) {
+  const path = usePathname();
+  const router = useRouter();
+  const [revision, setRevision] = useState(0);
+  const [notice, setNotice] = useState<{ text: string; bad?: boolean } | null>(null);
+  const [sound, setSound] = useState(false);
+  const audio = useRef<AudioContext | null>(null);
+
+  const chime = useCallback(() => {
+    const ctx = audio.current;
+    if (!ctx) return;
+    [880, 1175].forEach((frequency, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime + i * 0.18;
+      osc.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.25, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.5);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
