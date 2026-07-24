@@ -36,3 +36,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
     const ctx = audio.current;
     if (!ctx) return;
     [880, 1175].forEach((frequency, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime + i * 0.18;
+      osc.frequency.value = frequency;
