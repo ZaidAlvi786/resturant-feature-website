@@ -34,3 +34,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
 
   const chime = useCallback(() => {
     const ctx = audio.current;
+    if (!ctx) return;
+    [880, 1175].forEach((frequency, i) => {
