@@ -40,3 +40,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
       osc.frequency.value = frequency;
       gain.gain.setValueAtTime(0.25, start);
       gain.gain.exponentialRampToValueAtTime(0.001, start + 0.5);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
