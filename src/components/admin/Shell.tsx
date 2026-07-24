@@ -24,3 +24,5 @@ const nav: [string, string, Role[]][] = [
   ["/admin/account", "My account", ["owner", "manager", "staff", "kitchen"]],
 ];
 
+export function AdminShell({ children, restaurant, currency, staff }: { children: React.ReactNode; restaurant: string; currency: string; staff: { name: string; role: Role } }) {
+  const path = usePathname();
