@@ -38,3 +38,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
     [880, 1175].forEach((frequency, i) => {
       const osc = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime + i * 0.18;
       osc.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.25, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.5);
