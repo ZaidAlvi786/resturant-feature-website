@@ -32,3 +32,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
   const [sound, setSound] = useState(false);
   const audio = useRef<AudioContext | null>(null);
 
+  const chime = useCallback(() => {
+    const ctx = audio.current;
