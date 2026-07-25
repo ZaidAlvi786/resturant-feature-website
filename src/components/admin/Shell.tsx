@@ -56,3 +56,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
   const fail = useCallback((error: unknown) => {
     const e = error as Error & { status?: number };
     if (e.status === 401) router.push("/admin/login");
+    else setNotice({ text: e.message, bad: true });
+  }, [router]);
