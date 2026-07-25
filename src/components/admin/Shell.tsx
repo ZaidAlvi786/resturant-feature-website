@@ -44,3 +44,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
       osc.start(start);
       osc.stop(start + 0.5);
     });
+  }, []);
+
