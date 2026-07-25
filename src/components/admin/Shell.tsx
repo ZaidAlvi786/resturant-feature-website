@@ -54,3 +54,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
   useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 5000); return () => clearTimeout(t); }, [notice]);
 
   const fail = useCallback((error: unknown) => {
+    const e = error as Error & { status?: number };
+    if (e.status === 401) router.push("/admin/login");
