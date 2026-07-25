@@ -50,3 +50,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
     setRevision((r) => r + 1);
     if (kind === "order.created") { setNotice({ text: "New order received" }); chime(); }
     if (kind === "reservation.created") setNotice({ text: "New reservation request" });
+  });
+  useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 5000); return () => clearTimeout(t); }, [notice]);
