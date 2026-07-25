@@ -46,3 +46,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
     });
   }, []);
 
+  const connected = useLive("/api/admin/stream", (kind) => {
+    setRevision((r) => r + 1);
