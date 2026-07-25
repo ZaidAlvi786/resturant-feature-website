@@ -42,3 +42,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
       gain.gain.exponentialRampToValueAtTime(0.001, start + 0.5);
       osc.connect(gain).connect(ctx.destination);
       osc.start(start);
+      osc.stop(start + 0.5);
+    });
