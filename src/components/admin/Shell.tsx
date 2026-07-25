@@ -52,3 +52,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
     if (kind === "reservation.created") setNotice({ text: "New reservation request" });
   });
   useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 5000); return () => clearTimeout(t); }, [notice]);
+
+  const fail = useCallback((error: unknown) => {
