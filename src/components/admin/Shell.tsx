@@ -42,3 +42,19 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
       gain.gain.exponentialRampToValueAtTime(0.001, start + 0.5);
       osc.connect(gain).connect(ctx.destination);
       osc.start(start);
+      osc.stop(start + 0.5);
+    });
+  }, []);
+
+  const connected = useLive("/api/admin/stream", (kind) => {
+    setRevision((r) => r + 1);
+    if (kind === "order.created") { setNotice({ text: "New order received" }); chime(); }
+    if (kind === "reservation.created") setNotice({ text: "New reservation request" });
+  });
+  useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 5000); return () => clearTimeout(t); }, [notice]);
+
+  const fail = useCallback((error: unknown) => {
+    const e = error as Error & { status?: number };
+    if (e.status === 401) router.push("/admin/login");
+    else setNotice({ text: e.message, bad: true });
+  }, [router]);
