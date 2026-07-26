@@ -67,3 +67,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
       <div className="themed lg:flex">
         <aside className="no-print border-b border-line bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-56 lg:flex-col lg:border-b-0 lg:border-r">
           <div className="p-4">
+            <p className="h-display text-lg">{restaurant}</p>
+            <p className="text-xs capitalize text-muted">{staff.name} · {staff.role}</p>
