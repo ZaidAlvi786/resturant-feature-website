@@ -58,3 +58,26 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
     if (e.status === 401) router.push("/admin/login");
     else setNotice({ text: e.message, bad: true });
   }, [router]);
+
+  // Browsers only allow sound after a click, so staff switch it on once per visit.
+  const toggleSound = () => { if (!sound) { audio.current ??= new AudioContext(); void audio.current.resume(); setTimeout(chime, 50); } else { void audio.current?.suspend(); } setSound(!sound); };
+
+  return (
+    <Ctx.Provider value={{ role: staff.role, currency, revision, fail }}>
+      <div className="themed lg:flex">
+        <aside className="no-print border-b border-line bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-56 lg:flex-col lg:border-b-0 lg:border-r">
+          <div className="p-4">
+            <p className="h-display text-lg">{restaurant}</p>
+            <p className="text-xs capitalize text-muted">{staff.name} · {staff.role}</p>
+          </div>
+          <nav className="no-scrollbar flex gap-1 overflow-x-auto px-2 pb-2 lg:flex-1 lg:flex-col">
+            {nav.filter(([, , roles]) => roles.includes(staff.role)).map(([href, label]) => (
+              <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className="shrink-0 rounded-card px-3 py-2 text-sm font-medium aria-[current=page]:bg-ink aria-[current=page]:text-bg">{label}</Link>
+            ))}
+          </nav>
+          <div className="flex gap-2 p-3 lg:flex-col">
+            <p className="flex items-center gap-2 text-xs text-muted"><span className={`h-2 w-2 rounded-full ${connected ? "bg-green-600" : "bg-amber-500"}`} />{connected ? "Live" : "Reconnecting…"}</p>
+            <button className="btn btn-ghost btn-sm" onClick={toggleSound}>{sound ? "Sound on" : "Enable sound"}</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => api("/api/auth/logout", "POST").then(() => location.assign("/admin/login")).catch(fail)}>Sign out</button>
+          </div>
+        </aside>
