@@ -79,3 +79,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
             <p className="flex items-center gap-2 text-xs text-muted"><span className={`h-2 w-2 rounded-full ${connected ? "bg-green-600" : "bg-amber-500"}`} />{connected ? "Live" : "Reconnecting…"}</p>
             <button className="btn btn-ghost btn-sm" onClick={toggleSound}>{sound ? "Sound on" : "Enable sound"}</button>
             <button className="btn btn-ghost btn-sm" onClick={() => api("/api/auth/logout", "POST").then(() => location.assign("/admin/login")).catch(fail)}>Sign out</button>
+          </div>
+        </aside>
