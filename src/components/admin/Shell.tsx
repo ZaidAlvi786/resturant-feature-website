@@ -65,3 +65,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
   return (
     <Ctx.Provider value={{ role: staff.role, currency, revision, fail }}>
       <div className="themed lg:flex">
+        <aside className="no-print border-b border-line bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-56 lg:flex-col lg:border-b-0 lg:border-r">
+          <div className="p-4">
