@@ -75,3 +75,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
               <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className="shrink-0 rounded-card px-3 py-2 text-sm font-medium aria-[current=page]:bg-ink aria-[current=page]:text-bg">{label}</Link>
             ))}
           </nav>
+          <div className="flex gap-2 p-3 lg:flex-col">
+            <p className="flex items-center gap-2 text-xs text-muted"><span className={`h-2 w-2 rounded-full ${connected ? "bg-green-600" : "bg-amber-500"}`} />{connected ? "Live" : "Reconnecting…"}</p>
