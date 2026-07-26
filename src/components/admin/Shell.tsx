@@ -63,3 +63,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
   const toggleSound = () => { if (!sound) { audio.current ??= new AudioContext(); void audio.current.resume(); setTimeout(chime, 50); } else { void audio.current?.suspend(); } setSound(!sound); };
 
   return (
+    <Ctx.Provider value={{ role: staff.role, currency, revision, fail }}>
+      <div className="themed lg:flex">
