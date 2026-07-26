@@ -58,3 +58,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
     if (e.status === 401) router.push("/admin/login");
     else setNotice({ text: e.message, bad: true });
   }, [router]);
+
+  // Browsers only allow sound after a click, so staff switch it on once per visit.
