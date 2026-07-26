@@ -73,3 +73,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
           <nav className="no-scrollbar flex gap-1 overflow-x-auto px-2 pb-2 lg:flex-1 lg:flex-col">
             {nav.filter(([, , roles]) => roles.includes(staff.role)).map(([href, label]) => (
               <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className="shrink-0 rounded-card px-3 py-2 text-sm font-medium aria-[current=page]:bg-ink aria-[current=page]:text-bg">{label}</Link>
+            ))}
+          </nav>
