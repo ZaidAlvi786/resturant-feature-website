@@ -69,3 +69,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
           <div className="p-4">
             <p className="h-display text-lg">{restaurant}</p>
             <p className="text-xs capitalize text-muted">{staff.name} · {staff.role}</p>
+          </div>
+          <nav className="no-scrollbar flex gap-1 overflow-x-auto px-2 pb-2 lg:flex-1 lg:flex-col">
