@@ -91,3 +91,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
       </div>
     </Ctx.Provider>
   );
+}
+
