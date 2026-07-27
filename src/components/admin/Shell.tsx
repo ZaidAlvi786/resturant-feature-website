@@ -81,3 +81,21 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
             <button className="btn btn-ghost btn-sm" onClick={() => api("/api/auth/logout", "POST").then(() => location.assign("/admin/login")).catch(fail)}>Sign out</button>
           </div>
         </aside>
+        <main className="min-w-0 flex-1 p-4 lg:p-8">{children}</main>
+        <AnimatePresence>
+          {notice && (
+            <motion.button role="alert" onClick={() => setNotice(null)} initial={{ x: 320 }} animate={{ x: 0 }} exit={{ x: 320 }}
+              className={`fixed right-4 top-4 z-50 max-w-xs rounded-card px-5 py-3 text-left text-sm font-semibold text-white shadow-2xl ${notice.bad ? "bg-red-700" : "bg-ink"}`}>{notice.text}</motion.button>
+          )}
+        </AnimatePresence>
+      </div>
+    </Ctx.Provider>
+  );
+}
+
+/** Data that refreshes whenever a live event arrives. */
+export function useAdminData<T>(url: string) {
+  const { revision, fail } = useAdmin();
+  const [data, setData] = useState<T | null>(null);
+  const latest = useRef(0);
+  const reload = useCallback(() => {
