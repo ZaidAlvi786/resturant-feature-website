@@ -87,3 +87,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
             <motion.button role="alert" onClick={() => setNotice(null)} initial={{ x: 320 }} animate={{ x: 0 }} exit={{ x: 320 }}
               className={`fixed right-4 top-4 z-50 max-w-xs rounded-card px-5 py-3 text-left text-sm font-semibold text-white shadow-2xl ${notice.bad ? "bg-red-700" : "bg-ink"}`}>{notice.text}</motion.button>
           )}
+        </AnimatePresence>
+      </div>
