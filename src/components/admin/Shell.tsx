@@ -89,3 +89,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
           )}
         </AnimatePresence>
       </div>
+    </Ctx.Provider>
+  );
