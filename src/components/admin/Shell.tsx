@@ -97,3 +97,5 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
 export function useAdminData<T>(url: string) {
   const { revision, fail } = useAdmin();
   const [data, setData] = useState<T | null>(null);
+  const latest = useRef(0);
+  const reload = useCallback(() => {
