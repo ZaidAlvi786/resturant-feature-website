@@ -115,3 +115,5 @@ export function useAction(after?: () => unknown) {
     catch (e) { fail(e); await after?.(); return false; }
     finally { setBusy(false); }
   };
+  return { run, busy };
+}
