@@ -101,3 +101,5 @@ export function useAdminData<T>(url: string) {
   const reload = useCallback(() => {
     const id = ++latest.current;
     return api<T>(url).then((d) => { if (id === latest.current) setData(d); }).catch(fail);
+  }, [url, fail]);
+  useEffect(() => { void reload(); }, [reload, revision]);
