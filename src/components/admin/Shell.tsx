@@ -99,3 +99,5 @@ export function useAdminData<T>(url: string) {
   const [data, setData] = useState<T | null>(null);
   const latest = useRef(0);
   const reload = useCallback(() => {
+    const id = ++latest.current;
+    return api<T>(url).then((d) => { if (id === latest.current) setData(d); }).catch(fail);
