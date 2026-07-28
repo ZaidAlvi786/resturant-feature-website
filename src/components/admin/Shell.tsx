@@ -107,3 +107,5 @@ export function useAdminData<T>(url: string) {
 }
 
 export function useAction(after?: () => unknown) {
+  const { fail } = useAdmin();
+  const [busy, setBusy] = useState(false);
