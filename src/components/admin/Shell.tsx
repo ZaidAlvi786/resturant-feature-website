@@ -111,3 +111,5 @@ export function useAction(after?: () => unknown) {
   const [busy, setBusy] = useState(false);
   const run = async (url: string, method: string, data?: unknown) => {
     setBusy(true);
+    try { await api(url, method, data); await after?.(); return true; }
+    catch (e) { fail(e); await after?.(); return false; }
