@@ -113,3 +113,5 @@ export function useAction(after?: () => unknown) {
     setBusy(true);
     try { await api(url, method, data); await after?.(); return true; }
     catch (e) { fail(e); await after?.(); return false; }
+    finally { setBusy(false); }
+  };
