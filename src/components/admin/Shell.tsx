@@ -117,3 +117,5 @@ export function useAction(after?: () => unknown) {
   };
   return { run, busy };
 }
+
+export function Title({ children, actions }: { children: React.ReactNode; actions?: React.ReactNode }) {
