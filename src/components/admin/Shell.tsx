@@ -105,3 +105,5 @@ export function useAdminData<T>(url: string) {
   useEffect(() => { void reload(); }, [reload, revision]);
   return { data, reload };
 }
+
+export function useAction(after?: () => unknown) {
