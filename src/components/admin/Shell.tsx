@@ -119,3 +119,5 @@ export function useAction(after?: () => unknown) {
 }
 
 export function Title({ children, actions }: { children: React.ReactNode; actions?: React.ReactNode }) {
+  return <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3"><h1 className="h-display text-3xl">{children}</h1>{actions}</div>;
+}
