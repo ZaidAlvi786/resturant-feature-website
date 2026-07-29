@@ -119,3 +119,7 @@ export function useAction(after?: () => unknown) {
 }
 
 export function Title({ children, actions }: { children: React.ReactNode; actions?: React.ReactNode }) {
+  return <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3"><h1 className="h-display text-3xl">{children}</h1>{actions}</div>;
+}
+export const Loading = () => <p className="py-16 text-center text-muted">Loading…</p>;
+export const Empty = ({ children }: { children: React.ReactNode }) => <p className="card py-12 text-center text-sm text-muted">{children}</p>;
