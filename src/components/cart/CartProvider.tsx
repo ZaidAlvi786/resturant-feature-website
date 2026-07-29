@@ -6,3 +6,5 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { formatMoney } from "@/lib/money";
 import type { CartLine } from "@/modules/types";
 
+/** `preview` is what the customer saw when adding. The server re-prices everything at checkout. */
+export type StoredLine = CartLine & { key: string; name: string; detail: string; preview: number };
