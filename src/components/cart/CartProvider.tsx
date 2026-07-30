@@ -28,3 +28,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
     window.addEventListener("pointerdown", note);
     return () => window.removeEventListener("pointerdown", note);
   }, []);
+
+  useEffect(() => {
