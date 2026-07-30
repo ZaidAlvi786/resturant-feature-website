@@ -8,3 +8,5 @@ import type { CartLine } from "@/modules/types";
 
 /** `preview` is what the customer saw when adding. The server re-prices everything at checkout. */
 export type StoredLine = CartLine & { key: string; name: string; detail: string; preview: number };
+interface Cart {
+  lines: StoredLine[]; ready: boolean; currency: string; tableNumber: number | null;
