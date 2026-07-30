@@ -18,3 +18,5 @@ export const useCart = () => useContext(CartContext)!;
 export function CartProvider({ children, currency, tableNumber }: { children: React.ReactNode; currency: string; tableNumber: number | null }) {
   const [lines, setLines] = useState<StoredLine[]>([]);
   const [ready, setReady] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const [toast, setToast] = useState("");
