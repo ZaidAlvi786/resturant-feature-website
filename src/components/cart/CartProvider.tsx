@@ -8,3 +8,25 @@ import type { CartLine } from "@/modules/types";
 
 /** `preview` is what the customer saw when adding. The server re-prices everything at checkout. */
 export type StoredLine = CartLine & { key: string; name: string; detail: string; preview: number };
+interface Cart {
+  lines: StoredLine[]; ready: boolean; currency: string; tableNumber: number | null;
+  add(line: Omit<StoredLine, "key">): void; setQuantity(key: string, quantity: number): void; clear(): void; open(): void;
+}
+const CartContext = createContext<Cart | null>(null);
+export const useCart = () => useContext(CartContext)!;
+
+export function CartProvider({ children, currency, tableNumber }: { children: React.ReactNode; currency: string; tableNumber: number | null }) {
+  const [lines, setLines] = useState<StoredLine[]>([]);
+  const [ready, setReady] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const [toast, setToast] = useState("");
+  const [flight, setFlight] = useState<{ id: number; x: number; y: number; to: { x: number; y: number } } | null>(null);
+  const tapped = useRef<{ x: number; y: number } | null>(null);
+  const still = useReducedMotion();
+  useEffect(() => {
+    const note = (e: PointerEvent) => { tapped.current = { x: e.clientX, y: e.clientY }; };
+    window.addEventListener("pointerdown", note);
+    return () => window.removeEventListener("pointerdown", note);
+  }, []);
+
+  useEffect(() => {
