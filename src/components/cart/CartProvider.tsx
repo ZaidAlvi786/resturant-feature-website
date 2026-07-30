@@ -22,3 +22,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   const [toast, setToast] = useState("");
   const [flight, setFlight] = useState<{ id: number; x: number; y: number; to: { x: number; y: number } } | null>(null);
   const tapped = useRef<{ x: number; y: number } | null>(null);
+  const still = useReducedMotion();
+  useEffect(() => {
