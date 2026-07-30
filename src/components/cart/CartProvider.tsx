@@ -12,3 +12,5 @@ interface Cart {
   lines: StoredLine[]; ready: boolean; currency: string; tableNumber: number | null;
   add(line: Omit<StoredLine, "key">): void; setQuantity(key: string, quantity: number): void; clear(): void; open(): void;
 }
+const CartContext = createContext<Cart | null>(null);
+export const useCart = () => useContext(CartContext)!;
