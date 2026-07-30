@@ -26,3 +26,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   useEffect(() => {
     const note = (e: PointerEvent) => { tapped.current = { x: e.clientX, y: e.clientY }; };
     window.addEventListener("pointerdown", note);
+    return () => window.removeEventListener("pointerdown", note);
+  }, []);
