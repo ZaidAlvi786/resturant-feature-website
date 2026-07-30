@@ -10,3 +10,5 @@ import type { CartLine } from "@/modules/types";
 export type StoredLine = CartLine & { key: string; name: string; detail: string; preview: number };
 interface Cart {
   lines: StoredLine[]; ready: boolean; currency: string; tableNumber: number | null;
+  add(line: Omit<StoredLine, "key">): void; setQuantity(key: string, quantity: number): void; clear(): void; open(): void;
+}
