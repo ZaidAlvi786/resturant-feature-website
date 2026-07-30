@@ -14,3 +14,5 @@ interface Cart {
 }
 const CartContext = createContext<Cart | null>(null);
 export const useCart = () => useContext(CartContext)!;
+
+export function CartProvider({ children, currency, tableNumber }: { children: React.ReactNode; currency: string; tableNumber: number | null }) {
