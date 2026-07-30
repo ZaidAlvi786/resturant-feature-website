@@ -24,3 +24,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   const tapped = useRef<{ x: number; y: number } | null>(null);
   const still = useReducedMotion();
   useEffect(() => {
+    const note = (e: PointerEvent) => { tapped.current = { x: e.clientX, y: e.clientY }; };
+    window.addEventListener("pointerdown", note);
