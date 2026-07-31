@@ -38,3 +38,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
 
   const cart = useMemo<Cart>(() => ({
     lines, ready, currency, tableNumber,
+    add(line) {
+      const key = [line.itemId, line.variantId, [...line.addOnIds].sort(), line.notes].join("|");
