@@ -40,3 +40,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
     lines, ready, currency, tableNumber,
     add(line) {
       const key = [line.itemId, line.variantId, [...line.addOnIds].sort(), line.notes].join("|");
+      setLines((all) => all.some((l) => l.key === key)
+        ? all.map((l) => (l.key === key ? { ...l, quantity: Math.min(50, l.quantity + line.quantity) } : l))
