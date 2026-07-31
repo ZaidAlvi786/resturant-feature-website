@@ -30,3 +30,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   }, []);
 
   useEffect(() => {
+    try { setLines(JSON.parse(localStorage.getItem("cart") ?? "[]")); } catch { /* ignore a corrupt cart */ }
+    setReady(true);
