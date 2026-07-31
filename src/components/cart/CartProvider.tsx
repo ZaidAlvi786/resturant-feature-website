@@ -34,3 +34,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
     setReady(true);
   }, []);
   useEffect(() => { if (ready) localStorage.setItem("cart", JSON.stringify(lines)); }, [lines, ready]);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2200); return () => clearTimeout(t); }, [toast]);
+
