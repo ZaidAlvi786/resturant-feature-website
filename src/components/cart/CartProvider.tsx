@@ -30,3 +30,17 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   }, []);
 
   useEffect(() => {
+    try { setLines(JSON.parse(localStorage.getItem("cart") ?? "[]")); } catch { /* ignore a corrupt cart */ }
+    setReady(true);
+  }, []);
+  useEffect(() => { if (ready) localStorage.setItem("cart", JSON.stringify(lines)); }, [lines, ready]);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2200); return () => clearTimeout(t); }, [toast]);
+
+  const cart = useMemo<Cart>(() => ({
+    lines, ready, currency, tableNumber,
+    add(line) {
+      const key = [line.itemId, line.variantId, [...line.addOnIds].sort(), line.notes].join("|");
+      setLines((all) => all.some((l) => l.key === key)
+        ? all.map((l) => (l.key === key ? { ...l, quantity: Math.min(50, l.quantity + line.quantity) } : l))
+        : [...all, { ...line, key }]);
+      setToast(`${line.name} added`);
