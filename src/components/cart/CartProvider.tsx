@@ -56,3 +56,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   const path = usePathname();
   // Checkout and the builder have their own bottom actions.
   const showBar = path !== "/checkout" && !path.startsWith("/build/") && !path.startsWith("/order/");
+  const count = lines.reduce((s, l) => s + l.quantity, 0);
+  const subtotal = lines.reduce((s, l) => s + l.preview * l.quantity, 0);
