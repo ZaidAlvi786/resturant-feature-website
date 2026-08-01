@@ -44,3 +44,23 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
         ? all.map((l) => (l.key === key ? { ...l, quantity: Math.min(50, l.quantity + line.quantity) } : l))
         : [...all, { ...line, key }]);
       setToast(`${line.name} added`);
+      const from = tapped.current;
+      // The bar sits bottom-right on wide screens and spans the bottom on phones.
+      if (from) setFlight({ id: Date.now(), ...from, to: { x: window.innerWidth >= 640 ? window.innerWidth - 320 : 44, y: window.innerHeight - 40 } });
+    },
+    setQuantity: (key, q) => setLines((all) => (q < 1 ? all.filter((l) => l.key !== key) : all.map((l) => (l.key === key ? { ...l, quantity: Math.min(50, q) } : l)))),
+    clear: () => setLines([]),
+    open: () => setDrawer(true),
+  }), [lines, ready, currency, tableNumber]);
+
+  const path = usePathname();
+  // Checkout and the builder have their own bottom actions.
+  const showBar = path !== "/checkout" && !path.startsWith("/build/") && !path.startsWith("/order/");
+  const count = lines.reduce((s, l) => s + l.quantity, 0);
+  const subtotal = lines.reduce((s, l) => s + l.preview * l.quantity, 0);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <CartContext.Provider value={cart}>
+        {children}
+        {flight && !still && (
