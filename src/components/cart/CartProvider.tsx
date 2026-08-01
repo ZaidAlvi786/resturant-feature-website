@@ -52,3 +52,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
     clear: () => setLines([]),
     open: () => setDrawer(true),
   }), [lines, ready, currency, tableNumber]);
+
+  const path = usePathname();
