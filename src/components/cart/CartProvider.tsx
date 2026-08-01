@@ -50,3 +50,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
     },
     setQuantity: (key, q) => setLines((all) => (q < 1 ? all.filter((l) => l.key !== key) : all.map((l) => (l.key === key ? { ...l, quantity: Math.min(50, q) } : l)))),
     clear: () => setLines([]),
+    open: () => setDrawer(true),
+  }), [lines, ready, currency, tableNumber]);
