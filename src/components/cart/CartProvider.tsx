@@ -44,3 +44,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
         ? all.map((l) => (l.key === key ? { ...l, quantity: Math.min(50, l.quantity + line.quantity) } : l))
         : [...all, { ...line, key }]);
       setToast(`${line.name} added`);
+      const from = tapped.current;
+      // The bar sits bottom-right on wide screens and spans the bottom on phones.
