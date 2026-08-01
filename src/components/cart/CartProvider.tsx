@@ -60,3 +60,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   const subtotal = lines.reduce((s, l) => s + l.preview * l.quantity, 0);
 
   return (
+    <MotionConfig reducedMotion="user">
+      <CartContext.Provider value={cart}>
