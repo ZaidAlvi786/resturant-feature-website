@@ -48,3 +48,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
       // The bar sits bottom-right on wide screens and spans the bottom on phones.
       if (from) setFlight({ id: Date.now(), ...from, to: { x: window.innerWidth >= 640 ? window.innerWidth - 320 : 44, y: window.innerHeight - 40 } });
     },
+    setQuantity: (key, q) => setLines((all) => (q < 1 ? all.filter((l) => l.key !== key) : all.map((l) => (l.key === key ? { ...l, quantity: Math.min(50, q) } : l)))),
+    clear: () => setLines([]),
