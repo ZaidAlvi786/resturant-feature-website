@@ -46,3 +46,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
       setToast(`${line.name} added`);
       const from = tapped.current;
       // The bar sits bottom-right on wide screens and spans the bottom on phones.
+      if (from) setFlight({ id: Date.now(), ...from, to: { x: window.innerWidth >= 640 ? window.innerWidth - 320 : 44, y: window.innerHeight - 40 } });
+    },
