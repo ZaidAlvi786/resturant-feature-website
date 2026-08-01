@@ -62,3 +62,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   return (
     <MotionConfig reducedMotion="user">
       <CartContext.Provider value={cart}>
+        {children}
+        {flight && !still && (
