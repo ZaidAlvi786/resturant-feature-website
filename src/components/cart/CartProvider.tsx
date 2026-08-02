@@ -75,3 +75,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
               className="fixed left-1/2 top-4 z-[60] -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg shadow-lg">
               ✓ {toast}
             </motion.div>
+          )}
+          {count > 0 && !drawer && showBar && (
