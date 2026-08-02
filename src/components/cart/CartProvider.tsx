@@ -69,3 +69,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
             transition={{ duration: 0.65, x: { ease: "linear", duration: 0.65 }, y: { ease: [0.5, -0.4, 0.8, 0.6], duration: 0.65 } }}
             onAnimationComplete={() => setFlight(null)} />
         )}
+        <AnimatePresence>
+          {toast && (
