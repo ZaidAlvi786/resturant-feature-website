@@ -64,3 +64,16 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
       <CartContext.Provider value={cart}>
         {children}
         {flight && !still && (
+          <motion.span key={flight.id} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[60] -ml-3 -mt-3 h-6 w-6 rounded-full border-2 border-accent-ink bg-accent shadow-lg"
+            initial={{ x: flight.x, y: flight.y, scale: 1.3 }} animate={{ x: flight.to.x, y: flight.to.y, scale: 0.5 }}
+            transition={{ duration: 0.65, x: { ease: "linear", duration: 0.65 }, y: { ease: [0.5, -0.4, 0.8, 0.6], duration: 0.65 } }}
+            onAnimationComplete={() => setFlight(null)} />
+        )}
+        <AnimatePresence>
+          {toast && (
+            <motion.div role="status" initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }}
+              className="fixed left-1/2 top-4 z-[60] -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg shadow-lg">
+              ✓ {toast}
+            </motion.div>
+          )}
+          {count > 0 && !drawer && showBar && (
