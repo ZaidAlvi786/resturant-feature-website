@@ -67,3 +67,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
           <motion.span key={flight.id} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[60] -ml-3 -mt-3 h-6 w-6 rounded-full border-2 border-accent-ink bg-accent shadow-lg"
             initial={{ x: flight.x, y: flight.y, scale: 1.3 }} animate={{ x: flight.to.x, y: flight.to.y, scale: 0.5 }}
             transition={{ duration: 0.65, x: { ease: "linear", duration: 0.65 }, y: { ease: [0.5, -0.4, 0.8, 0.6], duration: 0.65 } }}
+            onAnimationComplete={() => setFlight(null)} />
+        )}
