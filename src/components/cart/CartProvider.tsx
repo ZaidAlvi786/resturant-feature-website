@@ -77,3 +77,17 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
             </motion.div>
           )}
           {count > 0 && !drawer && showBar && (
+            <motion.button key="bar" initial={{ y: 90 }} animate={{ y: 0 }} exit={{ y: 90 }} onClick={() => setDrawer(true)}
+              className="btn btn-primary fixed inset-x-4 bottom-4 z-40 justify-between shadow-2xl sm:left-auto sm:right-6 sm:w-80">
+              <motion.span key={count} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className="rounded-full bg-accent-ink px-2 text-accent">{count}</motion.span>
+              <span>View order</span>
+              <span>{formatMoney(subtotal, currency)}</span>
+            </motion.button>
+          )}
+          {drawer && (
+            <motion.div key="scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} data-lenis-prevent className="fixed inset-0 z-50 bg-black/55" onClick={() => setDrawer(false)}>
+              <motion.aside role="dialog" aria-label="Your order" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", damping: 30, stiffness: 300 }}
+                onClick={(e) => e.stopPropagation()} className="ml-auto flex h-full w-full max-w-md flex-col bg-bg text-ink">
+                <header className="flex items-center justify-between border-b border-line p-4">
+                  <h2 className="h-display text-2xl">Your order</h2>
+                  <button className="btn btn-ghost btn-sm" onClick={() => setDrawer(false)}>Close</button>
