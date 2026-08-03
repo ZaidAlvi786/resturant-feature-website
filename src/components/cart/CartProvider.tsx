@@ -85,3 +85,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
             </motion.button>
           )}
           {drawer && (
+            <motion.div key="scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} data-lenis-prevent className="fixed inset-0 z-50 bg-black/55" onClick={() => setDrawer(false)}>
+              <motion.aside role="dialog" aria-label="Your order" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", damping: 30, stiffness: 300 }}
