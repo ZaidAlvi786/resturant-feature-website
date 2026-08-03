@@ -89,3 +89,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
               <motion.aside role="dialog" aria-label="Your order" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", damping: 30, stiffness: 300 }}
                 onClick={(e) => e.stopPropagation()} className="ml-auto flex h-full w-full max-w-md flex-col bg-bg text-ink">
                 <header className="flex items-center justify-between border-b border-line p-4">
+                  <h2 className="h-display text-2xl">Your order</h2>
+                  <button className="btn btn-ghost btn-sm" onClick={() => setDrawer(false)}>Close</button>
