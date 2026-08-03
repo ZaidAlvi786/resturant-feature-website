@@ -83,3 +83,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
               <span>View order</span>
               <span>{formatMoney(subtotal, currency)}</span>
             </motion.button>
+          )}
+          {drawer && (
