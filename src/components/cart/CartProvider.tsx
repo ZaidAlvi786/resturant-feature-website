@@ -81,3 +81,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
               className="btn btn-primary fixed inset-x-4 bottom-4 z-40 justify-between shadow-2xl sm:left-auto sm:right-6 sm:w-80">
               <motion.span key={count} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className="rounded-full bg-accent-ink px-2 text-accent">{count}</motion.span>
               <span>View order</span>
+              <span>{formatMoney(subtotal, currency)}</span>
+            </motion.button>
