@@ -79,3 +79,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
           {count > 0 && !drawer && showBar && (
             <motion.button key="bar" initial={{ y: 90 }} animate={{ y: 0 }} exit={{ y: 90 }} onClick={() => setDrawer(true)}
               className="btn btn-primary fixed inset-x-4 bottom-4 z-40 justify-between shadow-2xl sm:left-auto sm:right-6 sm:w-80">
+              <motion.span key={count} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className="rounded-full bg-accent-ink px-2 text-accent">{count}</motion.span>
+              <span>View order</span>
