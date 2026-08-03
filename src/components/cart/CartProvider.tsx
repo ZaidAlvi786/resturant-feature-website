@@ -87,3 +87,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
           {drawer && (
             <motion.div key="scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} data-lenis-prevent className="fixed inset-0 z-50 bg-black/55" onClick={() => setDrawer(false)}>
               <motion.aside role="dialog" aria-label="Your order" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", damping: 30, stiffness: 300 }}
+                onClick={(e) => e.stopPropagation()} className="ml-auto flex h-full w-full max-w-md flex-col bg-bg text-ink">
+                <header className="flex items-center justify-between border-b border-line p-4">
