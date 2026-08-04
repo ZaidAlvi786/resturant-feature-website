@@ -103,3 +103,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
                   </footer>
                 )}
               </motion.aside>
+            </motion.div>
+          )}
