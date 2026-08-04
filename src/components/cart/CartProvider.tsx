@@ -101,3 +101,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
                     <div className="flex justify-between text-sm"><span className="text-muted">Subtotal</span><b>{formatMoney(subtotal, currency)}</b></div>
                     <Link href="/checkout" className="btn btn-primary w-full" onClick={() => setDrawer(false)}>Review and place order</Link>
                   </footer>
+                )}
+              </motion.aside>
