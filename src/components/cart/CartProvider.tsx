@@ -95,3 +95,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
                 <div className="flex-1 space-y-3 overflow-y-auto p-4">
                   {!lines.length && <p className="py-16 text-center text-muted">Nothing here yet.</p>}
                   <CartLines />
+                </div>
+                {lines.length > 0 && (
