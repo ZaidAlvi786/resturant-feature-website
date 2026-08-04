@@ -105,3 +105,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
               </motion.aside>
             </motion.div>
           )}
+        </AnimatePresence>
+      </CartContext.Provider>
