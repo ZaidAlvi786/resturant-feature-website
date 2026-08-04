@@ -99,3 +99,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
                 {lines.length > 0 && (
                   <footer className="space-y-3 border-t border-line p-4">
                     <div className="flex justify-between text-sm"><span className="text-muted">Subtotal</span><b>{formatMoney(subtotal, currency)}</b></div>
+                    <Link href="/checkout" className="btn btn-primary w-full" onClick={() => setDrawer(false)}>Review and place order</Link>
+                  </footer>
