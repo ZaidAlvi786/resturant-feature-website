@@ -109,3 +109,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
       </CartContext.Provider>
     </MotionConfig>
   );
+}
+
