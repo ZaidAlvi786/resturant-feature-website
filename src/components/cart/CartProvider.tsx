@@ -107,3 +107,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
           )}
         </AnimatePresence>
       </CartContext.Provider>
+    </MotionConfig>
+  );
