@@ -91,3 +91,23 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
                 <header className="flex items-center justify-between border-b border-line p-4">
                   <h2 className="h-display text-2xl">Your order</h2>
                   <button className="btn btn-ghost btn-sm" onClick={() => setDrawer(false)}>Close</button>
+                </header>
+                <div className="flex-1 space-y-3 overflow-y-auto p-4">
+                  {!lines.length && <p className="py-16 text-center text-muted">Nothing here yet.</p>}
+                  <CartLines />
+                </div>
+                {lines.length > 0 && (
+                  <footer className="space-y-3 border-t border-line p-4">
+                    <div className="flex justify-between text-sm"><span className="text-muted">Subtotal</span><b>{formatMoney(subtotal, currency)}</b></div>
+                    <Link href="/checkout" className="btn btn-primary w-full" onClick={() => setDrawer(false)}>Review and place order</Link>
+                  </footer>
+                )}
+              </motion.aside>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </CartContext.Provider>
+    </MotionConfig>
+  );
+}
+
