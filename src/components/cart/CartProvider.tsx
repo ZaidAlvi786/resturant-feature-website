@@ -115,3 +115,5 @@ export function CartLines() {
   const { lines, setQuantity, currency } = useCart();
   return (
     <>
+      {lines.map((l) => (
+        <div key={l.key} className="card flex items-start justify-between gap-3 p-3">
