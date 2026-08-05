@@ -113,3 +113,5 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
 
 export function CartLines() {
   const { lines, setQuantity, currency } = useCart();
+  return (
+    <>
