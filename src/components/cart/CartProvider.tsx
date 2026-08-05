@@ -121,3 +121,5 @@ export function CartLines() {
             <p className="font-semibold">{l.name}</p>
             {l.detail && <p className="text-xs text-muted">{l.detail}</p>}
             {l.notes && <p className="text-xs italic text-muted">“{l.notes}”</p>}
+            <p className="mt-1 text-sm">{formatMoney(l.preview * l.quantity, currency)}</p>
+          </div>
