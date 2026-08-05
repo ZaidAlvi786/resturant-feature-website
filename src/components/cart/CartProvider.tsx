@@ -119,3 +119,5 @@ export function CartLines() {
         <div key={l.key} className="card flex items-start justify-between gap-3 p-3">
           <div className="min-w-0">
             <p className="font-semibold">{l.name}</p>
+            {l.detail && <p className="text-xs text-muted">{l.detail}</p>}
+            {l.notes && <p className="text-xs italic text-muted">“{l.notes}”</p>}
