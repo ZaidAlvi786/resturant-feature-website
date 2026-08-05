@@ -111,3 +111,15 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
   );
 }
 
+export function CartLines() {
+  const { lines, setQuantity, currency } = useCart();
+  return (
+    <>
+      {lines.map((l) => (
+        <div key={l.key} className="card flex items-start justify-between gap-3 p-3">
+          <div className="min-w-0">
+            <p className="font-semibold">{l.name}</p>
+            {l.detail && <p className="text-xs text-muted">{l.detail}</p>}
+            {l.notes && <p className="text-xs italic text-muted">“{l.notes}”</p>}
+            <p className="mt-1 text-sm">{formatMoney(l.preview * l.quantity, currency)}</p>
+          </div>
