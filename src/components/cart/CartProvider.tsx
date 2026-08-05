@@ -117,3 +117,5 @@ export function CartLines() {
     <>
       {lines.map((l) => (
         <div key={l.key} className="card flex items-start justify-between gap-3 p-3">
+          <div className="min-w-0">
+            <p className="font-semibold">{l.name}</p>
