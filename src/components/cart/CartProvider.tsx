@@ -123,3 +123,13 @@ export function CartLines() {
             {l.notes && <p className="text-xs italic text-muted">“{l.notes}”</p>}
             <p className="mt-1 text-sm">{formatMoney(l.preview * l.quantity, currency)}</p>
           </div>
+          <div className="flex items-center gap-2">
+            <button aria-label={`One less ${l.name}`} className="btn btn-ghost btn-sm" onClick={() => setQuantity(l.key, l.quantity - 1)}>−</button>
+            <span className="w-5 text-center text-sm font-semibold">{l.quantity}</span>
+            <button aria-label={`One more ${l.name}`} className="btn btn-ghost btn-sm" onClick={() => setQuantity(l.key, l.quantity + 1)}>+</button>
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
