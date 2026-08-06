@@ -129,3 +129,5 @@ export function CartLines() {
             <button aria-label={`One more ${l.name}`} className="btn btn-ghost btn-sm" onClick={() => setQuantity(l.key, l.quantity + 1)}>+</button>
           </div>
         </div>
+      ))}
+    </>
