@@ -4,3 +4,5 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import { DishArt, LayerSwatch } from "@/components/art/DishArt";
+import { useCart } from "@/components/cart/CartProvider";
+import { formatMoney } from "@/lib/money";
