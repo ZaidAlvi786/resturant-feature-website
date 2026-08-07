@@ -16,3 +16,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
   const [step, setStep] = useState(0);
   const group = item.groups[step];
   const size = item.variants.find((v) => v.id === s.variantId);
+  const picked = item.groups.flatMap((g) => g.options.filter((o) => s.chosen.includes(o.id)));
+  const scale = item.variants.length > 1 ? 0.82 + (0.18 * item.variants.findIndex((v) => v.id === s.variantId)) / (item.variants.length - 1) : 1;
