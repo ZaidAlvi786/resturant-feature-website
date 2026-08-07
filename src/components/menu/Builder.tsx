@@ -10,3 +10,5 @@ import { basePrice } from "@/modules/pricing";
 import type { MenuItem } from "@/modules/types";
 import { useSelection } from "./useSelection";
 
+export function Builder({ item, currency }: { item: MenuItem; currency: string }) {
+  const s = useSelection(item);
