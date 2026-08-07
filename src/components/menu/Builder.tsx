@@ -12,3 +12,5 @@ import { useSelection } from "./useSelection";
 
 export function Builder({ item, currency }: { item: MenuItem; currency: string }) {
   const s = useSelection(item);
+  const { open } = useCart();
+  const [step, setStep] = useState(0);
