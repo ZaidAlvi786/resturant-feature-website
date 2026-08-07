@@ -2,3 +2,21 @@
 /** The live composer: ingredients land on the dish while a kitchen ticket keeps the running price. */
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { useState } from "react";
+import { DishArt, LayerSwatch } from "@/components/art/DishArt";
+import { useCart } from "@/components/cart/CartProvider";
+import { formatMoney } from "@/lib/money";
+import { basePrice } from "@/modules/pricing";
+import type { MenuItem } from "@/modules/types";
+import { useSelection } from "./useSelection";
+
+export function Builder({ item, currency }: { item: MenuItem; currency: string }) {
+  const s = useSelection(item);
+  const { open } = useCart();
+  const [step, setStep] = useState(0);
+  const group = item.groups[step];
+  const size = item.variants.find((v) => v.id === s.variantId);
+  const picked = item.groups.flatMap((g) => g.options.filter((o) => s.chosen.includes(o.id)));
+  const scale = item.variants.length > 1 ? 0.82 + (0.18 * item.variants.findIndex((v) => v.id === s.variantId)) / (item.variants.length - 1) : 1;
+
+  return (
