@@ -14,3 +14,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
   const s = useSelection(item);
   const { open } = useCart();
   const [step, setStep] = useState(0);
+  const group = item.groups[step];
+  const size = item.variants.find((v) => v.id === s.variantId);
