@@ -2,3 +2,5 @@
 /** The live composer: ingredients land on the dish while a kitchen ticket keeps the running price. */
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { useState } from "react";
+import { DishArt, LayerSwatch } from "@/components/art/DishArt";
