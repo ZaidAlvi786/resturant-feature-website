@@ -6,3 +6,5 @@ import { useState } from "react";
 import { DishArt, LayerSwatch } from "@/components/art/DishArt";
 import { useCart } from "@/components/cart/CartProvider";
 import { formatMoney } from "@/lib/money";
+import { basePrice } from "@/modules/pricing";
+import type { MenuItem } from "@/modules/types";
