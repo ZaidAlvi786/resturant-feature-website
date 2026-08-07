@@ -8,3 +8,5 @@ import { useCart } from "@/components/cart/CartProvider";
 import { formatMoney } from "@/lib/money";
 import { basePrice } from "@/modules/pricing";
 import type { MenuItem } from "@/modules/types";
+import { useSelection } from "./useSelection";
+
