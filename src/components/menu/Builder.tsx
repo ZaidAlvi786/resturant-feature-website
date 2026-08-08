@@ -40,3 +40,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             <DishArt art={item.art} layers={s.layers} animate label={`Your ${item.name}: ${picked.map((p) => p.name).join(", ") || "empty"}`} className="w-full" />
           </motion.div>
         </div>
+
+        <section className="order-2 min-w-0 lg:order-1">
