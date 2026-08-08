@@ -20,3 +20,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
   const scale = item.variants.length > 1 ? 0.82 + (0.18 * item.variants.findIndex((v) => v.id === s.variantId)) / (item.variants.length - 1) : 1;
 
   return (
+    <div className="mx-auto max-w-6xl px-4 pb-32 pt-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
