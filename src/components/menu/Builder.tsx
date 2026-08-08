@@ -32,3 +32,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             <button key={v.id} aria-pressed={v.id === s.variantId} onClick={() => s.setVariant(v.id)} className={`btn btn-sm ${v.id === s.variantId ? "btn-primary" : ""}`}>{v.name}</button>
           ))}
         </div>
+      </div>
+
