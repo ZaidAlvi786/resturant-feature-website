@@ -36,3 +36,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
 
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[1fr_1.4fr_0.9fr]">
         <div className="order-1 flex justify-center lg:order-2">
+          <motion.div animate={{ scale }} transition={{ type: "spring", stiffness: 160, damping: 18 }} className="w-full max-w-[min(100%,36dvh)] self-center lg:max-w-md">
+            <DishArt art={item.art} layers={s.layers} animate label={`Your ${item.name}: ${picked.map((p) => p.name).join(", ") || "empty"}`} className="w-full" />
