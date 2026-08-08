@@ -30,3 +30,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
         <div className="flex gap-1 rounded-card border border-line p-1">
           {item.variants.map((v) => (
             <button key={v.id} aria-pressed={v.id === s.variantId} onClick={() => s.setVariant(v.id)} className={`btn btn-sm ${v.id === s.variantId ? "btn-primary" : ""}`}>{v.name}</button>
+          ))}
+        </div>
