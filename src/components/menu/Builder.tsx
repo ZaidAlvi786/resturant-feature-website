@@ -20,3 +20,27 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
   const scale = item.variants.length > 1 ? 0.82 + (0.18 * item.variants.findIndex((v) => v.id === s.variantId)) / (item.variants.length - 1) : 1;
 
   return (
+    <div className="mx-auto max-w-6xl px-4 pb-32 pt-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <Link href="/menu" className="text-sm text-muted">← Menu</Link>
+          <h1 className="h-display text-4xl sm:text-5xl">{item.name}</h1>
+          <p className="hidden max-w-md text-sm text-muted sm:block">{item.description}</p>
+        </div>
+        <div className="flex gap-1 rounded-card border border-line p-1">
+          {item.variants.map((v) => (
+            <button key={v.id} aria-pressed={v.id === s.variantId} onClick={() => s.setVariant(v.id)} className={`btn btn-sm ${v.id === s.variantId ? "btn-primary" : ""}`}>{v.name}</button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[1fr_1.4fr_0.9fr]">
+        <div className="order-1 flex justify-center lg:order-2">
+          <motion.div animate={{ scale }} transition={{ type: "spring", stiffness: 160, damping: 18 }} className="w-full max-w-[min(100%,36dvh)] self-center lg:max-w-md">
+            <DishArt art={item.art} layers={s.layers} animate label={`Your ${item.name}: ${picked.map((p) => p.name).join(", ") || "empty"}`} className="w-full" />
+          </motion.div>
+        </div>
+
+        <section className="order-2 min-w-0 lg:order-1">
+          <nav className="no-scrollbar flex gap-2 overflow-x-auto pb-2">
+            {item.groups.map((g, i) => {
