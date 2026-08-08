@@ -34,3 +34,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
         </div>
       </div>
 
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[1fr_1.4fr_0.9fr]">
+        <div className="order-1 flex justify-center lg:order-2">
