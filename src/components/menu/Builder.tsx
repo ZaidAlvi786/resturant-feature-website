@@ -42,3 +42,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
         </div>
 
         <section className="order-2 min-w-0 lg:order-1">
+          <nav className="no-scrollbar flex gap-2 overflow-x-auto pb-2">
+            {item.groups.map((g, i) => {
