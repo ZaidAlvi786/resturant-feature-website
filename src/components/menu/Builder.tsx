@@ -24,3 +24,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link href="/menu" className="text-sm text-muted">← Menu</Link>
+          <h1 className="h-display text-4xl sm:text-5xl">{item.name}</h1>
+          <p className="hidden max-w-md text-sm text-muted sm:block">{item.description}</p>
