@@ -22,3 +22,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
   return (
     <div className="mx-auto max-w-6xl px-4 pb-32 pt-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <Link href="/menu" className="text-sm text-muted">← Menu</Link>
