@@ -58,3 +58,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
               <div className="grid grid-cols-3 gap-2 lg:grid-cols-2">
                 {group.options.map((o) => {
                   const on = s.chosen.includes(o.id);
+                  return (
+                    <motion.button key={o.id} whileTap={{ scale: 0.94 }} aria-pressed={on} disabled={!o.available} onClick={() => s.toggle(group, o.id)}
