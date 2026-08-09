@@ -48,3 +48,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
               return (
                 <button key={g.id} onClick={() => setStep(i)} aria-current={i === step} className={`btn btn-sm shrink-0 ${i === step ? "bg-ink text-bg" : "btn-ghost"}`}>
                   {g.name}{n > 0 && <span className="rounded-full bg-accent px-1.5 text-accent-ink">{n}</span>}
+                </button>
+              );
