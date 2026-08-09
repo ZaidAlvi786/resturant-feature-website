@@ -52,3 +52,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
               );
             })}
           </nav>
+          <AnimatePresence mode="wait">
+            <motion.div key={group.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.18 }}>
