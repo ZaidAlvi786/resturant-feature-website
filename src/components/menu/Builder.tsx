@@ -44,3 +44,19 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
         <section className="order-2 min-w-0 lg:order-1">
           <nav className="no-scrollbar flex gap-2 overflow-x-auto pb-2">
             {item.groups.map((g, i) => {
+              const n = g.options.filter((o) => s.chosen.includes(o.id)).length;
+              return (
+                <button key={g.id} onClick={() => setStep(i)} aria-current={i === step} className={`btn btn-sm shrink-0 ${i === step ? "bg-ink text-bg" : "btn-ghost"}`}>
+                  {g.name}{n > 0 && <span className="rounded-full bg-accent px-1.5 text-accent-ink">{n}</span>}
+                </button>
+              );
+            })}
+          </nav>
+          <AnimatePresence mode="wait">
+            <motion.div key={group.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.18 }}>
+              <p className="my-2 text-sm text-muted">{group.max === 1 ? "Choose one" : `Tap to add, up to ${group.max}`}</p>
+              <div className="grid grid-cols-3 gap-2 lg:grid-cols-2">
+                {group.options.map((o) => {
+                  const on = s.chosen.includes(o.id);
+                  return (
+                    <motion.button key={o.id} whileTap={{ scale: 0.94 }} aria-pressed={on} disabled={!o.available} onClick={() => s.toggle(group, o.id)}
