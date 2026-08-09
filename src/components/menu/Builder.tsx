@@ -56,3 +56,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             <motion.div key={group.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.18 }}>
               <p className="my-2 text-sm text-muted">{group.max === 1 ? "Choose one" : `Tap to add, up to ${group.max}`}</p>
               <div className="grid grid-cols-3 gap-2 lg:grid-cols-2">
+                {group.options.map((o) => {
+                  const on = s.chosen.includes(o.id);
