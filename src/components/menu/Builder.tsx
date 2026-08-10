@@ -64,3 +64,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
                       {o.layer && <LayerSwatch kind={item.art.split("|")[0]} layer={o.layer} className="h-14 w-14" />}
                       <span className="font-semibold">{o.name}</span>
                       <span className="text-muted">{o.price ? `+${formatMoney(o.price, currency)}` : "Included"}</span>
+                    </motion.button>
+                  );
