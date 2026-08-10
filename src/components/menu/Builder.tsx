@@ -68,3 +68,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
                   );
                 })}
               </div>
+              {step < item.groups.length - 1 && <button className="btn btn-ghost mt-3 w-full" onClick={() => setStep(step + 1)}>Next: {item.groups[step + 1].name}</button>}
+            </motion.div>
