@@ -62,3 +62,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
                     <motion.button key={o.id} whileTap={{ scale: 0.94 }} aria-pressed={on} disabled={!o.available} onClick={() => s.toggle(group, o.id)}
                       className={`card flex flex-col items-center gap-1 p-2 text-center text-xs ${on ? "!border-accent ring-1 ring-accent" : ""}`}>
                       {o.layer && <LayerSwatch kind={item.art.split("|")[0]} layer={o.layer} className="h-14 w-14" />}
+                      <span className="font-semibold">{o.name}</span>
+                      <span className="text-muted">{o.price ? `+${formatMoney(o.price, currency)}` : "Included"}</span>
