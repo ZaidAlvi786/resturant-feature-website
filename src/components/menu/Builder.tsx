@@ -66,3 +66,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
                       <span className="text-muted">{o.price ? `+${formatMoney(o.price, currency)}` : "Included"}</span>
                     </motion.button>
                   );
+                })}
+              </div>
