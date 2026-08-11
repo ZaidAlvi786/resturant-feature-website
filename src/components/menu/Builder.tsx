@@ -72,3 +72,17 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             </motion.div>
           </AnimatePresence>
         </section>
+
+        <aside className="order-3 self-start bg-[#f7f2e7] p-4 font-mono text-xs text-[#26221c] shadow-xl lg:rotate-1">
+          <p className="border-b border-dashed border-[#26221c]/40 pb-2 text-center font-bold uppercase tracking-widest">Kitchen ticket</p>
+          <ul className="space-y-1 py-3">
+            <li className="flex justify-between"><span>{item.name}{size ? `, ${size.name}` : ""}</span><span>{formatMoney(basePrice(item) + (size?.priceDelta ?? 0), currency)}</span></li>
+            <AnimatePresence initial={false}>
+              {picked.map((o) => (
+                <motion.li key={o.id} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="flex justify-between overflow-hidden">
+                  <span>+ {o.name}</span><span>{formatMoney(o.price, currency)}</span>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+          <p className="flex justify-between border-t border-dashed border-[#26221c]/40 pt-2 text-sm font-bold"><span>Each</span><span>{formatMoney(s.unit, currency)}</span></p>
