@@ -80,3 +80,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             <AnimatePresence initial={false}>
               {picked.map((o) => (
                 <motion.li key={o.id} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="flex justify-between overflow-hidden">
+                  <span>+ {o.name}</span><span>{formatMoney(o.price, currency)}</span>
+                </motion.li>
