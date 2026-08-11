@@ -72,3 +72,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             </motion.div>
           </AnimatePresence>
         </section>
+
+        <aside className="order-3 self-start bg-[#f7f2e7] p-4 font-mono text-xs text-[#26221c] shadow-xl lg:rotate-1">
