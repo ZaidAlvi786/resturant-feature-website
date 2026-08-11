@@ -78,3 +78,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
           <ul className="space-y-1 py-3">
             <li className="flex justify-between"><span>{item.name}{size ? `, ${size.name}` : ""}</span><span>{formatMoney(basePrice(item) + (size?.priceDelta ?? 0), currency)}</span></li>
             <AnimatePresence initial={false}>
+              {picked.map((o) => (
+                <motion.li key={o.id} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="flex justify-between overflow-hidden">
