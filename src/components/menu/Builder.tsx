@@ -76,3 +76,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
         <aside className="order-3 self-start bg-[#f7f2e7] p-4 font-mono text-xs text-[#26221c] shadow-xl lg:rotate-1">
           <p className="border-b border-dashed border-[#26221c]/40 pb-2 text-center font-bold uppercase tracking-widest">Kitchen ticket</p>
           <ul className="space-y-1 py-3">
+            <li className="flex justify-between"><span>{item.name}{size ? `, ${size.name}` : ""}</span><span>{formatMoney(basePrice(item) + (size?.priceDelta ?? 0), currency)}</span></li>
+            <AnimatePresence initial={false}>
