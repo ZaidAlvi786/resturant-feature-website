@@ -86,3 +86,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             </AnimatePresence>
           </ul>
           <p className="flex justify-between border-t border-dashed border-[#26221c]/40 pt-2 text-sm font-bold"><span>Each</span><span>{formatMoney(s.unit, currency)}</span></p>
+        </aside>
+      </div>
