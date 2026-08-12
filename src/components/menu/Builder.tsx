@@ -98,3 +98,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
         </div>
       </div>
     </div>
+  );
+}
