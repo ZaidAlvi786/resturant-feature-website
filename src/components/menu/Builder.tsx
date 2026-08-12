@@ -90,3 +90,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 p-3">
+        <div className="mx-auto flex max-w-xl gap-3">
+          <button className="btn btn-primary flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={() => { s.commit(); open(); }}>
