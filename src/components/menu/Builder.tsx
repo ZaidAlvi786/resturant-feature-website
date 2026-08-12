@@ -94,3 +94,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
           <button className="btn btn-primary flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={() => { s.commit(); open(); }}>
             <span>{!item.available ? "Sold out" : s.missing ? `Choose your ${s.missing.name.toLowerCase()}` : "Add to order"}</span>
             <motion.span key={s.unit} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{formatMoney(s.unit, currency)}</motion.span>
+          </button>
+        </div>
