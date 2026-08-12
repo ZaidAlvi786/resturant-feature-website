@@ -88,3 +88,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
           <p className="flex justify-between border-t border-dashed border-[#26221c]/40 pt-2 text-sm font-bold"><span>Each</span><span>{formatMoney(s.unit, currency)}</span></p>
         </aside>
       </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 p-3">
