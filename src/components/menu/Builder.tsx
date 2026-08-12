@@ -86,3 +86,17 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             </AnimatePresence>
           </ul>
           <p className="flex justify-between border-t border-dashed border-[#26221c]/40 pt-2 text-sm font-bold"><span>Each</span><span>{formatMoney(s.unit, currency)}</span></p>
+        </aside>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 p-3">
+        <div className="mx-auto flex max-w-xl gap-3">
+          <button className="btn btn-primary flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={() => { s.commit(); open(); }}>
+            <span>{!item.available ? "Sold out" : s.missing ? `Choose your ${s.missing.name.toLowerCase()}` : "Add to order"}</span>
+            <motion.span key={s.unit} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{formatMoney(s.unit, currency)}</motion.span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
