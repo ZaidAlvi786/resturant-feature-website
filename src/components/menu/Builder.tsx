@@ -96,3 +96,5 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             <motion.span key={s.unit} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{formatMoney(s.unit, currency)}</motion.span>
           </button>
         </div>
+      </div>
+    </div>
