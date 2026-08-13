@@ -8,3 +8,5 @@ import type { MenuItem } from "@/modules/types";
 export function DishCard({ item, currency, onSelect }: { item: MenuItem; currency: string; onSelect?: (item: MenuItem) => void }) {
   const inner = (
     <>
+      <div className="-mx-3 -mt-3 overflow-hidden rounded-t-card">
+        <DishImage item={item} className="aspect-4/3! w-full rounded-none!" />
