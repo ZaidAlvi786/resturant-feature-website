@@ -14,3 +14,4 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
       <div className="mt-3 flex-1">
         <h3 className="font-display text-lg font-semibold leading-tight">{item.name}</h3>
         <p className="mt-1 line-clamp-2 text-xs text-muted">{item.description}</p>
+        {item.diet.length > 0 && <p className="mt-1 text-[10px] uppercase tracking-wider text-muted">{item.diet.join(" · ")}</p>}
