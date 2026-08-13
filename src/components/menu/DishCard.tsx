@@ -10,3 +10,5 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
     <>
       <div className="-mx-3 -mt-3 overflow-hidden rounded-t-card">
         <DishImage item={item} className="aspect-4/3! w-full rounded-none!" />
+      </div>
+      <div className="mt-3 flex-1">
