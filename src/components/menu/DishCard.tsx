@@ -17,3 +17,5 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
         {item.diet.length > 0 && <p className="mt-1 text-[10px] uppercase tracking-wider text-muted">{item.diet.join(" · ")}</p>}
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
+        <span className="text-sm font-semibold">
+          {(item.builder || item.variants.length > 1) && "from "}{formatMoney(basePrice(item) + Math.min(0, ...item.variants.map((v) => v.priceDelta)), currency)}
