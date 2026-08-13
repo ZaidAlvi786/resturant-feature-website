@@ -6,3 +6,5 @@ import { basePrice } from "@/modules/pricing";
 import type { MenuItem } from "@/modules/types";
 
 export function DishCard({ item, currency, onSelect }: { item: MenuItem; currency: string; onSelect?: (item: MenuItem) => void }) {
+  const inner = (
+    <>
