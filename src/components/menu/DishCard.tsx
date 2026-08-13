@@ -19,3 +19,5 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
       <div className="mt-3 flex items-center justify-between gap-2">
         <span className="text-sm font-semibold">
           {(item.builder || item.variants.length > 1) && "from "}{formatMoney(basePrice(item) + Math.min(0, ...item.variants.map((v) => v.priceDelta)), currency)}
+          {item.discountPercent > 0 && <span className="ml-2 text-xs text-accent">−{item.discountPercent}%</span>}
+        </span>
