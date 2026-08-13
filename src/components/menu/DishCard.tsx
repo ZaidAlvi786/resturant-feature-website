@@ -12,3 +12,5 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
         <DishImage item={item} className="aspect-4/3! w-full rounded-none!" />
       </div>
       <div className="mt-3 flex-1">
+        <h3 className="font-display text-lg font-semibold leading-tight">{item.name}</h3>
+        <p className="mt-1 line-clamp-2 text-xs text-muted">{item.description}</p>
