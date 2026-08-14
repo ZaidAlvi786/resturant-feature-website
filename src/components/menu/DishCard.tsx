@@ -23,3 +23,11 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
         </span>
         <span aria-hidden className="plus flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-lg text-accent-ink">{item.builder ? "→" : "+"}</span>
       </div>
+      {!item.available && <span className="absolute left-3 top-3 rounded-full bg-ink px-2 py-1 text-[10px] font-semibold text-bg">Sold out</span>}
+    </>
+  );
+  const cls = `card lift relative flex h-full w-full flex-col p-3 text-left${item.available ? "" : "opacity-55"}`;
+  if (item.builder) return <Link href={`/build/${item.slug}`} className={cls}>{inner}</Link>;
+  if (onSelect) return <button className={cls} onClick={() => onSelect(item)}>{inner}</button>;
+  return <Link href={`/menu?item=${item.slug}`} className={cls}>{inner}</Link>;
+}
