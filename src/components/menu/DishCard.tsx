@@ -25,3 +25,5 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
       </div>
       {!item.available && <span className="absolute left-3 top-3 rounded-full bg-ink px-2 py-1 text-[10px] font-semibold text-bg">Sold out</span>}
     </>
+  );
+  const cls = `card lift relative flex h-full w-full flex-col p-3 text-left${item.available ? "" : "opacity-55"}`;
