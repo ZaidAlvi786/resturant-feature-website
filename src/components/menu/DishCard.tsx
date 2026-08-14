@@ -23,3 +23,5 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
         </span>
         <span aria-hidden className="plus flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-lg text-accent-ink">{item.builder ? "→" : "+"}</span>
       </div>
+      {!item.available && <span className="absolute left-3 top-3 rounded-full bg-ink px-2 py-1 text-[10px] font-semibold text-bg">Sold out</span>}
+    </>
