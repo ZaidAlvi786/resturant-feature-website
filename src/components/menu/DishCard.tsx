@@ -27,3 +27,5 @@ export function DishCard({ item, currency, onSelect }: { item: MenuItem; currenc
     </>
   );
   const cls = `card lift relative flex h-full w-full flex-col p-3 text-left${item.available ? "" : "opacity-55"}`;
+  if (item.builder) return <Link href={`/build/${item.slug}`} className={cls}>{inner}</Link>;
+  if (onSelect) return <button className={cls} onClick={() => onSelect(item)}>{inner}</button>;
