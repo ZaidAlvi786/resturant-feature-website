@@ -24,3 +24,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
           {item.images.length ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={item.images[image]} alt={item.name} className="h-44 w-full rounded-card object-cover md:h-72" />
+          ) : <DishArt art={item.art} layers={s.layers} animate label={item.name} className="h-44 w-44 md:h-64 md:w-64" />}
+          {item.images.length > 1 && (
