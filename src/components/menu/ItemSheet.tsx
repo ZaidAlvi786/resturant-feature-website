@@ -22,3 +22,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
         className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[20px] bg-bg text-ink sm:rounded-card md:flex-row">
         <div className="relative flex shrink-0 flex-col items-center justify-center bg-surface p-4 md:w-2/5">
           {item.images.length ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={item.images[image]} alt={item.name} className="h-44 w-full rounded-card object-cover md:h-72" />
