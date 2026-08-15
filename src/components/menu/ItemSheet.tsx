@@ -12,3 +12,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.body.style.overflow = "hidden";
+    addEventListener("keydown", esc);
+    return () => { document.body.style.overflow = ""; removeEventListener("keydown", esc); };
