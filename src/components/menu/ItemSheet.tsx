@@ -14,3 +14,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
     document.body.style.overflow = "hidden";
     addEventListener("keydown", esc);
     return () => { document.body.style.overflow = ""; removeEventListener("keydown", esc); };
+  }, [onClose]);
+
