@@ -6,3 +6,27 @@ import { formatMoney } from "@/lib/money";
 import type { MenuItem } from "@/modules/types";
 import { useSelection } from "./useSelection";
 
+export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currency: string; onClose(): void }) {
+  const s = useSelection(item);
+  const [image, setImage] = useState(0);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.body.style.overflow = "hidden";
+    addEventListener("keydown", esc);
+    return () => { document.body.style.overflow = ""; removeEventListener("keydown", esc); };
+  }, [onClose]);
+
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} data-lenis-prevent className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-6">
+      <motion.div role="dialog" aria-modal="true" aria-label={item.name} initial={{ y: 80 }} animate={{ y: 0 }} exit={{ y: 80 }} onClick={(e) => e.stopPropagation()}
+        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[20px] bg-bg text-ink sm:rounded-card md:flex-row">
+        <div className="relative flex shrink-0 flex-col items-center justify-center bg-surface p-4 md:w-2/5">
+          {item.images.length ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={item.images[image]} alt={item.name} className="h-44 w-full rounded-card object-cover md:h-72" />
+          ) : <DishArt art={item.art} layers={s.layers} animate label={item.name} className="h-44 w-44 md:h-64 md:w-64" />}
+          {item.images.length > 1 && (
+            <div className="mt-2 flex gap-2">
+              {item.images.map((u, i) => <button key={u} aria-label={`Photo ${i + 1}`} onClick={() => setImage(i)} className={`h-2 w-2 rounded-full ${i === image ? "bg-accent" : "bg-line"}`} />)}
+            </div>
+          )}
