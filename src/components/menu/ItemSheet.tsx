@@ -26,3 +26,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
             <img src={item.images[image]} alt={item.name} className="h-44 w-full rounded-card object-cover md:h-72" />
           ) : <DishArt art={item.art} layers={s.layers} animate label={item.name} className="h-44 w-44 md:h-64 md:w-64" />}
           {item.images.length > 1 && (
+            <div className="mt-2 flex gap-2">
+              {item.images.map((u, i) => <button key={u} aria-label={`Photo ${i + 1}`} onClick={() => setImage(i)} className={`h-2 w-2 rounded-full ${i === image ? "bg-accent" : "bg-line"}`} />)}
