@@ -8,3 +8,5 @@ import { useSelection } from "./useSelection";
 
 export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currency: string; onClose(): void }) {
   const s = useSelection(item);
+  const [image, setImage] = useState(0);
+  useEffect(() => {
