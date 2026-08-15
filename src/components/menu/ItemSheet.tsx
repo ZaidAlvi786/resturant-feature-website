@@ -10,3 +10,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
   const s = useSelection(item);
   const [image, setImage] = useState(0);
   useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.body.style.overflow = "hidden";
