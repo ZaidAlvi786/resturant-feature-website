@@ -20,3 +20,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} data-lenis-prevent className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-6">
       <motion.div role="dialog" aria-modal="true" aria-label={item.name} initial={{ y: 80 }} animate={{ y: 0 }} exit={{ y: 80 }} onClick={(e) => e.stopPropagation()}
         className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[20px] bg-bg text-ink sm:rounded-card md:flex-row">
+        <div className="relative flex shrink-0 flex-col items-center justify-center bg-surface p-4 md:w-2/5">
+          {item.images.length ? (
