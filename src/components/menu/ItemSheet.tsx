@@ -30,3 +30,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
               {item.images.map((u, i) => <button key={u} aria-label={`Photo ${i + 1}`} onClick={() => setImage(i)} className={`h-2 w-2 rounded-full ${i === image ? "bg-accent" : "bg-line"}`} />)}
             </div>
           )}
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col">
