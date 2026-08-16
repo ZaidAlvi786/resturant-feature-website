@@ -40,3 +40,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
             <p className="text-sm text-muted">{item.description}</p>
             <dl className="grid gap-1 text-xs text-muted">
               {item.prepMinutes && <div>Usual preparation: about {item.prepMinutes} min</div>}
+              {item.ingredients.length > 0 && <div>Ingredients: {item.ingredients.join(", ")}</div>}
+              {item.allergens.length > 0 && <div><b className="text-ink">Allergens:</b> {item.allergens.join(", ")}</div>}
