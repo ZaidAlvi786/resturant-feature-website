@@ -30,3 +30,19 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
               {item.images.map((u, i) => <button key={u} aria-label={`Photo ${i + 1}`} onClick={() => setImage(i)} className={`h-2 w-2 rounded-full ${i === image ? "bg-accent" : "bg-line"}`} />)}
             </div>
           )}
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="flex-1 space-y-5 overflow-y-auto p-5">
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="h-display text-3xl">{item.name}</h2>
+              <button className="btn btn-ghost btn-sm" onClick={onClose}>Close</button>
+            </div>
+            <p className="text-sm text-muted">{item.description}</p>
+            <dl className="grid gap-1 text-xs text-muted">
+              {item.prepMinutes && <div>Usual preparation: about {item.prepMinutes} min</div>}
+              {item.ingredients.length > 0 && <div>Ingredients: {item.ingredients.join(", ")}</div>}
+              {item.allergens.length > 0 && <div><b className="text-ink">Allergens:</b> {item.allergens.join(", ")}</div>}
+              {item.diet.length > 0 && <div className="flex gap-1">{item.diet.map((d) => <span key={d} className="rounded-full border border-line px-2">{d}</span>)}</div>}
+            </dl>
+            {item.variants.length > 0 && (
+              <fieldset>
