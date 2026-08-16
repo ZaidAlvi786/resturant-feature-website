@@ -34,3 +34,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
         <div className="flex min-h-0 flex-1 flex-col">
           <div className="flex-1 space-y-5 overflow-y-auto p-5">
             <div className="flex items-start justify-between gap-3">
+              <h2 className="h-display text-3xl">{item.name}</h2>
+              <button className="btn btn-ghost btn-sm" onClick={onClose}>Close</button>
