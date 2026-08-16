@@ -44,3 +44,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
               {item.allergens.length > 0 && <div><b className="text-ink">Allergens:</b> {item.allergens.join(", ")}</div>}
               {item.diet.length > 0 && <div className="flex gap-1">{item.diet.map((d) => <span key={d} className="rounded-full border border-line px-2">{d}</span>)}</div>}
             </dl>
+            {item.variants.length > 0 && (
+              <fieldset>
