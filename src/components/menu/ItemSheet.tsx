@@ -38,3 +38,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
               <button className="btn btn-ghost btn-sm" onClick={onClose}>Close</button>
             </div>
             <p className="text-sm text-muted">{item.description}</p>
+            <dl className="grid gap-1 text-xs text-muted">
+              {item.prepMinutes && <div>Usual preparation: about {item.prepMinutes} min</div>}
