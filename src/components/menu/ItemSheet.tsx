@@ -62,3 +62,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
                     <label key={o.id} className="flex min-h-11 items-center gap-3 rounded-card border border-line px-3 text-sm has-checked:border-accent">
                       <input type={g.min === 1 && g.max === 1 ? "radio" : "checkbox"} className="accent-(--accent)" checked={s.chosen.includes(o.id)} disabled={!o.available} onChange={() => s.toggle(g, o.id)} />
                       <span className="flex-1">{o.name}{!o.available && " (sold out)"}</span>
+                      {o.price > 0 && <span className="text-muted">+{formatMoney(o.price, currency)}</span>}
+                    </label>
