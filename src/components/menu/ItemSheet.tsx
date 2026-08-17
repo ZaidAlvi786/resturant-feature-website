@@ -52,3 +52,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
                     <button key={v.id} aria-pressed={v.id === s.variantId} onClick={() => s.setVariant(v.id)} className={`btn btn-sm ${v.id === s.variantId ? "btn-primary" : "btn-ghost"}`}>{v.name}</button>
                   ))}
                 </div>
+              </fieldset>
+            )}
