@@ -64,3 +64,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
                       <span className="flex-1">{o.name}{!o.available && " (sold out)"}</span>
                       {o.price > 0 && <span className="text-muted">+{formatMoney(o.price, currency)}</span>}
                     </label>
+                  ))}
+                </div>
