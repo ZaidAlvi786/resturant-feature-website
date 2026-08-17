@@ -46,3 +46,23 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
             </dl>
             {item.variants.length > 0 && (
               <fieldset>
+                <legend className="mb-2 text-sm font-semibold">Size</legend>
+                <div className="flex flex-wrap gap-2">
+                  {item.variants.map((v) => (
+                    <button key={v.id} aria-pressed={v.id === s.variantId} onClick={() => s.setVariant(v.id)} className={`btn btn-sm ${v.id === s.variantId ? "btn-primary" : "btn-ghost"}`}>{v.name}</button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            {item.groups.map((g) => (
+              <fieldset key={g.id}>
+                <legend className="mb-2 text-sm font-semibold">{g.name} <span className="font-normal text-muted">{g.min ? "· required" : `· up to ${g.max}`}</span></legend>
+                <div className="space-y-1">
+                  {g.options.map((o) => (
+                    <label key={o.id} className="flex min-h-11 items-center gap-3 rounded-card border border-line px-3 text-sm has-checked:border-accent">
+                      <input type={g.min === 1 && g.max === 1 ? "radio" : "checkbox"} className="accent-(--accent)" checked={s.chosen.includes(o.id)} disabled={!o.available} onChange={() => s.toggle(g, o.id)} />
+                      <span className="flex-1">{o.name}{!o.available && " (sold out)"}</span>
+                      {o.price > 0 && <span className="text-muted">+{formatMoney(o.price, currency)}</span>}
+                    </label>
+                  ))}
+                </div>
