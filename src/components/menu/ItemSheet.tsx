@@ -50,3 +50,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
                 <div className="flex flex-wrap gap-2">
                   {item.variants.map((v) => (
                     <button key={v.id} aria-pressed={v.id === s.variantId} onClick={() => s.setVariant(v.id)} className={`btn btn-sm ${v.id === s.variantId ? "btn-primary" : "btn-ghost"}`}>{v.name}</button>
+                  ))}
+                </div>
