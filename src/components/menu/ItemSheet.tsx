@@ -46,3 +46,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
             </dl>
             {item.variants.length > 0 && (
               <fieldset>
+                <legend className="mb-2 text-sm font-semibold">Size</legend>
+                <div className="flex flex-wrap gap-2">
