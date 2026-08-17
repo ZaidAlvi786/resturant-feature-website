@@ -58,3 +58,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
               <fieldset key={g.id}>
                 <legend className="mb-2 text-sm font-semibold">{g.name} <span className="font-normal text-muted">{g.min ? "· required" : `· up to ${g.max}`}</span></legend>
                 <div className="space-y-1">
+                  {g.options.map((o) => (
+                    <label key={o.id} className="flex min-h-11 items-center gap-3 rounded-card border border-line px-3 text-sm has-checked:border-accent">
