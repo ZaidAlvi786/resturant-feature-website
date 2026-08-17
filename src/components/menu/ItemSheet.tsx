@@ -54,3 +54,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
                 </div>
               </fieldset>
             )}
+            {item.groups.map((g) => (
+              <fieldset key={g.id}>
