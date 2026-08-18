@@ -66,3 +66,19 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
                     </label>
                   ))}
                 </div>
+              </fieldset>
+            ))}
+            <label className="block"><span className="label">Note for the kitchen</span><input className="field" maxLength={200} value={s.notes} onChange={(e) => s.setNotes(e.target.value)} /></label>
+          </div>
+          <footer className="flex gap-3 border-t border-line p-4">
+            <div className="flex items-center gap-2">
+              <button aria-label="Less" className="btn btn-ghost btn-sm" disabled={s.quantity <= 1} onClick={() => s.setQuantity(s.quantity - 1)}>−</button>
+              <span className="w-6 text-center font-semibold">{s.quantity}</span>
+              <button aria-label="More" className="btn btn-ghost btn-sm" disabled={s.quantity >= 50} onClick={() => s.setQuantity(s.quantity + 1)}>+</button>
+            </div>
+            <button className="btn btn-primary flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={() => { s.commit(); onClose(); }}>
+              <span>{!item.available ? "Sold out" : s.missing ? `Choose ${s.missing.name.toLowerCase()}` : "Add to order"}</span>
+              <span>{formatMoney(s.unit * s.quantity, currency)}</span>
+            </button>
+          </footer>
+        </div>
