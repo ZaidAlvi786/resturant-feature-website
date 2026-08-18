@@ -70,3 +70,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
             ))}
             <label className="block"><span className="label">Note for the kitchen</span><input className="field" maxLength={200} value={s.notes} onChange={(e) => s.setNotes(e.target.value)} /></label>
           </div>
+          <footer className="flex gap-3 border-t border-line p-4">
+            <div className="flex items-center gap-2">
