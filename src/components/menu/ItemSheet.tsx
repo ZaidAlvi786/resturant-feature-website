@@ -68,3 +68,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
                 </div>
               </fieldset>
             ))}
+            <label className="block"><span className="label">Note for the kitchen</span><input className="field" maxLength={200} value={s.notes} onChange={(e) => s.setNotes(e.target.value)} /></label>
+          </div>
