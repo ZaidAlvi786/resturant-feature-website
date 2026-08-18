@@ -74,3 +74,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
             <div className="flex items-center gap-2">
               <button aria-label="Less" className="btn btn-ghost btn-sm" disabled={s.quantity <= 1} onClick={() => s.setQuantity(s.quantity - 1)}>−</button>
               <span className="w-6 text-center font-semibold">{s.quantity}</span>
+              <button aria-label="More" className="btn btn-ghost btn-sm" disabled={s.quantity >= 50} onClick={() => s.setQuantity(s.quantity + 1)}>+</button>
+            </div>
