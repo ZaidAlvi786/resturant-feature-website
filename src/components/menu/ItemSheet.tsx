@@ -80,3 +80,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
               <span>{!item.available ? "Sold out" : s.missing ? `Choose ${s.missing.name.toLowerCase()}` : "Add to order"}</span>
               <span>{formatMoney(s.unit * s.quantity, currency)}</span>
             </button>
+          </footer>
+        </div>
