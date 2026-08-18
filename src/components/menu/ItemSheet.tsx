@@ -66,3 +66,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
                     </label>
                   ))}
                 </div>
+              </fieldset>
+            ))}
