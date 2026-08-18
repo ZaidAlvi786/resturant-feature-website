@@ -78,3 +78,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
             </div>
             <button className="btn btn-primary flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={() => { s.commit(); onClose(); }}>
               <span>{!item.available ? "Sold out" : s.missing ? `Choose ${s.missing.name.toLowerCase()}` : "Add to order"}</span>
+              <span>{formatMoney(s.unit * s.quantity, currency)}</span>
+            </button>
