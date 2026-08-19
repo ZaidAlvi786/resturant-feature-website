@@ -84,3 +84,5 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
         </div>
       </motion.div>
     </motion.div>
+  );
+}
