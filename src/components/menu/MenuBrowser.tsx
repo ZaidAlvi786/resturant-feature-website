@@ -18,3 +18,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
   const rank = (id: string | null) => menu.categories.findIndex((c) => c.id === id);
   const items = menu.items.filter((i) =>
     (category === "all" || i.categoryId === category) &&
+    (!diet || i.diet.includes(diet)) &&
+    (!q || `${i.name} ${i.description} ${i.ingredients.join(" ")}`.toLowerCase().includes(q)))
