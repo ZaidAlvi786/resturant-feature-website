@@ -6,3 +6,5 @@ import type { Menu, MenuItem } from "@/modules/types";
 import { DishCard } from "./DishCard";
 import { ItemSheet } from "./ItemSheet";
 
+export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { menu: Menu; currency: string; initialItem?: string; initialCategory?: string }) {
+  const [category, setCategory] = useState(initialCategory ?? "all");
