@@ -12,3 +12,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
   const [diet, setDiet] = useState("");
   const [open, setOpen] = useState<MenuItem | null>(() => menu.items.find((i) => i.slug === initialItem && !i.builder) ?? null);
   const close = useCallback(() => setOpen(null), []);
+  const diets = useMemo(() => [...new Set(menu.items.flatMap((i) => i.diet))], [menu]);
+  const q = query.trim().toLowerCase();
