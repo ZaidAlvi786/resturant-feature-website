@@ -14,3 +14,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
   const close = useCallback(() => setOpen(null), []);
   const diets = useMemo(() => [...new Set(menu.items.flatMap((i) => i.diet))], [menu]);
   const q = query.trim().toLowerCase();
+  /** Keeps each category together, in the same order as the chips, when everything is shown. */
+  const rank = (id: string | null) => menu.categories.findIndex((c) => c.id === id);
