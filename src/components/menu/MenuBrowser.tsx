@@ -10,3 +10,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
   const [category, setCategory] = useState(initialCategory ?? "all");
   const [query, setQuery] = useState("");
   const [diet, setDiet] = useState("");
+  const [open, setOpen] = useState<MenuItem | null>(() => menu.items.find((i) => i.slug === initialItem && !i.builder) ?? null);
+  const close = useCallback(() => setOpen(null), []);
