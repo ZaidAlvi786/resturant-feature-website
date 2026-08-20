@@ -24,3 +24,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
 
   return (
     <>
+      <div className="flex flex-wrap gap-2">
+        <input type="search" aria-label="Search the menu" placeholder="Search dishes or ingredients" value={query} onChange={(e) => setQuery(e.target.value)} className="field max-w-sm flex-1" />
