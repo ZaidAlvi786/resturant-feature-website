@@ -6,3 +6,23 @@ import type { Menu, MenuItem } from "@/modules/types";
 import { DishCard } from "./DishCard";
 import { ItemSheet } from "./ItemSheet";
 
+export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { menu: Menu; currency: string; initialItem?: string; initialCategory?: string }) {
+  const [category, setCategory] = useState(initialCategory ?? "all");
+  const [query, setQuery] = useState("");
+  const [diet, setDiet] = useState("");
+  const [open, setOpen] = useState<MenuItem | null>(() => menu.items.find((i) => i.slug === initialItem && !i.builder) ?? null);
+  const close = useCallback(() => setOpen(null), []);
+  const diets = useMemo(() => [...new Set(menu.items.flatMap((i) => i.diet))], [menu]);
+  const q = query.trim().toLowerCase();
+  /** Keeps each category together, in the same order as the chips, when everything is shown. */
+  const rank = (id: string | null) => menu.categories.findIndex((c) => c.id === id);
+  const items = menu.items.filter((i) =>
+    (category === "all" || i.categoryId === category) &&
+    (!diet || i.diet.includes(diet)) &&
+    (!q || `${i.name} ${i.description} ${i.ingredients.join(" ")}`.toLowerCase().includes(q)))
+    .sort((x, y) => rank(x.categoryId) - rank(y.categoryId));
+
+  return (
+    <>
+      <div className="flex flex-wrap gap-2">
+        <input type="search" aria-label="Search the menu" placeholder="Search dishes or ingredients" value={query} onChange={(e) => setQuery(e.target.value)} className="field max-w-sm flex-1" />
