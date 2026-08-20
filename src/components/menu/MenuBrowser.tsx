@@ -22,3 +22,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
     (!q || `${i.name} ${i.description} ${i.ingredients.join(" ")}`.toLowerCase().includes(q)))
     .sort((x, y) => rank(x.categoryId) - rank(y.categoryId));
 
+  return (
+    <>
