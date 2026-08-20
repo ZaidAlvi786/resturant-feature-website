@@ -16,3 +16,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
   const q = query.trim().toLowerCase();
   /** Keeps each category together, in the same order as the chips, when everything is shown. */
   const rank = (id: string | null) => menu.categories.findIndex((c) => c.id === id);
+  const items = menu.items.filter((i) =>
+    (category === "all" || i.categoryId === category) &&
