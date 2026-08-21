@@ -30,3 +30,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
           <select aria-label="Dietary filter" className="field w-auto" value={diet} onChange={(e) => setDiet(e.target.value)}>
             <option value="">All diets</option>
             {diets.map((d) => <option key={d}>{d}</option>)}
+          </select>
+        )}
