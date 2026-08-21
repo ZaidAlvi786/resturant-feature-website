@@ -32,3 +32,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
             {diets.map((d) => <option key={d}>{d}</option>)}
           </select>
         )}
+      </div>
+      <nav aria-label="Categories" className="no-scrollbar sticky top-16 z-20 -mx-4 mt-3 flex gap-2 overflow-x-auto bg-bg/95 px-4 py-3">
