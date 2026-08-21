@@ -34,3 +34,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
         )}
       </div>
       <nav aria-label="Categories" className="no-scrollbar sticky top-16 z-20 -mx-4 mt-3 flex gap-2 overflow-x-auto bg-bg/95 px-4 py-3">
+        {[{ id: "all", name: "Everything" }, ...menu.categories].map((c) => {
+          const sample = menu.items.find((i) => i.categoryId === c.id && !i.builder);
