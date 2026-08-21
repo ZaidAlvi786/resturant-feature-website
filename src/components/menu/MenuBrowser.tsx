@@ -42,3 +42,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
               {on && <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-accent" />}
               {sample && <DishImage item={{ ...sample, name: "" }} className="relative -ml-2 h-8 w-8 rounded-full!" />}
               <span className="relative">{c.name}</span>
+            </button>
+          );
