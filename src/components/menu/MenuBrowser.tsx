@@ -26,3 +26,21 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
     <>
       <div className="flex flex-wrap gap-2">
         <input type="search" aria-label="Search the menu" placeholder="Search dishes or ingredients" value={query} onChange={(e) => setQuery(e.target.value)} className="field max-w-sm flex-1" />
+        {diets.length > 0 && (
+          <select aria-label="Dietary filter" className="field w-auto" value={diet} onChange={(e) => setDiet(e.target.value)}>
+            <option value="">All diets</option>
+            {diets.map((d) => <option key={d}>{d}</option>)}
+          </select>
+        )}
+      </div>
+      <nav aria-label="Categories" className="no-scrollbar sticky top-16 z-20 -mx-4 mt-3 flex gap-2 overflow-x-auto bg-bg/95 px-4 py-3">
+        {[{ id: "all", name: "Everything" }, ...menu.categories].map((c) => {
+          const sample = menu.items.find((i) => i.categoryId === c.id && !i.builder);
+          const on = category === c.id;
+          return (
+            <button key={c.id} aria-pressed={on} onClick={() => setCategory(c.id)} className={`relative flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold ${on ? "text-accent-ink" : "bg-surface"}`}>
+              {on && <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-accent" />}
+              {sample && <DishImage item={{ ...sample, name: "" }} className="relative -ml-2 h-8 w-8 rounded-full!" />}
+              <span className="relative">{c.name}</span>
+            </button>
+          );
