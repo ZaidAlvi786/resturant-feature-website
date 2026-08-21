@@ -38,3 +38,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
           const sample = menu.items.find((i) => i.categoryId === c.id && !i.builder);
           const on = category === c.id;
           return (
+            <button key={c.id} aria-pressed={on} onClick={() => setCategory(c.id)} className={`relative flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold ${on ? "text-accent-ink" : "bg-surface"}`}>
+              {on && <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-accent" />}
