@@ -44,3 +44,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
               <span className="relative">{c.name}</span>
             </button>
           );
+        })}
+      </nav>
