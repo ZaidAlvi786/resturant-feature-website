@@ -44,3 +44,19 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
               <span className="relative">{c.name}</span>
             </button>
           );
+        })}
+      </nav>
+      <motion.div layout className="mt-2 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+        <AnimatePresence mode="popLayout">
+          {items.map((item) => (
+            <motion.div layout key={item.id} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }}>
+              <DishCard item={item} currency={currency} onSelect={setOpen} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+      {!items.length && <p className="py-20 text-center text-muted">No dishes match. Try a different search or category.</p>}
+      <AnimatePresence>{open && <ItemSheet key={open.id} item={open} currency={currency} onClose={close} />}</AnimatePresence>
+    </>
+  );
+}
