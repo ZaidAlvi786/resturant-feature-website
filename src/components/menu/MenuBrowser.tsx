@@ -46,3 +46,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
           );
         })}
       </nav>
+      <motion.div layout className="mt-2 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+        <AnimatePresence mode="popLayout">
