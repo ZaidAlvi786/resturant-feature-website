@@ -50,3 +50,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
         <AnimatePresence mode="popLayout">
           {items.map((item) => (
             <motion.div layout key={item.id} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }}>
+              <DishCard item={item} currency={currency} onSelect={setOpen} />
+            </motion.div>
