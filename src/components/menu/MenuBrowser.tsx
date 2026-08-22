@@ -56,3 +56,5 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
         </AnimatePresence>
       </motion.div>
       {!items.length && <p className="py-20 text-center text-muted">No dishes match. Try a different search or category.</p>}
+      <AnimatePresence>{open && <ItemSheet key={open.id} item={open} currency={currency} onClose={close} />}</AnimatePresence>
+    </>
