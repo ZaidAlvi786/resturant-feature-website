@@ -16,3 +16,4 @@ export function useSelection(item: MenuItem) {
   const toggle = (group: AddOnGroup, id: string) =>
     setChosen((all) => {
       const inGroup = group.options.filter((o) => all.includes(o.id)).map((o) => o.id);
+      if (all.includes(id)) return group.min === 1 && group.max === 1 ? all : all.filter((x) => x !== id);
