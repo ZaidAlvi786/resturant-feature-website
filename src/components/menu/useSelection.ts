@@ -12,3 +12,5 @@ export function useSelection(item: MenuItem) {
     item.groups.flatMap((g) => (item.builder ? [] : g.options.filter((o) => o.available).slice(0, g.min).map((o) => o.id))));
   const [quantity, setQuantity] = useState(1);
   const [notes, setNotes] = useState("");
+
+  const toggle = (group: AddOnGroup, id: string) =>
