@@ -10,3 +10,5 @@ export function useSelection(item: MenuItem) {
   const [variantId, setVariant] = useState((item.variants.find((v) => v.isDefault) ?? item.variants[0])?.id ?? null);
   const [chosen, setChosen] = useState<string[]>(() =>
     item.groups.flatMap((g) => (item.builder ? [] : g.options.filter((o) => o.available).slice(0, g.min).map((o) => o.id))));
+  const [quantity, setQuantity] = useState(1);
+  const [notes, setNotes] = useState("");
