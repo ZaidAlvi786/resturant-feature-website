@@ -8,3 +8,5 @@ import type { AddOnGroup, MenuItem } from "@/modules/types";
 export function useSelection(item: MenuItem) {
   const { add } = useCart();
   const [variantId, setVariant] = useState((item.variants.find((v) => v.isDefault) ?? item.variants[0])?.id ?? null);
+  const [chosen, setChosen] = useState<string[]>(() =>
+    item.groups.flatMap((g) => (item.builder ? [] : g.options.filter((o) => o.available).slice(0, g.min).map((o) => o.id))));
