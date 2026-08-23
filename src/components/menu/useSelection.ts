@@ -19,3 +19,5 @@ export function useSelection(item: MenuItem) {
       if (all.includes(id)) return group.min === 1 && group.max === 1 ? all : all.filter((x) => x !== id);
       if (group.max === 1) return [...all.filter((x) => !inGroup.includes(x)), id];
       return inGroup.length >= group.max ? all : [...all, id];
+    });
+
