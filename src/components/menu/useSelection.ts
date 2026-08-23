@@ -14,3 +14,5 @@ export function useSelection(item: MenuItem) {
   const [notes, setNotes] = useState("");
 
   const toggle = (group: AddOnGroup, id: string) =>
+    setChosen((all) => {
+      const inGroup = group.options.filter((o) => all.includes(o.id)).map((o) => o.id);
