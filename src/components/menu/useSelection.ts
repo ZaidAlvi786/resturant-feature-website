@@ -31,3 +31,5 @@ export function useSelection(item: MenuItem) {
     commit() {
       const size = item.variants.find((v) => v.id === variantId)?.name;
       add({ itemId: item.id, variantId, addOnIds: chosen, quantity, notes: notes.trim() || undefined, name: item.name,
+        detail: [size, ...options.map((o) => o.name)].filter(Boolean).join(" · "), preview: unit });
+    },
