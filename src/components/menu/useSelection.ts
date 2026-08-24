@@ -33,3 +33,5 @@ export function useSelection(item: MenuItem) {
       add({ itemId: item.id, variantId, addOnIds: chosen, quantity, notes: notes.trim() || undefined, name: item.name,
         detail: [size, ...options.map((o) => o.name)].filter(Boolean).join(" · "), preview: unit });
     },
+  };
+}
