@@ -27,3 +27,5 @@ export function useSelection(item: MenuItem) {
 
   return {
     variantId, setVariant, chosen, toggle, quantity, setQuantity, notes, setNotes, unit, missing,
+    layers: options.flatMap((o) => (o.layer ? [o.layer] : [])),
+    commit() {
