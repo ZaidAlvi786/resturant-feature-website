@@ -29,3 +29,5 @@ export function useSelection(item: MenuItem) {
     variantId, setVariant, chosen, toggle, quantity, setQuantity, notes, setNotes, unit, missing,
     layers: options.flatMap((o) => (o.layer ? [o.layer] : [])),
     commit() {
+      const size = item.variants.find((v) => v.id === variantId)?.name;
+      add({ itemId: item.id, variantId, addOnIds: chosen, quantity, notes: notes.trim() || undefined, name: item.name,
