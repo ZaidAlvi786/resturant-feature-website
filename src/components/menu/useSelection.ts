@@ -25,3 +25,5 @@ export function useSelection(item: MenuItem) {
   const missing = item.groups.find((g) => g.options.filter((o) => chosen.includes(o.id)).length < g.min);
   const unit = unitPrice(item, variantId, chosen);
 
+  return {
+    variantId, setVariant, chosen, toggle, quantity, setQuantity, notes, setNotes, unit, missing,
