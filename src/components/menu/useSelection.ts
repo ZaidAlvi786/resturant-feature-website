@@ -23,3 +23,5 @@ export function useSelection(item: MenuItem) {
 
   const options = item.groups.flatMap((g) => g.options).filter((o) => chosen.includes(o.id));
   const missing = item.groups.find((g) => g.options.filter((o) => chosen.includes(o.id)).length < g.min);
+  const unit = unitPrice(item, variantId, chosen);
+
