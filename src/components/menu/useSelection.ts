@@ -23,3 +23,15 @@ export function useSelection(item: MenuItem) {
 
   const options = item.groups.flatMap((g) => g.options).filter((o) => chosen.includes(o.id));
   const missing = item.groups.find((g) => g.options.filter((o) => chosen.includes(o.id)).length < g.min);
+  const unit = unitPrice(item, variantId, chosen);
+
+  return {
+    variantId, setVariant, chosen, toggle, quantity, setQuantity, notes, setNotes, unit, missing,
+    layers: options.flatMap((o) => (o.layer ? [o.layer] : [])),
+    commit() {
+      const size = item.variants.find((v) => v.id === variantId)?.name;
+      add({ itemId: item.id, variantId, addOnIds: chosen, quantity, notes: notes.trim() || undefined, name: item.name,
+        detail: [size, ...options.map((o) => o.name)].filter(Boolean).join(" · "), preview: unit });
+    },
+  };
+}
