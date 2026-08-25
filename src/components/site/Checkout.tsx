@@ -12,3 +12,5 @@ const labels: Record<OrderType, string> = { dine_in: "Dine in", takeaway: "Picku
 export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   const router = useRouter();
   const { lines, ready, currency, tableNumber, clear } = useCart();
+  const types = (Object.keys(labels) as OrderType[]).filter((t) => enabled[t] && (t !== "dine_in" || tableNumber));
+  const [type, setType] = useState<OrderType>(types[0] ?? "takeaway");
