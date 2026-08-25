@@ -8,3 +8,5 @@ import { formatMoney } from "@/lib/money";
 import type { OrderType, Totals } from "@/modules/types";
 
 const labels: Record<OrderType, string> = { dine_in: "Dine in", takeaway: "Pickup", delivery: "Delivery" };
+
+export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
