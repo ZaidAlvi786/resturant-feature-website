@@ -6,3 +6,5 @@ import { CartLines, useCart } from "@/components/cart/CartProvider";
 import { api } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
 import type { OrderType, Totals } from "@/modules/types";
+
+const labels: Record<OrderType, string> = { dine_in: "Dine in", takeaway: "Pickup", delivery: "Delivery" };
