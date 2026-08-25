@@ -4,3 +4,5 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CartLines, useCart } from "@/components/cart/CartProvider";
 import { api } from "@/lib/client";
+import { formatMoney } from "@/lib/money";
+import type { OrderType, Totals } from "@/modules/types";
