@@ -1,2 +1,18 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { CartLines, useCart } from "@/components/cart/CartProvider";
+import { api } from "@/lib/client";
+import { formatMoney } from "@/lib/money";
+import type { OrderType, Totals } from "@/modules/types";
+
+const labels: Record<OrderType, string> = { dine_in: "Dine in", takeaway: "Pickup", delivery: "Delivery" };
+
+export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
+  const router = useRouter();
+  const { lines, ready, currency, tableNumber, clear } = useCart();
+  const types = (Object.keys(labels) as OrderType[]).filter((t) => enabled[t] && (t !== "dine_in" || tableNumber));
+  const [type, setType] = useState<OrderType>(types[0] ?? "takeaway");
+  const [promo, setPromo] = useState("");
+  const [applied, setApplied] = useState("");
