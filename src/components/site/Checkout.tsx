@@ -32,3 +32,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
     setTotals(null);
     api<{ totals: Totals }>("/api/quote", "POST", JSON.parse(signature))
       .then((q) => { if (live) { setTotals(q.totals); setProblem(""); } })
+      .catch((e) => {
+        if (!live) return;
