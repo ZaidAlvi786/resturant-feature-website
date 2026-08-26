@@ -28,3 +28,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
 
   useEffect(() => {
     if (!ready || !lines.length) return;
+    let live = true;
+    setTotals(null);
