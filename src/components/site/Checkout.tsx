@@ -16,3 +16,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   const [type, setType] = useState<OrderType>(types[0] ?? "takeaway");
   const [promo, setPromo] = useState("");
   const [applied, setApplied] = useState("");
+  const [totals, setTotals] = useState<Totals | null>(null);
+  const [problem, setProblem] = useState("");
