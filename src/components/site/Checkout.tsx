@@ -18,3 +18,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   const [applied, setApplied] = useState("");
   const [totals, setTotals] = useState<Totals | null>(null);
   const [problem, setProblem] = useState("");
+  // Kept apart from `problem`: dropping the bad code re-quotes, which clears `problem` again.
+  const [promoProblem, setPromoProblem] = useState("");
