@@ -34,3 +34,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
       .then((q) => { if (live) { setTotals(q.totals); setProblem(""); } })
       .catch((e) => {
         if (!live) return;
+        if (e.code === "invalid_promo") { setPromoProblem(e.message); setApplied(""); }
+        else setProblem(e.message);
