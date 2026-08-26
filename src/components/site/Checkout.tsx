@@ -36,3 +36,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         if (!live) return;
         if (e.code === "invalid_promo") { setPromoProblem(e.message); setApplied(""); }
         else setProblem(e.message);
+      });
+    return () => { live = false; };
