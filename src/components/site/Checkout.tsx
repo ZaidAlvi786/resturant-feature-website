@@ -22,3 +22,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   const [promoProblem, setPromoProblem] = useState("");
   const [sending, setSending] = useState(false);
   const attempt = useRef({ signature: "", key: "" });
+
+  const payload = { type, promoCode: applied || undefined, lines: lines.map(({ itemId, variantId, addOnIds, quantity, notes }) => ({ itemId, variantId, addOnIds, quantity, notes })) };
