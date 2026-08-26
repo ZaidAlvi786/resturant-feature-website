@@ -24,3 +24,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   const attempt = useRef({ signature: "", key: "" });
 
   const payload = { type, promoCode: applied || undefined, lines: lines.map(({ itemId, variantId, addOnIds, quantity, notes }) => ({ itemId, variantId, addOnIds, quantity, notes })) };
+  const signature = JSON.stringify(payload);
+
