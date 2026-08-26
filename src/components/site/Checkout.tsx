@@ -16,3 +16,25 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   const [type, setType] = useState<OrderType>(types[0] ?? "takeaway");
   const [promo, setPromo] = useState("");
   const [applied, setApplied] = useState("");
+  const [totals, setTotals] = useState<Totals | null>(null);
+  const [problem, setProblem] = useState("");
+  // Kept apart from `problem`: dropping the bad code re-quotes, which clears `problem` again.
+  const [promoProblem, setPromoProblem] = useState("");
+  const [sending, setSending] = useState(false);
+  const attempt = useRef({ signature: "", key: "" });
+
+  const payload = { type, promoCode: applied || undefined, lines: lines.map(({ itemId, variantId, addOnIds, quantity, notes }) => ({ itemId, variantId, addOnIds, quantity, notes })) };
+  const signature = JSON.stringify(payload);
+
+  useEffect(() => {
+    if (!ready || !lines.length) return;
+    let live = true;
+    setTotals(null);
+    api<{ totals: Totals }>("/api/quote", "POST", JSON.parse(signature))
+      .then((q) => { if (live) { setTotals(q.totals); setProblem(""); } })
+      .catch((e) => {
+        if (!live) return;
+        if (e.code === "invalid_promo") { setPromoProblem(e.message); setApplied(""); }
+        else setProblem(e.message);
+      });
+    return () => { live = false; };
