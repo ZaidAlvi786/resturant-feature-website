@@ -20,3 +20,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   const [problem, setProblem] = useState("");
   // Kept apart from `problem`: dropping the bad code re-quotes, which clears `problem` again.
   const [promoProblem, setPromoProblem] = useState("");
+  const [sending, setSending] = useState(false);
+  const attempt = useRef({ signature: "", key: "" });
