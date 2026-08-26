@@ -26,3 +26,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   const payload = { type, promoCode: applied || undefined, lines: lines.map(({ itemId, variantId, addOnIds, quantity, notes }) => ({ itemId, variantId, addOnIds, quantity, notes })) };
   const signature = JSON.stringify(payload);
 
+  useEffect(() => {
+    if (!ready || !lines.length) return;
