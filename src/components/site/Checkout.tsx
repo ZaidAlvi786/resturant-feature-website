@@ -30,3 +30,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
     if (!ready || !lines.length) return;
     let live = true;
     setTotals(null);
+    api<{ totals: Totals }>("/api/quote", "POST", JSON.parse(signature))
+      .then((q) => { if (live) { setTotals(q.totals); setProblem(""); } })
