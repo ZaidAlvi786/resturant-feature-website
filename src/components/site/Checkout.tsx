@@ -44,3 +44,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
     e.preventDefault();
     const form = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     // Retrying the same cart reuses the key, so a flaky connection can't create two orders.
+    const request = JSON.stringify([signature, form]);
+    if (attempt.current.signature !== request) attempt.current = { signature: request, key: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}` };
