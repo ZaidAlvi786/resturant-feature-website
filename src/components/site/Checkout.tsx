@@ -53,3 +53,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
       localStorage.setItem("orders", JSON.stringify([{ token: order.trackingToken, number: order.number }, ...recent].slice(0, 5)));
       router.push(`/order/${order.trackingToken}`);
       clear();
+    } catch (err) {
+      setProblem((err as Error).message);
