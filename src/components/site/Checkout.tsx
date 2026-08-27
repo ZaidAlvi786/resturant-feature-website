@@ -42,3 +42,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    // Retrying the same cart reuses the key, so a flaky connection can't create two orders.
