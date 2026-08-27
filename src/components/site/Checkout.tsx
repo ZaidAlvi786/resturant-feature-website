@@ -40,3 +40,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
     return () => { live = false; };
   }, [signature, ready, lines.length]);
 
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
