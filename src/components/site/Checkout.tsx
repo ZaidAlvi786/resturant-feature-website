@@ -38,3 +38,24 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         else setProblem(e.message);
       });
     return () => { live = false; };
+  }, [signature, ready, lines.length]);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    // Retrying the same cart reuses the key, so a flaky connection can't create two orders.
+    const request = JSON.stringify([signature, form]);
+    if (attempt.current.signature !== request) attempt.current = { signature: request, key: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}` };
+    setSending(true);
+    try {
+      const order = await api<{ number: number; trackingToken: string }>("/api/orders", "POST", { ...payload, ...form, idempotencyKey: attempt.current.key });
+      const recent = JSON.parse(localStorage.getItem("orders") ?? "[]");
+      localStorage.setItem("orders", JSON.stringify([{ token: order.trackingToken, number: order.number }, ...recent].slice(0, 5)));
+      router.push(`/order/${order.trackingToken}`);
+      clear();
+    } catch (err) {
+      setProblem((err as Error).message);
+      setSending(false);
+    }
+  }
+
