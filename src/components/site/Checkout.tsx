@@ -57,3 +57,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
       setProblem((err as Error).message);
       setSending(false);
     }
+  }
+
