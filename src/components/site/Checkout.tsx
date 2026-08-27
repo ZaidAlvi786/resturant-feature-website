@@ -49,3 +49,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
     setSending(true);
     try {
       const order = await api<{ number: number; trackingToken: string }>("/api/orders", "POST", { ...payload, ...form, idempotencyKey: attempt.current.key });
+      const recent = JSON.parse(localStorage.getItem("orders") ?? "[]");
+      localStorage.setItem("orders", JSON.stringify([{ token: order.trackingToken, number: order.number }, ...recent].slice(0, 5)));
