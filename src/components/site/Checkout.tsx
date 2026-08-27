@@ -38,3 +38,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         else setProblem(e.message);
       });
     return () => { live = false; };
+  }, [signature, ready, lines.length]);
+
