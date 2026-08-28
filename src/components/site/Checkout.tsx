@@ -65,3 +65,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
 
   const row = (label: string, value: number, show = value !== 0) => show && <div className="flex justify-between"><dt className="text-muted">{label}</dt><dd>{formatMoney(value, currency)}</dd></div>;
   return (
+    <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 md:grid-cols-2">
+      <section className="space-y-3"><h1 className="h-display text-4xl">Review your order</h1><CartLines /><Link href="/menu" className="inline-block text-sm text-muted">+ Add more</Link></section>
