@@ -63,3 +63,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   if (!lines.length && !sending)
     return <div className="p-16 text-center"><h1 className="h-display text-3xl">Your order is empty</h1><Link href="/menu" className="btn btn-primary mt-5">Browse the menu</Link></div>;
 
+  const row = (label: string, value: number, show = value !== 0) => show && <div className="flex justify-between"><dt className="text-muted">{label}</dt><dd>{formatMoney(value, currency)}</dd></div>;
+  return (
