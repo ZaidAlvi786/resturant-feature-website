@@ -61,3 +61,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
 
   if (!ready) return <p className="p-16 text-center text-muted">Loading your order…</p>;
   if (!lines.length && !sending)
+    return <div className="p-16 text-center"><h1 className="h-display text-3xl">Your order is empty</h1><Link href="/menu" className="btn btn-primary mt-5">Browse the menu</Link></div>;
+
