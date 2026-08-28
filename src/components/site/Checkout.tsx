@@ -59,3 +59,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
     }
   }
 
+  if (!ready) return <p className="p-16 text-center text-muted">Loading your order…</p>;
+  if (!lines.length && !sending)
