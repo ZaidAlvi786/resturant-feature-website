@@ -59,3 +59,17 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
     }
   }
 
+  if (!ready) return <p className="p-16 text-center text-muted">Loading your order…</p>;
+  if (!lines.length && !sending)
+    return <div className="p-16 text-center"><h1 className="h-display text-3xl">Your order is empty</h1><Link href="/menu" className="btn btn-primary mt-5">Browse the menu</Link></div>;
+
+  const row = (label: string, value: number, show = value !== 0) => show && <div className="flex justify-between"><dt className="text-muted">{label}</dt><dd>{formatMoney(value, currency)}</dd></div>;
+  return (
+    <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 md:grid-cols-2">
+      <section className="space-y-3"><h1 className="h-display text-4xl">Review your order</h1><CartLines /><Link href="/menu" className="inline-block text-sm text-muted">+ Add more</Link></section>
+      <form method="post" onSubmit={submit} className="card space-y-4 self-start p-5">
+        <div role="group" aria-label="Order type" className="flex gap-2">
+          {types.map((t) => <button type="button" key={t} aria-pressed={t === type} onClick={() => setType(t)} className={`btn btn-sm flex-1 ${t === type ? "btn-primary" : "btn-ghost"}`}>{labels[t]}{t === "dine_in" && ` · Table ${tableNumber}`}</button>)}
+        </div>
+        {!tableNumber && enabled.dine_in && <p className="text-xs text-muted">Eating with us? Scan the QR code on your table to order to your seat.</p>}
+        <label className="block"><span className="label">Your name{type === "dine_in" && " (optional)"}</span><input name="customerName" className="field" autoComplete="name" required={type !== "dine_in"} maxLength={80} /></label>
