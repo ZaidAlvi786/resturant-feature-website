@@ -69,3 +69,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
       <section className="space-y-3"><h1 className="h-display text-4xl">Review your order</h1><CartLines /><Link href="/menu" className="inline-block text-sm text-muted">+ Add more</Link></section>
       <form method="post" onSubmit={submit} className="card space-y-4 self-start p-5">
         <div role="group" aria-label="Order type" className="flex gap-2">
+          {types.map((t) => <button type="button" key={t} aria-pressed={t === type} onClick={() => setType(t)} className={`btn btn-sm flex-1 ${t === type ? "btn-primary" : "btn-ghost"}`}>{labels[t]}{t === "dine_in" && ` · Table ${tableNumber}`}</button>)}
+        </div>
