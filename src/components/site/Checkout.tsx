@@ -67,3 +67,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   return (
     <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 md:grid-cols-2">
       <section className="space-y-3"><h1 className="h-display text-4xl">Review your order</h1><CartLines /><Link href="/menu" className="inline-block text-sm text-muted">+ Add more</Link></section>
+      <form method="post" onSubmit={submit} className="card space-y-4 self-start p-5">
+        <div role="group" aria-label="Order type" className="flex gap-2">
