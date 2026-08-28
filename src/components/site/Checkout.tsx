@@ -71,3 +71,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         <div role="group" aria-label="Order type" className="flex gap-2">
           {types.map((t) => <button type="button" key={t} aria-pressed={t === type} onClick={() => setType(t)} className={`btn btn-sm flex-1 ${t === type ? "btn-primary" : "btn-ghost"}`}>{labels[t]}{t === "dine_in" && ` · Table ${tableNumber}`}</button>)}
         </div>
+        {!tableNumber && enabled.dine_in && <p className="text-xs text-muted">Eating with us? Scan the QR code on your table to order to your seat.</p>}
+        <label className="block"><span className="label">Your name{type === "dine_in" && " (optional)"}</span><input name="customerName" className="field" autoComplete="name" required={type !== "dine_in"} maxLength={80} /></label>
