@@ -77,3 +77,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         {type === "delivery" && <label className="block"><span className="label">Delivery address</span><textarea name="deliveryAddress" className="field" rows={2} required maxLength={300} /></label>}
         <label className="block"><span className="label">Anything we should know?</span><textarea name="notes" className="field" rows={2} maxLength={300} /></label>
         <div className="flex gap-2">
+          <input aria-label="Discount code" placeholder="Discount code" value={promo} onChange={(e) => { setPromo(e.target.value.toUpperCase()); setPromoProblem(""); }} className="field" maxLength={30} />
+          <button type="button" className="btn btn-ghost" onClick={() => { setProblem(""); setPromoProblem(""); setApplied(promo); }}>Apply</button>
