@@ -85,3 +85,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
           {totals ? <>
             {row("Subtotal", totals.subtotal, true)}{row("Discount", -totals.discount)}{row("Service charge", totals.serviceCharge)}
             {row("Delivery", totals.deliveryFee)}{row("Tax", totals.tax)}
+            <div className="flex justify-between pt-2 text-lg font-bold"><dt>Total</dt><dd>{formatMoney(totals.total, currency)}</dd></div>
+          </> : !problem && <p className="text-muted">Calculating…</p>}
