@@ -79,3 +79,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         <div className="flex gap-2">
           <input aria-label="Discount code" placeholder="Discount code" value={promo} onChange={(e) => { setPromo(e.target.value.toUpperCase()); setPromoProblem(""); }} className="field" maxLength={30} />
           <button type="button" className="btn btn-ghost" onClick={() => { setProblem(""); setPromoProblem(""); setApplied(promo); }}>Apply</button>
+        </div>
+        {promoProblem && <p role="alert" className="text-sm font-semibold text-accent">{promoProblem}</p>}
