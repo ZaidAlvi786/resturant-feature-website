@@ -81,3 +81,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
           <button type="button" className="btn btn-ghost" onClick={() => { setProblem(""); setPromoProblem(""); setApplied(promo); }}>Apply</button>
         </div>
         {promoProblem && <p role="alert" className="text-sm font-semibold text-accent">{promoProblem}</p>}
+        <dl className="space-y-1 border-t border-line pt-3 text-sm">
+          {totals ? <>
