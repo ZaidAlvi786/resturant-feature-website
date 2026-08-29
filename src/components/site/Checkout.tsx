@@ -73,3 +73,23 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         </div>
         {!tableNumber && enabled.dine_in && <p className="text-xs text-muted">Eating with us? Scan the QR code on your table to order to your seat.</p>}
         <label className="block"><span className="label">Your name{type === "dine_in" && " (optional)"}</span><input name="customerName" className="field" autoComplete="name" required={type !== "dine_in"} maxLength={80} /></label>
+        {type !== "dine_in" && <label className="block"><span className="label">Phone</span><input name="customerPhone" type="tel" className="field" autoComplete="tel" required maxLength={30} /></label>}
+        {type === "delivery" && <label className="block"><span className="label">Delivery address</span><textarea name="deliveryAddress" className="field" rows={2} required maxLength={300} /></label>}
+        <label className="block"><span className="label">Anything we should know?</span><textarea name="notes" className="field" rows={2} maxLength={300} /></label>
+        <div className="flex gap-2">
+          <input aria-label="Discount code" placeholder="Discount code" value={promo} onChange={(e) => { setPromo(e.target.value.toUpperCase()); setPromoProblem(""); }} className="field" maxLength={30} />
+          <button type="button" className="btn btn-ghost" onClick={() => { setProblem(""); setPromoProblem(""); setApplied(promo); }}>Apply</button>
+        </div>
+        {promoProblem && <p role="alert" className="text-sm font-semibold text-accent">{promoProblem}</p>}
+        <dl className="space-y-1 border-t border-line pt-3 text-sm">
+          {totals ? <>
+            {row("Subtotal", totals.subtotal, true)}{row("Discount", -totals.discount)}{row("Service charge", totals.serviceCharge)}
+            {row("Delivery", totals.deliveryFee)}{row("Tax", totals.tax)}
+            <div className="flex justify-between pt-2 text-lg font-bold"><dt>Total</dt><dd>{formatMoney(totals.total, currency)}</dd></div>
+          </> : !problem && <p className="text-muted">Calculating…</p>}
+        </dl>
+        {problem && <p role="alert" className="text-sm font-semibold text-accent">{problem}</p>}
+        <button className="btn btn-primary w-full" disabled={!totals || sending || !types.length}>{sending ? "Sending…" : "Place order"}</button>
+        <p className="text-center text-xs text-muted">{type === "dine_in" ? "Pay at the restaurant." : "Pay on collection or delivery."}</p>
+      </form>
+    </div>
