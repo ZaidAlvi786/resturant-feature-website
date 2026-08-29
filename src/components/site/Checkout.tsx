@@ -73,3 +73,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         </div>
         {!tableNumber && enabled.dine_in && <p className="text-xs text-muted">Eating with us? Scan the QR code on your table to order to your seat.</p>}
         <label className="block"><span className="label">Your name{type === "dine_in" && " (optional)"}</span><input name="customerName" className="field" autoComplete="name" required={type !== "dine_in"} maxLength={80} /></label>
+        {type !== "dine_in" && <label className="block"><span className="label">Phone</span><input name="customerPhone" type="tel" className="field" autoComplete="tel" required maxLength={30} /></label>}
+        {type === "delivery" && <label className="block"><span className="label">Delivery address</span><textarea name="deliveryAddress" className="field" rows={2} required maxLength={300} /></label>}
