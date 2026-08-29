@@ -89,3 +89,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
           </> : !problem && <p className="text-muted">Calculating…</p>}
         </dl>
         {problem && <p role="alert" className="text-sm font-semibold text-accent">{problem}</p>}
+        <button className="btn btn-primary w-full" disabled={!totals || sending || !types.length}>{sending ? "Sending…" : "Place order"}</button>
+        <p className="text-center text-xs text-muted">{type === "dine_in" ? "Pay at the restaurant." : "Pay on collection or delivery."}</p>
