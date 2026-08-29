@@ -83,3 +83,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         {promoProblem && <p role="alert" className="text-sm font-semibold text-accent">{promoProblem}</p>}
         <dl className="space-y-1 border-t border-line pt-3 text-sm">
           {totals ? <>
+            {row("Subtotal", totals.subtotal, true)}{row("Discount", -totals.discount)}{row("Service charge", totals.serviceCharge)}
+            {row("Delivery", totals.deliveryFee)}{row("Tax", totals.tax)}
