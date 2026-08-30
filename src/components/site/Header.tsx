@@ -1,0 +1,20 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useCart } from "@/components/cart/CartProvider";
+
+export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: string | null; tableNumber: number | null }) {
+  const { lines, open } = useCart();
+  const path = usePathname();
+  const [recent, setRecent] = useState<string | null>(null);
+  useEffect(() => { setRecent(JSON.parse(localStorage.getItem("orders") ?? "[]")[0]?.token ?? null); }, [path]);
+  const [menu, setMenu] = useState(false);
+  useEffect(() => setMenu(false), [path]);
+  const count = lines.reduce((s, l) => s + l.quantity, 0);
+  return (
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-bg/95 px-4 sm:px-8">
+      <Link href="/" className="h-display flex min-w-0 items-center gap-2 text-xl">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {logoUrl && <img src={logoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />}
+        <span className="truncate">{name}</span>
