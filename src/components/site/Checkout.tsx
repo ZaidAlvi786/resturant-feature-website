@@ -93,3 +93,5 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
         <p className="text-center text-xs text-muted">{type === "dine_in" ? "Pay at the restaurant." : "Pay on collection or delivery."}</p>
       </form>
     </div>
+  );
+}
