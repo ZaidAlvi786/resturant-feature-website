@@ -10,3 +10,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
   const [recent, setRecent] = useState<string | null>(null);
   useEffect(() => { setRecent(JSON.parse(localStorage.getItem("orders") ?? "[]")[0]?.token ?? null); }, [path]);
   const [menu, setMenu] = useState(false);
+  useEffect(() => setMenu(false), [path]);
+  const count = lines.reduce((s, l) => s + l.quantity, 0);
