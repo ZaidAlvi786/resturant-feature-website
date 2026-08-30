@@ -6,3 +6,5 @@ import { useCart } from "@/components/cart/CartProvider";
 
 export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: string | null; tableNumber: number | null }) {
   const { lines, open } = useCart();
+  const path = usePathname();
+  const [recent, setRecent] = useState<string | null>(null);
