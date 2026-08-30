@@ -14,3 +14,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
   const count = lines.reduce((s, l) => s + l.quantity, 0);
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-bg/95 px-4 sm:px-8">
+      <Link href="/" className="h-display flex min-w-0 items-center gap-2 text-xl">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
