@@ -12,3 +12,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
   const count = lines.reduce((s, l) => s + l.quantity, 0);
+  return (
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-bg/95 px-4 sm:px-8">
