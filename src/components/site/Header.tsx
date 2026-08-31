@@ -19,3 +19,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
         {logoUrl && <img src={logoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />}
         <span className="truncate">{name}</span>
       </Link>
+      <nav className="flex shrink-0 items-center gap-1 text-sm font-semibold sm:gap-4">
+        {tableNumber && <span className="rounded-full border border-accent px-3 py-1 text-xs text-accent">Table {tableNumber}</span>}
