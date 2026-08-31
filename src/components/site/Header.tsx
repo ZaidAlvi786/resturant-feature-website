@@ -18,3 +18,18 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {logoUrl && <img src={logoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />}
         <span className="truncate">{name}</span>
+      </Link>
+      <nav className="flex shrink-0 items-center gap-1 text-sm font-semibold sm:gap-4">
+        {tableNumber && <span className="rounded-full border border-accent px-3 py-1 text-xs text-accent">Table {tableNumber}</span>}
+        <Link href="/menu" aria-current={path === "/menu" ? "page" : undefined} className="underline-grow hidden px-2 py-2 aria-[current=page]:text-accent sm:block">Menu</Link>
+        {recent && <Link href={`/order/${recent}`} className="underline-grow hidden px-2 py-2 sm:block">My order</Link>}
+        <Link href="/reserve" className="underline-grow hidden px-2 py-2 sm:block">Reserve</Link>
+        <button onClick={open} className="btn btn-primary btn-sm" aria-label={`Your order, ${count} items`}>Order{count > 0 && ` (${count})`}</button>
+        <button onClick={() => setMenu(!menu)} className="btn btn-ghost btn-sm sm:hidden" aria-expanded={menu} aria-controls="site-menu" aria-label="Menu and more">{menu ? "✕" : "☰"}</button>
+      </nav>
+      {menu && (
+        <div id="site-menu" className="page-in absolute inset-x-0 top-16 flex flex-col border-b border-line bg-bg px-4 py-2 text-base font-semibold shadow-xl sm:hidden" onClick={() => setMenu(false)}>
+          <Link href="/menu" className="py-3">Menu</Link>
+          {recent && <Link href={`/order/${recent}`} className="py-3">My order</Link>}
+          <Link href="/reserve" className="py-3">Reserve a table</Link>
+        </div>
