@@ -25,3 +25,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
         {recent && <Link href={`/order/${recent}`} className="underline-grow hidden px-2 py-2 sm:block">My order</Link>}
         <Link href="/reserve" className="underline-grow hidden px-2 py-2 sm:block">Reserve</Link>
         <button onClick={open} className="btn btn-primary btn-sm" aria-label={`Your order, ${count} items`}>Order{count > 0 && ` (${count})`}</button>
+        <button onClick={() => setMenu(!menu)} className="btn btn-ghost btn-sm sm:hidden" aria-expanded={menu} aria-controls="site-menu" aria-label="Menu and more">{menu ? "✕" : "☰"}</button>
+      </nav>
