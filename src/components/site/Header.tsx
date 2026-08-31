@@ -27,3 +27,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
         <button onClick={open} className="btn btn-primary btn-sm" aria-label={`Your order, ${count} items`}>Order{count > 0 && ` (${count})`}</button>
         <button onClick={() => setMenu(!menu)} className="btn btn-ghost btn-sm sm:hidden" aria-expanded={menu} aria-controls="site-menu" aria-label="Menu and more">{menu ? "✕" : "☰"}</button>
       </nav>
+      {menu && (
+        <div id="site-menu" className="page-in absolute inset-x-0 top-16 flex flex-col border-b border-line bg-bg px-4 py-2 text-base font-semibold shadow-xl sm:hidden" onClick={() => setMenu(false)}>
