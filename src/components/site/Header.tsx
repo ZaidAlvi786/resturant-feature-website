@@ -31,3 +31,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
         <div id="site-menu" className="page-in absolute inset-x-0 top-16 flex flex-col border-b border-line bg-bg px-4 py-2 text-base font-semibold shadow-xl sm:hidden" onClick={() => setMenu(false)}>
           <Link href="/menu" className="py-3">Menu</Link>
           {recent && <Link href={`/order/${recent}`} className="py-3">My order</Link>}
+          <Link href="/reserve" className="py-3">Reserve a table</Link>
+        </div>
