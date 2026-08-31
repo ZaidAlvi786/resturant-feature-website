@@ -18,3 +18,4 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {logoUrl && <img src={logoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />}
         <span className="truncate">{name}</span>
+      </Link>
