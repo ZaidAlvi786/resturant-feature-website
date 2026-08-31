@@ -21,3 +21,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
       </Link>
       <nav className="flex shrink-0 items-center gap-1 text-sm font-semibold sm:gap-4">
         {tableNumber && <span className="rounded-full border border-accent px-3 py-1 text-xs text-accent">Table {tableNumber}</span>}
+        <Link href="/menu" aria-current={path === "/menu" ? "page" : undefined} className="underline-grow hidden px-2 py-2 aria-[current=page]:text-accent sm:block">Menu</Link>
+        {recent && <Link href={`/order/${recent}`} className="underline-grow hidden px-2 py-2 sm:block">My order</Link>}
