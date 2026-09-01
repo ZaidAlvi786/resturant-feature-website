@@ -35,3 +35,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
         </div>
       )}
     </header>
+  );
+}
