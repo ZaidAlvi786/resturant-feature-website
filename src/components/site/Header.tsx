@@ -33,3 +33,5 @@ export function Header({ name, logoUrl, tableNumber }: { name: string; logoUrl: 
           {recent && <Link href={`/order/${recent}`} className="py-3">My order</Link>}
           <Link href="/reserve" className="py-3">Reserve a table</Link>
         </div>
+      )}
+    </header>
