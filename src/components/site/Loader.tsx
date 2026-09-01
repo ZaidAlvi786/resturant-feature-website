@@ -6,3 +6,5 @@ export function Loader({ name, className = "" }: { name: string; className?: str
         <circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" strokeWidth="4" />
         <circle cx="50" cy="50" r="44" fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" pathLength="100" strokeDasharray="28 72" className="loader-ring" />
         <text x="50" y="50" textAnchor="middle" dominantBaseline="central" className="font-display" fontSize="34" fontWeight="600" fill="var(--ink)">{name.charAt(0)}</text>
+      </svg>
+      <p className="h-display mt-4 text-2xl">{name}</p>
