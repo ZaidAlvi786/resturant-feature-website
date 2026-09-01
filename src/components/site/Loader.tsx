@@ -10,3 +10,5 @@ export function Loader({ name, className = "" }: { name: string; className?: str
       <p className="h-display mt-4 text-2xl">{name}</p>
       <div className="mt-4 h-1 w-40 overflow-hidden rounded-full bg-line"><div className="loader-fill h-full bg-accent" /></div>
     </div>
+  );
+}
