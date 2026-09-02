@@ -10,3 +10,5 @@ export function Progress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
 
+  useEffect(() => {
+    const start = (e: MouseEvent) => {
