@@ -19,3 +19,5 @@ export function Progress() {
     };
     document.addEventListener("click", start, true);
     return () => document.removeEventListener("click", start, true);
+  }, []);
+  useEffect(() => { setLoading((s) => (s === "busy" ? "done" : s)); }, [path]);
