@@ -6,3 +6,5 @@ import { useEffect, useState } from "react";
 /** Loading bar for moves between pages, plus a thin line showing how far down the page you are. */
 export function Progress() {
   const path = usePathname();
+  const [loading, setLoading] = useState<"idle" | "busy" | "done">("idle");
+  const { scrollYProgress } = useScroll();
