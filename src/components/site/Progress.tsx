@@ -2,3 +2,5 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+
+/** Loading bar for moves between pages, plus a thin line showing how far down the page you are. */
