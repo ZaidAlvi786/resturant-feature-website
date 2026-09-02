@@ -14,3 +14,5 @@ export function Progress() {
     const start = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || link.target || link.hasAttribute("download")) return;
+      if (link.origin === location.origin && link.pathname !== location.pathname) setLoading("busy");
