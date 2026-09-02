@@ -16,3 +16,4 @@ export function Progress() {
       const link = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
       if (!link || link.target || link.hasAttribute("download")) return;
       if (link.origin === location.origin && link.pathname !== location.pathname) setLoading("busy");
+    };
