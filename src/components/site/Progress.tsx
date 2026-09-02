@@ -8,3 +8,5 @@ export function Progress() {
   const path = usePathname();
   const [loading, setLoading] = useState<"idle" | "busy" | "done">("idle");
   const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
+
