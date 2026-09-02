@@ -17,3 +17,5 @@ export function Progress() {
       if (!link || link.target || link.hasAttribute("download")) return;
       if (link.origin === location.origin && link.pathname !== location.pathname) setLoading("busy");
     };
+    document.addEventListener("click", start, true);
+    return () => document.removeEventListener("click", start, true);
