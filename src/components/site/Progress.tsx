@@ -23,3 +23,5 @@ export function Progress() {
   useEffect(() => { setLoading((s) => (s === "busy" ? "done" : s)); }, [path]);
   useEffect(() => {
     if (loading === "idle") return;
+    // A navigation that never lands must not leave the bar up.
+    const t = setTimeout(() => setLoading("idle"), loading === "done" ? 450 : 8000);
