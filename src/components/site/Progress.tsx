@@ -21,3 +21,17 @@ export function Progress() {
     return () => document.removeEventListener("click", start, true);
   }, []);
   useEffect(() => { setLoading((s) => (s === "busy" ? "done" : s)); }, [path]);
+  useEffect(() => {
+    if (loading === "idle") return;
+    // A navigation that never lands must not leave the bar up.
+    const t = setTimeout(() => setLoading("idle"), loading === "done" ? 450 : 8000);
+    return () => clearTimeout(t);
+  }, [loading]);
+
+  return (
+    <>
+      <motion.div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-accent opacity-60" style={{ scaleX }} />
+      {loading !== "idle" && <div role="progressbar" aria-label="Loading page" className={`route-bar ${loading === "done" ? "route-bar-done" : ""}`} />}
+    </>
+  );
+}
