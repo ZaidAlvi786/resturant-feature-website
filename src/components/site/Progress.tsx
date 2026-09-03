@@ -25,3 +25,5 @@ export function Progress() {
     if (loading === "idle") return;
     // A navigation that never lands must not leave the bar up.
     const t = setTimeout(() => setLoading("idle"), loading === "done" ? 450 : 8000);
+    return () => clearTimeout(t);
+  }, [loading]);
