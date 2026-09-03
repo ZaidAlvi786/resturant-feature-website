@@ -33,3 +33,5 @@ export function Progress() {
       <motion.div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-accent opacity-60" style={{ scaleX }} />
       {loading !== "idle" && <div role="progressbar" aria-label="Loading page" className={`route-bar ${loading === "done" ? "route-bar-done" : ""}`} />}
     </>
+  );
+}
