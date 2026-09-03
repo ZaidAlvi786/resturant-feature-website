@@ -21,3 +21,5 @@ export function Progress() {
     return () => document.removeEventListener("click", start, true);
   }, []);
   useEffect(() => { setLoading((s) => (s === "busy" ? "done" : s)); }, [path]);
+  useEffect(() => {
+    if (loading === "idle") return;
