@@ -27,3 +27,5 @@ export function Progress() {
     const t = setTimeout(() => setLoading("idle"), loading === "done" ? 450 : 8000);
     return () => clearTimeout(t);
   }, [loading]);
+
+  return (
