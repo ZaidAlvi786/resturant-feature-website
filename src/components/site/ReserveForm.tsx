@@ -14,3 +14,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    setState({ busy: true });
