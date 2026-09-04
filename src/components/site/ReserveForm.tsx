@@ -1,0 +1,24 @@
+"use client";
+import { useState } from "react";
+import { api, useApi } from "@/lib/client";
+import type { Slot } from "@/modules/reservations";
+
+export function ReserveForm({ today, maxParty }: { today: string; maxParty: number }) {
+  const [date, setDate] = useState(today);
+  const [guests, setGuests] = useState(Math.min(2, maxParty));
+  const [time, setTime] = useState("");
+  const [state, setState] = useState<{ busy?: boolean; done?: boolean; error?: string }>({});
+  const ready = date && guests >= 1 && guests <= maxParty;
+  const { data, error, reload } = useApi<{ slots: Slot[] }>(ready ? `/api/reservations/availability?date=${date}&guests=${guests}` : null);
+  const chosen = data?.slots.find((s) => s.time === time && s.available);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    setState({ busy: true });
+    try {
+      await api("/api/reservations", "POST", { name: f.name, phone: f.phone, note: f.note, date, guests, time });
+      setState({ done: true });
+    } catch (err) {
+      setState({ error: (err as Error).message });
+      setTime("");
