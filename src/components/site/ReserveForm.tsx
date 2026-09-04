@@ -16,3 +16,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     setState({ busy: true });
+    try {
+      await api("/api/reservations", "POST", { name: f.name, phone: f.phone, note: f.note, date, guests, time });
