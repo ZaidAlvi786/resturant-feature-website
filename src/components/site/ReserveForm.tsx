@@ -12,3 +12,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
   const { data, error, reload } = useApi<{ slots: Slot[] }>(ready ? `/api/reservations/availability?date=${date}&guests=${guests}` : null);
   const chosen = data?.slots.find((s) => s.time === time && s.available);
 
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
