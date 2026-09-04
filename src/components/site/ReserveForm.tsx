@@ -18,3 +18,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
     setState({ busy: true });
     try {
       await api("/api/reservations", "POST", { name: f.name, phone: f.phone, note: f.note, date, guests, time });
+      setState({ done: true });
+    } catch (err) {
