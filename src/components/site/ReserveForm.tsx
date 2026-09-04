@@ -8,3 +8,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
   const [guests, setGuests] = useState(Math.min(2, maxParty));
   const [time, setTime] = useState("");
   const [state, setState] = useState<{ busy?: boolean; done?: boolean; error?: string }>({});
+  const ready = date && guests >= 1 && guests <= maxParty;
+  const { data, error, reload } = useApi<{ slots: Slot[] }>(ready ? `/api/reservations/availability?date=${date}&guests=${guests}` : null);
