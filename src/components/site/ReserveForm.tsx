@@ -32,3 +32,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
       <label><span className="label">Date</span><input type="date" required min={today} value={date} onChange={(e) => { setDate(e.target.value); setTime(""); }} className="field" /></label>
       <label><span className="label">Guests (up to {maxParty})</span><input type="number" min={1} max={maxParty} required value={guests || ""} onChange={(e) => { setGuests(Number(e.target.value)); setTime(""); }} className="field" /></label>
       <fieldset className="sm:col-span-2">
+        <legend className="label">Time</legend>
+        {error ? <p className="text-sm text-accent">{error.message}</p>
