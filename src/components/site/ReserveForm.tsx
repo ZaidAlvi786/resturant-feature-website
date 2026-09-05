@@ -42,3 +42,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
                 <button type="button" key={s.time} disabled={!s.available} aria-pressed={s.time === time} onClick={() => setTime(s.time)}
                   className={`btn btn-sm ${s.time === time ? "btn-primary" : "btn-ghost"} ${s.available ? "" : "line-through"}`}>{s.time}</button>
               ))}
+            </div>
+          )}
