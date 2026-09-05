@@ -22,3 +22,25 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
     } catch (err) {
       setState({ error: (err as Error).message });
       setTime("");
+      void reload();
+    }
+  }
+  if (state.done)
+    return <div role="status" className="card p-6"><h2 className="h-display text-2xl">Request received</h2><p className="mt-2 text-muted">{date} at {time} for {guests}. It isn’t confirmed yet. The team will call you.</p></div>;
+  return (
+    <form method="post" onSubmit={submit} className="card grid gap-4 p-5 sm:grid-cols-2">
+      <label><span className="label">Date</span><input type="date" required min={today} value={date} onChange={(e) => { setDate(e.target.value); setTime(""); }} className="field" /></label>
+      <label><span className="label">Guests (up to {maxParty})</span><input type="number" min={1} max={maxParty} required value={guests || ""} onChange={(e) => { setGuests(Number(e.target.value)); setTime(""); }} className="field" /></label>
+      <fieldset className="sm:col-span-2">
+        <legend className="label">Time</legend>
+        {error ? <p className="text-sm text-accent">{error.message}</p>
+          : !data ? <p className="text-sm text-muted">{ready ? "Checking availability…" : "Choose a date and party size."}</p>
+          : !data.slots.length ? <p className="text-sm text-muted">We’re not taking bookings on this date. Try another day.</p>
+          : (
+            <div className="grid max-h-52 grid-cols-4 gap-2 overflow-y-auto">
+              {data.slots.map((s) => (
+                <button type="button" key={s.time} disabled={!s.available} aria-pressed={s.time === time} onClick={() => setTime(s.time)}
+                  className={`btn btn-sm ${s.time === time ? "btn-primary" : "btn-ghost"} ${s.available ? "" : "line-through"}`}>{s.time}</button>
+              ))}
+            </div>
+          )}
