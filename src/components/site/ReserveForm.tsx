@@ -28,3 +28,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
   if (state.done)
     return <div role="status" className="card p-6"><h2 className="h-display text-2xl">Request received</h2><p className="mt-2 text-muted">{date} at {time} for {guests}. It isn’t confirmed yet. The team will call you.</p></div>;
   return (
+    <form method="post" onSubmit={submit} className="card grid gap-4 p-5 sm:grid-cols-2">
+      <label><span className="label">Date</span><input type="date" required min={today} value={date} onChange={(e) => { setDate(e.target.value); setTime(""); }} className="field" /></label>
