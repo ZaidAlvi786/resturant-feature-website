@@ -36,3 +36,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
         {error ? <p className="text-sm text-accent">{error.message}</p>
           : !data ? <p className="text-sm text-muted">{ready ? "Checking availability…" : "Choose a date and party size."}</p>
           : !data.slots.length ? <p className="text-sm text-muted">We’re not taking bookings on this date. Try another day.</p>
+          : (
+            <div className="grid max-h-52 grid-cols-4 gap-2 overflow-y-auto">
