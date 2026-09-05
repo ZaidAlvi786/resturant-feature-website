@@ -26,3 +26,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
     }
   }
   if (state.done)
+    return <div role="status" className="card p-6"><h2 className="h-display text-2xl">Request received</h2><p className="mt-2 text-muted">{date} at {time} for {guests}. It isn’t confirmed yet. The team will call you.</p></div>;
+  return (
