@@ -24,3 +24,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
       setTime("");
       void reload();
     }
+  }
+  if (state.done)
