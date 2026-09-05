@@ -22,3 +22,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
     } catch (err) {
       setState({ error: (err as Error).message });
       setTime("");
+      void reload();
+    }
