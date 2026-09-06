@@ -44,3 +44,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
               ))}
             </div>
           )}
+        {data && data.slots.length > 0 && !data.slots.some((s) => s.available) && <p className="mt-2 text-sm text-muted">Fully booked for this party size.</p>}
+      </fieldset>
