@@ -44,3 +44,13 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
               ))}
             </div>
           )}
+        {data && data.slots.length > 0 && !data.slots.some((s) => s.available) && <p className="mt-2 text-sm text-muted">Fully booked for this party size.</p>}
+      </fieldset>
+      <label className="sm:col-span-2"><span className="label">Name</span><input name="name" autoComplete="name" required maxLength={80} className="field" /></label>
+      <label className="sm:col-span-2"><span className="label">Phone</span><input name="phone" type="tel" autoComplete="tel" required minLength={5} maxLength={30} className="field" /></label>
+      <label className="sm:col-span-2"><span className="label">Note (optional)</span><textarea name="note" rows={2} maxLength={300} className="field" /></label>
+      {state.error && <p role="alert" className="text-sm text-accent sm:col-span-2">{state.error}</p>}
+      <button className="btn btn-primary sm:col-span-2" disabled={state.busy || !chosen}>{state.busy ? "Sending…" : chosen ? `Request ${time}` : "Choose a time"}</button>
+    </form>
+  );
+}
