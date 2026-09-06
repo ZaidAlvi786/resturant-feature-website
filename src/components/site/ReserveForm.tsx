@@ -52,3 +52,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
       {state.error && <p role="alert" className="text-sm text-accent sm:col-span-2">{state.error}</p>}
       <button className="btn btn-primary sm:col-span-2" disabled={state.busy || !chosen}>{state.busy ? "Sending…" : chosen ? `Request ${time}` : "Choose a time"}</button>
     </form>
+  );
+}
