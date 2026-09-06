@@ -48,3 +48,5 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
       </fieldset>
       <label className="sm:col-span-2"><span className="label">Name</span><input name="name" autoComplete="name" required maxLength={80} className="field" /></label>
       <label className="sm:col-span-2"><span className="label">Phone</span><input name="phone" type="tel" autoComplete="tel" required minLength={5} maxLength={30} className="field" /></label>
+      <label className="sm:col-span-2"><span className="label">Note (optional)</span><textarea name="note" rows={2} maxLength={300} className="field" /></label>
+      {state.error && <p role="alert" className="text-sm text-accent sm:col-span-2">{state.error}</p>}
