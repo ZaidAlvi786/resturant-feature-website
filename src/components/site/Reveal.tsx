@@ -8,3 +8,4 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
       {children}
     </motion.section>
   );
+}
