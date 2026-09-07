@@ -9,3 +9,5 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
     </motion.section>
   );
 }
+
+export function HeroDish({ art }: { art: string }) {
