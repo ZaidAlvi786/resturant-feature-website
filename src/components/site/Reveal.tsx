@@ -13,3 +13,5 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
 export function HeroDish({ art }: { art: string }) {
   const { scrollY } = useScroll();
   const rotate = useTransform(scrollY, [0, 900], [0, 80]);
+  return (
+    <motion.div initial={{ scale: 0.7, rotate: -40, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 70, damping: 16 }}>
