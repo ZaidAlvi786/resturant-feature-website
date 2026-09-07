@@ -17,3 +17,5 @@ export function HeroDish({ art }: { art: string }) {
     <motion.div initial={{ scale: 0.7, rotate: -40, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 70, damping: 16 }}>
       <motion.div style={{ rotate }}><DishArt art={art} className="w-full drop-shadow-2xl" /></motion.div>
     </motion.div>
+  );
+}
