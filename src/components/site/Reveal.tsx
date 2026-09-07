@@ -11,3 +11,5 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
 }
 
 export function HeroDish({ art }: { art: string }) {
+  const { scrollY } = useScroll();
+  const rotate = useTransform(scrollY, [0, 900], [0, 80]);
