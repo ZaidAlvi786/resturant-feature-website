@@ -8,3 +8,5 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.12, allowNestedScroll: true, stopInertiaOnNavigate: true });
+    return () => lenis.destroy();
+  }, []);
