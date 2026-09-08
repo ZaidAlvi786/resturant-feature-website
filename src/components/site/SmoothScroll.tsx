@@ -10,3 +10,5 @@ export function SmoothScroll() {
     const lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.12, allowNestedScroll: true, stopInertiaOnNavigate: true });
     return () => lenis.destroy();
   }, []);
+  return null;
+}
