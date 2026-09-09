@@ -10,3 +10,5 @@ import type { OrderStatus } from "@/modules/types";
 
 const steps: OrderStatus[] = ["pending", "confirmed", "preparing", "ready", "served", "completed"];
 
+export function Tracker({ token }: { token: string }) {
+  const { data: order, error, reload } = useApi<OrderView>(`/api/orders/${token}`);
