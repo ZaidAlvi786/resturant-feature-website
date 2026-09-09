@@ -14,3 +14,5 @@ export function Tracker({ token }: { token: string }) {
   const { data: order, error, reload } = useApi<OrderView>(`/api/orders/${token}`);
   const connected = useLive(order ? `/api/orders/${token}/stream` : null, reload);
   const [cancelError, setCancelError] = useState("");
+
+  if (!order) return <p className="p-16 text-center text-muted">{error ? error.message : "Loading your order…"}</p>;
