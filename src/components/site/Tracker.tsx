@@ -4,3 +4,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { api, useApi, useLive } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
+import { statusLabel } from "@/modules/order-state";
+import type { OrderView } from "@/modules/orders";
+import type { OrderStatus } from "@/modules/types";
+
+const steps: OrderStatus[] = ["pending", "confirmed", "preparing", "ready", "served", "completed"];
+
+export function Tracker({ token }: { token: string }) {
+  const { data: order, error, reload } = useApi<OrderView>(`/api/orders/${token}`);
+  const connected = useLive(order ? `/api/orders/${token}/stream` : null, reload);
+  const [cancelError, setCancelError] = useState("");
+
+  if (!order) return <p className="p-16 text-center text-muted">{error ? error.message : "Loading your order…"}</p>;
