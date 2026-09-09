@@ -6,3 +6,5 @@ import { api, useApi, useLive } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
 import { statusLabel } from "@/modules/order-state";
 import type { OrderView } from "@/modules/orders";
+import type { OrderStatus } from "@/modules/types";
+
