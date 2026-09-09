@@ -8,3 +8,5 @@ import { statusLabel } from "@/modules/order-state";
 import type { OrderView } from "@/modules/orders";
 import type { OrderStatus } from "@/modules/types";
 
+const steps: OrderStatus[] = ["pending", "confirmed", "preparing", "ready", "served", "completed"];
+
