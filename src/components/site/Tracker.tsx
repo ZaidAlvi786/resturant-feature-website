@@ -22,3 +22,5 @@ export function Tracker({ token }: { token: string }) {
   const index = steps.indexOf(order.status);
   const timeline = [
     { key: "placed", label: "Order placed", done: true, current: false, at: at("pending") },
+    ...steps.map((s, i) => ({
+      key: s, label: statusLabel(s, order.type), current: order.status === s,
