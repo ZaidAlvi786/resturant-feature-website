@@ -24,3 +24,5 @@ export function Tracker({ token }: { token: string }) {
     { key: "placed", label: "Order placed", done: true, current: false, at: at("pending") },
     ...steps.map((s, i) => ({
       key: s, label: statusLabel(s, order.type), current: order.status === s,
+      done: i < index || order.status === "completed", at: s === "pending" ? undefined : at(s),
+    })),
