@@ -16,3 +16,19 @@ export function Tracker({ token }: { token: string }) {
   const [cancelError, setCancelError] = useState("");
 
   if (!order) return <p className="p-16 text-center text-muted">{error ? error.message : "Loading your order…"}</p>;
+  const stopped = order.status === "rejected" || order.status === "cancelled";
+  const at = (s: OrderStatus) => order.history.find((h) => h.status === s)?.at;
+  const time = (value?: string) => value && new Date(value).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const index = steps.indexOf(order.status);
+  const timeline = [
+    { key: "placed", label: "Order placed", done: true, current: false, at: at("pending") },
+    ...steps.map((s, i) => ({
+      key: s, label: statusLabel(s, order.type), current: order.status === s,
+      done: i < index || order.status === "completed", at: s === "pending" ? undefined : at(s),
+    })),
+  ];
+
+  return (
+    <div className="mx-auto max-w-lg px-4 py-8">
+      <p className="eyebrow">{order.tableNumber ? `Table ${order.tableNumber}` : order.type.replace("_", " ")}</p>
+      <h1 className="h-display text-5xl">Order #{order.number}</h1>
