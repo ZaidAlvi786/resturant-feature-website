@@ -20,3 +20,5 @@ export function Tracker({ token }: { token: string }) {
   const at = (s: OrderStatus) => order.history.find((h) => h.status === s)?.at;
   const time = (value?: string) => value && new Date(value).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   const index = steps.indexOf(order.status);
+  const timeline = [
+    { key: "placed", label: "Order placed", done: true, current: false, at: at("pending") },
