@@ -30,3 +30,5 @@ export function Tracker({ token }: { token: string }) {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-8">
+      <p className="eyebrow">{order.tableNumber ? `Table ${order.tableNumber}` : order.type.replace("_", " ")}</p>
+      <h1 className="h-display text-5xl">Order #{order.number}</h1>
