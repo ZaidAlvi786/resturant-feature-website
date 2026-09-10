@@ -16,3 +16,5 @@ export function Tracker({ token }: { token: string }) {
   const [cancelError, setCancelError] = useState("");
 
   if (!order) return <p className="p-16 text-center text-muted">{error ? error.message : "Loading your order…"}</p>;
+  const stopped = order.status === "rejected" || order.status === "cancelled";
+  const at = (s: OrderStatus) => order.history.find((h) => h.status === s)?.at;
