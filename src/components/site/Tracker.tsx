@@ -47,3 +47,5 @@ export function Tracker({ token }: { token: string }) {
           {timeline.map((step, i) => (
             <li key={step.key} aria-current={step.current ? "step" : undefined} className="relative flex gap-4 pb-6 last:pb-0">
               {i < timeline.length - 1 && <span className={`absolute left-[11px] top-6 h-full w-0.5 ${step.done ? "bg-accent" : "bg-line"}`} />}
+              <span className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs ${step.done ? "border-accent bg-accent text-accent-ink" : step.current ? "border-accent bg-bg" : "border-line bg-bg"}`}>
+                {step.done ? "✓" : step.current && <motion.span animate={{ scale: [1, 1.7, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="h-2 w-2 rounded-full bg-accent" />}
