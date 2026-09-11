@@ -39,3 +39,5 @@ export function Tracker({ token }: { token: string }) {
       {stopped ? (
         <div role="alert" className="card mt-6 border-accent p-5">
           <p className="font-semibold">{order.status === "rejected" ? "The restaurant couldn’t take this order." : "This order was cancelled."}</p>
+          {order.statusReason && <p className="mt-1 text-sm text-muted">{order.statusReason}</p>}
+          <Link href="/menu" className="btn btn-primary mt-4">Back to the menu</Link>
