@@ -36,3 +36,6 @@ export function Tracker({ token }: { token: string }) {
       {order.estimatedMinutes && !stopped && index >= 1 && index < 3 && <p className="text-sm text-muted">The kitchen estimated {order.estimatedMinutes} minutes from confirmation ({time(at("confirmed"))}).</p>}
       {!connected && <p role="status" className="mt-2 text-xs text-muted">Reconnecting to live updates…</p>}
 
+      {stopped ? (
+        <div role="alert" className="card mt-6 border-accent p-5">
+          <p className="font-semibold">{order.status === "rejected" ? "The restaurant couldn’t take this order." : "This order was cancelled."}</p>
