@@ -32,3 +32,28 @@ export function Tracker({ token }: { token: string }) {
     <div className="mx-auto max-w-lg px-4 py-8">
       <p className="eyebrow">{order.tableNumber ? `Table ${order.tableNumber}` : order.type.replace("_", " ")}</p>
       <h1 className="h-display text-5xl">Order #{order.number}</h1>
+      <motion.p key={order.status} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} aria-live="polite" className="mt-2 text-xl text-accent">{statusLabel(order.status, order.type)}</motion.p>
+      {order.estimatedMinutes && !stopped && index >= 1 && index < 3 && <p className="text-sm text-muted">The kitchen estimated {order.estimatedMinutes} minutes from confirmation ({time(at("confirmed"))}).</p>}
+      {!connected && <p role="status" className="mt-2 text-xs text-muted">Reconnecting to live updates…</p>}
+
+      {stopped ? (
+        <div role="alert" className="card mt-6 border-accent p-5">
+          <p className="font-semibold">{order.status === "rejected" ? "The restaurant couldn’t take this order." : "This order was cancelled."}</p>
+          {order.statusReason && <p className="mt-1 text-sm text-muted">{order.statusReason}</p>}
+          <Link href="/menu" className="btn btn-primary mt-4">Back to the menu</Link>
+        </div>
+      ) : (
+        <ol className="mt-8">
+          {timeline.map((step, i) => (
+            <li key={step.key} aria-current={step.current ? "step" : undefined} className="relative flex gap-4 pb-6 last:pb-0">
+              {i < timeline.length - 1 && <span className={`absolute left-[11px] top-6 h-full w-0.5 ${step.done ? "bg-accent" : "bg-line"}`} />}
+              <span className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs ${step.done ? "border-accent bg-accent text-accent-ink" : step.current ? "border-accent bg-bg" : "border-line bg-bg"}`}>
+                {step.done ? "✓" : step.current && <motion.span animate={{ scale: [1, 1.7, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="h-2 w-2 rounded-full bg-accent" />}
+              </span>
+              <span className={step.done || step.current ? "font-semibold" : "text-muted"}>{step.label}</span>
+              <span className="ml-auto text-sm text-muted">{time(step.at)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+
