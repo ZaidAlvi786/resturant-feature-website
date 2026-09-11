@@ -51,3 +51,5 @@ export function Tracker({ token }: { token: string }) {
                 {step.done ? "✓" : step.current && <motion.span animate={{ scale: [1, 1.7, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="h-2 w-2 rounded-full bg-accent" />}
               </span>
               <span className={step.done || step.current ? "font-semibold" : "text-muted"}>{step.label}</span>
+              <span className="ml-auto text-sm text-muted">{time(step.at)}</span>
+            </li>
