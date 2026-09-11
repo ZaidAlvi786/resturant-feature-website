@@ -45,3 +45,5 @@ export function Tracker({ token }: { token: string }) {
       ) : (
         <ol className="mt-8">
           {timeline.map((step, i) => (
+            <li key={step.key} aria-current={step.current ? "step" : undefined} className="relative flex gap-4 pb-6 last:pb-0">
+              {i < timeline.length - 1 && <span className={`absolute left-[11px] top-6 h-full w-0.5 ${step.done ? "bg-accent" : "bg-line"}`} />}
