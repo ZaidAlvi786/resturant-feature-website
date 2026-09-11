@@ -53,3 +53,5 @@ export function Tracker({ token }: { token: string }) {
               <span className={step.done || step.current ? "font-semibold" : "text-muted"}>{step.label}</span>
               <span className="ml-auto text-sm text-muted">{time(step.at)}</span>
             </li>
+          ))}
+        </ol>
