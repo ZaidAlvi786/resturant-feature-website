@@ -43,3 +43,5 @@ export function Tracker({ token }: { token: string }) {
           <Link href="/menu" className="btn btn-primary mt-4">Back to the menu</Link>
         </div>
       ) : (
+        <ol className="mt-8">
+          {timeline.map((step, i) => (
