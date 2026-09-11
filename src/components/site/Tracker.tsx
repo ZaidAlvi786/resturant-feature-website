@@ -32,3 +32,5 @@ export function Tracker({ token }: { token: string }) {
     <div className="mx-auto max-w-lg px-4 py-8">
       <p className="eyebrow">{order.tableNumber ? `Table ${order.tableNumber}` : order.type.replace("_", " ")}</p>
       <h1 className="h-display text-5xl">Order #{order.number}</h1>
+      <motion.p key={order.status} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} aria-live="polite" className="mt-2 text-xl text-accent">{statusLabel(order.status, order.type)}</motion.p>
+      {order.estimatedMinutes && !stopped && index >= 1 && index < 3 && <p className="text-sm text-muted">The kitchen estimated {order.estimatedMinutes} minutes from confirmation ({time(at("confirmed"))}).</p>}
