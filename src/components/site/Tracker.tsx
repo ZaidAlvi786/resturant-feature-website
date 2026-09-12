@@ -67,3 +67,5 @@ export function Tracker({ token }: { token: string }) {
           ))}
         </ul>
         <p className="mt-4 flex justify-between border-t border-line pt-3 text-base font-bold"><span>Total incl. charges</span><span>{formatMoney(order.total, order.currency)}</span></p>
+      </div>
+
