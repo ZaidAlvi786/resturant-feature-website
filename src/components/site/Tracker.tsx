@@ -59,3 +59,5 @@ export function Tracker({ token }: { token: string }) {
 
       <div className="card mt-8 p-5 text-sm">
         <ul className="space-y-3">
+          {order.items.map((item, i) => (
+            <li key={i} className="flex justify-between gap-3">
