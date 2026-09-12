@@ -61,3 +61,5 @@ export function Tracker({ token }: { token: string }) {
         <ul className="space-y-3">
           {order.items.map((item, i) => (
             <li key={i} className="flex justify-between gap-3">
+              <div><b>{item.quantity}× {item.name}</b><p className="text-xs text-muted">{[item.variantName, ...item.modifiers].filter(Boolean).join(" · ")}</p></div>
+              <span>{formatMoney(item.lineTotal, order.currency)}</span>
