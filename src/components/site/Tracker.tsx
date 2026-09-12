@@ -57,3 +57,17 @@ export function Tracker({ token }: { token: string }) {
         </ol>
       )}
 
+      <div className="card mt-8 p-5 text-sm">
+        <ul className="space-y-3">
+          {order.items.map((item, i) => (
+            <li key={i} className="flex justify-between gap-3">
+              <div><b>{item.quantity}× {item.name}</b><p className="text-xs text-muted">{[item.variantName, ...item.modifiers].filter(Boolean).join(" · ")}</p></div>
+              <span>{formatMoney(item.lineTotal, order.currency)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 flex justify-between border-t border-line pt-3 text-base font-bold"><span>Total incl. charges</span><span>{formatMoney(order.total, order.currency)}</span></p>
+      </div>
+
+      {order.status === "pending" && (
+        <button className="btn btn-ghost mt-4 w-full" onClick={() => confirm("Cancel this order?") && api(`/api/orders/${token}/cancel`, "POST").then(reload).catch((e) => setCancelError(e.message))}>Cancel order</button>
