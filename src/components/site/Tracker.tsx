@@ -69,3 +69,5 @@ export function Tracker({ token }: { token: string }) {
         <p className="mt-4 flex justify-between border-t border-line pt-3 text-base font-bold"><span>Total incl. charges</span><span>{formatMoney(order.total, order.currency)}</span></p>
       </div>
 
+      {order.status === "pending" && (
+        <button className="btn btn-ghost mt-4 w-full" onClick={() => confirm("Cancel this order?") && api(`/api/orders/${token}/cancel`, "POST").then(reload).catch((e) => setCancelError(e.message))}>Cancel order</button>
