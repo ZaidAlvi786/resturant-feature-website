@@ -71,3 +71,9 @@ export function Tracker({ token }: { token: string }) {
 
       {order.status === "pending" && (
         <button className="btn btn-ghost mt-4 w-full" onClick={() => confirm("Cancel this order?") && api(`/api/orders/${token}/cancel`, "POST").then(reload).catch((e) => setCancelError(e.message))}>Cancel order</button>
+      )}
+      {cancelError && <p role="alert" className="mt-2 text-sm text-accent">{cancelError}</p>}
+      <p className="mt-4 text-center text-xs text-muted">Keep this page’s link to check back any time.</p>
+    </div>
+  );
+}
