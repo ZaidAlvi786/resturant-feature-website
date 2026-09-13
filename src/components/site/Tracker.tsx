@@ -75,3 +75,5 @@ export function Tracker({ token }: { token: string }) {
       {cancelError && <p role="alert" className="mt-2 text-sm text-accent">{cancelError}</p>}
       <p className="mt-4 text-center text-xs text-muted">Keep this page’s link to check back any time.</p>
     </div>
+  );
+}
