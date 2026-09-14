@@ -4,3 +4,4 @@ import { pageTenant } from "@/lib/page";
 import { getMenu } from "@/modules/menu";
 import { getSettings } from "@/modules/settings";
 
+export default async function BuildPage({ params }: { params: Promise<{ slug: string }> }) {
