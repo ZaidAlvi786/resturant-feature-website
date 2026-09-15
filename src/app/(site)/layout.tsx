@@ -18,3 +18,5 @@ const isDark = (hex: string) => [1, 3, 5].reduce((sum, i, n) => sum + parseInt(h
 const themeVars = (t: Theme) => ({
   colorScheme: isDark(t.bg) ? "dark" : "light",
   "--bg": t.bg, "--surface": t.surface, "--ink": t.ink, "--muted": t.muted, "--line": t.line, "--accent": t.accent,
+  "--accent-ink": t.accentInk, "--radius": t.radius, "--display": fonts[t.display as keyof typeof fonts],
+}) as React.CSSProperties;
