@@ -12,3 +12,5 @@ import { currentTable } from "@/lib/table-session";
 import { getSettings } from "@/modules/settings";
 import type { Theme } from "@/modules/types";
 
+const fonts = { fraunces: '"Fraunces Variable", serif', bricolage: '"Bricolage Grotesque Variable", sans-serif', inter: '"Inter Variable", sans-serif' };
+// Native controls (date pickers, scrollbars) follow the brand background.
