@@ -4,3 +4,23 @@ import { CartProvider } from "@/components/cart/CartProvider";
 import { Header } from "@/components/site/Header";
 import { Loader } from "@/components/site/Loader";
 import { Progress } from "@/components/site/Progress";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { clock } from "@/lib/clock";
+import { pageTenant } from "@/lib/page";
+import { openStatus } from "@/modules/hours";
+import { currentTable } from "@/lib/table-session";
+import { getSettings } from "@/modules/settings";
+import type { Theme } from "@/modules/types";
+
+const fonts = { fraunces: '"Fraunces Variable", serif', bricolage: '"Bricolage Grotesque Variable", sans-serif', inter: '"Inter Variable", sans-serif' };
+// Native controls (date pickers, scrollbars) follow the brand background.
+const isDark = (hex: string) => [1, 3, 5].reduce((sum, i, n) => sum + parseInt(hex.slice(i, i + 2), 16) * [0.299, 0.587, 0.114][n], 0) < 128;
+const themeVars = (t: Theme) => ({
+  colorScheme: isDark(t.bg) ? "dark" : "light",
+  "--bg": t.bg, "--surface": t.surface, "--ink": t.ink, "--muted": t.muted, "--line": t.line, "--accent": t.accent,
+  "--accent-ink": t.accentInk, "--radius": t.radius, "--display": fonts[t.display as keyof typeof fonts],
+}) as React.CSSProperties;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings((await pageTenant()).id);
+  return { title: { default: `${s.name}: ${s.tagline}`, template: `%s · ${s.name}` }, description: s.story.slice(0, 160) };
