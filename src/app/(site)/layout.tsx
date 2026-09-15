@@ -14,3 +14,5 @@ import type { Theme } from "@/modules/types";
 
 const fonts = { fraunces: '"Fraunces Variable", serif', bricolage: '"Bricolage Grotesque Variable", sans-serif', inter: '"Inter Variable", sans-serif' };
 // Native controls (date pickers, scrollbars) follow the brand background.
+const isDark = (hex: string) => [1, 3, 5].reduce((sum, i, n) => sum + parseInt(hex.slice(i, i + 2), 16) * [0.299, 0.587, 0.114][n], 0) < 128;
+const themeVars = (t: Theme) => ({
