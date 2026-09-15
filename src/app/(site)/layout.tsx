@@ -20,3 +20,5 @@ const themeVars = (t: Theme) => ({
   "--bg": t.bg, "--surface": t.surface, "--ink": t.ink, "--muted": t.muted, "--line": t.line, "--accent": t.accent,
   "--accent-ink": t.accentInk, "--radius": t.radius, "--display": fonts[t.display as keyof typeof fonts],
 }) as React.CSSProperties;
+
+export async function generateMetadata(): Promise<Metadata> {
