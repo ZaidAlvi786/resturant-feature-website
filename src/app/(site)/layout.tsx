@@ -8,3 +8,5 @@ import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { clock } from "@/lib/clock";
 import { pageTenant } from "@/lib/page";
 import { openStatus } from "@/modules/hours";
+import { currentTable } from "@/lib/table-session";
+import { getSettings } from "@/modules/settings";
