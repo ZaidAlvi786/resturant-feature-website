@@ -10,3 +10,5 @@ import { pageTenant } from "@/lib/page";
 import { openStatus } from "@/modules/hours";
 import { currentTable } from "@/lib/table-session";
 import { getSettings } from "@/modules/settings";
+import type { Theme } from "@/modules/types";
+
