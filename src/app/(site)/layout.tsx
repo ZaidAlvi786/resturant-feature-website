@@ -22,3 +22,5 @@ const themeVars = (t: Theme) => ({
 }) as React.CSSProperties;
 
 export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings((await pageTenant()).id);
+  return { title: { default: `${s.name}: ${s.tagline}`, template: `%s · ${s.name}` }, description: s.story.slice(0, 160) };
