@@ -24,3 +24,15 @@ const themeVars = (t: Theme) => ({
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings((await pageTenant()).id);
   return { title: { default: `${s.name}: ${s.tagline}`, template: `%s · ${s.name}` }, description: s.story.slice(0, 160) };
+}
+
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const tenant = await pageTenant();
+  const [settings, table] = await Promise.all([getSettings(tenant.id), currentTable(tenant.id)]);
+  const hours = openStatus(settings, clock.now());
+  return (
+    <div className="themed" style={themeVars(settings.theme)}>
+      <CartProvider currency={settings.currency} tableNumber={table?.number ?? null}>
+        <Loader name={settings.name} className="splash" />
+        <Progress />
+        <SmoothScroll />
