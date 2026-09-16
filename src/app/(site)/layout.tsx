@@ -28,3 +28,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const tenant = await pageTenant();
+  const [settings, table] = await Promise.all([getSettings(tenant.id), currentTable(tenant.id)]);
+  const hours = openStatus(settings, clock.now());
