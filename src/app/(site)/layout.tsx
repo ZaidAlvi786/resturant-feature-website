@@ -26,3 +26,5 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { default: `${s.name}: ${s.tagline}`, template: `%s · ${s.name}` }, description: s.story.slice(0, 160) };
 }
 
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const tenant = await pageTenant();
