@@ -34,3 +34,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <div className="themed" style={themeVars(settings.theme)}>
       <CartProvider currency={settings.currency} tableNumber={table?.number ?? null}>
         <Loader name={settings.name} className="splash" />
+        <Progress />
+        <SmoothScroll />
