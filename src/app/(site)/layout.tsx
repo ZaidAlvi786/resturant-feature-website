@@ -30,3 +30,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const tenant = await pageTenant();
   const [settings, table] = await Promise.all([getSettings(tenant.id), currentTable(tenant.id)]);
   const hours = openStatus(settings, clock.now());
+  return (
+    <div className="themed" style={themeVars(settings.theme)}>
