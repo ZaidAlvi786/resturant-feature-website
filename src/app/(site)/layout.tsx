@@ -52,3 +52,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </nav>
           </div>
         </footer>
+      </CartProvider>
+    </div>
