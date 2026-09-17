@@ -36,3 +36,23 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <Loader name={settings.name} className="splash" />
         <Progress />
         <SmoothScroll />
+        <Header name={settings.name} logoUrl={settings.logoUrl} tableNumber={table?.number ?? null} />
+        {settings.orderingPaused && <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-accent-ink">Online ordering is paused. Please ask a member of staff.</p>}
+        {!settings.orderingPaused && !hours.open && <p role="status" className="border-b border-line bg-surface px-4 py-2 text-center text-sm">{hours.message} You can still browse the menu.</p>}
+        <main>{children}</main>
+        <footer className="mt-20 border-t border-line px-4 pb-28 pt-12">
+          <div className="mx-auto grid max-w-6xl gap-8 text-sm sm:grid-cols-3">
+            <div><p className="h-display text-2xl">{settings.name}</p><p className="mt-1 text-muted">{settings.tagline}</p></div>
+            <div className="text-muted"><p>{settings.address}</p><p><a href={`tel:${settings.phone}`}>{settings.phone}</a></p><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p></div>
+            <nav className="flex flex-col gap-1 text-muted">
+              <Link href="/menu">Menu</Link>
+              {settings.reservationsEnabled && <Link href="/reserve">Reserve a table</Link>}
+              {Object.entries(settings.socials).map(([name, url]) => <a key={name} href={url} rel="noopener noreferrer" target="_blank" className="capitalize">{name}</a>)}
+              <Link href="/admin">Staff sign in</Link>
+            </nav>
+          </div>
+        </footer>
+      </CartProvider>
+    </div>
+  );
+}
