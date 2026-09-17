@@ -46,3 +46,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <div className="text-muted"><p>{settings.address}</p><p><a href={`tel:${settings.phone}`}>{settings.phone}</a></p><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p></div>
             <nav className="flex flex-col gap-1 text-muted">
               <Link href="/menu">Menu</Link>
+              {settings.reservationsEnabled && <Link href="/reserve">Reserve a table</Link>}
+              {Object.entries(settings.socials).map(([name, url]) => <a key={name} href={url} rel="noopener noreferrer" target="_blank" className="capitalize">{name}</a>)}
