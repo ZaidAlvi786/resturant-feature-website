@@ -44,3 +44,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <div className="mx-auto grid max-w-6xl gap-8 text-sm sm:grid-cols-3">
             <div><p className="h-display text-2xl">{settings.name}</p><p className="mt-1 text-muted">{settings.tagline}</p></div>
             <div className="text-muted"><p>{settings.address}</p><p><a href={`tel:${settings.phone}`}>{settings.phone}</a></p><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p></div>
+            <nav className="flex flex-col gap-1 text-muted">
+              <Link href="/menu">Menu</Link>
