@@ -40,3 +40,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         {settings.orderingPaused && <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-accent-ink">Online ordering is paused. Please ask a member of staff.</p>}
         {!settings.orderingPaused && !hours.open && <p role="status" className="border-b border-line bg-surface px-4 py-2 text-center text-sm">{hours.message} You can still browse the menu.</p>}
         <main>{children}</main>
+        <footer className="mt-20 border-t border-line px-4 pb-28 pt-12">
+          <div className="mx-auto grid max-w-6xl gap-8 text-sm sm:grid-cols-3">
