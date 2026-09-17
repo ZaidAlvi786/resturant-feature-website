@@ -50,3 +50,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               {Object.entries(settings.socials).map(([name, url]) => <a key={name} href={url} rel="noopener noreferrer" target="_blank" className="capitalize">{name}</a>)}
               <Link href="/admin">Staff sign in</Link>
             </nav>
+          </div>
+        </footer>
