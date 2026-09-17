@@ -36,3 +36,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <Loader name={settings.name} className="splash" />
         <Progress />
         <SmoothScroll />
+        <Header name={settings.name} logoUrl={settings.logoUrl} tableNumber={table?.number ?? null} />
+        {settings.orderingPaused && <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-accent-ink">Online ordering is paused. Please ask a member of staff.</p>}
