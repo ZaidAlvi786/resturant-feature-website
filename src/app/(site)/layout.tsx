@@ -38,3 +38,5 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <SmoothScroll />
         <Header name={settings.name} logoUrl={settings.logoUrl} tableNumber={table?.number ?? null} />
         {settings.orderingPaused && <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-accent-ink">Online ordering is paused. Please ask a member of staff.</p>}
+        {!settings.orderingPaused && !hours.open && <p role="status" className="border-b border-line bg-surface px-4 py-2 text-center text-sm">{hours.message} You can still browse the menu.</p>}
+        <main>{children}</main>
