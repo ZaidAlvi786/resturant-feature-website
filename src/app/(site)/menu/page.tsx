@@ -4,3 +4,5 @@ import { currentTable } from "@/lib/table-session";
 import { getMenu } from "@/modules/menu";
 import { getSettings } from "@/modules/settings";
 
+export const metadata = { title: "Menu" };
+
