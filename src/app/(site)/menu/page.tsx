@@ -16,3 +16,5 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
       <h1 className="h-display mb-5 mt-1 text-4xl sm:text-5xl">The menu</h1>
       <MenuBrowser menu={menu} currency={settings.currency} initialItem={params.item} initialCategory={params.category} />
     </div>
+  );
+}
