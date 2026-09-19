@@ -12,3 +12,5 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8">
       {params.qr === "invalid" && <p role="alert" className="card mb-4 border-accent p-4 text-sm">That table code isn’t active. You can still browse, and a member of staff can give you a fresh code.</p>}
+      <p className="eyebrow">{table ? `Dining in · Table ${table.number}` : settings.name}</p>
+      <h1 className="h-display mb-5 mt-1 text-4xl sm:text-5xl">The menu</h1>
