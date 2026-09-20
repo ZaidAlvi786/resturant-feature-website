@@ -8,3 +8,5 @@ import { listPromos, listReviews } from "@/modules/business";
 import { getMenu } from "@/modules/menu";
 import { summarise } from "@/modules/hours";
 import { getSettings } from "@/modules/settings";
+import type { MenuItem } from "@/modules/types";
+
