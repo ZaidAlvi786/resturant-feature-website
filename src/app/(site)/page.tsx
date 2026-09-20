@@ -6,3 +6,5 @@ import { HeroDish, Reveal } from "@/components/site/Reveal";
 import { pageTenant } from "@/lib/page";
 import { listPromos, listReviews } from "@/modules/business";
 import { getMenu } from "@/modules/menu";
+import { summarise } from "@/modules/hours";
+import { getSettings } from "@/modules/settings";
