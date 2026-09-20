@@ -10,3 +10,5 @@ import { summarise } from "@/modules/hours";
 import { getSettings } from "@/modules/settings";
 import type { MenuItem } from "@/modules/types";
 
+export default async function Home() {
+  const tenant = await pageTenant();
