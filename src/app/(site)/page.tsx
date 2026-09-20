@@ -16,3 +16,5 @@ export default async function Home() {
     getSettings(tenant.id), getMenu(tenant.id), listPromos(tenant.id, true), listReviews(tenant.id),
   ]);
   const dishes = menu.items.filter((i) => !i.builder && i.available);
+  const featured = menu.items.filter((i) => i.featured).slice(0, 4);
+  // Each section should show something the others don't.
