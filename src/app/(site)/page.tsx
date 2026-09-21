@@ -26,3 +26,5 @@ export default async function Home() {
   const note = settings.chefNote.toLowerCase();
   const chef = dishes.find((i) => i.chefPick && note.includes(i.name.toLowerCase()))
     ?? dishes.find((i) => note.includes(i.name.toLowerCase().split(" ").at(-1)!))
+    ?? dishes.find((i) => i.chefPick);
+  const onePerCategory = menu.categories.flatMap((c) => {
