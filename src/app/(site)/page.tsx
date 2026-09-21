@@ -28,3 +28,5 @@ export default async function Home() {
     ?? dishes.find((i) => note.includes(i.name.toLowerCase().split(" ").at(-1)!))
     ?? dishes.find((i) => i.chefPick);
   const onePerCategory = menu.categories.flatMap((c) => {
+    const inCategory = dishes.filter((i) => i.categoryId === c.id);
+    return inCategory.find((i) => !shown.has(i) && i !== chef) ?? inCategory[0] ?? [];
