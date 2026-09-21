@@ -18,3 +18,5 @@ export default async function Home() {
   const dishes = menu.items.filter((i) => !i.builder && i.available);
   const featured = menu.items.filter((i) => i.featured).slice(0, 4);
   // Each section should show something the others don't.
+  // Small menus would leave this row nearly empty, so best sellers already featured may fill it.
+  const bestSellers = dishes.filter((i) => i.popular);
