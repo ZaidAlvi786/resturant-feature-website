@@ -40,3 +40,5 @@ export default async function Home() {
   const grid = (title: string, eyebrow: string, items: MenuItem[]) => items.length > 0 && (
     <Reveal className="mx-auto mt-24 max-w-6xl px-4">
       <p className="eyebrow">{eyebrow}</p>
+      <div className="mb-6 flex items-end justify-between gap-4">
+        <h2 className="h-display text-3xl sm:text-4xl">{title}</h2>
