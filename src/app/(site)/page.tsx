@@ -38,3 +38,5 @@ export default async function Home() {
   const hero = dishes.find((i) => i.featured) ?? dishes[0];
 
   const grid = (title: string, eyebrow: string, items: MenuItem[]) => items.length > 0 && (
+    <Reveal className="mx-auto mt-24 max-w-6xl px-4">
+      <p className="eyebrow">{eyebrow}</p>
