@@ -36,3 +36,5 @@ export default async function Home() {
   const [quote, ...rest] = settings.story.split(/(?<=\.)\s+/);
   const builder = menu.items.find((i) => i.builder && i.available);
   const hero = dishes.find((i) => i.featured) ?? dishes[0];
+
+  const grid = (title: string, eyebrow: string, items: MenuItem[]) => items.length > 0 && (
