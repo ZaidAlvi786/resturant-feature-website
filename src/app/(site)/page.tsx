@@ -32,3 +32,5 @@ export default async function Home() {
     return inCategory.find((i) => !shown.has(i) && i !== chef) ?? inCategory[0] ?? [];
   });
   // Topped up to eight, so the strip still fills the screen when there are only a few categories.
+  const fromThePass = [...onePerCategory, ...dishes.filter((i) => !onePerCategory.includes(i))].slice(0, Math.max(8, onePerCategory.length));
+  const [quote, ...rest] = settings.story.split(/(?<=\.)\s+/);
