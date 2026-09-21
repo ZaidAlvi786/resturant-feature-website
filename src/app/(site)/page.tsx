@@ -30,3 +30,5 @@ export default async function Home() {
   const onePerCategory = menu.categories.flatMap((c) => {
     const inCategory = dishes.filter((i) => i.categoryId === c.id);
     return inCategory.find((i) => !shown.has(i) && i !== chef) ?? inCategory[0] ?? [];
+  });
+  // Topped up to eight, so the strip still fills the screen when there are only a few categories.
