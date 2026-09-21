@@ -24,3 +24,5 @@ export default async function Home() {
   const shown = new Set([...featured, ...popular]);
   // The chef's note usually names a dish, so show that one beside it.
   const note = settings.chefNote.toLowerCase();
+  const chef = dishes.find((i) => i.chefPick && note.includes(i.name.toLowerCase()))
+    ?? dishes.find((i) => note.includes(i.name.toLowerCase().split(" ").at(-1)!))
