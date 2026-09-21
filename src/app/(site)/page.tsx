@@ -18,3 +18,27 @@ export default async function Home() {
   const dishes = menu.items.filter((i) => !i.builder && i.available);
   const featured = menu.items.filter((i) => i.featured).slice(0, 4);
   // Each section should show something the others don't.
+  // Small menus would leave this row nearly empty, so best sellers already featured may fill it.
+  const bestSellers = dishes.filter((i) => i.popular);
+  const popular = [...bestSellers.filter((i) => !featured.includes(i)), ...bestSellers.filter((i) => featured.includes(i))].slice(0, 4);
+  const shown = new Set([...featured, ...popular]);
+  // The chef's note usually names a dish, so show that one beside it.
+  const note = settings.chefNote.toLowerCase();
+  const chef = dishes.find((i) => i.chefPick && note.includes(i.name.toLowerCase()))
+    ?? dishes.find((i) => note.includes(i.name.toLowerCase().split(" ").at(-1)!))
+    ?? dishes.find((i) => i.chefPick);
+  const onePerCategory = menu.categories.flatMap((c) => {
+    const inCategory = dishes.filter((i) => i.categoryId === c.id);
+    return inCategory.find((i) => !shown.has(i) && i !== chef) ?? inCategory[0] ?? [];
+  });
+  // Topped up to eight, so the strip still fills the screen when there are only a few categories.
+  const fromThePass = [...onePerCategory, ...dishes.filter((i) => !onePerCategory.includes(i))].slice(0, Math.max(8, onePerCategory.length));
+  const [quote, ...rest] = settings.story.split(/(?<=\.)\s+/);
+  const builder = menu.items.find((i) => i.builder && i.available);
+  const hero = dishes.find((i) => i.featured) ?? dishes[0];
+
+  const grid = (title: string, eyebrow: string, items: MenuItem[]) => items.length > 0 && (
+    <Reveal className="mx-auto mt-24 max-w-6xl px-4">
+      <p className="eyebrow">{eyebrow}</p>
+      <div className="mb-6 flex items-end justify-between gap-4">
+        <h2 className="h-display text-3xl sm:text-4xl">{title}</h2>
