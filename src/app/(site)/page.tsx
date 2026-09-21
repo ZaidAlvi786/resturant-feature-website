@@ -22,3 +22,5 @@ export default async function Home() {
   const bestSellers = dishes.filter((i) => i.popular);
   const popular = [...bestSellers.filter((i) => !featured.includes(i)), ...bestSellers.filter((i) => featured.includes(i))].slice(0, 4);
   const shown = new Set([...featured, ...popular]);
+  // The chef's note usually names a dish, so show that one beside it.
+  const note = settings.chefNote.toLowerCase();
