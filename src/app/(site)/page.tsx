@@ -34,3 +34,5 @@ export default async function Home() {
   // Topped up to eight, so the strip still fills the screen when there are only a few categories.
   const fromThePass = [...onePerCategory, ...dishes.filter((i) => !onePerCategory.includes(i))].slice(0, Math.max(8, onePerCategory.length));
   const [quote, ...rest] = settings.story.split(/(?<=\.)\s+/);
+  const builder = menu.items.find((i) => i.builder && i.available);
+  const hero = dishes.find((i) => i.featured) ?? dishes[0];
