@@ -20,3 +20,5 @@ export default async function Home() {
   // Each section should show something the others don't.
   // Small menus would leave this row nearly empty, so best sellers already featured may fill it.
   const bestSellers = dishes.filter((i) => i.popular);
+  const popular = [...bestSellers.filter((i) => !featured.includes(i)), ...bestSellers.filter((i) => featured.includes(i))].slice(0, 4);
+  const shown = new Set([...featured, ...popular]);
