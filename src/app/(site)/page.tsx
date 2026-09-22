@@ -45,3 +45,5 @@ export default async function Home() {
         <Link href="/menu" className="more shrink-0 text-sm text-muted">View all <span aria-hidden>→</span></Link>
       </div>
       <div className={`stagger grid grid-cols-2 gap-3 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>{items.map((i) => <DishCard key={i.id} item={i} currency={settings.currency} />)}</div>
+    </Reveal>
+  );
