@@ -55,3 +55,5 @@ export default async function Home() {
           <p className="eyebrow rise [animation-delay:400ms]">{settings.name}</p>
           <h1 className="h-display mt-3 text-5xl leading-[0.98] sm:text-7xl md:text-5xl lg:text-7xl">
             {(settings.tagline || settings.name).split(" ").map((word, i) => (
+              <Fragment key={i}><span className="word" style={{ animationDelay: `${450 + i * 110}ms` }}>{word}</span>{" "}</Fragment>
+            ))}
