@@ -42,3 +42,26 @@ export default async function Home() {
       <p className="eyebrow">{eyebrow}</p>
       <div className="mb-6 flex items-end justify-between gap-4">
         <h2 className="h-display text-3xl sm:text-4xl">{title}</h2>
+        <Link href="/menu" className="more shrink-0 text-sm text-muted">View all <span aria-hidden>→</span></Link>
+      </div>
+      <div className={`stagger grid grid-cols-2 gap-3 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>{items.map((i) => <DishCard key={i.id} item={i} currency={settings.currency} />)}</div>
+    </Reveal>
+  );
+
+  return (
+    <>
+      <section className="mx-auto grid min-h-[78dvh] max-w-6xl items-center gap-8 overflow-hidden px-4 py-10 md:grid-cols-[1.1fr_1fr]">
+        <div>
+          <p className="eyebrow rise [animation-delay:400ms]">{settings.name}</p>
+          <h1 className="h-display mt-3 text-5xl leading-[0.98] sm:text-7xl md:text-5xl lg:text-7xl">
+            {(settings.tagline || settings.name).split(" ").map((word, i) => (
+              <Fragment key={i}><span className="word" style={{ animationDelay: `${450 + i * 110}ms` }}>{word}</span>{" "}</Fragment>
+            ))}
+          </h1>
+          <p className="rise [animation-delay:800ms] mt-5 max-w-md text-muted">{settings.story.split(/(?<=\.)\s+/).slice(0, 2).join(" ")}</p>
+          <div className="rise [animation-delay:950ms] mt-8 flex flex-wrap gap-3">
+            <Link href="/menu" className="btn btn-primary">Order online</Link>
+            {settings.reservationsEnabled && <Link href="/reserve" className="btn btn-ghost">Reserve a table</Link>}
+          </div>
+        </div>
+        <div className="settle [animation-delay:500ms] mx-auto w-full max-w-lg overflow-hidden rounded-card">
