@@ -53,3 +53,5 @@ export default async function Home() {
       <section className="mx-auto grid min-h-[78dvh] max-w-6xl items-center gap-8 overflow-hidden px-4 py-10 md:grid-cols-[1.1fr_1fr]">
         <div>
           <p className="eyebrow rise [animation-delay:400ms]">{settings.name}</p>
+          <h1 className="h-display mt-3 text-5xl leading-[0.98] sm:text-7xl md:text-5xl lg:text-7xl">
+            {(settings.tagline || settings.name).split(" ").map((word, i) => (
