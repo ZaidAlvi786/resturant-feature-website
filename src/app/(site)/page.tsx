@@ -63,3 +63,5 @@ export default async function Home() {
             <Link href="/menu" className="btn btn-primary">Order online</Link>
             {settings.reservationsEnabled && <Link href="/reserve" className="btn btn-ghost">Reserve a table</Link>}
           </div>
+        </div>
+        <div className="settle [animation-delay:500ms] mx-auto w-full max-w-lg overflow-hidden rounded-card">
