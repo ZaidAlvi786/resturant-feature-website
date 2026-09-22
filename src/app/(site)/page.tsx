@@ -51,3 +51,5 @@ export default async function Home() {
   return (
     <>
       <section className="mx-auto grid min-h-[78dvh] max-w-6xl items-center gap-8 overflow-hidden px-4 py-10 md:grid-cols-[1.1fr_1fr]">
+        <div>
+          <p className="eyebrow rise [animation-delay:400ms]">{settings.name}</p>
