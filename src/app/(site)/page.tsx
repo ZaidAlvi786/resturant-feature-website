@@ -57,3 +57,5 @@ export default async function Home() {
             {(settings.tagline || settings.name).split(" ").map((word, i) => (
               <Fragment key={i}><span className="word" style={{ animationDelay: `${450 + i * 110}ms` }}>{word}</span>{" "}</Fragment>
             ))}
+          </h1>
+          <p className="rise [animation-delay:800ms] mt-5 max-w-md text-muted">{settings.story.split(/(?<=\.)\s+/).slice(0, 2).join(" ")}</p>
