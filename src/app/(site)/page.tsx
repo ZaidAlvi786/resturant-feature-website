@@ -59,3 +59,5 @@ export default async function Home() {
             ))}
           </h1>
           <p className="rise [animation-delay:800ms] mt-5 max-w-md text-muted">{settings.story.split(/(?<=\.)\s+/).slice(0, 2).join(" ")}</p>
+          <div className="rise [animation-delay:950ms] mt-8 flex flex-wrap gap-3">
+            <Link href="/menu" className="btn btn-primary">Order online</Link>
