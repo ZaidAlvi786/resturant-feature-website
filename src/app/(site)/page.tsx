@@ -69,3 +69,5 @@ export default async function Home() {
             // eslint-disable-next-line @next/next/no-img-element
             ? <img src={settings.coverUrl} alt="" className="drift aspect-square w-full rounded-card object-cover" />
             : hero && <HeroDish art={hero.art} />}
+        </div>
+      </section>
