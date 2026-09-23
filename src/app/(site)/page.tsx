@@ -65,3 +65,15 @@ export default async function Home() {
           </div>
         </div>
         <div className="settle [animation-delay:500ms] mx-auto w-full max-w-lg overflow-hidden rounded-card">
+          {settings.coverUrl
+            // eslint-disable-next-line @next/next/no-img-element
+            ? <img src={settings.coverUrl} alt="" className="drift aspect-square w-full rounded-card object-cover" />
+            : hero && <HeroDish art={hero.art} />}
+        </div>
+      </section>
+
+      <nav aria-label="Categories" className="no-scrollbar mx-auto flex max-w-6xl gap-3 overflow-x-auto px-4">
+        {menu.categories.map((c) => {
+          const sample = dishes.find((i) => i.categoryId === c.id);
+          return (
+            <Link key={c.id} href={`/menu?category=${c.id}`} className="card lift flex shrink-0 items-center gap-3 overflow-hidden py-2 pl-3 pr-6">
