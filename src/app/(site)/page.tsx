@@ -65,3 +65,5 @@ export default async function Home() {
           </div>
         </div>
         <div className="settle [animation-delay:500ms] mx-auto w-full max-w-lg overflow-hidden rounded-card">
+          {settings.coverUrl
+            // eslint-disable-next-line @next/next/no-img-element
