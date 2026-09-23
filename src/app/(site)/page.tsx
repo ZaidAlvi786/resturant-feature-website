@@ -71,3 +71,5 @@ export default async function Home() {
             : hero && <HeroDish art={hero.art} />}
         </div>
       </section>
+
+      <nav aria-label="Categories" className="no-scrollbar mx-auto flex max-w-6xl gap-3 overflow-x-auto px-4">
