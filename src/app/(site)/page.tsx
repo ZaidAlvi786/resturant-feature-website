@@ -67,3 +67,5 @@ export default async function Home() {
         <div className="settle [animation-delay:500ms] mx-auto w-full max-w-lg overflow-hidden rounded-card">
           {settings.coverUrl
             // eslint-disable-next-line @next/next/no-img-element
+            ? <img src={settings.coverUrl} alt="" className="drift aspect-square w-full rounded-card object-cover" />
+            : hero && <HeroDish art={hero.art} />}
