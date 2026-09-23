@@ -73,3 +73,5 @@ export default async function Home() {
       </section>
 
       <nav aria-label="Categories" className="no-scrollbar mx-auto flex max-w-6xl gap-3 overflow-x-auto px-4">
+        {menu.categories.map((c) => {
+          const sample = dishes.find((i) => i.categoryId === c.id);
