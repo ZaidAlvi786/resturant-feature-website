@@ -79,3 +79,5 @@ export default async function Home() {
             <Link key={c.id} href={`/menu?category=${c.id}`} className="card lift flex shrink-0 items-center gap-3 overflow-hidden py-2 pl-3 pr-6">
               {sample && <DishImage item={sample} className="h-14 w-14" />}
               <span className="font-display text-lg font-semibold">{c.name}</span>
+            </Link>
+          );
