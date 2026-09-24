@@ -89,3 +89,5 @@ export default async function Home() {
           <div className="shine flex flex-wrap items-center justify-between gap-4 rounded-card bg-accent px-6 py-6 text-accent-ink">
             <p className="h-display text-2xl sm:text-3xl">{p.title}</p>
             <p className="text-sm">Use code <b className="rounded border border-dashed border-current px-2 py-1 tracking-widest">{p.code}</b></p>
+          </div>
+        </Reveal>
