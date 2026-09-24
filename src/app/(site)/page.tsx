@@ -85,3 +85,5 @@ export default async function Home() {
       </nav>
 
       {promos.map((p) => (
+        <Reveal key={p.id} className="mx-auto mt-10 max-w-6xl px-4">
+          <div className="shine flex flex-wrap items-center justify-between gap-4 rounded-card bg-accent px-6 py-6 text-accent-ink">
