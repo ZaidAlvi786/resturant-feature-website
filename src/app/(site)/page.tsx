@@ -81,3 +81,5 @@ export default async function Home() {
               <span className="font-display text-lg font-semibold">{c.name}</span>
             </Link>
           );
+        })}
+      </nav>
