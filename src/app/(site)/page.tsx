@@ -83,3 +83,5 @@ export default async function Home() {
           );
         })}
       </nav>
+
+      {promos.map((p) => (
