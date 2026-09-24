@@ -77,3 +77,19 @@ export default async function Home() {
           const sample = dishes.find((i) => i.categoryId === c.id);
           return (
             <Link key={c.id} href={`/menu?category=${c.id}`} className="card lift flex shrink-0 items-center gap-3 overflow-hidden py-2 pl-3 pr-6">
+              {sample && <DishImage item={sample} className="h-14 w-14" />}
+              <span className="font-display text-lg font-semibold">{c.name}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      {promos.map((p) => (
+        <Reveal key={p.id} className="mx-auto mt-10 max-w-6xl px-4">
+          <div className="shine flex flex-wrap items-center justify-between gap-4 rounded-card bg-accent px-6 py-6 text-accent-ink">
+            <p className="h-display text-2xl sm:text-3xl">{p.title}</p>
+            <p className="text-sm">Use code <b className="rounded border border-dashed border-current px-2 py-1 tracking-widest">{p.code}</b></p>
+          </div>
+        </Reveal>
+      ))}
+
