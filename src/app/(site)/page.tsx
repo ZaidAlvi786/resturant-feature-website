@@ -103,3 +103,5 @@ export default async function Home() {
               <h2 className="h-display mt-2 text-4xl sm:text-5xl">{builder.name}</h2>
               <p className="mt-3 text-muted">{builder.description}</p>
               <Link href={`/build/${builder.slug}`} className="btn btn-primary mt-6">Start building</Link>
+            </div>
+            <DishArt art={builder.art} layers={builder.groups.flatMap((g) => g.options.slice(0, g.max > 3 ? 3 : 1).flatMap((o) => o.layer ?? []))} className="mx-auto w-full max-w-sm" />
