@@ -95,3 +95,5 @@ export default async function Home() {
 
       {grid("From our kitchen", "Featured", featured)}
 
+      {builder && (
+        <Reveal className="mx-auto mt-24 max-w-6xl px-4">
