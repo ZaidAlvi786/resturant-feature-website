@@ -93,3 +93,27 @@ export default async function Home() {
         </Reveal>
       ))}
 
+      {grid("From our kitchen", "Featured", featured)}
+
+      {builder && (
+        <Reveal className="mx-auto mt-24 max-w-6xl px-4">
+          <div className="card grid items-center gap-6 overflow-hidden p-6 sm:p-10 md:grid-cols-2">
+            <div>
+              <p className="eyebrow">Your way</p>
+              <h2 className="h-display mt-2 text-4xl sm:text-5xl">{builder.name}</h2>
+              <p className="mt-3 text-muted">{builder.description}</p>
+              <Link href={`/build/${builder.slug}`} className="btn btn-primary mt-6">Start building</Link>
+            </div>
+            <DishArt art={builder.art} layers={builder.groups.flatMap((g) => g.options.slice(0, g.max > 3 ? 3 : 1).flatMap((o) => o.layer ?? []))} className="mx-auto w-full max-w-sm" />
+          </div>
+        </Reveal>
+      )}
+
+      {grid("What regulars order", "Best sellers", popular)}
+
+      <Reveal className="mx-auto mt-24 grid max-w-6xl gap-10 px-4 md:grid-cols-2">
+        <div className="self-center">
+          <p className="eyebrow">Our story</p>
+          <p className="h-display mt-3 border-l-2 border-accent pl-5 text-3xl font-normal leading-tight sm:text-4xl">{quote}</p>
+          {rest.length > 0 && <p className="mt-5 max-w-lg text-muted">{rest.join(" ")}</p>}
+        </div>
