@@ -115,3 +115,5 @@ export default async function Home() {
         <div className="self-center">
           <p className="eyebrow">Our story</p>
           <p className="h-display mt-3 border-l-2 border-accent pl-5 text-3xl font-normal leading-tight sm:text-4xl">{quote}</p>
+          {rest.length > 0 && <p className="mt-5 max-w-lg text-muted">{rest.join(" ")}</p>}
+        </div>
