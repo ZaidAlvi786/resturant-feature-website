@@ -113,3 +113,5 @@ export default async function Home() {
 
       <Reveal className="mx-auto mt-24 grid max-w-6xl gap-10 px-4 md:grid-cols-2">
         <div className="self-center">
+          <p className="eyebrow">Our story</p>
+          <p className="h-display mt-3 border-l-2 border-accent pl-5 text-3xl font-normal leading-tight sm:text-4xl">{quote}</p>
