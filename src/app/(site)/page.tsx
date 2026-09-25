@@ -107,3 +107,5 @@ export default async function Home() {
             <DishArt art={builder.art} layers={builder.groups.flatMap((g) => g.options.slice(0, g.max > 3 ? 3 : 1).flatMap((o) => o.layer ?? []))} className="mx-auto w-full max-w-sm" />
           </div>
         </Reveal>
+      )}
+
