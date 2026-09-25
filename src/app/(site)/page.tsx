@@ -109,3 +109,5 @@ export default async function Home() {
         </Reveal>
       )}
 
+      {grid("What regulars order", "Best sellers", popular)}
+
