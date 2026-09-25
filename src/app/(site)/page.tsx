@@ -111,3 +111,5 @@ export default async function Home() {
 
       {grid("What regulars order", "Best sellers", popular)}
 
+      <Reveal className="mx-auto mt-24 grid max-w-6xl gap-10 px-4 md:grid-cols-2">
+        <div className="self-center">
