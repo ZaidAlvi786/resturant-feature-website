@@ -93,3 +93,5 @@ export default async function Home() {
         </Reveal>
       ))}
 
+      {grid("From our kitchen", "Featured", featured)}
+
