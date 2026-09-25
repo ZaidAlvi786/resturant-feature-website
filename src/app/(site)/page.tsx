@@ -97,3 +97,5 @@ export default async function Home() {
 
       {builder && (
         <Reveal className="mx-auto mt-24 max-w-6xl px-4">
+          <div className="card grid items-center gap-6 overflow-hidden p-6 sm:p-10 md:grid-cols-2">
+            <div>
