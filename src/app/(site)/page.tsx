@@ -101,3 +101,5 @@ export default async function Home() {
             <div>
               <p className="eyebrow">Your way</p>
               <h2 className="h-display mt-2 text-4xl sm:text-5xl">{builder.name}</h2>
+              <p className="mt-3 text-muted">{builder.description}</p>
+              <Link href={`/build/${builder.slug}`} className="btn btn-primary mt-6">Start building</Link>
