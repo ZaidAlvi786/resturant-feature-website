@@ -99,3 +99,5 @@ export default async function Home() {
         <Reveal className="mx-auto mt-24 max-w-6xl px-4">
           <div className="card grid items-center gap-6 overflow-hidden p-6 sm:p-10 md:grid-cols-2">
             <div>
+              <p className="eyebrow">Your way</p>
+              <h2 className="h-display mt-2 text-4xl sm:text-5xl">{builder.name}</h2>
