@@ -125,3 +125,5 @@ export default async function Home() {
         )}
       </Reveal>
 
+      <Reveal className="mt-24">
+        <h2 className="h-display mb-6 text-center text-3xl">From the pass</h2>
