@@ -134,3 +134,5 @@ export default async function Home() {
                 <div className="overflow-hidden"><DishImage item={d} className="w-full rounded-none!" /></div>
                 <figcaption className="p-3 text-center text-sm text-muted">{d.name}</figcaption>
               </figure>
+            </Link>
+          ))}
