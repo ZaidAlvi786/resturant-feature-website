@@ -117,3 +117,24 @@ export default async function Home() {
           <p className="h-display mt-3 border-l-2 border-accent pl-5 text-3xl font-normal leading-tight sm:text-4xl">{quote}</p>
           {rest.length > 0 && <p className="mt-5 max-w-lg text-muted">{rest.join(" ")}</p>}
         </div>
+        {chef && (
+          <Link href={`/menu?item=${chef.slug}`} className="card lift flex items-center gap-5 overflow-hidden p-5">
+            <DishImage item={chef} className="w-36 shrink-0 sm:w-48" />
+            <div><p className="eyebrow">Chef recommends</p><h3 className="h-display mt-1 text-2xl">{chef.name}</h3><p className="mt-2 text-sm text-muted">{settings.chefNote}</p></div>
+          </Link>
+        )}
+      </Reveal>
+
+      <Reveal className="mt-24">
+        <h2 className="h-display mb-6 text-center text-3xl">From the pass</h2>
+        <div className="stagger no-scrollbar flex snap-x gap-3 overflow-x-auto px-4 pt-1">
+          {fromThePass.map((d, i) => (
+            <Link key={d.id} href={`/menu?item=${d.slug}`} className={`card lift w-60 shrink-0 snap-center overflow-hidden ${i % 2 ? "mt-8" : "mb-8"}`}>
+              <figure>
+                <div className="overflow-hidden"><DishImage item={d} className="w-full rounded-none!" /></div>
+                <figcaption className="p-3 text-center text-sm text-muted">{d.name}</figcaption>
+              </figure>
+            </Link>
+          ))}
+        </div>
+      </Reveal>
