@@ -117,3 +117,5 @@ export default async function Home() {
           <p className="h-display mt-3 border-l-2 border-accent pl-5 text-3xl font-normal leading-tight sm:text-4xl">{quote}</p>
           {rest.length > 0 && <p className="mt-5 max-w-lg text-muted">{rest.join(" ")}</p>}
         </div>
+        {chef && (
+          <Link href={`/menu?item=${chef.slug}`} className="card lift flex items-center gap-5 overflow-hidden p-5">
