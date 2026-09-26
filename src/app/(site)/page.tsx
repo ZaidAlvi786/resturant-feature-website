@@ -127,3 +127,5 @@ export default async function Home() {
 
       <Reveal className="mt-24">
         <h2 className="h-display mb-6 text-center text-3xl">From the pass</h2>
+        <div className="stagger no-scrollbar flex snap-x gap-3 overflow-x-auto px-4 pt-1">
+          {fromThePass.map((d, i) => (
