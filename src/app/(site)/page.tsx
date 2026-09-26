@@ -121,3 +121,5 @@ export default async function Home() {
           <Link href={`/menu?item=${chef.slug}`} className="card lift flex items-center gap-5 overflow-hidden p-5">
             <DishImage item={chef} className="w-36 shrink-0 sm:w-48" />
             <div><p className="eyebrow">Chef recommends</p><h3 className="h-display mt-1 text-2xl">{chef.name}</h3><p className="mt-2 text-sm text-muted">{settings.chefNote}</p></div>
+          </Link>
+        )}
