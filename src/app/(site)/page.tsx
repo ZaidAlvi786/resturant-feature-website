@@ -123,3 +123,5 @@ export default async function Home() {
             <div><p className="eyebrow">Chef recommends</p><h3 className="h-display mt-1 text-2xl">{chef.name}</h3><p className="mt-2 text-sm text-muted">{settings.chefNote}</p></div>
           </Link>
         )}
+      </Reveal>
+
