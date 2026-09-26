@@ -129,3 +129,6 @@ export default async function Home() {
         <h2 className="h-display mb-6 text-center text-3xl">From the pass</h2>
         <div className="stagger no-scrollbar flex snap-x gap-3 overflow-x-auto px-4 pt-1">
           {fromThePass.map((d, i) => (
+            <Link key={d.id} href={`/menu?item=${d.slug}`} className={`card lift w-60 shrink-0 snap-center overflow-hidden ${i % 2 ? "mt-8" : "mb-8"}`}>
+              <figure>
+                <div className="overflow-hidden"><DishImage item={d} className="w-full rounded-none!" /></div>
