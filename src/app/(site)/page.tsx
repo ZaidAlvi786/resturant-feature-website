@@ -132,3 +132,5 @@ export default async function Home() {
             <Link key={d.id} href={`/menu?item=${d.slug}`} className={`card lift w-60 shrink-0 snap-center overflow-hidden ${i % 2 ? "mt-8" : "mb-8"}`}>
               <figure>
                 <div className="overflow-hidden"><DishImage item={d} className="w-full rounded-none!" /></div>
+                <figcaption className="p-3 text-center text-sm text-muted">{d.name}</figcaption>
+              </figure>
