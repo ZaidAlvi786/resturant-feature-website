@@ -144,3 +144,5 @@ export default async function Home() {
           <h2 className="h-display mb-6 text-3xl">Guest notes</h2>
           <div className="grid gap-3 md:grid-cols-3">
             {reviews.map((r) => (
+              <blockquote key={r.author} className="card p-5">
+                <p aria-label={`${r.rating} out of 5`} className="text-accent">{"★".repeat(r.rating)}</p>
