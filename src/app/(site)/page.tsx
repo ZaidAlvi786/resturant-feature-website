@@ -140,3 +140,5 @@ export default async function Home() {
       </Reveal>
 
       {reviews.length > 0 && (
+        <Reveal className="mx-auto mt-24 max-w-6xl px-4">
+          <h2 className="h-display mb-6 text-3xl">Guest notes</h2>
