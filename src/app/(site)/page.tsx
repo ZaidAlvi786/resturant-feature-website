@@ -146,3 +146,5 @@ export default async function Home() {
             {reviews.map((r) => (
               <blockquote key={r.author} className="card p-5">
                 <p aria-label={`${r.rating} out of 5`} className="text-accent">{"★".repeat(r.rating)}</p>
+                <p className="mt-2 text-sm">{r.body}</p>
+                <footer className="mt-3 text-xs text-muted">{r.author}</footer>
