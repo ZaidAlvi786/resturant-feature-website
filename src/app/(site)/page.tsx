@@ -150,3 +150,5 @@ export default async function Home() {
                 <footer className="mt-3 text-xs text-muted">{r.author}</footer>
               </blockquote>
             ))}
+          </div>
+        </Reveal>
