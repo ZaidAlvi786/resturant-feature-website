@@ -148,3 +148,5 @@ export default async function Home() {
                 <p aria-label={`${r.rating} out of 5`} className="text-accent">{"★".repeat(r.rating)}</p>
                 <p className="mt-2 text-sm">{r.body}</p>
                 <footer className="mt-3 text-xs text-muted">{r.author}</footer>
+              </blockquote>
+            ))}
