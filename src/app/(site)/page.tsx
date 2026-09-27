@@ -138,3 +138,5 @@ export default async function Home() {
           ))}
         </div>
       </Reveal>
+
+      {reviews.length > 0 && (
