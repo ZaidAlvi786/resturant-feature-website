@@ -138,3 +138,17 @@ export default async function Home() {
           ))}
         </div>
       </Reveal>
+
+      {reviews.length > 0 && (
+        <Reveal className="mx-auto mt-24 max-w-6xl px-4">
+          <h2 className="h-display mb-6 text-3xl">Guest notes</h2>
+          <div className="grid gap-3 md:grid-cols-3">
+            {reviews.map((r) => (
+              <blockquote key={r.author} className="card p-5">
+                <p aria-label={`${r.rating} out of 5`} className="text-accent">{"★".repeat(r.rating)}</p>
+                <p className="mt-2 text-sm">{r.body}</p>
+                <footer className="mt-3 text-xs text-muted">{r.author}</footer>
+              </blockquote>
+            ))}
+          </div>
+        </Reveal>
