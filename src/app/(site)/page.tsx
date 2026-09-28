@@ -172,3 +172,5 @@ export default async function Home() {
             {settings.reservationsEnabled && <Link href="/reserve" className="btn btn-primary">Book a table</Link>}
           </div>
         </div>
+      </Reveal>
+    </>
