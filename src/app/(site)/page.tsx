@@ -152,3 +152,25 @@ export default async function Home() {
             ))}
           </div>
         </Reveal>
+      )}
+
+      <Reveal className="mx-auto mt-24 grid max-w-6xl gap-6 px-4 md:grid-cols-2">
+        <div className="card p-6">
+          <h2 className="h-display text-3xl">Opening hours</h2>
+          <dl className="mt-4 divide-y divide-line text-sm">
+            {(settings.schedule ? summarise(settings.schedule) : settings.hours).map((h) => <div key={h.day} className="flex justify-between gap-4 py-3"><dt>{h.day}</dt><dd className="text-muted">{h.open}</dd></div>)}
+          </dl>
+        </div>
+        <div className="card flex flex-col justify-between gap-4 p-6">
+          <div>
+            <h2 className="h-display text-3xl">Find us</h2>
+            <p className="mt-3 text-muted">{settings.address}</p>
+            <p className="text-muted">{settings.phone} · {settings.email}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a className="btn btn-ghost" target="_blank" rel="noopener noreferrer" href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(settings.address)}`}>Directions</a>
+            {settings.reservationsEnabled && <Link href="/reserve" className="btn btn-primary">Book a table</Link>}
+          </div>
+        </div>
+      </Reveal>
+    </>
