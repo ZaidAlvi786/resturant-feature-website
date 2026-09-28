@@ -158,3 +158,5 @@ export default async function Home() {
         <div className="card p-6">
           <h2 className="h-display text-3xl">Opening hours</h2>
           <dl className="mt-4 divide-y divide-line text-sm">
+            {(settings.schedule ? summarise(settings.schedule) : settings.hours).map((h) => <div key={h.day} className="flex justify-between gap-4 py-3"><dt>{h.day}</dt><dd className="text-muted">{h.open}</dd></div>)}
+          </dl>
