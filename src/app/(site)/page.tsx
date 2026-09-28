@@ -166,3 +166,5 @@ export default async function Home() {
             <h2 className="h-display text-3xl">Find us</h2>
             <p className="mt-3 text-muted">{settings.address}</p>
             <p className="text-muted">{settings.phone} · {settings.email}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
