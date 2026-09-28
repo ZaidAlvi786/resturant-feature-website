@@ -154,3 +154,5 @@ export default async function Home() {
         </Reveal>
       )}
 
+      <Reveal className="mx-auto mt-24 grid max-w-6xl gap-6 px-4 md:grid-cols-2">
+        <div className="card p-6">
