@@ -162,3 +162,5 @@ export default async function Home() {
           </dl>
         </div>
         <div className="card flex flex-col justify-between gap-4 p-6">
+          <div>
+            <h2 className="h-display text-3xl">Find us</h2>
