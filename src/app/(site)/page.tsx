@@ -164,3 +164,5 @@ export default async function Home() {
         <div className="card flex flex-col justify-between gap-4 p-6">
           <div>
             <h2 className="h-display text-3xl">Find us</h2>
+            <p className="mt-3 text-muted">{settings.address}</p>
+            <p className="text-muted">{settings.phone} · {settings.email}</p>
