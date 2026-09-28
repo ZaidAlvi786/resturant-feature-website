@@ -160,3 +160,5 @@ export default async function Home() {
           <dl className="mt-4 divide-y divide-line text-sm">
             {(settings.schedule ? summarise(settings.schedule) : settings.hours).map((h) => <div key={h.day} className="flex justify-between gap-4 py-3"><dt>{h.day}</dt><dd className="text-muted">{h.open}</dd></div>)}
           </dl>
+        </div>
+        <div className="card flex flex-col justify-between gap-4 p-6">
