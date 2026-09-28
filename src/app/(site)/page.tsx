@@ -170,3 +170,5 @@ export default async function Home() {
           <div className="flex flex-wrap gap-3">
             <a className="btn btn-ghost" target="_blank" rel="noopener noreferrer" href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(settings.address)}`}>Directions</a>
             {settings.reservationsEnabled && <Link href="/reserve" className="btn btn-primary">Book a table</Link>}
+          </div>
+        </div>
