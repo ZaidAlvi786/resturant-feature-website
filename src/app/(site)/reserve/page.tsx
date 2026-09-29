@@ -1,0 +1,11 @@
+import { notFound } from "next/navigation";
+import { ReserveForm } from "@/components/site/ReserveForm";
+import { clock } from "@/lib/clock";
+import { pageTenant } from "@/lib/page";
+import { zoned } from "@/modules/hours";
+import { getSettings } from "@/modules/settings";
+
+export const metadata = { title: "Reserve a table" };
+
+export default async function ReservePage() {
+  const settings = await getSettings((await pageTenant()).id);
