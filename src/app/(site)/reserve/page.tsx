@@ -6,3 +6,5 @@ import { zoned } from "@/modules/hours";
 import { getSettings } from "@/modules/settings";
 
 export const metadata = { title: "Reserve a table" };
+
+export default async function ReservePage() {
