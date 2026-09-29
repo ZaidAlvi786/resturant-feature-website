@@ -2,3 +2,5 @@ import { notFound } from "next/navigation";
 import { ReserveForm } from "@/components/site/ReserveForm";
 import { clock } from "@/lib/clock";
 import { pageTenant } from "@/lib/page";
+import { zoned } from "@/modules/hours";
+import { getSettings } from "@/modules/settings";
