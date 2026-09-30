@@ -13,3 +13,5 @@ export default async function ReservePage() {
   return (
     <div className="mx-auto max-w-lg px-4 py-10">
       <p className="eyebrow">{settings.name}</p>
+      <h1 className="h-display mb-2 text-4xl">Reserve a table</h1>
+      <p className="mb-6 text-sm text-muted">Send a request and the team will confirm it by phone.</p>
