@@ -15,3 +15,5 @@ export default async function ReservePage() {
       <p className="eyebrow">{settings.name}</p>
       <h1 className="h-display mb-2 text-4xl">Reserve a table</h1>
       <p className="mb-6 text-sm text-muted">Send a request and the team will confirm it by phone.</p>
+      <ReserveForm today={zoned(clock.now(), settings.timezone).date} maxParty={settings.maxParty} />
+    </div>
