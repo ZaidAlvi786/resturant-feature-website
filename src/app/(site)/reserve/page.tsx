@@ -17,3 +17,5 @@ export default async function ReservePage() {
       <p className="mb-6 text-sm text-muted">Send a request and the team will confirm it by phone.</p>
       <ReserveForm today={zoned(clock.now(), settings.timezone).date} maxParty={settings.maxParty} />
     </div>
+  );
+}
