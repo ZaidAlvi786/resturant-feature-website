@@ -11,3 +11,5 @@ export default async function ReservePage() {
   const settings = await getSettings((await pageTenant()).id);
   if (!settings.reservationsEnabled) notFound();
   return (
+    <div className="mx-auto max-w-lg px-4 py-10">
+      <p className="eyebrow">{settings.name}</p>
