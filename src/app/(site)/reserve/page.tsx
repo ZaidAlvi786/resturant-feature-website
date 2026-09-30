@@ -9,3 +9,5 @@ export const metadata = { title: "Reserve a table" };
 
 export default async function ReservePage() {
   const settings = await getSettings((await pageTenant()).id);
+  if (!settings.reservationsEnabled) notFound();
+  return (
