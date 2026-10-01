@@ -10,3 +10,5 @@ export default function AccountPage() {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     if (f.password !== f.repeat) return setError("The new passwords don't match.");
+    try {
+      await api("/api/admin/account/password", "POST", { current: f.current, password: f.password });
