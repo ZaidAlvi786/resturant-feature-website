@@ -22,3 +22,5 @@ export default function AccountPage() {
   return (
     <>
       <Title>My account</Title>
+      <form method="post" onSubmit={submit} className="card max-w-sm space-y-4 p-5">
+        <h2 className="font-semibold">Change password</h2>
