@@ -4,3 +4,5 @@ import { Title, useAdmin } from "@/components/admin/Shell";
 import { api } from "@/lib/client";
 
 export default function AccountPage() {
+  const { fail } = useAdmin();
+  const [error, setError] = useState("");
