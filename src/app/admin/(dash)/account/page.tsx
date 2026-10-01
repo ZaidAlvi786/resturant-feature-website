@@ -8,3 +8,5 @@ export default function AccountPage() {
   const [error, setError] = useState("");
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    if (f.password !== f.repeat) return setError("The new passwords don't match.");
