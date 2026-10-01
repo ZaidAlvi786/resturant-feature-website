@@ -18,3 +18,5 @@ export default function AccountPage() {
       if ((err as { status?: number }).status === 401) fail(err);
       else setError((err as Error).message);
     }
+  }
+  return (
