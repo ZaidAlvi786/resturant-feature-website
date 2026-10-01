@@ -20,3 +20,5 @@ export default function AccountPage() {
     }
   }
   return (
+    <>
+      <Title>My account</Title>
