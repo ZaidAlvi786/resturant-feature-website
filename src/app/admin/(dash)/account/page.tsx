@@ -16,3 +16,5 @@ export default function AccountPage() {
       location.assign("/admin/login");
     } catch (err) {
       if ((err as { status?: number }).status === 401) fail(err);
+      else setError((err as Error).message);
+    }
