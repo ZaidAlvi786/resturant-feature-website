@@ -14,3 +14,5 @@ export default function AccountPage() {
       await api("/api/admin/account/password", "POST", { current: f.current, password: f.password });
       // Changing the password signs out every session, this one included.
       location.assign("/admin/login");
+    } catch (err) {
+      if ((err as { status?: number }).status === 401) fail(err);
