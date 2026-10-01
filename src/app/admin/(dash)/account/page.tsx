@@ -12,3 +12,5 @@ export default function AccountPage() {
     if (f.password !== f.repeat) return setError("The new passwords don't match.");
     try {
       await api("/api/admin/account/password", "POST", { current: f.current, password: f.password });
+      // Changing the password signs out every session, this one included.
+      location.assign("/admin/login");
