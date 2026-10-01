@@ -1,2 +1,26 @@
 "use client";
 import { useState } from "react";
+import { Title, useAdmin } from "@/components/admin/Shell";
+import { api } from "@/lib/client";
+
+export default function AccountPage() {
+  const { fail } = useAdmin();
+  const [error, setError] = useState("");
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    if (f.password !== f.repeat) return setError("The new passwords don't match.");
+    try {
+      await api("/api/admin/account/password", "POST", { current: f.current, password: f.password });
+      // Changing the password signs out every session, this one included.
+      location.assign("/admin/login");
+    } catch (err) {
+      if ((err as { status?: number }).status === 401) fail(err);
+      else setError((err as Error).message);
+    }
+  }
+  return (
+    <>
+      <Title>My account</Title>
+      <form method="post" onSubmit={submit} className="card max-w-sm space-y-4 p-5">
+        <h2 className="font-semibold">Change password</h2>
