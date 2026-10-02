@@ -26,3 +26,5 @@ export default function AccountPage() {
         <h2 className="font-semibold">Change password</h2>
         <label className="block"><span className="label">Current password</span><input name="current" type="password" autoComplete="current-password" required className="field" /></label>
         <label className="block"><span className="label">New password (10 characters or more)</span><input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
+        <label className="block"><span className="label">Repeat new password</span><input name="repeat" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
+        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
