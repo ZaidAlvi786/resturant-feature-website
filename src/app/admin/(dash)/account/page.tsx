@@ -32,3 +32,5 @@ export default function AccountPage() {
         <p className="text-xs text-muted">You’ll be signed out everywhere and asked to sign in again.</p>
       </form>
     </>
+  );
+}
