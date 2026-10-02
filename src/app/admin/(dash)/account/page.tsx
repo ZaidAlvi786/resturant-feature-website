@@ -24,3 +24,5 @@ export default function AccountPage() {
       <Title>My account</Title>
       <form method="post" onSubmit={submit} className="card max-w-sm space-y-4 p-5">
         <h2 className="font-semibold">Change password</h2>
+        <label className="block"><span className="label">Current password</span><input name="current" type="password" autoComplete="current-password" required className="field" /></label>
+        <label className="block"><span className="label">New password (10 characters or more)</span><input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
