@@ -30,3 +30,5 @@ export default function AccountPage() {
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         <button className="btn btn-primary">Change password</button>
         <p className="text-xs text-muted">You’ll be signed out everywhere and asked to sign in again.</p>
+      </form>
+    </>
