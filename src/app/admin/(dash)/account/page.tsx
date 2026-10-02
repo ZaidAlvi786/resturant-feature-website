@@ -28,3 +28,5 @@ export default function AccountPage() {
         <label className="block"><span className="label">New password (10 characters or more)</span><input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
         <label className="block"><span className="label">Repeat new password</span><input name="repeat" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+        <button className="btn btn-primary">Change password</button>
+        <p className="text-xs text-muted">You’ll be signed out everywhere and asked to sign in again.</p>
