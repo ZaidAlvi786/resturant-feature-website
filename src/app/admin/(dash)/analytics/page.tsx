@@ -20,3 +20,5 @@ function Bars({ rows, format }: { rows: { label: string; value: number; extra?: 
           <span className="truncate">{r.label}</span>
           <span className="h-4"><span className="block h-full rounded-r bg-sky-700" style={{ width: `${(r.value / max) * 100}%` }} /></span>
           <span className="text-right">{format(r.value)}{r.extra}</span>
+        </li>
+      ))}
