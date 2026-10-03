@@ -4,3 +4,5 @@ import { Empty, Loading, Title, useAdminData } from "@/components/admin/Shell";
 import { formatMoney } from "@/lib/money";
 
 interface Analytics {
+  currency: string; revenue: number; orders: number; average: number;
+  daily: { day: string; orders: number; revenue: number }[];
