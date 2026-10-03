@@ -10,3 +10,5 @@ interface Analytics {
   categories: { name: string; revenue: number }[];
 }
 
+function Bars({ rows, format }: { rows: { label: string; value: number; extra?: string }[]; format(v: number): string }) {
+  const max = Math.max(1, ...rows.map((r) => r.value));
