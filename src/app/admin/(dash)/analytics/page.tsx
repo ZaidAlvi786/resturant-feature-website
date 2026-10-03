@@ -2,3 +2,23 @@
 import { useState } from "react";
 import { Empty, Loading, Title, useAdminData } from "@/components/admin/Shell";
 import { formatMoney } from "@/lib/money";
+
+interface Analytics {
+  currency: string; revenue: number; orders: number; average: number;
+  daily: { day: string; orders: number; revenue: number }[];
+  dishes: { name: string; quantity: number; revenue: number }[];
+  categories: { name: string; revenue: number }[];
+}
+
+function Bars({ rows, format }: { rows: { label: string; value: number; extra?: string }[]; format(v: number): string }) {
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  if (!rows.length) return <Empty>No sales in this period.</Empty>;
+  return (
+    <ul className="card space-y-2 p-4 text-xs">
+      {rows.map((r) => (
+        <li key={r.label} className="grid grid-cols-[7rem_1fr_6rem] items-center gap-2">
+          <span className="truncate">{r.label}</span>
+          <span className="h-4"><span className="block h-full rounded-r bg-sky-700" style={{ width: `${(r.value / max) * 100}%` }} /></span>
+          <span className="text-right">{format(r.value)}{r.extra}</span>
+        </li>
+      ))}
