@@ -12,3 +12,5 @@ interface Analytics {
 
 function Bars({ rows, format }: { rows: { label: string; value: number; extra?: string }[]; format(v: number): string }) {
   const max = Math.max(1, ...rows.map((r) => r.value));
+  if (!rows.length) return <Empty>No sales in this period.</Empty>;
+  return (
