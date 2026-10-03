@@ -8,3 +8,5 @@ interface Analytics {
   daily: { day: string; orders: number; revenue: number }[];
   dishes: { name: string; quantity: number; revenue: number }[];
   categories: { name: string; revenue: number }[];
+}
+
