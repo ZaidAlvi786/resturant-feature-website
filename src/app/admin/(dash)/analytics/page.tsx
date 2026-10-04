@@ -22,3 +22,5 @@ function Bars({ rows, format }: { rows: { label: string; value: number; extra?: 
           <span className="text-right">{format(r.value)}{r.extra}</span>
         </li>
       ))}
+    </ul>
+  );
