@@ -32,3 +32,5 @@ export default function AnalyticsPage() {
   const money = (v: number) => formatMoney(v, data?.currency ?? "USD");
   return (
     <>
+      <Title actions={<div className="flex gap-1">{[[1, "Today"], [7, "7 days"], [30, "30 days"], [90, "90 days"]].map(([d, label]) => <button key={d} onClick={() => setDays(d as number)} className={`btn btn-sm ${days === d ? "btn-primary" : "btn-ghost"}`}>{label}</button>)}</div>}>Analytics</Title>
+      {!data ? <Loading /> : (
