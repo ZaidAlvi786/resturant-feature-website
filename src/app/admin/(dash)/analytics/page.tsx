@@ -24,3 +24,5 @@ function Bars({ rows, format }: { rows: { label: string; value: number; extra?: 
       ))}
     </ul>
   );
+}
+
