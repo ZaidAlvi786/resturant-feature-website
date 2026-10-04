@@ -30,3 +30,5 @@ export default function AnalyticsPage() {
   const [days, setDays] = useState(7);
   const { data } = useAdminData<Analytics>(`/api/admin/analytics?days=${days}`);
   const money = (v: number) => formatMoney(v, data?.currency ?? "USD");
+  return (
+    <>
