@@ -22,3 +22,19 @@ function Bars({ rows, format }: { rows: { label: string; value: number; extra?: 
           <span className="text-right">{format(r.value)}{r.extra}</span>
         </li>
       ))}
+    </ul>
+  );
+}
+
+export default function AnalyticsPage() {
+  const [days, setDays] = useState(7);
+  const { data } = useAdminData<Analytics>(`/api/admin/analytics?days=${days}`);
+  const money = (v: number) => formatMoney(v, data?.currency ?? "USD");
+  return (
+    <>
+      <Title actions={<div className="flex gap-1">{[[1, "Today"], [7, "7 days"], [30, "30 days"], [90, "90 days"]].map(([d, label]) => <button key={d} onClick={() => setDays(d as number)} className={`btn btn-sm ${days === d ? "btn-primary" : "btn-ghost"}`}>{label}</button>)}</div>}>Analytics</Title>
+      {!data ? <Loading /> : (
+        <div className="space-y-6">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[["Revenue", money(data.revenue)], ["Accepted orders", data.orders], ["Average order", money(data.average)]].map(([k, v]) => <div key={k} className="card p-4"><p className="text-xs text-muted">{k}</p><p className="h-display text-3xl">{v}</p></div>)}
+          </div>
