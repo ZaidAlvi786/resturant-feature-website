@@ -34,3 +34,5 @@ export default function AnalyticsPage() {
     <>
       <Title actions={<div className="flex gap-1">{[[1, "Today"], [7, "7 days"], [30, "30 days"], [90, "90 days"]].map(([d, label]) => <button key={d} onClick={() => setDays(d as number)} className={`btn btn-sm ${days === d ? "btn-primary" : "btn-ghost"}`}>{label}</button>)}</div>}>Analytics</Title>
       {!data ? <Loading /> : (
+        <div className="space-y-6">
+          <div className="grid gap-3 sm:grid-cols-3">
