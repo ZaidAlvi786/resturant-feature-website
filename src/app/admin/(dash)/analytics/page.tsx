@@ -36,3 +36,5 @@ export default function AnalyticsPage() {
       {!data ? <Loading /> : (
         <div className="space-y-6">
           <div className="grid gap-3 sm:grid-cols-3">
+            {[["Revenue", money(data.revenue)], ["Accepted orders", data.orders], ["Average order", money(data.average)]].map(([k, v]) => <div key={k} className="card p-4"><p className="text-xs text-muted">{k}</p><p className="h-display text-3xl">{v}</p></div>)}
+          </div>
