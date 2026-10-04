@@ -26,3 +26,5 @@ function Bars({ rows, format }: { rows: { label: string; value: number; extra?: 
   );
 }
 
+export default function AnalyticsPage() {
+  const [days, setDays] = useState(7);
