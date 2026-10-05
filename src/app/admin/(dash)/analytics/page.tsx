@@ -40,3 +40,5 @@ export default function AnalyticsPage() {
           </div>
           <section><h2 className="mb-2 font-semibold">Revenue by day</h2><Bars format={money} rows={data.daily.map((d) => ({ label: d.day, value: d.revenue, extra: ` · ${d.orders}` }))} /></section>
           <div className="grid gap-6 lg:grid-cols-2">
+            <section><h2 className="mb-2 font-semibold">Best sellers (units)</h2><Bars format={String} rows={data.dishes.map((d) => ({ label: d.name, value: d.quantity }))} /></section>
+            <section><h2 className="mb-2 font-semibold">Categories</h2><Bars format={money} rows={data.categories.map((c) => ({ label: c.name, value: c.revenue }))} /></section>
