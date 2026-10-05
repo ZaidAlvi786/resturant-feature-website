@@ -6,3 +6,5 @@ import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/
 import { allowedNext } from "@/modules/order-state";
 import type { OrderView } from "@/modules/orders";
 import type { OrderStatus } from "@/modules/types";
+
+const columns: { title: string; statuses: OrderStatus[]; tone: string }[] = [
