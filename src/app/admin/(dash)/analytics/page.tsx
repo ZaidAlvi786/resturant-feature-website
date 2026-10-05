@@ -44,3 +44,5 @@ export default function AnalyticsPage() {
             <section><h2 className="mb-2 font-semibold">Categories</h2><Bars format={money} rows={data.categories.map((c) => ({ label: c.name, value: c.revenue }))} /></section>
           </div>
         </div>
+      )}
+    </>
