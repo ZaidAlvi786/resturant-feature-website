@@ -18,3 +18,5 @@ const actions: Partial<Record<OrderStatus, [OrderStatus, string]>> = {
 };
 
 export default function KitchenPage() {
+  const { role } = useAdmin();
+  const { data, reload } = useAdminData<OrderView[]>("/api/admin/orders?open=1");
