@@ -14,3 +14,5 @@ const columns: { title: string; statuses: OrderStatus[]; tone: string }[] = [
   { title: "Ready", statuses: ["ready"], tone: "border-emerald-500" },
 ];
 const actions: Partial<Record<OrderStatus, [OrderStatus, string]>> = {
+  pending: ["confirmed", "Accept"], confirmed: ["preparing", "Start cooking"], preparing: ["ready", "Food ready"], ready: ["served", "Hand off"],
+};
