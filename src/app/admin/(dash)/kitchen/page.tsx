@@ -22,3 +22,5 @@ export default function KitchenPage() {
   const { data, reload } = useAdminData<OrderView[]>("/api/admin/orders?open=1");
   const { run, busy } = useAction(reload);
   const [now, setNow] = useState(0);
+  useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), 15_000); return () => clearInterval(t); }, []);
+  if (!data) return <Loading />;
