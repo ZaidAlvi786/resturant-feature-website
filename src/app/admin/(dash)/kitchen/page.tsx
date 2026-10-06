@@ -16,3 +16,5 @@ const columns: { title: string; statuses: OrderStatus[]; tone: string }[] = [
 const actions: Partial<Record<OrderStatus, [OrderStatus, string]>> = {
   pending: ["confirmed", "Accept"], confirmed: ["preparing", "Start cooking"], preparing: ["ready", "Food ready"], ready: ["served", "Hand off"],
 };
+
+export default function KitchenPage() {
