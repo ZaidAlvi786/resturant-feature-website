@@ -26,3 +26,5 @@ export default function KitchenPage() {
   if (!data) return <Loading />;
   const queue = [...data].reverse();
 
+  return (
+    <>
