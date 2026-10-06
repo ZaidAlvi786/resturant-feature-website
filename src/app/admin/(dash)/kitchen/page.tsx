@@ -8,3 +8,25 @@ import type { OrderView } from "@/modules/orders";
 import type { OrderStatus } from "@/modules/types";
 
 const columns: { title: string; statuses: OrderStatus[]; tone: string }[] = [
+  { title: "Incoming", statuses: ["pending"], tone: "border-amber-500" },
+  { title: "To cook", statuses: ["confirmed"], tone: "border-sky-500" },
+  { title: "Cooking", statuses: ["preparing"], tone: "border-violet-500" },
+  { title: "Ready", statuses: ["ready"], tone: "border-emerald-500" },
+];
+const actions: Partial<Record<OrderStatus, [OrderStatus, string]>> = {
+  pending: ["confirmed", "Accept"], confirmed: ["preparing", "Start cooking"], preparing: ["ready", "Food ready"], ready: ["served", "Hand off"],
+};
+
+export default function KitchenPage() {
+  const { role } = useAdmin();
+  const { data, reload } = useAdminData<OrderView[]>("/api/admin/orders?open=1");
+  const { run, busy } = useAction(reload);
+  const [now, setNow] = useState(0);
+  useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), 15_000); return () => clearInterval(t); }, []);
+  if (!data) return <Loading />;
+  const queue = [...data].reverse();
+
+  return (
+    <>
+      <Title actions={<button className="btn btn-ghost btn-sm" onClick={() => document.documentElement.requestFullscreen()}>Full screen</button>}>Kitchen</Title>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
