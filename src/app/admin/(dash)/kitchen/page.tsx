@@ -10,3 +10,5 @@ import type { OrderStatus } from "@/modules/types";
 const columns: { title: string; statuses: OrderStatus[]; tone: string }[] = [
   { title: "Incoming", statuses: ["pending"], tone: "border-amber-500" },
   { title: "To cook", statuses: ["confirmed"], tone: "border-sky-500" },
+  { title: "Cooking", statuses: ["preparing"], tone: "border-violet-500" },
+  { title: "Ready", statuses: ["ready"], tone: "border-emerald-500" },
