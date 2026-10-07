@@ -37,3 +37,5 @@ export default function KitchenPage() {
               <h2 className={`mb-3 flex justify-between border-b-4 pb-1 text-lg font-bold ${col.tone}`}>{col.title}<span>{tickets.length}</span></h2>
               <div className="space-y-3">
                 <AnimatePresence mode="popLayout">
+                  {tickets.map((o) => {
+                    const action = actions[o.status];
