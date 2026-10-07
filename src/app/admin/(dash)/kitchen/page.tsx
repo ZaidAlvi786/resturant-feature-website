@@ -39,3 +39,5 @@ export default function KitchenPage() {
                 <AnimatePresence mode="popLayout">
                   {tickets.map((o) => {
                     const action = actions[o.status];
+                    const minutes = now ? Math.max(0, Math.floor((now - new Date(o.createdAt).getTime()) / 60_000)) : 0;
+                    return (
