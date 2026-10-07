@@ -45,3 +45,5 @@ export default function KitchenPage() {
                         <header className="flex justify-between"><b className="text-2xl">#{o.number}</b><span className="text-sm font-semibold">{minutes} min</span></header>
                         <p className="text-lg font-semibold">{where(o)}</p>
                         <ul className="my-3 space-y-2 border-y border-line py-3">
+                          {o.items.map((i, n) => (
+                            <li key={n}>
