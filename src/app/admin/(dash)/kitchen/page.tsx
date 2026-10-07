@@ -47,3 +47,5 @@ export default function KitchenPage() {
                         <ul className="my-3 space-y-2 border-y border-line py-3">
                           {o.items.map((i, n) => (
                             <li key={n}>
+                              <p className="text-lg font-bold">{i.quantity} × {i.name}</p>
+                              <p className="text-sm text-muted">{[i.variantName, ...i.modifiers].filter(Boolean).join(", ")}</p>
