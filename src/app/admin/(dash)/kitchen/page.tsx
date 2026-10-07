@@ -30,3 +30,5 @@ export default function KitchenPage() {
     <>
       <Title actions={<button className="btn btn-ghost btn-sm" onClick={() => document.documentElement.requestFullscreen()}>Full screen</button>}>Kitchen</Title>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {columns.map((col) => {
+          const tickets = queue.filter((o) => col.statuses.includes(o.status));
