@@ -32,3 +32,5 @@ export default function KitchenPage() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {columns.map((col) => {
           const tickets = queue.filter((o) => col.statuses.includes(o.status));
+          return (
+            <section key={col.title} aria-label={col.title}>
