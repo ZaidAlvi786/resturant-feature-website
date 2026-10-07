@@ -41,3 +41,5 @@ export default function KitchenPage() {
                     const action = actions[o.status];
                     const minutes = now ? Math.max(0, Math.floor((now - new Date(o.createdAt).getTime()) / 60_000)) : 0;
                     return (
+                      <motion.article layout key={o.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className={`card border-l-8 p-4 ${col.tone}`}>
+                        <header className="flex justify-between"><b className="text-2xl">#{o.number}</b><span className="text-sm font-semibold">{minutes} min</span></header>
