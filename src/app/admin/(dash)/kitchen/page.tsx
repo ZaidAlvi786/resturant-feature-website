@@ -34,3 +34,6 @@ export default function KitchenPage() {
           const tickets = queue.filter((o) => col.statuses.includes(o.status));
           return (
             <section key={col.title} aria-label={col.title}>
+              <h2 className={`mb-3 flex justify-between border-b-4 pb-1 text-lg font-bold ${col.tone}`}>{col.title}<span>{tickets.length}</span></h2>
+              <div className="space-y-3">
+                <AnimatePresence mode="popLayout">
