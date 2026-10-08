@@ -49,3 +49,5 @@ export default function KitchenPage() {
                             <li key={n}>
                               <p className="text-lg font-bold">{i.quantity} × {i.name}</p>
                               <p className="text-sm text-muted">{[i.variantName, ...i.modifiers].filter(Boolean).join(", ")}</p>
+                              {i.notes && <p className="rounded bg-amber-100 px-2 text-sm font-semibold text-amber-900">{i.notes}</p>}
+                            </li>
