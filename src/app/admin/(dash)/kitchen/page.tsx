@@ -53,3 +53,5 @@ export default function KitchenPage() {
                             </li>
                           ))}
                         </ul>
+                        {o.notes && <p className="mb-2 rounded bg-amber-100 px-2 py-1 text-sm font-semibold text-amber-900">{o.notes}</p>}
+                        {action && allowedNext(o.status, role).includes(action[0]) && (
