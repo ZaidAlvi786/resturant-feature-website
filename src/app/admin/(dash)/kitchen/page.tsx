@@ -59,3 +59,5 @@ export default function KitchenPage() {
                         )}
                         {action && !allowedNext(o.status, role).includes(action[0]) && <p className="text-center text-sm text-muted">Waiting for front of house</p>}
                       </motion.article>
+                    );
+                  })}
