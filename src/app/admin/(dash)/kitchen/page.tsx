@@ -57,3 +57,5 @@ export default function KitchenPage() {
                         {action && allowedNext(o.status, role).includes(action[0]) && (
                           <button disabled={busy} className="btn btn-primary w-full !min-h-14 text-base" onClick={() => run(`/api/admin/orders/${o.id}`, "PATCH", { status: action[0] })}>{action[1]}</button>
                         )}
+                        {action && !allowedNext(o.status, role).includes(action[0]) && <p className="text-center text-sm text-muted">Waiting for front of house</p>}
+                      </motion.article>
