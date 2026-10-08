@@ -49,3 +49,15 @@ export default function KitchenPage() {
                             <li key={n}>
                               <p className="text-lg font-bold">{i.quantity} × {i.name}</p>
                               <p className="text-sm text-muted">{[i.variantName, ...i.modifiers].filter(Boolean).join(", ")}</p>
+                              {i.notes && <p className="rounded bg-amber-100 px-2 text-sm font-semibold text-amber-900">{i.notes}</p>}
+                            </li>
+                          ))}
+                        </ul>
+                        {o.notes && <p className="mb-2 rounded bg-amber-100 px-2 py-1 text-sm font-semibold text-amber-900">{o.notes}</p>}
+                        {action && allowedNext(o.status, role).includes(action[0]) && (
+                          <button disabled={busy} className="btn btn-primary w-full !min-h-14 text-base" onClick={() => run(`/api/admin/orders/${o.id}`, "PATCH", { status: action[0] })}>{action[1]}</button>
+                        )}
+                        {action && !allowedNext(o.status, role).includes(action[0]) && <p className="text-center text-sm text-muted">Waiting for front of house</p>}
+                      </motion.article>
+                    );
+                  })}
