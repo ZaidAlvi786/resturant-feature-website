@@ -67,3 +67,5 @@ export default function KitchenPage() {
             </section>
           );
         })}
+      </div>
+    </>
