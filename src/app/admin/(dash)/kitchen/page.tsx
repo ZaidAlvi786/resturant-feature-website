@@ -65,3 +65,5 @@ export default function KitchenPage() {
                 {!tickets.length && <p className="py-6 text-center text-sm text-muted">Clear</p>}
               </div>
             </section>
+          );
+        })}
