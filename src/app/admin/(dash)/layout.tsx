@@ -12,3 +12,5 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const staff = await staffFromToken(tenant.id, (await cookies()).get(SESSION_COOKIE)?.value);
   if (!staff) redirect("/admin/login");
   const { name, currency } = await getSettings(tenant.id);
+  return <AdminShell restaurant={name} currency={currency} staff={{ name: staff.name, role: staff.role }}>{children}</AdminShell>;
+}
