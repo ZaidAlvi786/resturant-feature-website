@@ -6,3 +6,5 @@ import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/
 import { formatMoney } from "@/lib/money";
 import type { Menu, MenuItem } from "@/modules/types";
 
+export default function MenuAdminPage() {
+  const { role, currency } = useAdmin();
