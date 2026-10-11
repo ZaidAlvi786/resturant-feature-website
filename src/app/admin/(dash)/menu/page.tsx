@@ -14,3 +14,5 @@ export default function MenuAdminPage() {
   const [editing, setEditing] = useState<MenuItem | "new" | null>(null);
   if (!data) return <Loading />;
   if (editing) return <ItemEditor item={editing === "new" ? null : editing} categories={data.categories} onDone={() => { setEditing(null); void reload(); }} />;
+
+  return (
