@@ -10,3 +10,5 @@ export default function MenuAdminPage() {
   const { role, currency } = useAdmin();
   const manage = role === "owner" || role === "manager";
   const { data, reload } = useAdminData<Menu>("/api/admin/menu");
+  const { run } = useAction(reload);
+  const [editing, setEditing] = useState<MenuItem | "new" | null>(null);
