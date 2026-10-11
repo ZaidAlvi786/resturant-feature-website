@@ -20,3 +20,5 @@ export default function MenuAdminPage() {
       <Title actions={manage && (
         <div className="flex gap-2">
           <button className="btn btn-ghost" onClick={() => { const name = prompt("New category name")?.trim(); if (name) void run("/api/admin/categories", "POST", { name }); }}>Add category</button>
+          <button className="btn btn-primary" disabled={!data.categories.length} onClick={() => setEditing("new")}>Add item</button>
+        </div>
