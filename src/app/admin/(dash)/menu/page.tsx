@@ -16,3 +16,5 @@ export default function MenuAdminPage() {
   if (editing) return <ItemEditor item={editing === "new" ? null : editing} categories={data.categories} onDone={() => { setEditing(null); void reload(); }} />;
 
   return (
+    <>
+      <Title actions={manage && (
