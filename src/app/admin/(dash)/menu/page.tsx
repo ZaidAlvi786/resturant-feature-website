@@ -8,3 +8,5 @@ import type { Menu, MenuItem } from "@/modules/types";
 
 export default function MenuAdminPage() {
   const { role, currency } = useAdmin();
+  const manage = role === "owner" || role === "manager";
+  const { data, reload } = useAdminData<Menu>("/api/admin/menu");
