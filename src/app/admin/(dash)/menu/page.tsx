@@ -34,3 +34,5 @@ export default function MenuAdminPage() {
                 <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={item.available} onChange={(e) => run(`/api/admin/menu/${item.id}`, "PATCH", { available: e.target.checked })} />Available</label>
                 {manage && <>
                   <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={item.featured} onChange={(e) => run(`/api/admin/menu/${item.id}`, "PATCH", { featured: e.target.checked })} />Featured</label>
+                  <button className="btn btn-ghost btn-sm" onClick={() => setEditing(item)}>Edit</button>
+                  <button className="btn btn-ghost btn-sm" onClick={() => confirm(`Archive ${item.name}? It leaves the menu but stays in order history.`) && run(`/api/admin/menu/${item.id}`, "PATCH", { archived: true })}>Archive</button>
