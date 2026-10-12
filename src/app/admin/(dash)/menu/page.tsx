@@ -30,3 +30,5 @@ export default function MenuAdminPage() {
             {data.items.filter((i) => i.categoryId === c.id).map((item) => (
               <li key={item.id} className="flex flex-wrap items-center gap-3 p-3">
                 <DishImage item={item} className="h-12 w-12" />
+                <div className="min-w-32 flex-1"><p className="text-sm font-semibold">{item.name}</p><p className="text-xs text-muted">{formatMoney(item.price, currency)}{item.discountPercent > 0 && ` · −${item.discountPercent}%`}</p></div>
+                <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={item.available} onChange={(e) => run(`/api/admin/menu/${item.id}`, "PATCH", { available: e.target.checked })} />Available</label>
