@@ -22,3 +22,5 @@ export default function MenuAdminPage() {
           <button className="btn btn-ghost" onClick={() => { const name = prompt("New category name")?.trim(); if (name) void run("/api/admin/categories", "POST", { name }); }}>Add category</button>
           <button className="btn btn-primary" disabled={!data.categories.length} onClick={() => setEditing("new")}>Add item</button>
         </div>
+      )}>Menu</Title>
+      {data.categories.map((c) => (
