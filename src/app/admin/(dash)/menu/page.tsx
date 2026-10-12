@@ -28,3 +28,5 @@ export default function MenuAdminPage() {
           <h2 className="mb-2 font-semibold">{c.name}</h2>
           <ul className="card divide-y divide-line">
             {data.items.filter((i) => i.categoryId === c.id).map((item) => (
+              <li key={item.id} className="flex flex-wrap items-center gap-3 p-3">
+                <DishImage item={item} className="h-12 w-12" />
