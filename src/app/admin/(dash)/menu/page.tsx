@@ -38,3 +38,5 @@ export default function MenuAdminPage() {
                   <button className="btn btn-ghost btn-sm" onClick={() => confirm(`Archive ${item.name}? It leaves the menu but stays in order history.`) && run(`/api/admin/menu/${item.id}`, "PATCH", { archived: true })}>Archive</button>
                 </>}
               </li>
+            ))}
+            {!data.items.some((i) => i.categoryId === c.id) && <li className="p-3 text-sm text-muted">No items.</li>}
