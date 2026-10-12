@@ -26,3 +26,5 @@ export default function MenuAdminPage() {
       {data.categories.map((c) => (
         <section key={c.id} className="mb-6">
           <h2 className="mb-2 font-semibold">{c.name}</h2>
+          <ul className="card divide-y divide-line">
+            {data.items.filter((i) => i.categoryId === c.id).map((item) => (
