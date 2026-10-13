@@ -42,3 +42,5 @@ export default function MenuAdminPage() {
             {!data.items.some((i) => i.categoryId === c.id) && <li className="p-3 text-sm text-muted">No items.</li>}
           </ul>
         </section>
+      ))}
+    </>
