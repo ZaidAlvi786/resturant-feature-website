@@ -10,3 +10,5 @@ export default function OrdersPage() {
   const { data, reload } = useAdminData<OrderView[]>(`/api/admin/orders?${new URLSearchParams(filter)}`);
   const set = (patch: Partial<typeof filter>) => setFilter({ ...filter, ...patch });
   return (
+    <>
+      <Title>Orders</Title>
