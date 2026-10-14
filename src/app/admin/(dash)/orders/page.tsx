@@ -6,3 +6,5 @@ import { statusLabel } from "@/modules/order-state";
 import type { OrderView } from "@/modules/orders";
 
 export default function OrdersPage() {
+  const [filter, setFilter] = useState({ type: "", status: "", from: "", to: "" });
+  const { data, reload } = useAdminData<OrderView[]>(`/api/admin/orders?${new URLSearchParams(filter)}`);
