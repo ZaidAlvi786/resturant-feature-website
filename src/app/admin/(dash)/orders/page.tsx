@@ -17,3 +17,5 @@ export default function OrdersPage() {
           <button key={v} aria-pressed={filter.type === v} onClick={() => set({ type: v })} className={`btn btn-sm ${filter.type === v ? "btn-primary" : "btn-ghost"}`}>{label}</button>
         ))}
         <select aria-label="Status" className="field !min-h-9 w-auto" value={filter.status} onChange={(e) => set({ status: e.target.value })}>
+          <option value="">Any status</option>
+          {(["pending", "confirmed", "preparing", "ready", "served", "completed", "rejected", "cancelled"] as const).map((s) => <option key={s} value={s}>{statusLabel(s, "dine_in")}</option>)}
