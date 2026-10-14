@@ -12,3 +12,5 @@ export default function OrdersPage() {
   return (
     <>
       <Title>Orders</Title>
+      <div className="mb-4 flex flex-wrap gap-2">
+        {[["", "All orders"], ["dine_in", "Dine-in"], ["takeaway", "Takeaway"], ["delivery", "Delivery"]].map(([v, label]) => (
