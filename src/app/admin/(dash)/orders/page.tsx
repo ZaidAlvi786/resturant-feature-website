@@ -15,3 +15,5 @@ export default function OrdersPage() {
       <div className="mb-4 flex flex-wrap gap-2">
         {[["", "All orders"], ["dine_in", "Dine-in"], ["takeaway", "Takeaway"], ["delivery", "Delivery"]].map(([v, label]) => (
           <button key={v} aria-pressed={filter.type === v} onClick={() => set({ type: v })} className={`btn btn-sm ${filter.type === v ? "btn-primary" : "btn-ghost"}`}>{label}</button>
+        ))}
+        <select aria-label="Status" className="field !min-h-9 w-auto" value={filter.status} onChange={(e) => set({ status: e.target.value })}>
