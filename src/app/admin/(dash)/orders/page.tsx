@@ -21,3 +21,5 @@ export default function OrdersPage() {
           {(["pending", "confirmed", "preparing", "ready", "served", "completed", "rejected", "cancelled"] as const).map((s) => <option key={s} value={s}>{statusLabel(s, "dine_in")}</option>)}
         </select>
         <label className="flex items-center gap-1 text-xs text-muted">From<input type="date" className="field !min-h-9" value={filter.from} onChange={(e) => set({ from: e.target.value })} /></label>
+        <label className="flex items-center gap-1 text-xs text-muted">To<input type="date" className="field !min-h-9" value={filter.to} onChange={(e) => set({ to: e.target.value })} /></label>
+      </div>
