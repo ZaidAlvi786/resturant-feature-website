@@ -14,3 +14,4 @@ export default function OrdersPage() {
       <Title>Orders</Title>
       <div className="mb-4 flex flex-wrap gap-2">
         {[["", "All orders"], ["dine_in", "Dine-in"], ["takeaway", "Takeaway"], ["delivery", "Delivery"]].map(([v, label]) => (
+          <button key={v} aria-pressed={filter.type === v} onClick={() => set({ type: v })} className={`btn btn-sm ${filter.type === v ? "btn-primary" : "btn-ghost"}`}>{label}</button>
