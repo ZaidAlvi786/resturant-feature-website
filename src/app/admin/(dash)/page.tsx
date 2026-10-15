@@ -1,0 +1,14 @@
+"use client";
+import Link from "next/link";
+import { statusColor, where } from "@/components/admin/OrderCard";
+import { Empty, Loading, Title, useAdmin, useAdminData } from "@/components/admin/Shell";
+import { formatMoney } from "@/lib/money";
+import { statusLabel } from "@/modules/order-state";
+import type { OrderView } from "@/modules/orders";
+
+interface Overview {
+  today: { total: number; revenue: number; average: number; completed: number };
+  open: { pending: number; confirmed: number; preparing: number; occupied: number; tables: number };
+  popular: { name: string; quantity: number }[];
+  recent: OrderView[];
+}
