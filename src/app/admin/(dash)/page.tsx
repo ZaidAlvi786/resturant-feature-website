@@ -6,3 +6,5 @@ import { formatMoney } from "@/lib/money";
 import { statusLabel } from "@/modules/order-state";
 import type { OrderView } from "@/modules/orders";
 
+interface Overview {
+  today: { total: number; revenue: number; average: number; completed: number };
