@@ -10,3 +10,5 @@ interface Overview {
   today: { total: number; revenue: number; average: number; completed: number };
   open: { pending: number; confirmed: number; preparing: number; occupied: number; tables: number };
   popular: { name: string; quantity: number }[];
+  recent: OrderView[];
+}
