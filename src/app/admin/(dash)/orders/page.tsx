@@ -23,3 +23,5 @@ export default function OrdersPage() {
         <label className="flex items-center gap-1 text-xs text-muted">From<input type="date" className="field !min-h-9" value={filter.from} onChange={(e) => set({ from: e.target.value })} /></label>
         <label className="flex items-center gap-1 text-xs text-muted">To<input type="date" className="field !min-h-9" value={filter.to} onChange={(e) => set({ to: e.target.value })} /></label>
       </div>
+      {!data ? <Loading /> : !data.length ? <Empty>No orders match these filters.</Empty> : (
+        <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">{data.map((o) => <OrderCard key={o.id} order={o} onChange={reload} />)}</div>
