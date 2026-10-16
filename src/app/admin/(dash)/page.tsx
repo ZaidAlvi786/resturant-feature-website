@@ -12,3 +12,20 @@ interface Overview {
   popular: { name: string; quantity: number }[];
   recent: OrderView[];
 }
+
+export default function OverviewPage() {
+  const { currency, role } = useAdmin();
+  const { data } = useAdminData<Overview>("/api/admin/overview");
+  if (role === "kitchen") return <Link href="/admin/kitchen" className="btn btn-primary">Open the kitchen display</Link>;
+  if (!data) return <Loading />;
+  const stats: [string, React.ReactNode][] = [
+    ["Orders today", data.today.total], ["Revenue today", formatMoney(data.today.revenue, currency)],
+    ["Average order", formatMoney(data.today.average, currency)], ["Completed today", data.today.completed],
+    ["Pending now", data.open.pending], ["Confirmed now", data.open.confirmed], ["Preparing now", data.open.preparing],
+    ["Tables occupied", `${data.open.occupied} / ${data.open.tables}`],
+  ];
+  return (
+    <>
+      <Title>Overview</Title>
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {stats.map(([label, value]) => <div key={label} className="card p-4"><p className="text-xs text-muted">{label}</p><p className="h-display mt-1 text-3xl">{value}</p></div>)}
