@@ -18,3 +18,5 @@ export default function OverviewPage() {
   const { data } = useAdminData<Overview>("/api/admin/overview");
   if (role === "kitchen") return <Link href="/admin/kitchen" className="btn btn-primary">Open the kitchen display</Link>;
   if (!data) return <Loading />;
+  const stats: [string, React.ReactNode][] = [
+    ["Orders today", data.today.total], ["Revenue today", formatMoney(data.today.revenue, currency)],
