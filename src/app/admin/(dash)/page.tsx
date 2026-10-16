@@ -16,3 +16,5 @@ interface Overview {
 export default function OverviewPage() {
   const { currency, role } = useAdmin();
   const { data } = useAdminData<Overview>("/api/admin/overview");
+  if (role === "kitchen") return <Link href="/admin/kitchen" className="btn btn-primary">Open the kitchen display</Link>;
+  if (!data) return <Loading />;
