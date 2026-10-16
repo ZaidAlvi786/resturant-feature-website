@@ -14,3 +14,5 @@ interface Overview {
 }
 
 export default function OverviewPage() {
+  const { currency, role } = useAdmin();
+  const { data } = useAdminData<Overview>("/api/admin/overview");
