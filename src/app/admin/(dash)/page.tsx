@@ -22,3 +22,5 @@ export default function OverviewPage() {
     ["Orders today", data.today.total], ["Revenue today", formatMoney(data.today.revenue, currency)],
     ["Average order", formatMoney(data.today.average, currency)], ["Completed today", data.today.completed],
     ["Pending now", data.open.pending], ["Confirmed now", data.open.confirmed], ["Preparing now", data.open.preparing],
+    ["Tables occupied", `${data.open.occupied} / ${data.open.tables}`],
+  ];
