@@ -24,3 +24,5 @@ export default function OverviewPage() {
     ["Pending now", data.open.pending], ["Confirmed now", data.open.confirmed], ["Preparing now", data.open.preparing],
     ["Tables occupied", `${data.open.occupied} / ${data.open.tables}`],
   ];
+  return (
+    <>
