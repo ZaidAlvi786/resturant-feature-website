@@ -12,3 +12,5 @@ interface Overview {
   popular: { name: string; quantity: number }[];
   recent: OrderView[];
 }
+
+export default function OverviewPage() {
