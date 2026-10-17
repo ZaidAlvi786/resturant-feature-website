@@ -39,3 +39,5 @@ export default function OverviewPage() {
                 <li key={o.id} className="flex flex-wrap items-center gap-3 p-3">
                   <b>#{o.number}</b><span className="text-muted">{where(o)}</span>
                   <span className={`rounded-full px-2 py-0.5 text-xs ${statusColor[o.status]}`}>{statusLabel(o.status, o.type)}</span>
+                  <span className="ml-auto">{formatMoney(o.total, currency)}</span>
+                </li>
