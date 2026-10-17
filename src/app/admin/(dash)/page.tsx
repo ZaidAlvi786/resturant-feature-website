@@ -33,3 +33,5 @@ export default function OverviewPage() {
       <div className="mt-6 grid gap-6 xl:grid-cols-[2fr_1fr]">
         <section>
           <h2 className="mb-2 font-semibold">Recent orders</h2>
+          {!data.recent.length ? <Empty>No orders yet. Scan a table QR code to place a test order.</Empty> : (
+            <ul className="card divide-y divide-line text-sm">
