@@ -37,3 +37,5 @@ export default function OverviewPage() {
             <ul className="card divide-y divide-line text-sm">
               {data.recent.map((o) => (
                 <li key={o.id} className="flex flex-wrap items-center gap-3 p-3">
+                  <b>#{o.number}</b><span className="text-muted">{where(o)}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-xs ${statusColor[o.status]}`}>{statusLabel(o.status, o.type)}</span>
