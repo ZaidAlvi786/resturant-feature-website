@@ -29,3 +29,5 @@ export default function OverviewPage() {
       <Title>Overview</Title>
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {stats.map(([label, value]) => <div key={label} className="card p-4"><p className="text-xs text-muted">{label}</p><p className="h-display mt-1 text-3xl">{value}</p></div>)}
+      </div>
+      <div className="mt-6 grid gap-6 xl:grid-cols-[2fr_1fr]">
