@@ -47,3 +47,5 @@ export default function OverviewPage() {
         </section>
         <section>
           <h2 className="mb-2 font-semibold">Popular, last 30 days</h2>
+          {!data.popular.length ? <Empty>No sales yet.</Empty> : (
+            <ol className="card divide-y divide-line text-sm">{data.popular.map((p) => <li key={p.name} className="flex justify-between p-3"><span>{p.name}</span><b>{p.quantity}</b></li>)}</ol>
