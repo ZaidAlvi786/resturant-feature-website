@@ -41,3 +41,5 @@ export default function OverviewPage() {
                   <span className={`rounded-full px-2 py-0.5 text-xs ${statusColor[o.status]}`}>{statusLabel(o.status, o.type)}</span>
                   <span className="ml-auto">{formatMoney(o.total, currency)}</span>
                 </li>
+              ))}
+            </ul>
