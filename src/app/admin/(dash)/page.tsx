@@ -35,3 +35,5 @@ export default function OverviewPage() {
           <h2 className="mb-2 font-semibold">Recent orders</h2>
           {!data.recent.length ? <Empty>No orders yet. Scan a table QR code to place a test order.</Empty> : (
             <ul className="card divide-y divide-line text-sm">
+              {data.recent.map((o) => (
+                <li key={o.id} className="flex flex-wrap items-center gap-3 p-3">
