@@ -6,3 +6,5 @@ import type { PromoRow } from "@/modules/business";
 import type { Menu } from "@/modules/types";
 
 export default function PromotionsPage() {
+  const { currency } = useAdmin();
+  const { data, reload } = useAdminData<PromoRow[]>("/api/admin/promotions");
