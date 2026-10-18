@@ -1,0 +1,10 @@
+"use client";
+import { useState } from "react";
+import { Empty, Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
+import { formatMoney } from "@/lib/money";
+import type { PromoRow } from "@/modules/business";
+import type { Menu } from "@/modules/types";
+
+export default function PromotionsPage() {
+  const { currency } = useAdmin();
+  const { data, reload } = useAdminData<PromoRow[]>("/api/admin/promotions");
