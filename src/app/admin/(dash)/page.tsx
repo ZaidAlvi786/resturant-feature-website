@@ -51,3 +51,5 @@ export default function OverviewPage() {
             <ol className="card divide-y divide-line text-sm">{data.popular.map((p) => <li key={p.name} className="flex justify-between p-3"><span>{p.name}</span><b>{p.quantity}</b></li>)}</ol>
           )}
         </section>
+      </div>
+    </>
