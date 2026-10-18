@@ -2,3 +2,5 @@
 import { useState } from "react";
 import { Empty, Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
 import { formatMoney } from "@/lib/money";
+import type { PromoRow } from "@/modules/business";
+import type { Menu } from "@/modules/types";
