@@ -4,3 +4,5 @@ import { Empty, Loading, Title, useAction, useAdmin, useAdminData } from "@/comp
 import { formatMoney } from "@/lib/money";
 import type { PromoRow } from "@/modules/business";
 import type { Menu } from "@/modules/types";
+
+export default function PromotionsPage() {
