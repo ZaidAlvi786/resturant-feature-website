@@ -26,3 +26,5 @@ export default function PromotionsPage() {
   return (
     <>
       <Title>Promotions</Title>
+      <form method="post" onSubmit={add} className="card mb-6 grid gap-3 p-4 sm:grid-cols-3">
+        <label><span className="label">Code</span><input name="code" required minLength={3} maxLength={30} pattern="[A-Za-z0-9]+" className="field uppercase" /></label>
