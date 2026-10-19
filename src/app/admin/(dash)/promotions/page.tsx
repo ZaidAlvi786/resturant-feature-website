@@ -12,3 +12,5 @@ export default function PromotionsPage() {
   const { run, busy } = useAction(reload);
   const [kind, setKind] = useState("percent");
 
+  async function add(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
