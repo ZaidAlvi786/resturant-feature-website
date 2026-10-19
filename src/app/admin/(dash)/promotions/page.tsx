@@ -8,3 +8,5 @@ import type { Menu } from "@/modules/types";
 export default function PromotionsPage() {
   const { currency } = useAdmin();
   const { data, reload } = useAdminData<PromoRow[]>("/api/admin/promotions");
+  const { data: menu } = useAdminData<Menu>("/api/admin/menu");
+  const { run, busy } = useAction(reload);
