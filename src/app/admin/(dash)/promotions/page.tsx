@@ -14,3 +14,5 @@ export default function PromotionsPage() {
 
   async function add(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
