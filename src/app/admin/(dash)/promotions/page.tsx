@@ -16,3 +16,5 @@ export default function PromotionsPage() {
     e.preventDefault();
     const form = e.currentTarget;
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const ok = await run("/api/admin/promotions", "POST", {
+      code: f.code, title: f.title, kind, value: kind === "percent" ? Number(f.value) : kind === "fixed" ? Math.round(Number(f.value) * 100) : 0,
