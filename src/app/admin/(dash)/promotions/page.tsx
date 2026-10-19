@@ -24,3 +24,5 @@ export default function PromotionsPage() {
   }
 
   return (
+    <>
+      <Title>Promotions</Title>
