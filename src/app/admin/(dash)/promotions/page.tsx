@@ -8,3 +8,23 @@ import type { Menu } from "@/modules/types";
 export default function PromotionsPage() {
   const { currency } = useAdmin();
   const { data, reload } = useAdminData<PromoRow[]>("/api/admin/promotions");
+  const { data: menu } = useAdminData<Menu>("/api/admin/menu");
+  const { run, busy } = useAction(reload);
+  const [kind, setKind] = useState("percent");
+
+  async function add(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const ok = await run("/api/admin/promotions", "POST", {
+      code: f.code, title: f.title, kind, value: kind === "percent" ? Number(f.value) : kind === "fixed" ? Math.round(Number(f.value) * 100) : 0,
+      itemId: kind === "bogo" ? f.itemId : null, minSubtotal: Math.round(Number(f.min || 0) * 100), endsAt: f.endsAt || null, banner: f.banner === "on",
+    });
+    if (ok) form.reset();
+  }
+
+  return (
+    <>
+      <Title>Promotions</Title>
+      <form method="post" onSubmit={add} className="card mb-6 grid gap-3 p-4 sm:grid-cols-3">
+        <label><span className="label">Code</span><input name="code" required minLength={3} maxLength={30} pattern="[A-Za-z0-9]+" className="field uppercase" /></label>
