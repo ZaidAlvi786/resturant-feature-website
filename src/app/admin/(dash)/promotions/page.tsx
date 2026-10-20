@@ -40,3 +40,5 @@ export default function PromotionsPage() {
       </form>
       {!data ? <Loading /> : !data.length ? <Empty>No promotions.</Empty> : (
         <ul className="card divide-y divide-line">
+          {data.map((p) => (
+            <li key={p.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
