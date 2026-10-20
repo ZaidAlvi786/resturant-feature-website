@@ -32,3 +32,5 @@ export default function PromotionsPage() {
         <label><span className="label">Type</span><select className="field" value={kind} onChange={(e) => setKind(e.target.value)}><option value="percent">Percentage off</option><option value="fixed">Amount off</option><option value="bogo">Buy one, get one</option></select></label>
         {kind === "bogo"
           ? <label><span className="label">Item</span><select name="itemId" required className="field">{menu?.items.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>
+          : <label><span className="label">{kind === "percent" ? "Percent" : "Amount"}</span><input name="value" type="number" required min={0.01} max={kind === "percent" ? 100 : undefined} step={kind === "percent" ? 1 : 0.01} className="field" /></label>}
+        <label><span className="label">Minimum order</span><input name="min" type="number" min={0} step="0.01" className="field" /></label>
