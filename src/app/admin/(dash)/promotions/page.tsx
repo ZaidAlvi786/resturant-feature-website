@@ -36,3 +36,5 @@ export default function PromotionsPage() {
         <label><span className="label">Minimum order</span><input name="min" type="number" min={0} step="0.01" className="field" /></label>
         <label><span className="label">Last day (optional)</span><input name="endsAt" type="date" className="field" /></label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="banner" />Show banner on website</label>
+        <button className="btn btn-primary" disabled={busy}>Create promotion</button>
+      </form>
