@@ -38,3 +38,5 @@ export default function PromotionsPage() {
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="banner" />Show banner on website</label>
         <button className="btn btn-primary" disabled={busy}>Create promotion</button>
       </form>
+      {!data ? <Loading /> : !data.length ? <Empty>No promotions.</Empty> : (
+        <ul className="card divide-y divide-line">
