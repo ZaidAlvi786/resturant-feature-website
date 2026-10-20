@@ -30,3 +30,5 @@ export default function PromotionsPage() {
         <label><span className="label">Code</span><input name="code" required minLength={3} maxLength={30} pattern="[A-Za-z0-9]+" className="field uppercase" /></label>
         <label className="sm:col-span-2"><span className="label">Headline</span><input name="title" required maxLength={80} className="field" /></label>
         <label><span className="label">Type</span><select className="field" value={kind} onChange={(e) => setKind(e.target.value)}><option value="percent">Percentage off</option><option value="fixed">Amount off</option><option value="bogo">Buy one, get one</option></select></label>
+        {kind === "bogo"
+          ? <label><span className="label">Item</span><select name="itemId" required className="field">{menu?.items.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>
