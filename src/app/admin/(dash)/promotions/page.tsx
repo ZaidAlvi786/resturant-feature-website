@@ -28,3 +28,17 @@ export default function PromotionsPage() {
       <Title>Promotions</Title>
       <form method="post" onSubmit={add} className="card mb-6 grid gap-3 p-4 sm:grid-cols-3">
         <label><span className="label">Code</span><input name="code" required minLength={3} maxLength={30} pattern="[A-Za-z0-9]+" className="field uppercase" /></label>
+        <label className="sm:col-span-2"><span className="label">Headline</span><input name="title" required maxLength={80} className="field" /></label>
+        <label><span className="label">Type</span><select className="field" value={kind} onChange={(e) => setKind(e.target.value)}><option value="percent">Percentage off</option><option value="fixed">Amount off</option><option value="bogo">Buy one, get one</option></select></label>
+        {kind === "bogo"
+          ? <label><span className="label">Item</span><select name="itemId" required className="field">{menu?.items.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>
+          : <label><span className="label">{kind === "percent" ? "Percent" : "Amount"}</span><input name="value" type="number" required min={0.01} max={kind === "percent" ? 100 : undefined} step={kind === "percent" ? 1 : 0.01} className="field" /></label>}
+        <label><span className="label">Minimum order</span><input name="min" type="number" min={0} step="0.01" className="field" /></label>
+        <label><span className="label">Last day (optional)</span><input name="endsAt" type="date" className="field" /></label>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="banner" />Show banner on website</label>
+        <button className="btn btn-primary" disabled={busy}>Create promotion</button>
+      </form>
+      {!data ? <Loading /> : !data.length ? <Empty>No promotions.</Empty> : (
+        <ul className="card divide-y divide-line">
+          {data.map((p) => (
+            <li key={p.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
