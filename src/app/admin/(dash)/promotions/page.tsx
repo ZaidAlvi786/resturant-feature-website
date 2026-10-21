@@ -50,3 +50,5 @@ export default function PromotionsPage() {
         </ul>
       )}
     </>
+  );
+}
