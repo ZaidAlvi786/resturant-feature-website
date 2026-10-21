@@ -4,3 +4,5 @@ import type { Reservation } from "@/modules/reservations";
 
 export default function ReservationsPage() {
   const { data, reload } = useAdminData<Reservation[]>("/api/admin/reservations");
+  const { run, busy } = useAction(reload);
+  if (!data) return <Loading />;
