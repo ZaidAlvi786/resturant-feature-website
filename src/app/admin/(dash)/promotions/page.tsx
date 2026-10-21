@@ -42,3 +42,5 @@ export default function PromotionsPage() {
         <ul className="card divide-y divide-line">
           {data.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
+              <b className="tracking-widest">{p.code}</b><span>{p.title}</span>
+              <span className="text-muted">{p.kind === "percent" ? `${p.value}%` : p.kind === "fixed" ? formatMoney(p.value, currency) : "BOGO"} · used {p.usedCount}×</span>
