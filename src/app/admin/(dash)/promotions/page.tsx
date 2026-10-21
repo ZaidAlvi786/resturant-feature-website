@@ -42,3 +42,13 @@ export default function PromotionsPage() {
         <ul className="card divide-y divide-line">
           {data.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
+              <b className="tracking-widest">{p.code}</b><span>{p.title}</span>
+              <span className="text-muted">{p.kind === "percent" ? `${p.value}%` : p.kind === "fixed" ? formatMoney(p.value, currency) : "BOGO"} · used {p.usedCount}×</span>
+              <label className="ml-auto flex items-center gap-2"><input type="checkbox" checked={p.active} onChange={(e) => run("/api/admin/promotions", "PATCH", { id: p.id, active: e.target.checked })} />Active</label>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
