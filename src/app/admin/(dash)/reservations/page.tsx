@@ -8,3 +8,5 @@ export default function ReservationsPage() {
   if (!data) return <Loading />;
   return (
     <>
+      <Title>Reservations</Title>
+      {!data.length ? <Empty>No upcoming requests.</Empty> : (
