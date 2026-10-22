@@ -18,3 +18,5 @@ export default function ReservationsPage() {
               <span className="ml-auto rounded-full border border-line px-2 py-0.5 text-xs capitalize">{r.status}</span>
               {r.status === "requested" && <>
                 <button disabled={busy} className="btn btn-primary btn-sm" onClick={() => run("/api/admin/reservations", "PATCH", { id: r.id, status: "confirmed" })}>Confirm</button>
+                <button disabled={busy} className="btn btn-ghost btn-sm" onClick={() => run("/api/admin/reservations", "PATCH", { id: r.id, status: "declined" })}>Decline</button>
+              </>}
