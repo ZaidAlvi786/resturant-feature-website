@@ -10,3 +10,5 @@ export default function ReservationsPage() {
     <>
       <Title>Reservations</Title>
       {!data.length ? <Empty>No upcoming requests.</Empty> : (
+        <ul className="card divide-y divide-line">
+          {data.map((r) => (
