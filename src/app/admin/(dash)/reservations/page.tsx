@@ -22,3 +22,5 @@ export default function ReservationsPage() {
               </>}
               {r.status === "confirmed" && <button disabled={busy} className="btn btn-ghost btn-sm" onClick={() => confirm("Cancel this booking?") && run("/api/admin/reservations", "PATCH", { id: r.id, status: "cancelled" })}>Cancel</button>}
             </li>
+          ))}
+        </ul>
