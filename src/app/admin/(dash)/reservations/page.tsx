@@ -14,3 +14,5 @@ export default function ReservationsPage() {
           {data.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
               <b>{r.date} {r.time}</b><span>{r.guests} guests</span><span>{r.name} · <a href={`tel:${r.phone}`}>{r.phone}</a></span>
+              {r.note && <span className="text-muted">“{r.note}”</span>}
+              <span className="ml-auto rounded-full border border-line px-2 py-0.5 text-xs capitalize">{r.status}</span>
