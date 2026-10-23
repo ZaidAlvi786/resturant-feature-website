@@ -1,0 +1,18 @@
+"use client";
+import { useState } from "react";
+import { HoursEditor } from "@/components/admin/HoursEditor";
+import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
+import { api } from "@/lib/client";
+import type { Settings } from "@/modules/types";
+
+const colors = ["bg", "surface", "ink", "muted", "line", "accent", "accentInk"] as const;
+
+export default function SettingsPage() {
+  const { data } = useAdminData<Settings>("/api/admin/settings");
+  if (!data) return <Loading />;
+  return <SettingsForm initial={data} />;
+}
+
+/** Edits a local copy, so a live event elsewhere can't overwrite half-typed changes. */
+function SettingsForm({ initial }: { initial: Settings }) {
+  const { fail } = useAdmin();
