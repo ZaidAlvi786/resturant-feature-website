@@ -4,3 +4,5 @@ import { HoursEditor } from "@/components/admin/HoursEditor";
 import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
 import { api } from "@/lib/client";
 import type { Settings } from "@/modules/types";
+
+const colors = ["bg", "surface", "ink", "muted", "line", "accent", "accentInk"] as const;
