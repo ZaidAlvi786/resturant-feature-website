@@ -14,3 +14,5 @@ export default function SettingsPage() {
 }
 
 /** Edits a local copy, so a live event elsewhere can't overwrite half-typed changes. */
+function SettingsForm({ initial }: { initial: Settings }) {
+  const { fail } = useAdmin();
