@@ -12,3 +12,5 @@ export default function SettingsPage() {
   if (!data) return <Loading />;
   return <SettingsForm initial={data} />;
 }
+
+/** Edits a local copy, so a live event elsewhere can't overwrite half-typed changes. */
