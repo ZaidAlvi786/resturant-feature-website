@@ -8,3 +8,5 @@ import type { Settings } from "@/modules/types";
 const colors = ["bg", "surface", "ink", "muted", "line", "accent", "accentInk"] as const;
 
 export default function SettingsPage() {
+  const { data } = useAdminData<Settings>("/api/admin/settings");
+  if (!data) return <Loading />;
