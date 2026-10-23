@@ -10,3 +10,5 @@ const colors = ["bg", "surface", "ink", "muted", "line", "accent", "accentInk"] 
 export default function SettingsPage() {
   const { data } = useAdminData<Settings>("/api/admin/settings");
   if (!data) return <Loading />;
+  return <SettingsForm initial={data} />;
+}
