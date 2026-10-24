@@ -22,3 +22,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const [socials, setSocials] = useState(Object.entries(initial.socials).map(([k, v]) => `${k} | ${v}`).join("\n"));
   const [saved, setSaved] = useState(false);
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) => { setSaved(false); setS((old) => ({ ...old, [key]: value })); };
+  const pairs = (text: string) => text.split("\n").filter((l) => l.includes("|")).map((l) => { const [a, ...b] = l.split("|"); return [a.trim(), b.join("|").trim()]; });
+
