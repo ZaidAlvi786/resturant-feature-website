@@ -20,3 +20,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const [s, setS] = useState(initial);
   const [closed, setClosed] = useState(initial.closedDates.join("\n"));
   const [socials, setSocials] = useState(Object.entries(initial.socials).map(([k, v]) => `${k} | ${v}`).join("\n"));
+  const [saved, setSaved] = useState(false);
+  const set = <K extends keyof Settings>(key: K, value: Settings[K]) => { setSaved(false); setS((old) => ({ ...old, [key]: value })); };
