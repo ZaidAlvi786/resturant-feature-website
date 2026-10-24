@@ -32,3 +32,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   }
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    setSaved(await run("/api/admin/settings", "PUT", { ...s, closedDates: closed.split(/[\s,]+/).filter(Boolean), socials: Object.fromEntries(pairs(socials)) }));
+  }
