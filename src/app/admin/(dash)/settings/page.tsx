@@ -26,3 +26,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
 
   async function upload(key: "logoUrl" | "coverUrl", file?: File) {
     if (!file) return;
+    const form = new FormData();
+    form.set("file", file);
