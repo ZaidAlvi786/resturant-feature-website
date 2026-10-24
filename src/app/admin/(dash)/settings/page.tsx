@@ -30,3 +30,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
     form.set("file", file);
     try { set(key, (await api<{ url: string }>("/api/admin/upload", "POST", form)).url); } catch (e) { fail(e); }
   }
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
