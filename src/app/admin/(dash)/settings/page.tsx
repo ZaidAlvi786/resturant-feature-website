@@ -28,3 +28,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
     if (!file) return;
     const form = new FormData();
     form.set("file", file);
+    try { set(key, (await api<{ url: string }>("/api/admin/upload", "POST", form)).url); } catch (e) { fail(e); }
+  }
