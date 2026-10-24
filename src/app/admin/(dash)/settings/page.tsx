@@ -16,3 +16,23 @@ export default function SettingsPage() {
 /** Edits a local copy, so a live event elsewhere can't overwrite half-typed changes. */
 function SettingsForm({ initial }: { initial: Settings }) {
   const { fail } = useAdmin();
+  const { run, busy } = useAction();
+  const [s, setS] = useState(initial);
+  const [closed, setClosed] = useState(initial.closedDates.join("\n"));
+  const [socials, setSocials] = useState(Object.entries(initial.socials).map(([k, v]) => `${k} | ${v}`).join("\n"));
+  const [saved, setSaved] = useState(false);
+  const set = <K extends keyof Settings>(key: K, value: Settings[K]) => { setSaved(false); setS((old) => ({ ...old, [key]: value })); };
+  const pairs = (text: string) => text.split("\n").filter((l) => l.includes("|")).map((l) => { const [a, ...b] = l.split("|"); return [a.trim(), b.join("|").trim()]; });
+
+  async function upload(key: "logoUrl" | "coverUrl", file?: File) {
+    if (!file) return;
+    const form = new FormData();
+    form.set("file", file);
+    try { set(key, (await api<{ url: string }>("/api/admin/upload", "POST", form)).url); } catch (e) { fail(e); }
+  }
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setSaved(await run("/api/admin/settings", "PUT", { ...s, closedDates: closed.split(/[\s,]+/).filter(Boolean), socials: Object.fromEntries(pairs(socials)) }));
+  }
+
+  const text = (key: "name" | "tagline" | "address" | "phone" | "email" | "currency" | "timezone", label: string) => (
