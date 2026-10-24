@@ -18,3 +18,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const { fail } = useAdmin();
   const { run, busy } = useAction();
   const [s, setS] = useState(initial);
+  const [closed, setClosed] = useState(initial.closedDates.join("\n"));
+  const [socials, setSocials] = useState(Object.entries(initial.socials).map(([k, v]) => `${k} | ${v}`).join("\n"));
