@@ -34,3 +34,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
     e.preventDefault();
     setSaved(await run("/api/admin/settings", "PUT", { ...s, closedDates: closed.split(/[\s,]+/).filter(Boolean), socials: Object.fromEntries(pairs(socials)) }));
   }
+
+  const text = (key: "name" | "tagline" | "address" | "phone" | "email" | "currency" | "timezone", label: string) => (
