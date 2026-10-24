@@ -24,3 +24,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) => { setSaved(false); setS((old) => ({ ...old, [key]: value })); };
   const pairs = (text: string) => text.split("\n").filter((l) => l.includes("|")).map((l) => { const [a, ...b] = l.split("|"); return [a.trim(), b.join("|").trim()]; });
 
+  async function upload(key: "logoUrl" | "coverUrl", file?: File) {
+    if (!file) return;
