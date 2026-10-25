@@ -42,3 +42,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
     <label><span className="label">{label}</span><input type="number" min={0} step="0.01" className="field" defaultValue={s[key] / 100} onChange={(e) => set(key, Math.round(Number(e.target.value) * 100))} /></label>
   );
   const whole = (key: "lastOrderMinutes" | "diningMinutes" | "maxParty", label: string) => (
+    <label><span className="label">{label}</span><input type="number" min={0} required className="field" value={s[key]} onChange={(e) => set(key, Number(e.target.value))} /></label>
+  );
