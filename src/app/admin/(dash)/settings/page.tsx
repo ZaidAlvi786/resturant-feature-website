@@ -36,3 +36,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   }
 
   const text = (key: "name" | "tagline" | "address" | "phone" | "email" | "currency" | "timezone", label: string) => (
+    <label><span className="label">{label}</span><input className="field" value={s[key]} onChange={(e) => set(key, e.target.value)} /></label>
+  );
