@@ -46,3 +46,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   );
   const area = (label: string, value: string, onChange: (v: string) => void) => (
     <label className="sm:col-span-2"><span className="label">{label}</span><textarea rows={3} className="field" value={value} onChange={(e) => onChange(e.target.value)} /></label>
+  );
+  const card = "card grid gap-4 p-4 sm:grid-cols-2";
