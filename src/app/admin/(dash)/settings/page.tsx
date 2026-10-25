@@ -44,3 +44,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const whole = (key: "lastOrderMinutes" | "diningMinutes" | "maxParty", label: string) => (
     <label><span className="label">{label}</span><input type="number" min={0} required className="field" value={s[key]} onChange={(e) => set(key, Number(e.target.value))} /></label>
   );
+  const area = (label: string, value: string, onChange: (v: string) => void) => (
+    <label className="sm:col-span-2"><span className="label">{label}</span><textarea rows={3} className="field" value={value} onChange={(e) => onChange(e.target.value)} /></label>
