@@ -38,3 +38,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const text = (key: "name" | "tagline" | "address" | "phone" | "email" | "currency" | "timezone", label: string) => (
     <label><span className="label">{label}</span><input className="field" value={s[key]} onChange={(e) => set(key, e.target.value)} /></label>
   );
+  const number = (key: "taxBps" | "serviceBps" | "deliveryFee", label: string) => (
+    <label><span className="label">{label}</span><input type="number" min={0} step="0.01" className="field" defaultValue={s[key] / 100} onChange={(e) => set(key, Math.round(Number(e.target.value) * 100))} /></label>
