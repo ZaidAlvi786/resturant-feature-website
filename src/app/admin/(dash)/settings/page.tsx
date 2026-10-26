@@ -57,3 +57,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         {text("name", "Name")}{text("tagline", "Tagline")}
         {area("Story", s.story, (v) => set("story", v))}
         {area("Chef’s note", s.chefNote, (v) => set("chefNote", v))}
+        {text("address", "Address")}{text("phone", "Phone")}{text("email", "Email")}
+        {area("Social links, one per line: name | https://…", socials, setSocials)}
