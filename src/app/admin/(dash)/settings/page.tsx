@@ -61,3 +61,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         {area("Social links, one per line: name | https://…", socials, setSocials)}
       </section>
       <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Opening hours</h2>
+        <HoursEditor value={s.schedule} onChange={(v) => set("schedule", v)} />
