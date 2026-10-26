@@ -59,3 +59,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         {area("Chef’s note", s.chefNote, (v) => set("chefNote", v))}
         {text("address", "Address")}{text("phone", "Phone")}{text("email", "Email")}
         {area("Social links, one per line: name | https://…", socials, setSocials)}
+      </section>
+      <section className={card}>
