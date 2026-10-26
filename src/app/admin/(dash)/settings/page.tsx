@@ -50,3 +50,6 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const card = "card grid gap-4 p-4 sm:grid-cols-2";
 
   return (
+    <form method="post" onSubmit={save} className="max-w-3xl space-y-5">
+      <Title>Settings</Title>
+      <section className={card}>
