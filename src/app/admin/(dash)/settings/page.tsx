@@ -53,3 +53,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
     <form method="post" onSubmit={save} className="max-w-3xl space-y-5">
       <Title>Settings</Title>
       <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Restaurant</h2>
+        {text("name", "Name")}{text("tagline", "Tagline")}
