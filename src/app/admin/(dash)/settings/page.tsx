@@ -48,3 +48,26 @@ function SettingsForm({ initial }: { initial: Settings }) {
     <label className="sm:col-span-2"><span className="label">{label}</span><textarea rows={3} className="field" value={value} onChange={(e) => onChange(e.target.value)} /></label>
   );
   const card = "card grid gap-4 p-4 sm:grid-cols-2";
+
+  return (
+    <form method="post" onSubmit={save} className="max-w-3xl space-y-5">
+      <Title>Settings</Title>
+      <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Restaurant</h2>
+        {text("name", "Name")}{text("tagline", "Tagline")}
+        {area("Story", s.story, (v) => set("story", v))}
+        {area("Chef’s note", s.chefNote, (v) => set("chefNote", v))}
+        {text("address", "Address")}{text("phone", "Phone")}{text("email", "Email")}
+        {area("Social links, one per line: name | https://…", socials, setSocials)}
+      </section>
+      <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Opening hours</h2>
+        <HoursEditor value={s.schedule} onChange={(v) => set("schedule", v)} />
+        {area("Closed dates (holidays), one per line as YYYY-MM-DD", closed, (v) => { setSaved(false); setClosed(v); })}
+        {whole("lastOrderMinutes", "Stop orders this many minutes before closing")}
+      </section>
+      <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Reservations</h2>
+        <label><span className="label">Time between bookable slots</span><select className="field" value={s.slotMinutes} onChange={(e) => set("slotMinutes", Number(e.target.value))}>{[15, 30, 60].map((m) => <option key={m} value={m}>{m} minutes</option>)}</select></label>
+        {whole("diningMinutes", "How long a table is held (minutes)")}
+        {whole("maxParty", "Largest party bookable online")}
