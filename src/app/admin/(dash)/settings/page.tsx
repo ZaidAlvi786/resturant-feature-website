@@ -55,3 +55,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
       <section className={card}>
         <h2 className="font-semibold sm:col-span-2">Restaurant</h2>
         {text("name", "Name")}{text("tagline", "Tagline")}
+        {area("Story", s.story, (v) => set("story", v))}
+        {area("Chef’s note", s.chefNote, (v) => set("chefNote", v))}
