@@ -63,3 +63,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
       <section className={card}>
         <h2 className="font-semibold sm:col-span-2">Opening hours</h2>
         <HoursEditor value={s.schedule} onChange={(v) => set("schedule", v)} />
+        {area("Closed dates (holidays), one per line as YYYY-MM-DD", closed, (v) => { setSaved(false); setClosed(v); })}
+        {whole("lastOrderMinutes", "Stop orders this many minutes before closing")}
