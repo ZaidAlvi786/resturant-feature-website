@@ -67,3 +67,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         {whole("lastOrderMinutes", "Stop orders this many minutes before closing")}
       </section>
       <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Reservations</h2>
+        <label><span className="label">Time between bookable slots</span><select className="field" value={s.slotMinutes} onChange={(e) => set("slotMinutes", Number(e.target.value))}>{[15, 30, 60].map((m) => <option key={m} value={m}>{m} minutes</option>)}</select></label>
