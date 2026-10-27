@@ -71,3 +71,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         <label><span className="label">Time between bookable slots</span><select className="field" value={s.slotMinutes} onChange={(e) => set("slotMinutes", Number(e.target.value))}>{[15, 30, 60].map((m) => <option key={m} value={m}>{m} minutes</option>)}</select></label>
         {whole("diningMinutes", "How long a table is held (minutes)")}
         {whole("maxParty", "Largest party bookable online")}
+        <label><span className="label">Seats bookable at once (empty = all table seats)</span><input type="number" min={1} className="field" value={s.seatCapacity ?? ""} onChange={(e) => set("seatCapacity", e.target.value ? Number(e.target.value) : null)} /></label>
+      </section>
