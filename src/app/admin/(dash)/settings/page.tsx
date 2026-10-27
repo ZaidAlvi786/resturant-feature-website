@@ -73,3 +73,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         {whole("maxParty", "Largest party bookable online")}
         <label><span className="label">Seats bookable at once (empty = all table seats)</span><input type="number" min={1} className="field" value={s.seatCapacity ?? ""} onChange={(e) => set("seatCapacity", e.target.value ? Number(e.target.value) : null)} /></label>
       </section>
+      <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Money and ordering</h2>
