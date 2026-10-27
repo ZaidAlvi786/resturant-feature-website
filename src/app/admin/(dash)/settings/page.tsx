@@ -83,3 +83,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
           ))}
         </div>
       </section>
+      <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Branding</h2>
