@@ -81,3 +81,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
           {([["dineInEnabled", "Dine-in"], ["takeawayEnabled", "Takeaway"], ["deliveryEnabled", "Delivery"], ["reservationsEnabled", "Reservations"], ["orderingPaused", "Pause all ordering"]] as const).map(([k, label]) => (
             <label key={k} className="flex items-center gap-2"><input type="checkbox" checked={s[k]} onChange={(e) => set(k, e.target.checked)} />{label}</label>
           ))}
+        </div>
+      </section>
