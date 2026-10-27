@@ -75,3 +75,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
       </section>
       <section className={card}>
         <h2 className="font-semibold sm:col-span-2">Money and ordering</h2>
+        {text("currency", "Currency (ISO code)")}{text("timezone", "Time zone (e.g. Europe/London)")}
+        {number("taxBps", "Tax %")}{number("serviceBps", "Dine-in service charge %")}{number("deliveryFee", "Delivery fee")}
