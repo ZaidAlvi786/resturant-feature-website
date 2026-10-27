@@ -71,3 +71,23 @@ function SettingsForm({ initial }: { initial: Settings }) {
         <label><span className="label">Time between bookable slots</span><select className="field" value={s.slotMinutes} onChange={(e) => set("slotMinutes", Number(e.target.value))}>{[15, 30, 60].map((m) => <option key={m} value={m}>{m} minutes</option>)}</select></label>
         {whole("diningMinutes", "How long a table is held (minutes)")}
         {whole("maxParty", "Largest party bookable online")}
+        <label><span className="label">Seats bookable at once (empty = all table seats)</span><input type="number" min={1} className="field" value={s.seatCapacity ?? ""} onChange={(e) => set("seatCapacity", e.target.value ? Number(e.target.value) : null)} /></label>
+      </section>
+      <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Money and ordering</h2>
+        {text("currency", "Currency (ISO code)")}{text("timezone", "Time zone (e.g. Europe/London)")}
+        {number("taxBps", "Tax %")}{number("serviceBps", "Dine-in service charge %")}{number("deliveryFee", "Delivery fee")}
+        <div className="flex flex-wrap gap-4 text-sm sm:col-span-2">
+          {([["dineInEnabled", "Dine-in"], ["takeawayEnabled", "Takeaway"], ["deliveryEnabled", "Delivery"], ["reservationsEnabled", "Reservations"], ["orderingPaused", "Pause all ordering"]] as const).map(([k, label]) => (
+            <label key={k} className="flex items-center gap-2"><input type="checkbox" checked={s[k]} onChange={(e) => set(k, e.target.checked)} />{label}</label>
+          ))}
+        </div>
+      </section>
+      <section className={card}>
+        <h2 className="font-semibold sm:col-span-2">Branding</h2>
+        {([["logoUrl", "Logo"], ["coverUrl", "Cover image"]] as const).map(([k, label]) => (
+          <div key={k}>
+            <span className="label">{label}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {s[k] && <div className="mb-2 flex items-center gap-2"><img src={s[k]!} alt={label} className="h-16 w-16 rounded-card object-cover" /><button type="button" className="btn btn-ghost btn-sm" onClick={() => set(k, null)}>Remove</button></div>}
+            <input type="file" aria-label={label} accept="image/jpeg,image/png,image/webp" className="text-sm" onChange={(e) => upload(k, e.target.files?.[0])} />
