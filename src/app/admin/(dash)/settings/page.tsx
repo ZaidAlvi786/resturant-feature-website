@@ -77,3 +77,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         <h2 className="font-semibold sm:col-span-2">Money and ordering</h2>
         {text("currency", "Currency (ISO code)")}{text("timezone", "Time zone (e.g. Europe/London)")}
         {number("taxBps", "Tax %")}{number("serviceBps", "Dine-in service charge %")}{number("deliveryFee", "Delivery fee")}
+        <div className="flex flex-wrap gap-4 text-sm sm:col-span-2">
+          {([["dineInEnabled", "Dine-in"], ["takeawayEnabled", "Takeaway"], ["deliveryEnabled", "Delivery"], ["reservationsEnabled", "Reservations"], ["orderingPaused", "Pause all ordering"]] as const).map(([k, label]) => (
