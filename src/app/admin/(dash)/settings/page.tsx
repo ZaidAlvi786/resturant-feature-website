@@ -85,3 +85,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
       </section>
       <section className={card}>
         <h2 className="font-semibold sm:col-span-2">Branding</h2>
+        {([["logoUrl", "Logo"], ["coverUrl", "Cover image"]] as const).map(([k, label]) => (
+          <div key={k}>
