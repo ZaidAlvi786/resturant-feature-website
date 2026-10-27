@@ -87,3 +87,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         <h2 className="font-semibold sm:col-span-2">Branding</h2>
         {([["logoUrl", "Logo"], ["coverUrl", "Cover image"]] as const).map(([k, label]) => (
           <div key={k}>
+            <span className="label">{label}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
