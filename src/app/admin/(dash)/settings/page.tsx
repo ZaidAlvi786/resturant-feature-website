@@ -91,3 +91,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {s[k] && <div className="mb-2 flex items-center gap-2"><img src={s[k]!} alt={label} className="h-16 w-16 rounded-card object-cover" /><button type="button" className="btn btn-ghost btn-sm" onClick={() => set(k, null)}>Remove</button></div>}
             <input type="file" aria-label={label} accept="image/jpeg,image/png,image/webp" className="text-sm" onChange={(e) => upload(k, e.target.files?.[0])} />
+          </div>
+        ))}
