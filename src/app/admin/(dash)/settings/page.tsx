@@ -99,3 +99,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
           {colors.map((c) => <label key={c} className="text-center text-xs text-muted"><input type="color" className="block h-10 w-14" value={s.theme[c]} onChange={(e) => set("theme", { ...s.theme, [c]: e.target.value })} />{c}</label>)}
         </div>
       </section>
+      <div className="flex items-center gap-3"><button className="btn btn-primary" disabled={busy}>Save settings</button>{saved && <span role="status" className="text-sm text-green-700">Saved</span>}</div>
+    </form>
