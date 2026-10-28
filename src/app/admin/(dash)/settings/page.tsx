@@ -97,3 +97,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
         <label><span className="label">Corners</span><select className="field" value={s.theme.radius} onChange={(e) => set("theme", { ...s.theme, radius: e.target.value })}><option value="2px">Sharp</option><option value="10px">Soft</option><option value="20px">Round</option></select></label>
         <div className="flex flex-wrap gap-3 sm:col-span-2">
           {colors.map((c) => <label key={c} className="text-center text-xs text-muted"><input type="color" className="block h-10 w-14" value={s.theme[c]} onChange={(e) => set("theme", { ...s.theme, [c]: e.target.value })} />{c}</label>)}
+        </div>
+      </section>
