@@ -91,3 +91,15 @@ function SettingsForm({ initial }: { initial: Settings }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {s[k] && <div className="mb-2 flex items-center gap-2"><img src={s[k]!} alt={label} className="h-16 w-16 rounded-card object-cover" /><button type="button" className="btn btn-ghost btn-sm" onClick={() => set(k, null)}>Remove</button></div>}
             <input type="file" aria-label={label} accept="image/jpeg,image/png,image/webp" className="text-sm" onChange={(e) => upload(k, e.target.files?.[0])} />
+          </div>
+        ))}
+        <label><span className="label">Heading font</span><select className="field" value={s.theme.display} onChange={(e) => set("theme", { ...s.theme, display: e.target.value })}><option value="fraunces">Fraunces (serif)</option><option value="bricolage">Bricolage (grotesque)</option><option value="inter">Inter (clean)</option></select></label>
+        <label><span className="label">Corners</span><select className="field" value={s.theme.radius} onChange={(e) => set("theme", { ...s.theme, radius: e.target.value })}><option value="2px">Sharp</option><option value="10px">Soft</option><option value="20px">Round</option></select></label>
+        <div className="flex flex-wrap gap-3 sm:col-span-2">
+          {colors.map((c) => <label key={c} className="text-center text-xs text-muted"><input type="color" className="block h-10 w-14" value={s.theme[c]} onChange={(e) => set("theme", { ...s.theme, [c]: e.target.value })} />{c}</label>)}
+        </div>
+      </section>
+      <div className="flex items-center gap-3"><button className="btn btn-primary" disabled={busy}>Save settings</button>{saved && <span role="status" className="text-sm text-green-700">Saved</span>}</div>
+    </form>
+  );
+}
