@@ -101,3 +101,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
       </section>
       <div className="flex items-center gap-3"><button className="btn btn-primary" disabled={busy}>Save settings</button>{saved && <span role="status" className="text-sm text-green-700">Saved</span>}</div>
     </form>
+  );
+}
