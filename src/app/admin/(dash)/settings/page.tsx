@@ -93,3 +93,5 @@ function SettingsForm({ initial }: { initial: Settings }) {
             <input type="file" aria-label={label} accept="image/jpeg,image/png,image/webp" className="text-sm" onChange={(e) => upload(k, e.target.files?.[0])} />
           </div>
         ))}
+        <label><span className="label">Heading font</span><select className="field" value={s.theme.display} onChange={(e) => set("theme", { ...s.theme, display: e.target.value })}><option value="fraunces">Fraunces (serif)</option><option value="bricolage">Bricolage (grotesque)</option><option value="inter">Inter (clean)</option></select></label>
+        <label><span className="label">Corners</span><select className="field" value={s.theme.radius} onChange={(e) => set("theme", { ...s.theme, radius: e.target.value })}><option value="2px">Sharp</option><option value="10px">Soft</option><option value="20px">Round</option></select></label>
