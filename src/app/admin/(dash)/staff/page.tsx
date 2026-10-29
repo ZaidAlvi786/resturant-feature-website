@@ -2,3 +2,15 @@
 import { useState } from "react";
 import { Empty, Loading, Title, useAdmin, useAdminData } from "@/components/admin/Shell";
 import { api } from "@/lib/client";
+import type { StaffMember } from "@/modules/staff";
+import type { Role } from "@/modules/types";
+
+export default function StaffPage() {
+  const { role, fail } = useAdmin();
+  const { data, reload } = useAdminData<StaffMember[]>("/api/admin/staff");
+  const [link, setLink] = useState<{ who: string; url: string } | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const grantable: Role[] = role === "owner" ? ["owner", "manager", "staff", "kitchen"] : ["staff", "kitchen"];
+
+  async function run<T>(action: () => Promise<T>) {
