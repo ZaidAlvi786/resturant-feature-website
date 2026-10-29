@@ -12,3 +12,5 @@ export default function StaffPage() {
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const grantable: Role[] = role === "owner" ? ["owner", "manager", "staff", "kitchen"] : ["staff", "kitchen"];
+
+  async function run<T>(action: () => Promise<T>) {
