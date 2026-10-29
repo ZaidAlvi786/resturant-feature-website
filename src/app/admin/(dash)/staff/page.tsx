@@ -8,3 +8,5 @@ import type { Role } from "@/modules/types";
 export default function StaffPage() {
   const { role, fail } = useAdmin();
   const { data, reload } = useAdminData<StaffMember[]>("/api/admin/staff");
+  const [link, setLink] = useState<{ who: string; url: string } | null>(null);
+  const [copied, setCopied] = useState(false);
