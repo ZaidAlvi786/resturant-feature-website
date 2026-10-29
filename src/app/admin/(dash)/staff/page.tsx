@@ -4,3 +4,5 @@ import { Empty, Loading, Title, useAdmin, useAdminData } from "@/components/admi
 import { api } from "@/lib/client";
 import type { StaffMember } from "@/modules/staff";
 import type { Role } from "@/modules/types";
+
+export default function StaffPage() {
