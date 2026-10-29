@@ -10,3 +10,5 @@ export default function StaffPage() {
   const { data, reload } = useAdminData<StaffMember[]>("/api/admin/staff");
   const [link, setLink] = useState<{ who: string; url: string } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const grantable: Role[] = role === "owner" ? ["owner", "manager", "staff", "kitchen"] : ["staff", "kitchen"];
