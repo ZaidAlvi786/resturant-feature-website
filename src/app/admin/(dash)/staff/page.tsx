@@ -14,3 +14,19 @@ export default function StaffPage() {
   const grantable: Role[] = role === "owner" ? ["owner", "manager", "staff", "kitchen"] : ["staff", "kitchen"];
 
   async function run<T>(action: () => Promise<T>) {
+    setBusy(true);
+    try { return await action(); }
+    catch (e) { fail(e); }
+    finally { setBusy(false); await reload(); }
+  }
+  const show = (who: string, result?: { link: string }) => { if (result) { setLink({ who, url: result.link }); setCopied(false); } };
+
+  async function add(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const result = await run(() => api<{ link: string }>("/api/admin/staff", "POST", f));
+    if (result) { form.reset(); show(f.name, result); }
+  }
+
+  return (
