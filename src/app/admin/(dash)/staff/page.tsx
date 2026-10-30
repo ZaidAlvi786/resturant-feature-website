@@ -16,3 +16,5 @@ export default function StaffPage() {
   async function run<T>(action: () => Promise<T>) {
     setBusy(true);
     try { return await action(); }
+    catch (e) { fail(e); }
+    finally { setBusy(false); await reload(); }
