@@ -20,3 +20,5 @@ export default function StaffPage() {
     finally { setBusy(false); await reload(); }
   }
   const show = (who: string, result?: { link: string }) => { if (result) { setLink({ who, url: result.link }); setCopied(false); } };
+
+  async function add(e: React.FormEvent<HTMLFormElement>) {
