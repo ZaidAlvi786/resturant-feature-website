@@ -14,3 +14,5 @@ export default function StaffPage() {
   const grantable: Role[] = role === "owner" ? ["owner", "manager", "staff", "kitchen"] : ["staff", "kitchen"];
 
   async function run<T>(action: () => Promise<T>) {
+    setBusy(true);
+    try { return await action(); }
