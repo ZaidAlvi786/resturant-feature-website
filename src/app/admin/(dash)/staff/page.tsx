@@ -26,3 +26,5 @@ export default function StaffPage() {
     const form = e.currentTarget;
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
     const result = await run(() => api<{ link: string }>("/api/admin/staff", "POST", f));
+    if (result) { form.reset(); show(f.name, result); }
+  }
