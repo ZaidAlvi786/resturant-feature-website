@@ -18,3 +18,5 @@ export default function StaffPage() {
     try { return await action(); }
     catch (e) { fail(e); }
     finally { setBusy(false); await reload(); }
+  }
+  const show = (who: string, result?: { link: string }) => { if (result) { setLink({ who, url: result.link }); setCopied(false); } };
