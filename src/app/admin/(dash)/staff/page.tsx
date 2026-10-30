@@ -28,3 +28,5 @@ export default function StaffPage() {
     const result = await run(() => api<{ link: string }>("/api/admin/staff", "POST", f));
     if (result) { form.reset(); show(f.name, result); }
   }
+
+  return (
