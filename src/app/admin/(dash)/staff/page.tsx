@@ -41,3 +41,5 @@ export default function StaffPage() {
       {link && (
         <div role="status" className="card mb-4 space-y-2 border-amber-500 p-4 text-sm">
           <p><b>One-time link for {link.who}.</b> Give it to them privately. It works once, expires in 72 hours and won’t be shown again.</p>
+          <div className="flex flex-wrap gap-2">
+            <input readOnly aria-label="Password link" value={link.url} className="field flex-1 font-mono text-xs" onFocus={(e) => e.target.select()} />
