@@ -43,3 +43,5 @@ export default function StaffPage() {
           <p><b>One-time link for {link.who}.</b> Give it to them privately. It works once, expires in 72 hours and won’t be shown again.</p>
           <div className="flex flex-wrap gap-2">
             <input readOnly aria-label="Password link" value={link.url} className="field flex-1 font-mono text-xs" onFocus={(e) => e.target.select()} />
+            <button type="button" className="btn btn-ghost" onClick={() => navigator.clipboard.writeText(link.url).then(() => setCopied(true)).catch(fail)}>{copied ? "Copied" : "Copy"}</button>
+            <button type="button" className="btn btn-ghost" onClick={() => setLink(null)}>Done</button>
