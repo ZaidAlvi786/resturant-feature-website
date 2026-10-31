@@ -32,3 +32,5 @@ export default function StaffPage() {
   return (
     <>
       <Title>Staff</Title>
+      <form method="post" onSubmit={add} className="card mb-4 grid gap-3 p-4 sm:grid-cols-4">
+        <label><span className="label">Name</span><input name="name" required maxLength={80} className="field" /></label>
