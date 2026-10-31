@@ -39,3 +39,5 @@ export default function StaffPage() {
         <button className="btn btn-primary self-end" disabled={busy}>Add person</button>
       </form>
       {link && (
+        <div role="status" className="card mb-4 space-y-2 border-amber-500 p-4 text-sm">
+          <p><b>One-time link for {link.who}.</b> Give it to them privately. It works once, expires in 72 hours and won’t be shown again.</p>
