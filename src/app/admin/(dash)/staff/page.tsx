@@ -30,3 +30,5 @@ export default function StaffPage() {
   }
 
   return (
+    <>
+      <Title>Staff</Title>
