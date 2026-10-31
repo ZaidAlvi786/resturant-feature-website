@@ -34,3 +34,6 @@ export default function StaffPage() {
       <Title>Staff</Title>
       <form method="post" onSubmit={add} className="card mb-4 grid gap-3 p-4 sm:grid-cols-4">
         <label><span className="label">Name</span><input name="name" required maxLength={80} className="field" /></label>
+        <label><span className="label">Email</span><input name="email" type="email" required maxLength={120} className="field" /></label>
+        <label><span className="label">Role</span><select name="role" defaultValue="staff" className="field capitalize">{grantable.map((r) => <option key={r}>{r}</option>)}</select></label>
+        <button className="btn btn-primary self-end" disabled={busy}>Add person</button>
