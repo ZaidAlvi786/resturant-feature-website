@@ -51,3 +51,5 @@ export default function StaffPage() {
       {!data ? <Loading /> : !data.length ? <Empty>No staff yet.</Empty> : (
         <ul className="card divide-y divide-line">
           {data.map((m) => {
+            const editable = grantable.includes(m.role);
+            return (
