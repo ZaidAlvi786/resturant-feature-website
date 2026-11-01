@@ -47,3 +47,5 @@ export default function StaffPage() {
             <button type="button" className="btn btn-ghost" onClick={() => setLink(null)}>Done</button>
           </div>
         </div>
+      )}
+      {!data ? <Loading /> : !data.length ? <Empty>No staff yet.</Empty> : (
