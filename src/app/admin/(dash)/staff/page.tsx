@@ -49,3 +49,5 @@ export default function StaffPage() {
         </div>
       )}
       {!data ? <Loading /> : !data.length ? <Empty>No staff yet.</Empty> : (
+        <ul className="card divide-y divide-line">
+          {data.map((m) => {
