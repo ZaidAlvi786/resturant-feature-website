@@ -45,3 +45,5 @@ export default function StaffPage() {
             <input readOnly aria-label="Password link" value={link.url} className="field flex-1 font-mono text-xs" onFocus={(e) => e.target.select()} />
             <button type="button" className="btn btn-ghost" onClick={() => navigator.clipboard.writeText(link.url).then(() => setCopied(true)).catch(fail)}>{copied ? "Copied" : "Copy"}</button>
             <button type="button" className="btn btn-ghost" onClick={() => setLink(null)}>Done</button>
+          </div>
+        </div>
