@@ -45,3 +45,15 @@ export default function StaffPage() {
             <input readOnly aria-label="Password link" value={link.url} className="field flex-1 font-mono text-xs" onFocus={(e) => e.target.select()} />
             <button type="button" className="btn btn-ghost" onClick={() => navigator.clipboard.writeText(link.url).then(() => setCopied(true)).catch(fail)}>{copied ? "Copied" : "Copy"}</button>
             <button type="button" className="btn btn-ghost" onClick={() => setLink(null)}>Done</button>
+          </div>
+        </div>
+      )}
+      {!data ? <Loading /> : !data.length ? <Empty>No staff yet.</Empty> : (
+        <ul className="card divide-y divide-line">
+          {data.map((m) => {
+            const editable = grantable.includes(m.role);
+            return (
+              <li key={m.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
+                <div className="min-w-48 flex-1"><p className="font-semibold">{m.name}</p><p className="text-xs text-muted">{m.email}{m.pending && " · hasn’t set a password yet"}</p></div>
+                {editable ? (
+                  <>
