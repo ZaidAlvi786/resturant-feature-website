@@ -53,3 +53,5 @@ export default function StaffPage() {
           {data.map((m) => {
             const editable = grantable.includes(m.role);
             return (
+              <li key={m.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
+                <div className="min-w-48 flex-1"><p className="font-semibold">{m.name}</p><p className="text-xs text-muted">{m.email}{m.pending && " · hasn’t set a password yet"}</p></div>
