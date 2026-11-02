@@ -67,3 +67,5 @@ export default function StaffPage() {
                 ) : <span className="capitalize text-muted">{m.role}</span>}
               </li>
             );
+          })}
+        </ul>
