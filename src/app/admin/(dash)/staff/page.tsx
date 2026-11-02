@@ -59,3 +59,5 @@ export default function StaffPage() {
                   <>
                     <select aria-label={`Role for ${m.name}`} value={m.role} disabled={busy} className="field !min-h-9 w-auto capitalize"
                       onChange={(e) => { const next = e.target.value; if (confirm(`Change ${m.name} to ${next}?`)) void run(() => api(`/api/admin/staff/${m.id}`, "PATCH", { role: next })); }}>
+                      {grantable.map((r) => <option key={r}>{r}</option>)}
+                    </select>
