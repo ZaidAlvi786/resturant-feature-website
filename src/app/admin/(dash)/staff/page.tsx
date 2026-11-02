@@ -63,3 +63,5 @@ export default function StaffPage() {
                     </select>
                     {!m.shared && <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => run(() => api<{ link: string }>(`/api/admin/staff/${m.id}/reset`, "POST")).then((r) => show(m.name, r))}>{m.pending ? "New invite link" : "Reset password"}</button>}
                     <button className="btn btn-ghost btn-sm text-red-700" disabled={busy} onClick={() => confirm(`Remove ${m.name}? They lose access immediately.`) && run(() => api(`/api/admin/staff/${m.id}`, "DELETE"))}>Remove</button>
+                  </>
+                ) : <span className="capitalize text-muted">{m.role}</span>}
