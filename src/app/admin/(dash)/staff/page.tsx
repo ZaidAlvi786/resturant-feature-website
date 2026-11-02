@@ -65,3 +65,5 @@ export default function StaffPage() {
                     <button className="btn btn-ghost btn-sm text-red-700" disabled={busy} onClick={() => confirm(`Remove ${m.name}? They lose access immediately.`) && run(() => api(`/api/admin/staff/${m.id}`, "DELETE"))}>Remove</button>
                   </>
                 ) : <span className="capitalize text-muted">{m.role}</span>}
+              </li>
+            );
