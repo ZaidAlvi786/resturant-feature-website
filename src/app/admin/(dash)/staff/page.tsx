@@ -57,3 +57,5 @@ export default function StaffPage() {
                 <div className="min-w-48 flex-1"><p className="font-semibold">{m.name}</p><p className="text-xs text-muted">{m.email}{m.pending && " · hasn’t set a password yet"}</p></div>
                 {editable ? (
                   <>
+                    <select aria-label={`Role for ${m.name}`} value={m.role} disabled={busy} className="field !min-h-9 w-auto capitalize"
+                      onChange={(e) => { const next = e.target.value; if (confirm(`Change ${m.name} to ${next}?`)) void run(() => api(`/api/admin/staff/${m.id}`, "PATCH", { role: next })); }}>
