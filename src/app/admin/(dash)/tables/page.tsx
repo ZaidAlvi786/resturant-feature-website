@@ -6,3 +6,5 @@ import type { TableRow } from "@/modules/tables";
 export default function TablesPage() {
   const { role } = useAdmin();
   const manage = role === "owner" || role === "manager";
+  const { data, reload } = useAdminData<TableRow[]>("/api/admin/tables");
+  const { run, busy } = useAction(reload);
