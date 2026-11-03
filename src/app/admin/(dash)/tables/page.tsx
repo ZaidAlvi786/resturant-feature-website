@@ -10,3 +10,5 @@ export default function TablesPage() {
   const { run, busy } = useAction(reload);
   if (!data) return <Loading />;
 
+  function add(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
