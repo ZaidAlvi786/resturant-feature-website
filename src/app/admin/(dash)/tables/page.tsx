@@ -8,3 +8,5 @@ export default function TablesPage() {
   const manage = role === "owner" || role === "manager";
   const { data, reload } = useAdminData<TableRow[]>("/api/admin/tables");
   const { run, busy } = useAction(reload);
+  if (!data) return <Loading />;
+
