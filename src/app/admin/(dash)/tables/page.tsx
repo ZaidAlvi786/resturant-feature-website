@@ -1,0 +1,18 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
+import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
+import type { TableRow } from "@/modules/tables";
+
+export default function TablesPage() {
+  const { role } = useAdmin();
+  const manage = role === "owner" || role === "manager";
+  const { data, reload } = useAdminData<TableRow[]>("/api/admin/tables");
+  const { run, busy } = useAction(reload);
+  if (!data) return <Loading />;
+
+  function add(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    void run("/api/admin/tables", "POST", { number: Number(f.get("number")), seats: Number(f.get("seats")) });
+    e.currentTarget.reset();
+  }
