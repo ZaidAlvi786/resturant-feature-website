@@ -28,3 +28,5 @@ export default function TablesPage() {
         </form>
       )}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+        {data.map((t) => (
+          <article key={t.id} className="card break-inside-avoid p-4 text-center">
