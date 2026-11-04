@@ -30,3 +30,5 @@ export default function TablesPage() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         {data.map((t) => (
           <article key={t.id} className="card break-inside-avoid p-4 text-center">
+            <h2 className="h-display text-2xl">Table {t.number}</h2>
+            <p className="no-print text-xs text-muted">{t.seats} seats · {!t.active ? "QR disabled" : t.openOrders ? `${t.openOrders} active order${t.openOrders > 1 ? "s" : ""}` : "Free"}</p>
