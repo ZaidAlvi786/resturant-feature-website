@@ -26,3 +26,5 @@ export default function TablesPage() {
           <input name="seats" type="number" min={1} max={40} required defaultValue={2} aria-label="Seats" className="field w-24" />
           <button className="btn btn-primary" disabled={busy}>Add table</button>
         </form>
+      )}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
