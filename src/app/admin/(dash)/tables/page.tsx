@@ -18,3 +18,5 @@ export default function TablesPage() {
   }
 
   return (
+    <>
+      <Title actions={<button className="btn btn-ghost" onClick={() => print()}>Print all QR codes</button>}>Tables & QR</Title>
