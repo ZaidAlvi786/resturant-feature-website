@@ -32,3 +32,5 @@ export default function TablesPage() {
           <article key={t.id} className="card break-inside-avoid p-4 text-center">
             <h2 className="h-display text-2xl">Table {t.number}</h2>
             <p className="no-print text-xs text-muted">{t.seats} seats · {!t.active ? "QR disabled" : t.openOrders ? `${t.openOrders} active order${t.openOrders > 1 ? "s" : ""}` : "Free"}</p>
+            <img src={`/api/admin/tables/${t.id}/qr?v=${t.token.slice(0, 6)}`} alt={`QR code for table ${t.number}`} className={`mx-auto my-2 w-full max-w-44 ${t.active ? "" : "opacity-20"}`} />
+            <p className="text-xs">Scan to order</p>
