@@ -34,3 +34,5 @@ export default function TablesPage() {
             <p className="no-print text-xs text-muted">{t.seats} seats · {!t.active ? "QR disabled" : t.openOrders ? `${t.openOrders} active order${t.openOrders > 1 ? "s" : ""}` : "Free"}</p>
             <img src={`/api/admin/tables/${t.id}/qr?v=${t.token.slice(0, 6)}`} alt={`QR code for table ${t.number}`} className={`mx-auto my-2 w-full max-w-44 ${t.active ? "" : "opacity-20"}`} />
             <p className="text-xs">Scan to order</p>
+            <div className="no-print mt-3 flex flex-wrap justify-center gap-1">
+              <a className="btn btn-ghost btn-sm" href={`/api/admin/tables/${t.id}/qr?format=png&download`}>PNG</a>
