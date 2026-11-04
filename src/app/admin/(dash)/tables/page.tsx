@@ -24,3 +24,5 @@ export default function TablesPage() {
         <form method="post" onSubmit={add} className="no-print mb-5 flex flex-wrap gap-2">
           <input name="number" type="number" min={1} max={999} required aria-label="Table number" placeholder="Table number" className="field w-36" />
           <input name="seats" type="number" min={1} max={40} required defaultValue={2} aria-label="Seats" className="field w-24" />
+          <button className="btn btn-primary" disabled={busy}>Add table</button>
+        </form>
