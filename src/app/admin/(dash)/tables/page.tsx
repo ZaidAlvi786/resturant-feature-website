@@ -16,3 +16,5 @@ export default function TablesPage() {
     void run("/api/admin/tables", "POST", { number: Number(f.get("number")), seats: Number(f.get("seats")) });
     e.currentTarget.reset();
   }
+
+  return (
