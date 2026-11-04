@@ -20,3 +20,5 @@ export default function TablesPage() {
   return (
     <>
       <Title actions={<button className="btn btn-ghost" onClick={() => print()}>Print all QR codes</button>}>Tables & QR</Title>
+      {manage && (
+        <form method="post" onSubmit={add} className="no-print mb-5 flex flex-wrap gap-2">
