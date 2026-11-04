@@ -36,3 +36,5 @@ export default function TablesPage() {
             <p className="text-xs">Scan to order</p>
             <div className="no-print mt-3 flex flex-wrap justify-center gap-1">
               <a className="btn btn-ghost btn-sm" href={`/api/admin/tables/${t.id}/qr?format=png&download`}>PNG</a>
+              <a className="btn btn-ghost btn-sm" href={`/api/admin/tables/${t.id}/qr?download`}>SVG</a>
+              <a className="btn btn-ghost btn-sm" href={`/t/${t.token}`} target="_blank" rel="noreferrer">Open</a>
