@@ -38,3 +38,5 @@ export default function TablesPage() {
               <a className="btn btn-ghost btn-sm" href={`/api/admin/tables/${t.id}/qr?format=png&download`}>PNG</a>
               <a className="btn btn-ghost btn-sm" href={`/api/admin/tables/${t.id}/qr?download`}>SVG</a>
               <a className="btn btn-ghost btn-sm" href={`/t/${t.token}`} target="_blank" rel="noreferrer">Open</a>
+              {manage && <>
+                <button className="btn btn-ghost btn-sm" onClick={() => run(`/api/admin/tables/${t.id}`, "PATCH", { action: t.active ? "disable" : "enable" })}>{t.active ? "Disable" : "Enable"}</button>
