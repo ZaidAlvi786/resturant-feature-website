@@ -46,3 +46,5 @@ export default function TablesPage() {
             </div>
           </article>
         ))}
+      </div>
+    </>
