@@ -44,3 +44,5 @@ export default function TablesPage() {
                 <button className="btn btn-ghost btn-sm" onClick={() => confirm(`Remove table ${t.number}?`) && run(`/api/admin/tables/${t.id}`, "PATCH", { action: "archive" })}>Remove</button>
               </>}
             </div>
+          </article>
+        ))}
