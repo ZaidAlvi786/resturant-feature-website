@@ -14,3 +14,4 @@ export default function ForgotPage() {
     } catch (err) {
       setState({ error: (err as Error).message });
     }
+  }
