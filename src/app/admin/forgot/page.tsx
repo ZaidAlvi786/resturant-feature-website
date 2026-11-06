@@ -19,3 +19,5 @@ export default function ForgotPage() {
     <main className="themed grid place-items-center p-4">
       <div className="card w-full max-w-sm space-y-4 p-6">
         <h1 className="h-display text-3xl">Reset password</h1>
+        {state.done ? <p role="status" className="text-sm">If that email belongs to a staff account here, a reset link is on its way. It expires in one hour.</p> : (
+          <form method="post" onSubmit={submit} className="space-y-4">
