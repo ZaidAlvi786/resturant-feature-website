@@ -8,3 +8,5 @@ export default function ForgotPage() {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState({ busy: true });
+    try {
+      await api("/api/auth/forgot", "POST", Object.fromEntries(new FormData(e.currentTarget)));
