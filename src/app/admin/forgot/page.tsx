@@ -6,3 +6,5 @@ import { api } from "@/lib/client";
 export default function ForgotPage() {
   const [state, setState] = useState<{ busy?: boolean; done?: boolean; error?: string }>({});
   async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setState({ busy: true });
