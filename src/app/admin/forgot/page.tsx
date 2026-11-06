@@ -10,3 +10,5 @@ export default function ForgotPage() {
     setState({ busy: true });
     try {
       await api("/api/auth/forgot", "POST", Object.fromEntries(new FormData(e.currentTarget)));
+      setState({ done: true });
+    } catch (err) {
