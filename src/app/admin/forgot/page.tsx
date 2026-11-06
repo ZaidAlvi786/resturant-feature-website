@@ -15,3 +15,5 @@ export default function ForgotPage() {
       setState({ error: (err as Error).message });
     }
   }
+  return (
+    <main className="themed grid place-items-center p-4">
