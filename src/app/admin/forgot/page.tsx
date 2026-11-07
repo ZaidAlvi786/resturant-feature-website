@@ -25,3 +25,5 @@ export default function ForgotPage() {
             {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
             <button className="btn btn-primary w-full" disabled={state.busy}>{state.busy ? "Sending…" : "Send reset link"}</button>
           </form>
+        )}
+        <Link href="/admin/login" className="block text-sm text-muted">← Back to sign in</Link>
