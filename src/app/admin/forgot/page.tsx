@@ -27,3 +27,5 @@ export default function ForgotPage() {
           </form>
         )}
         <Link href="/admin/login" className="block text-sm text-muted">← Back to sign in</Link>
+      </div>
+    </main>
