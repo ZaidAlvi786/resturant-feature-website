@@ -23,3 +23,5 @@ export default function ForgotPage() {
           <form method="post" onSubmit={submit} className="space-y-4">
             <label className="block"><span className="label">Email</span><input name="email" type="email" autoComplete="username" required className="field" /></label>
             {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
+            <button className="btn btn-primary w-full" disabled={state.busy}>{state.busy ? "Sending…" : "Send reset link"}</button>
+          </form>
