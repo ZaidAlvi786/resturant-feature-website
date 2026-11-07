@@ -10,3 +10,5 @@ export default function LoginPage() {
     e.preventDefault();
     setBusy(true);
     try {
+      await api("/api/auth/login", "POST", Object.fromEntries(new FormData(e.currentTarget)));
+      location.assign("/admin");
