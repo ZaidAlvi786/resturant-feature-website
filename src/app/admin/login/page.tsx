@@ -4,3 +4,5 @@ import { useState } from "react";
 import { api } from "@/lib/client";
 
 export default function LoginPage() {
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
