@@ -8,3 +8,5 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setBusy(true);
+    try {
