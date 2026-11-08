@@ -14,3 +14,5 @@ export default function LoginPage() {
       location.assign("/admin");
     } catch (err) {
       setError((err as Error).message);
+      setBusy(false);
+    }
