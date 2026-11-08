@@ -20,3 +20,5 @@ export default function LoginPage() {
   return (
     <main className="themed grid place-items-center p-4">
       <form method="post" onSubmit={submit} className="card w-full max-w-sm space-y-4 p-6">
+        <h1 className="h-display text-3xl">Staff sign in</h1>
+        <label className="block"><span className="label">Email</span><input name="email" type="email" autoComplete="username" required className="field" /></label>
