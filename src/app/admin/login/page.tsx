@@ -18,3 +18,5 @@ export default function LoginPage() {
     }
   }
   return (
+    <main className="themed grid place-items-center p-4">
+      <form method="post" onSubmit={submit} className="card w-full max-w-sm space-y-4 p-6">
