@@ -28,3 +28,5 @@ export default function LoginPage() {
         <Link href="/admin/forgot" className="block text-center text-sm text-muted">Forgot password?</Link>
       </form>
     </main>
+  );
+}
