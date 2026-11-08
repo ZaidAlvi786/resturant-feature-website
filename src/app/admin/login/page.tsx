@@ -24,3 +24,5 @@ export default function LoginPage() {
         <label className="block"><span className="label">Email</span><input name="email" type="email" autoComplete="username" required className="field" /></label>
         <label className="block"><span className="label">Password</span><input name="password" type="password" autoComplete="current-password" required className="field" /></label>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+        <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        <Link href="/admin/forgot" className="block text-center text-sm text-muted">Forgot password?</Link>
