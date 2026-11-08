@@ -12,3 +12,5 @@ export default function LoginPage() {
     try {
       await api("/api/auth/login", "POST", Object.fromEntries(new FormData(e.currentTarget)));
       location.assign("/admin");
+    } catch (err) {
+      setError((err as Error).message);
