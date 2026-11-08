@@ -2,3 +2,5 @@
 import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/client";
+
+export default function SetPasswordPage() {
