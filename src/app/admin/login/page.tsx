@@ -26,3 +26,5 @@ export default function LoginPage() {
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
         <Link href="/admin/forgot" className="block text-center text-sm text-muted">Forgot password?</Link>
+      </form>
+    </main>
