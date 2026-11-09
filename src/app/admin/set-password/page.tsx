@@ -10,3 +10,5 @@ export default function SetPasswordPage() {
     const f = new FormData(e.currentTarget);
     if (f.get("password") !== f.get("repeat")) return setState({ error: "The passwords don't match." });
     setState({ busy: true });
+    try {
+      const token = new URLSearchParams(location.hash.slice(1)).get("token") ?? "";
