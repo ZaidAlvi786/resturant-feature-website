@@ -4,3 +4,16 @@ import { useState } from "react";
 import { api } from "@/lib/client";
 
 export default function SetPasswordPage() {
+  const [state, setState] = useState<{ busy?: boolean; done?: boolean; error?: string }>({});
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    if (f.get("password") !== f.get("repeat")) return setState({ error: "The passwords don't match." });
+    setState({ busy: true });
+    try {
+      const token = new URLSearchParams(location.hash.slice(1)).get("token") ?? "";
+      await api("/api/auth/set-password", "POST", { token, password: f.get("password") });
+      history.replaceState(null, "", location.pathname);
+      setState({ done: true });
+    } catch (err) {
+      setState({ error: (err as Error).message });
