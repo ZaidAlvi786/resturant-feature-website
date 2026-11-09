@@ -12,3 +12,5 @@ export default function SetPasswordPage() {
     setState({ busy: true });
     try {
       const token = new URLSearchParams(location.hash.slice(1)).get("token") ?? "";
+      await api("/api/auth/set-password", "POST", { token, password: f.get("password") });
+      history.replaceState(null, "", location.pathname);
