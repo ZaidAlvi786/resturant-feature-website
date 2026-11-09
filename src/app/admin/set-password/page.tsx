@@ -16,3 +16,4 @@ export default function SetPasswordPage() {
       history.replaceState(null, "", location.pathname);
       setState({ done: true });
     } catch (err) {
+      setState({ error: (err as Error).message });
