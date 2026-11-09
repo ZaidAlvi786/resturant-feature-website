@@ -8,3 +8,5 @@ export default function SetPasswordPage() {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    if (f.get("password") !== f.get("repeat")) return setState({ error: "The passwords don't match." });
+    setState({ busy: true });
