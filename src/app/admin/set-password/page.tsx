@@ -19,3 +19,5 @@ export default function SetPasswordPage() {
       setState({ error: (err as Error).message });
     }
   }
+  return (
+    <main className="themed grid place-items-center p-4">
