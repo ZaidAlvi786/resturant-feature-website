@@ -23,3 +23,5 @@ export default function SetPasswordPage() {
     <main className="themed grid place-items-center p-4">
       <div className="card w-full max-w-sm space-y-4 p-6">
         <h1 className="h-display text-3xl">Choose a password</h1>
+        {state.done ? <><p role="status" className="text-sm">Password saved. You can sign in now.</p><Link href="/admin/login" className="btn btn-primary w-full">Sign in</Link></> : (
+          <form method="post" onSubmit={submit} className="space-y-4">
