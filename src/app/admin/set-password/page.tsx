@@ -21,3 +21,5 @@ export default function SetPasswordPage() {
   }
   return (
     <main className="themed grid place-items-center p-4">
+      <div className="card w-full max-w-sm space-y-4 p-6">
+        <h1 className="h-display text-3xl">Choose a password</h1>
