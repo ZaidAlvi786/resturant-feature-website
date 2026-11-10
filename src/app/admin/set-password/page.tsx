@@ -27,3 +27,5 @@ export default function SetPasswordPage() {
           <form method="post" onSubmit={submit} className="space-y-4">
             <label className="block"><span className="label">New password (10 characters or more)</span><input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
             <label className="block"><span className="label">Repeat it</span><input name="repeat" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
+            {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
+            <button className="btn btn-primary w-full" disabled={state.busy}>{state.busy ? "Saving…" : "Save password"}</button>
