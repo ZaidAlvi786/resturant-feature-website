@@ -25,3 +25,5 @@ export default function SetPasswordPage() {
         <h1 className="h-display text-3xl">Choose a password</h1>
         {state.done ? <><p role="status" className="text-sm">Password saved. You can sign in now.</p><Link href="/admin/login" className="btn btn-primary w-full">Sign in</Link></> : (
           <form method="post" onSubmit={submit} className="space-y-4">
+            <label className="block"><span className="label">New password (10 characters or more)</span><input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
+            <label className="block"><span className="label">Repeat it</span><input name="repeat" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
