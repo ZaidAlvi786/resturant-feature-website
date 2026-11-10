@@ -17,3 +17,5 @@ export default function SetPasswordPage() {
       setState({ done: true });
     } catch (err) {
       setState({ error: (err as Error).message });
+    }
+  }
