@@ -31,3 +31,5 @@ export default function SetPasswordPage() {
             <button className="btn btn-primary w-full" disabled={state.busy}>{state.busy ? "Saving…" : "Save password"}</button>
           </form>
         )}
+      </div>
+    </main>
