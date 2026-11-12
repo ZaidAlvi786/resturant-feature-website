@@ -10,3 +10,5 @@ export async function GET() {
   } catch (error) {
     console.error(`[health] ${(error as Error).message}`);
     return Response.json({ ok: false }, { status: 503 });
+  }
+}
