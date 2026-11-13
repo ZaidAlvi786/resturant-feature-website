@@ -8,3 +8,5 @@ import { resolveQr } from "@/modules/tables";
 export const GET = publicRoute(async ({ req, tenant, params }) => {
   await rateLimit(req, "qr", 60, 60);
   const table = await resolveQr(tenant.id, params.token);
+  const location = table ? "/menu" : "/menu?qr=invalid";
+  // Relative redirect keeps the visitor on the host they scanned.
