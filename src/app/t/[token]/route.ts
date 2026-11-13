@@ -6,3 +6,5 @@ import { resolveQr } from "@/modules/tables";
 
 /** Target of every table QR code. */
 export const GET = publicRoute(async ({ req, tenant, params }) => {
+  await rateLimit(req, "qr", 60, 60);
+  const table = await resolveQr(tenant.id, params.token);
