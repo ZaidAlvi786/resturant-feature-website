@@ -10,3 +10,5 @@ export const GET = publicRoute(async ({ req, tenant, params }) => {
   const table = await resolveQr(tenant.id, params.token);
   const location = table ? "/menu" : "/menu?qr=invalid";
   // Relative redirect keeps the visitor on the host they scanned.
+  const res = new NextResponse(null, { status: 303, headers: { Location: location } });
+  if (table)
