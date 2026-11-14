@@ -12,3 +12,5 @@ import { getDriver, migrate } from "../src/db/client";
 import { addDemoMenu, createTenant, seed } from "../src/db/seed";
 
 const [command, ...args] = process.argv.slice(2);
+if (command === "reset") {
+  if (process.env.DATABASE_URL) throw new Error("reset only works on the embedded development database");
