@@ -16,3 +16,5 @@ export const GET = publicRoute(async ({ req, tenant, params }) => {
       httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: TABLE_TTL, path: "/",
     });
   else res.cookies.delete(TABLE_COOKIE);
+  return res;
+});
