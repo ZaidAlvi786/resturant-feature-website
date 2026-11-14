@@ -4,3 +4,5 @@
  *  Add the stock photos to an existing demo database:     npx tsx scripts/db.ts demo-photos
  *  Add newer demo dishes to an existing demo database:    npx tsx scripts/db.ts demo-menu
  *  Serve a restaurant on another address:                  npx tsx scripts/db.ts add-domain <slug> <domain>
+ *  Onboard a restaurant: npx tsx scripts/db.ts create-tenant <slug> "<name>" <domain> <ownerEmail>  (password in OWNER_PASSWORD) */
+import { rmSync } from "node:fs";
