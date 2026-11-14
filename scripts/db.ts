@@ -6,3 +6,5 @@
  *  Serve a restaurant on another address:                  npx tsx scripts/db.ts add-domain <slug> <domain>
  *  Onboard a restaurant: npx tsx scripts/db.ts create-tenant <slug> "<name>" <domain> <ownerEmail>  (password in OWNER_PASSWORD) */
 import { rmSync } from "node:fs";
+import { addDemoPhotos } from "../src/db/demo-photos";
+import { hashPassword } from "../src/lib/crypto";
