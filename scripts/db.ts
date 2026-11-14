@@ -10,3 +10,5 @@ import { addDemoPhotos } from "../src/db/demo-photos";
 import { hashPassword } from "../src/lib/crypto";
 import { getDriver, migrate } from "../src/db/client";
 import { addDemoMenu, createTenant, seed } from "../src/db/seed";
+
+const [command, ...args] = process.argv.slice(2);
