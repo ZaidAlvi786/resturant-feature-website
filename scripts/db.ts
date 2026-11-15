@@ -30,3 +30,5 @@ else if (command === "seed") {
   }
 } else if (command === "create-tenant") {
   const [slug, name, domain, ownerEmail] = args;
+  const password = process.env.OWNER_PASSWORD;
+  if (!slug || !name || !domain || !ownerEmail || !password || password.length < 10)
