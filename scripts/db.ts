@@ -16,3 +16,5 @@ if (command === "reset") {
   if (process.env.DATABASE_URL) throw new Error("reset only works on the embedded development database");
   rmSync(".data/pglite", { recursive: true, force: true });
 }
+const db = await getDriver(); // the embedded database migrates and seeds itself here
+if (command === "migrate") console.log("Applied:", (await migrate(db)).join(", ") || "up to date");
