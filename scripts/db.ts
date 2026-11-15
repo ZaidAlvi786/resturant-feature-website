@@ -37,3 +37,5 @@ else if (command === "seed") {
   console.log(`Created ${name} at ${domain}`);
 }
 else if (command === "add-domain") {
+  const [slug, domain] = args;
+  if (!slug || !domain || /[/:]/.test(domain)) throw new Error("usage: add-domain <slug> <domain>  (host name only, no https:// or port)");
