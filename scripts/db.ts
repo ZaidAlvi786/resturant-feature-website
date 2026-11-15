@@ -32,3 +32,5 @@ else if (command === "seed") {
   const [slug, name, domain, ownerEmail] = args;
   const password = process.env.OWNER_PASSWORD;
   if (!slug || !name || !domain || !ownerEmail || !password || password.length < 10)
+    throw new Error('usage: create-tenant <slug> "<name>" <domain> <ownerEmail>, with OWNER_PASSWORD (10+ characters) set');
+  await db.transaction((tx) => createTenant(tx, { slug, name, domains: [domain], ownerEmail, ownerName: name, password }));
