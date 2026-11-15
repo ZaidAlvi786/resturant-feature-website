@@ -14,3 +14,28 @@ import { addDemoMenu, createTenant, seed } from "../src/db/seed";
 const [command, ...args] = process.argv.slice(2);
 if (command === "reset") {
   if (process.env.DATABASE_URL) throw new Error("reset only works on the embedded development database");
+  rmSync(".data/pglite", { recursive: true, force: true });
+}
+const db = await getDriver(); // the embedded database migrates and seeds itself here
+if (command === "migrate") console.log("Applied:", (await migrate(db)).join(", ") || "up to date");
+else if (command === "seed") {
+  const [{ count }] = await db.query<{ count: number }>("select count(*)::int as count from tenants");
+  if (count) console.log("Already seeded.");
+  else {
+    const own = process.env.SEED_ADMIN_PASSWORD;
+    const remote = process.env.DATABASE_URL && !/@(localhost|127\.0\.0\.1)[:/]/.test(process.env.DATABASE_URL);
+    if (remote && (!own || own === "local-demo-pass" || own.length < 10))
+      throw new Error("Seeding a server database creates demo accounts: set SEED_ADMIN_PASSWORD to your own (10+ characters).");
+    await db.transaction(seed);
+  }
+} else if (command === "create-tenant") {
+  const [slug, name, domain, ownerEmail] = args;
+  const password = process.env.OWNER_PASSWORD;
+  if (!slug || !name || !domain || !ownerEmail || !password || password.length < 10)
+    throw new Error('usage: create-tenant <slug> "<name>" <domain> <ownerEmail>, with OWNER_PASSWORD (10+ characters) set');
+  await db.transaction((tx) => createTenant(tx, { slug, name, domains: [domain], ownerEmail, ownerName: name, password }));
+  console.log(`Created ${name} at ${domain}`);
+}
+else if (command === "add-domain") {
+  const [slug, domain] = args;
+  if (!slug || !domain || /[/:]/.test(domain)) throw new Error("usage: add-domain <slug> <domain>  (host name only, no https:// or port)");
