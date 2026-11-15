@@ -28,3 +28,5 @@ else if (command === "seed") {
       throw new Error("Seeding a server database creates demo accounts: set SEED_ADMIN_PASSWORD to your own (10+ characters).");
     await db.transaction(seed);
   }
+} else if (command === "create-tenant") {
+  const [slug, name, domain, ownerEmail] = args;
