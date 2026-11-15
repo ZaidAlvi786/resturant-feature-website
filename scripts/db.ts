@@ -22,3 +22,5 @@ else if (command === "seed") {
   const [{ count }] = await db.query<{ count: number }>("select count(*)::int as count from tenants");
   if (count) console.log("Already seeded.");
   else {
+    const own = process.env.SEED_ADMIN_PASSWORD;
+    const remote = process.env.DATABASE_URL && !/@(localhost|127\.0\.0\.1)[:/]/.test(process.env.DATABASE_URL);
