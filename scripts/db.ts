@@ -24,3 +24,5 @@ else if (command === "seed") {
   else {
     const own = process.env.SEED_ADMIN_PASSWORD;
     const remote = process.env.DATABASE_URL && !/@(localhost|127\.0\.0\.1)[:/]/.test(process.env.DATABASE_URL);
+    if (remote && (!own || own === "local-demo-pass" || own.length < 10))
+      throw new Error("Seeding a server database creates demo accounts: set SEED_ADMIN_PASSWORD to your own (10+ characters).");
