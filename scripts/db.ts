@@ -34,3 +34,6 @@ else if (command === "seed") {
   if (!slug || !name || !domain || !ownerEmail || !password || password.length < 10)
     throw new Error('usage: create-tenant <slug> "<name>" <domain> <ownerEmail>, with OWNER_PASSWORD (10+ characters) set');
   await db.transaction((tx) => createTenant(tx, { slug, name, domains: [domain], ownerEmail, ownerName: name, password }));
+  console.log(`Created ${name} at ${domain}`);
+}
+else if (command === "add-domain") {
