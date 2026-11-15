@@ -20,3 +20,5 @@ const db = await getDriver(); // the embedded database migrates and seeds itself
 if (command === "migrate") console.log("Applied:", (await migrate(db)).join(", ") || "up to date");
 else if (command === "seed") {
   const [{ count }] = await db.query<{ count: number }>("select count(*)::int as count from tenants");
+  if (count) console.log("Already seeded.");
+  else {
