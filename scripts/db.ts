@@ -47,3 +47,5 @@ else if (command === "add-domain") {
 else if (command === "add-member") {
   const [slug, email, role] = args;
   if (!["owner", "manager", "staff", "kitchen"].includes(role)) throw new Error("usage: add-member <slug> <email> <owner|manager|staff|kitchen>");
+  const rows = await db.query(
+    `insert into memberships (user_id, tenant_id, role) select u.id, t.id, $3 from users u, tenants t where u.email=$1 and t.slug=$2
