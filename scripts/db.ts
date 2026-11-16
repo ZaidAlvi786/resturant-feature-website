@@ -39,3 +39,5 @@ else if (command === "seed") {
 else if (command === "add-domain") {
   const [slug, domain] = args;
   if (!slug || !domain || /[/:]/.test(domain)) throw new Error("usage: add-domain <slug> <domain>  (host name only, no https:// or port)");
+  const rows = await db.query(
+    "insert into tenant_domains (domain, tenant_id) select $1, id from tenants where slug=$2 on conflict (domain) do nothing returning domain",
