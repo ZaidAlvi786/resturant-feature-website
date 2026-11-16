@@ -43,3 +43,5 @@ else if (command === "add-domain") {
     "insert into tenant_domains (domain, tenant_id) select $1, id from tenants where slug=$2 on conflict (domain) do nothing returning domain",
     [domain.toLowerCase(), slug]);
   console.log(rows.length ? `${domain} now serves ${slug}` : "No such restaurant, or the domain is already taken.");
+}
+else if (command === "add-member") {
