@@ -45,3 +45,5 @@ else if (command === "add-domain") {
   console.log(rows.length ? `${domain} now serves ${slug}` : "No such restaurant, or the domain is already taken.");
 }
 else if (command === "add-member") {
+  const [slug, email, role] = args;
+  if (!["owner", "manager", "staff", "kitchen"].includes(role)) throw new Error("usage: add-member <slug> <email> <owner|manager|staff|kitchen>");
