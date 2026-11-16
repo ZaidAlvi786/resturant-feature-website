@@ -49,3 +49,5 @@ else if (command === "add-member") {
   if (!["owner", "manager", "staff", "kitchen"].includes(role)) throw new Error("usage: add-member <slug> <email> <owner|manager|staff|kitchen>");
   const rows = await db.query(
     `insert into memberships (user_id, tenant_id, role) select u.id, t.id, $3 from users u, tenants t where u.email=$1 and t.slug=$2
+     on conflict (user_id, tenant_id) do update set role=excluded.role returning user_id`, [email?.toLowerCase(), slug, role]);
+  console.log(rows.length ? `${email} is now ${role} at ${slug}` : "No such account or restaurant.");
