@@ -57,3 +57,5 @@ else if (command === "add-member") {
   const rows = await db.query<{ id: string }>("update users set password_hash=$2, password_set_at=now() where email=$1 returning id",
     [args[0].toLowerCase(), await hashPassword(password)]);
   for (const { id } of rows) {
+    await db.query("delete from sessions where user_id=$1", [id]);
+    await db.query("delete from password_tokens where user_id=$1", [id]);
