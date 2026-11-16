@@ -53,3 +53,5 @@ else if (command === "add-member") {
   console.log(rows.length ? `${email} is now ${role} at ${slug}` : "No such account or restaurant.");
 } else if (command === "set-password") {
   const password = process.env.NEW_PASSWORD;
+  if (!args[0] || !password || password.length < 10) throw new Error("usage: set-password <email>, with NEW_PASSWORD (10+ characters) set");
+  const rows = await db.query<{ id: string }>("update users set password_hash=$2, password_set_at=now() where email=$1 returning id",
