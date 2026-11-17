@@ -65,3 +65,5 @@ else if (command === "add-member") {
 else if (command === "demo-menu") {
   await db.transaction(addDemoMenu);
   console.log("Demo dishes added.");
+}
+else if (command === "demo-photos") {
