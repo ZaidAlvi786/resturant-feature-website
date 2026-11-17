@@ -2,3 +2,5 @@
  *  It needs an empty database kept only for testing: it loads demo data and the tests change it. */
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
+
+if (existsSync(".env.test.local")) process.loadEnvFile(".env.test.local");
