@@ -63,3 +63,5 @@ else if (command === "add-member") {
   console.log(rows.length ? "Password changed and sessions ended." : "No such account.");
 }
 else if (command === "demo-menu") {
+  await db.transaction(addDemoMenu);
+  console.log("Demo dishes added.");
