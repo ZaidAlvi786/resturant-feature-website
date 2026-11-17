@@ -67,3 +67,5 @@ else if (command === "demo-menu") {
   console.log("Demo dishes added.");
 }
 else if (command === "demo-photos") {
+  await db.transaction(addDemoPhotos);
+  console.log("Demo photos added.");
