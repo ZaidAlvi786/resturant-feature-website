@@ -59,3 +59,15 @@ else if (command === "add-member") {
   for (const { id } of rows) {
     await db.query("delete from sessions where user_id=$1", [id]);
     await db.query("delete from password_tokens where user_id=$1", [id]);
+  }
+  console.log(rows.length ? "Password changed and sessions ended." : "No such account.");
+}
+else if (command === "demo-menu") {
+  await db.transaction(addDemoMenu);
+  console.log("Demo dishes added.");
+}
+else if (command === "demo-photos") {
+  await db.transaction(addDemoPhotos);
+  console.log("Demo photos added.");
+}
+await db.close();
