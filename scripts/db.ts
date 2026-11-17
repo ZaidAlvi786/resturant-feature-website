@@ -61,3 +61,5 @@ else if (command === "add-member") {
     await db.query("delete from password_tokens where user_id=$1", [id]);
   }
   console.log(rows.length ? "Password changed and sessions ended." : "No such account.");
+}
+else if (command === "demo-menu") {
