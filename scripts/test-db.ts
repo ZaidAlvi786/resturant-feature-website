@@ -6,3 +6,5 @@ import { existsSync } from "node:fs";
 if (existsSync(".env.test.local")) process.loadEnvFile(".env.test.local");
 const url = process.env.TEST_DATABASE_URL;
 function stop(message: string): never {
+  console.error(message);
+  process.exit(1);
