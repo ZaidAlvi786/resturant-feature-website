@@ -14,3 +14,5 @@ if (!/^postgres(ql)?:\/\//.test(url)) stop("TEST_DATABASE_URL must start with po
 process.env.DATABASE_URL = url;
 
 const { getDriver, migrate } = await import("../src/db/client");
+const { seed } = await import("../src/db/seed");
+const db = await getDriver();
