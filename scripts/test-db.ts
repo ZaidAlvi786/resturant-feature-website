@@ -10,3 +10,5 @@ function stop(message: string): never {
   process.exit(1);
 }
 if (!url) stop("Put the connection string of an empty test database in .env.test.local as TEST_DATABASE_URL=...");
+if (!/^postgres(ql)?:\/\//.test(url)) stop("TEST_DATABASE_URL must start with postgres:// or postgresql://");
+process.env.DATABASE_URL = url;
