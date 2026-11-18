@@ -8,3 +8,5 @@ const url = process.env.TEST_DATABASE_URL;
 function stop(message: string): never {
   console.error(message);
   process.exit(1);
+}
+if (!url) stop("Put the connection string of an empty test database in .env.test.local as TEST_DATABASE_URL=...");
