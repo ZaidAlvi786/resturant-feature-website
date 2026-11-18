@@ -18,3 +18,5 @@ const { seed } = await import("../src/db/seed");
 const db = await getDriver();
 const [{ count }] = await db.query<{ count: number }>(
   "select count(*)::int as count from information_schema.tables where table_schema='public'");
+// Refusing a used database is what protects a live one from being filled with demo data.
+if (count) {
