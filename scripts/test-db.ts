@@ -8,3 +8,17 @@ const url = process.env.TEST_DATABASE_URL;
 function stop(message: string): never {
   console.error(message);
   process.exit(1);
+}
+if (!url) stop("Put the connection string of an empty test database in .env.test.local as TEST_DATABASE_URL=...");
+if (!/^postgres(ql)?:\/\//.test(url)) stop("TEST_DATABASE_URL must start with postgres:// or postgresql://");
+process.env.DATABASE_URL = url;
+
+const { getDriver, migrate } = await import("../src/db/client");
+const { seed } = await import("../src/db/seed");
+const db = await getDriver();
+const [{ count }] = await db.query<{ count: number }>(
+  "select count(*)::int as count from information_schema.tables where table_schema='public'");
+// Refusing a used database is what protects a live one from being filled with demo data.
+if (count) {
+  await db.close();
+  stop("That database is not empty. Create a new, empty one for testing (never use the live database).");
