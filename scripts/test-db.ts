@@ -20,3 +20,5 @@ const [{ count }] = await db.query<{ count: number }>(
   "select count(*)::int as count from information_schema.tables where table_schema='public'");
 // Refusing a used database is what protects a live one from being filled with demo data.
 if (count) {
+  await db.close();
+  stop("That database is not empty. Create a new, empty one for testing (never use the live database).");
