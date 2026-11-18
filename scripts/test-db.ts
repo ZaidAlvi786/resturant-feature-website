@@ -16,3 +16,5 @@ process.env.DATABASE_URL = url;
 const { getDriver, migrate } = await import("../src/db/client");
 const { seed } = await import("../src/db/seed");
 const db = await getDriver();
+const [{ count }] = await db.query<{ count: number }>(
+  "select count(*)::int as count from information_schema.tables where table_schema='public'");
