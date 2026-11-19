@@ -26,3 +26,5 @@ if (count) {
 console.log("Applied:", (await migrate(db)).join(", "));
 process.env.SEED_ADMIN_PASSWORD = "local-demo-pass"; // the password the tests sign in with
 await db.transaction(seed);
+console.log("Demo data loaded. Running tests…");
+await db.close();
