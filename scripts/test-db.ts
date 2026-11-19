@@ -24,3 +24,5 @@ if (count) {
   stop("That database is not empty. Create a new, empty one for testing (never use the live database).");
 }
 console.log("Applied:", (await migrate(db)).join(", "));
+process.env.SEED_ADMIN_PASSWORD = "local-demo-pass"; // the password the tests sign in with
+await db.transaction(seed);
