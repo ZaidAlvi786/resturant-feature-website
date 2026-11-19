@@ -22,3 +22,5 @@ const [{ count }] = await db.query<{ count: number }>(
 if (count) {
   await db.close();
   stop("That database is not empty. Create a new, empty one for testing (never use the live database).");
+}
+console.log("Applied:", (await migrate(db)).join(", "));
