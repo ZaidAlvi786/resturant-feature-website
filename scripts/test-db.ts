@@ -22,3 +22,11 @@ const [{ count }] = await db.query<{ count: number }>(
 if (count) {
   await db.close();
   stop("That database is not empty. Create a new, empty one for testing (never use the live database).");
+}
+console.log("Applied:", (await migrate(db)).join(", "));
+process.env.SEED_ADMIN_PASSWORD = "local-demo-pass"; // the password the tests sign in with
+await db.transaction(seed);
+console.log("Demo data loaded. Running tests…");
+await db.close();
+const run = spawnSync(process.execPath, ["node_modules/vitest/vitest.mjs", "run"], { stdio: "inherit", env: process.env });
+process.exit(run.status ?? 1);
