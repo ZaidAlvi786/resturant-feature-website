@@ -28,3 +28,5 @@ process.env.SEED_ADMIN_PASSWORD = "local-demo-pass"; // the password the tests s
 await db.transaction(seed);
 console.log("Demo data loaded. Running tests…");
 await db.close();
+const run = spawnSync(process.execPath, ["node_modules/vitest/vitest.mjs", "run"], { stdio: "inherit", env: process.env });
+process.exit(run.status ?? 1);
