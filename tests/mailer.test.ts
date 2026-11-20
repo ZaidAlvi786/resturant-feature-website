@@ -4,3 +4,5 @@ import { mailConfigured, sendMail } from "@/lib/mailer";
 const message = { to: "staff@example.com", subject: "Reset your password", text: "Link" };
 const respond = (status: number, body = "{}") => {
   const fetch = vi.fn(async (url: string, init: RequestInit) => { void url; void init; return new Response(body, { status }); });
+  vi.stubGlobal("fetch", fetch);
+  return fetch;
