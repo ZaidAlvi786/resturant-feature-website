@@ -1,0 +1,18 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { mailConfigured, sendMail } from "@/lib/mailer";
+
+const message = { to: "staff@example.com", subject: "Reset your password", text: "Link" };
+const respond = (status: number, body = "{}") => {
+  const fetch = vi.fn(async (url: string, init: RequestInit) => { void url; void init; return new Response(body, { status }); });
+  vi.stubGlobal("fetch", fetch);
+  return fetch;
+};
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+describe("mail through Brevo", () => {
+  const configure = () => { vi.stubEnv("BREVO_API_KEY", "test-key"); vi.stubEnv("MAIL_FROM", "accounts@example.com"); };
+
+  it("sends the request Brevo expects", async () => {
+    configure();
+    const fetch = respond(201);
+    await sendMail(message);
