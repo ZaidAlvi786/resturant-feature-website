@@ -12,3 +12,5 @@ afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 describe("mail through Brevo", () => {
   const configure = () => { vi.stubEnv("BREVO_API_KEY", "test-key"); vi.stubEnv("MAIL_FROM", "accounts@example.com"); };
 
+  it("sends the request Brevo expects", async () => {
+    configure();
