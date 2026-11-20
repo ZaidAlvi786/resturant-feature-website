@@ -14,3 +14,5 @@ describe("mail through Brevo", () => {
 
   it("sends the request Brevo expects", async () => {
     configure();
+    const fetch = respond(201);
+    await sendMail(message);
