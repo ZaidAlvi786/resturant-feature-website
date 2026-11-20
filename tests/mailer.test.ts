@@ -8,3 +8,5 @@ const respond = (status: number, body = "{}") => {
   return fetch;
 };
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+describe("mail through Brevo", () => {
