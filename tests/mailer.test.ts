@@ -23,3 +23,5 @@ describe("mail through Brevo", () => {
       sender: { email: "accounts@example.com", name: "Staff accounts" },
       to: [{ email: "staff@example.com" }], subject: "Reset your password", textContent: "Link",
     });
+  });
+
