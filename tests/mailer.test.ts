@@ -21,3 +21,5 @@ describe("mail through Brevo", () => {
     expect((init.headers as Record<string, string>)["api-key"]).toBe("test-key");
     expect(JSON.parse(init.body as string)).toEqual({
       sender: { email: "accounts@example.com", name: "Staff accounts" },
+      to: [{ email: "staff@example.com" }], subject: "Reset your password", textContent: "Link",
+    });
