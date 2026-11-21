@@ -18,3 +18,5 @@ describe("mail through Brevo", () => {
     await sendMail(message);
     const [url, init] = fetch.mock.calls[0];
     expect(url).toBe("https://api.brevo.com/v3/smtp/email");
+    expect((init.headers as Record<string, string>)["api-key"]).toBe("test-key");
+    expect(JSON.parse(init.body as string)).toEqual({
