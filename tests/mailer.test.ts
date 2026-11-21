@@ -31,3 +31,5 @@ describe("mail through Brevo", () => {
     await expect(sendMail(message)).rejects.toThrow("401: {\"message\":\"Key not found\"}");
   });
 
+  it("is not considered configured in production without a sender", () => {
+    vi.stubEnv("NODE_ENV", "production");
