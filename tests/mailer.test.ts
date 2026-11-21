@@ -33,3 +33,5 @@ describe("mail through Brevo", () => {
 
   it("is not considered configured in production without a sender", () => {
     vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("BREVO_API_KEY", "test-key");
+    vi.stubEnv("MAIL_FROM", "");
