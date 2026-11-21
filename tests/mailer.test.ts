@@ -25,3 +25,5 @@ describe("mail through Brevo", () => {
     });
   });
 
+  it("reports why Brevo refused", async () => {
+    configure();
