@@ -20,3 +20,4 @@ describe("mail through Brevo", () => {
     expect(url).toBe("https://api.brevo.com/v3/smtp/email");
     expect((init.headers as Record<string, string>)["api-key"]).toBe("test-key");
     expect(JSON.parse(init.body as string)).toEqual({
+      sender: { email: "accounts@example.com", name: "Staff accounts" },
