@@ -29,3 +29,5 @@ describe("mail through Brevo", () => {
     configure();
     respond(401, '{"message":"Key not found"}');
     await expect(sendMail(message)).rejects.toThrow("401: {\"message\":\"Key not found\"}");
+  });
+
