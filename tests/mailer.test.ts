@@ -37,3 +37,5 @@ describe("mail through Brevo", () => {
     vi.stubEnv("MAIL_FROM", "");
     vi.stubEnv("MAIL_WEBHOOK_URL", "");
     expect(mailConfigured()).toBe(false);
+    vi.stubEnv("MAIL_FROM", "accounts@example.com");
+    expect(mailConfigured()).toBe(true);
