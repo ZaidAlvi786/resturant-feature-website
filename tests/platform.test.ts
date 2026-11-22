@@ -8,3 +8,5 @@ import { createReservation, getAvailability, peakGuests, setReservationStatus } 
 import { getMenu } from "@/modules/menu";
 import { canTransition } from "@/modules/order-state";
 import { cancelByCustomer, changeStatus, createOrder, getTrackedOrder, listOrders, quoteOrder } from "@/modules/orders";
+import { discountFor } from "@/modules/pricing";
+import { listTables, resolveQr, updateTable } from "@/modules/tables";
