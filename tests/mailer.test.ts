@@ -39,3 +39,5 @@ describe("mail through Brevo", () => {
     expect(mailConfigured()).toBe(false);
     vi.stubEnv("MAIL_FROM", "accounts@example.com");
     expect(mailConfigured()).toBe(true);
+  });
+});
