@@ -22,3 +22,5 @@ let owner = { userId: "", role: "owner" as const };
 const key = () => crypto.randomUUID();
 
 const line = (item: MenuItem, size = 1, quantity = 1): CartLine => ({
+  itemId: item.id,
+  variantId: item.variants[size]?.id,
