@@ -16,3 +16,5 @@ import type { Actor } from "@/modules/staff";
 import type { CartLine, MenuItem, PricedLine } from "@/modules/types";
 
 let forno = "";
+let kumo = "";
+let margherita: MenuItem;
