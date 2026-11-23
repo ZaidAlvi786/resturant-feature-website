@@ -32,3 +32,5 @@ async function tableContext(tenant: string, index = 0) {
   const table = (await listTables(tenant))[index];
   return (await resolveQr(tenant, table.token))!;
 }
+
+// Wednesday 14:00 UTC: the demo restaurants are open (12:00 - 22:00, last orders 21:45).
