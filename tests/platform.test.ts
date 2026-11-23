@@ -12,3 +12,5 @@ import { discountFor } from "@/modules/pricing";
 import { listTables, resolveQr, updateTable } from "@/modules/tables";
 import { addMember, changeOwnPassword, changeRole, createResetLink, listStaff, removeMember, requestReset, setPasswordWithToken } from "@/modules/staff";
 import { resolveTenant } from "@/modules/tenancy";
+import type { Actor } from "@/modules/staff";
+import type { CartLine, MenuItem, PricedLine } from "@/modules/types";
