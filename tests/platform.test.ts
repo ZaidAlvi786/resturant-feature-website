@@ -12,3 +12,25 @@ import { discountFor } from "@/modules/pricing";
 import { listTables, resolveQr, updateTable } from "@/modules/tables";
 import { addMember, changeOwnPassword, changeRole, createResetLink, listStaff, removeMember, requestReset, setPasswordWithToken } from "@/modules/staff";
 import { resolveTenant } from "@/modules/tenancy";
+import type { Actor } from "@/modules/staff";
+import type { CartLine, MenuItem, PricedLine } from "@/modules/types";
+
+let forno = "";
+let kumo = "";
+let margherita: MenuItem;
+let owner = { userId: "", role: "owner" as const };
+const key = () => crypto.randomUUID();
+
+const line = (item: MenuItem, size = 1, quantity = 1): CartLine => ({
+  itemId: item.id,
+  variantId: item.variants[size]?.id,
+  addOnIds: item.groups.filter((g) => g.min > 0).map((g) => g.options[0].id),
+  quantity,
+});
+
+async function tableContext(tenant: string, index = 0) {
+  const table = (await listTables(tenant))[index];
+  return (await resolveQr(tenant, table.token))!;
+}
+
+// Wednesday 14:00 UTC: the demo restaurants are open (12:00 - 22:00, last orders 21:45).
