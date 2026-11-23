@@ -18,3 +18,5 @@ import type { CartLine, MenuItem, PricedLine } from "@/modules/types";
 let forno = "";
 let kumo = "";
 let margherita: MenuItem;
+let owner = { userId: "", role: "owner" as const };
+const key = () => crypto.randomUUID();
