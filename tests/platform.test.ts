@@ -26,3 +26,5 @@ const line = (item: MenuItem, size = 1, quantity = 1): CartLine => ({
   variantId: item.variants[size]?.id,
   addOnIds: item.groups.filter((g) => g.min > 0).map((g) => g.options[0].id),
   quantity,
+});
+
