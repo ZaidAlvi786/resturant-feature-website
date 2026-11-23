@@ -30,3 +30,5 @@ const line = (item: MenuItem, size = 1, quantity = 1): CartLine => ({
 
 async function tableContext(tenant: string, index = 0) {
   const table = (await listTables(tenant))[index];
+  return (await resolveQr(tenant, table.token))!;
+}
