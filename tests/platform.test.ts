@@ -53,3 +53,5 @@ describe("tenant isolation", () => {
     const [a, b] = await Promise.all([getMenu(forno), getMenu(kumo)]);
     expect(a.items.some((i) => i.name === "Margherita")).toBe(true);
     expect(b.items.some((i) => i.name === "Margherita")).toBe(false);
+  });
+  it("blocks cross-tenant reads and writes in the database itself", async () => {
