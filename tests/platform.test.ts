@@ -47,3 +47,5 @@ beforeAll(async () => {
   const token = await signIn(forno, "owner@forno.test", "local-demo-pass");
   owner = { userId: (await staffFromToken(forno, token))!.userId, role: "owner" };
 });
+
+describe("tenant isolation", () => {
