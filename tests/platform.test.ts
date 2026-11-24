@@ -49,3 +49,5 @@ beforeAll(async () => {
 });
 
 describe("tenant isolation", () => {
+  it("shows each tenant only its own menu", async () => {
+    const [a, b] = await Promise.all([getMenu(forno), getMenu(kumo)]);
