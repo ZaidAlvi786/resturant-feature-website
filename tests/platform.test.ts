@@ -51,3 +51,5 @@ beforeAll(async () => {
 describe("tenant isolation", () => {
   it("shows each tenant only its own menu", async () => {
     const [a, b] = await Promise.all([getMenu(forno), getMenu(kumo)]);
+    expect(a.items.some((i) => i.name === "Margherita")).toBe(true);
+    expect(b.items.some((i) => i.name === "Margherita")).toBe(false);
