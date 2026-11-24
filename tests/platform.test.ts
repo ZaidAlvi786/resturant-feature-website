@@ -43,3 +43,5 @@ beforeAll(async () => {
   forno = (await resolveTenant("forno.localhost:3000"))!.id;
   kumo = (await resolveTenant("kumo.localhost"))!.id;
   for (const tenant of [forno, kumo]) await withTenant(tenant, (db) => db.query("update restaurant_settings set timezone='UTC'"));
+  margherita = (await getMenu(forno)).items.find((i) => i.name === "Margherita")!;
+  const token = await signIn(forno, "owner@forno.test", "local-demo-pass");
