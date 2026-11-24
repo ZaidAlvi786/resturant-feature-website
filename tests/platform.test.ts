@@ -38,3 +38,5 @@ const openTime = new Date("2027-03-10T14:00:00Z");
 const at = (iso: string) => { clock.now = () => new Date(iso); };
 
 beforeEach(() => { clock.now = () => openTime; });
+beforeAll(async () => {
+  clock.now = () => openTime;
