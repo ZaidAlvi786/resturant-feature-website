@@ -34,3 +34,5 @@ async function tableContext(tenant: string, index = 0) {
 }
 
 // Wednesday 14:00 UTC: the demo restaurants are open (12:00 - 22:00, last orders 21:45).
+const openTime = new Date("2027-03-10T14:00:00Z");
+const at = (iso: string) => { clock.now = () => new Date(iso); };
