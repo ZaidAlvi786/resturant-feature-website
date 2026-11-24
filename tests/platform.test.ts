@@ -34,3 +34,24 @@ async function tableContext(tenant: string, index = 0) {
 }
 
 // Wednesday 14:00 UTC: the demo restaurants are open (12:00 - 22:00, last orders 21:45).
+const openTime = new Date("2027-03-10T14:00:00Z");
+const at = (iso: string) => { clock.now = () => new Date(iso); };
+
+beforeEach(() => { clock.now = () => openTime; });
+beforeAll(async () => {
+  clock.now = () => openTime;
+  forno = (await resolveTenant("forno.localhost:3000"))!.id;
+  kumo = (await resolveTenant("kumo.localhost"))!.id;
+  for (const tenant of [forno, kumo]) await withTenant(tenant, (db) => db.query("update restaurant_settings set timezone='UTC'"));
+  margherita = (await getMenu(forno)).items.find((i) => i.name === "Margherita")!;
+  const token = await signIn(forno, "owner@forno.test", "local-demo-pass");
+  owner = { userId: (await staffFromToken(forno, token))!.userId, role: "owner" };
+});
+
+describe("tenant isolation", () => {
+  it("shows each tenant only its own menu", async () => {
+    const [a, b] = await Promise.all([getMenu(forno), getMenu(kumo)]);
+    expect(a.items.some((i) => i.name === "Margherita")).toBe(true);
+    expect(b.items.some((i) => i.name === "Margherita")).toBe(false);
+  });
+  it("blocks cross-tenant reads and writes in the database itself", async () => {
