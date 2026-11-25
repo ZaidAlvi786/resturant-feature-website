@@ -69,3 +69,5 @@ describe("tenant isolation", () => {
     await expect(quoteOrder(kumo, { type: "takeaway", lines: [line(margherita)] })).rejects.toThrow(/no longer on the menu/);
   });
   it("rejects unknown hosts and wrong passwords", async () => {
+    expect(await resolveTenant("evil.example")).toBeNull();
+    await expect(signIn(forno, "owner@forno.test", "wrong")).rejects.toThrow(/incorrect/);
