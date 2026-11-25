@@ -75,3 +75,5 @@ describe("tenant isolation", () => {
   });
 });
 
+describe("pricing", () => {
+  it("computes size, service charge and tax on the server", async () => {
