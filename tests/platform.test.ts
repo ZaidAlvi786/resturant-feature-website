@@ -59,3 +59,5 @@ describe("tenant isolation", () => {
     expect(stolen).toHaveLength(0);
     await expect(withTenant(kumo, (db) => db.query(
       "insert into menu_categories (tenant_id, name) values ($1,'intruder')", [forno]))).rejects.toThrow(/row-level security/);
+    await expect(withTenant(forno, (db) => db.query("select * from users"))).rejects.toThrow(/permission denied/);
+  });
