@@ -63,3 +63,5 @@ describe("tenant isolation", () => {
   });
   it("does not accept another tenant's session, QR code or items", async () => {
     const token = await signIn(forno, "owner@forno.test", "local-demo-pass");
+    expect(await staffFromToken(kumo, token)).toBeNull();
+    const [table] = await listTables(forno);
