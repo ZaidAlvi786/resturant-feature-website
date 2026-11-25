@@ -55,3 +55,5 @@ describe("tenant isolation", () => {
     expect(b.items.some((i) => i.name === "Margherita")).toBe(false);
   });
   it("blocks cross-tenant reads and writes in the database itself", async () => {
+    const stolen = await withTenant(kumo, (db) => db.query("select id from menu_items where id=$1", [margherita.id]));
+    expect(stolen).toHaveLength(0);
