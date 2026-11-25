@@ -61,3 +61,5 @@ describe("tenant isolation", () => {
       "insert into menu_categories (tenant_id, name) values ($1,'intruder')", [forno]))).rejects.toThrow(/row-level security/);
     await expect(withTenant(forno, (db) => db.query("select * from users"))).rejects.toThrow(/permission denied/);
   });
+  it("does not accept another tenant's session, QR code or items", async () => {
+    const token = await signIn(forno, "owner@forno.test", "local-demo-pass");
