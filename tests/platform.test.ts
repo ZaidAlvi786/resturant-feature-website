@@ -57,3 +57,5 @@ describe("tenant isolation", () => {
   it("blocks cross-tenant reads and writes in the database itself", async () => {
     const stolen = await withTenant(kumo, (db) => db.query("select id from menu_items where id=$1", [margherita.id]));
     expect(stolen).toHaveLength(0);
+    await expect(withTenant(kumo, (db) => db.query(
+      "insert into menu_categories (tenant_id, name) values ($1,'intruder')", [forno]))).rejects.toThrow(/row-level security/);
