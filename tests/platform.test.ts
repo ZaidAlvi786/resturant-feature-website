@@ -73,3 +73,5 @@ describe("tenant isolation", () => {
     await expect(signIn(forno, "owner@forno.test", "wrong")).rejects.toThrow(/incorrect/);
     await expect(signIn(kumo, "owner@forno.test", "local-demo-pass")).rejects.toThrow(/incorrect/);
   });
+});
+
