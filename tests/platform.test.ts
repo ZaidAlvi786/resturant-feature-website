@@ -67,3 +67,5 @@ describe("tenant isolation", () => {
     const [table] = await listTables(forno);
     expect(await resolveQr(kumo, table.token)).toBeNull();
     await expect(quoteOrder(kumo, { type: "takeaway", lines: [line(margherita)] })).rejects.toThrow(/no longer on the menu/);
+  });
+  it("rejects unknown hosts and wrong passwords", async () => {
