@@ -65,3 +65,5 @@ describe("tenant isolation", () => {
     const token = await signIn(forno, "owner@forno.test", "local-demo-pass");
     expect(await staffFromToken(kumo, token)).toBeNull();
     const [table] = await listTables(forno);
+    expect(await resolveQr(kumo, table.token)).toBeNull();
+    await expect(quoteOrder(kumo, { type: "takeaway", lines: [line(margherita)] })).rejects.toThrow(/no longer on the menu/);
