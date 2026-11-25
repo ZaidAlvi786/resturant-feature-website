@@ -55,3 +55,27 @@ describe("tenant isolation", () => {
     expect(b.items.some((i) => i.name === "Margherita")).toBe(false);
   });
   it("blocks cross-tenant reads and writes in the database itself", async () => {
+    const stolen = await withTenant(kumo, (db) => db.query("select id from menu_items where id=$1", [margherita.id]));
+    expect(stolen).toHaveLength(0);
+    await expect(withTenant(kumo, (db) => db.query(
+      "insert into menu_categories (tenant_id, name) values ($1,'intruder')", [forno]))).rejects.toThrow(/row-level security/);
+    await expect(withTenant(forno, (db) => db.query("select * from users"))).rejects.toThrow(/permission denied/);
+  });
+  it("does not accept another tenant's session, QR code or items", async () => {
+    const token = await signIn(forno, "owner@forno.test", "local-demo-pass");
+    expect(await staffFromToken(kumo, token)).toBeNull();
+    const [table] = await listTables(forno);
+    expect(await resolveQr(kumo, table.token)).toBeNull();
+    await expect(quoteOrder(kumo, { type: "takeaway", lines: [line(margherita)] })).rejects.toThrow(/no longer on the menu/);
+  });
+  it("rejects unknown hosts and wrong passwords", async () => {
+    expect(await resolveTenant("evil.example")).toBeNull();
+    await expect(signIn(forno, "owner@forno.test", "wrong")).rejects.toThrow(/incorrect/);
+    await expect(signIn(kumo, "owner@forno.test", "local-demo-pass")).rejects.toThrow(/incorrect/);
+  });
+});
+
+describe("pricing", () => {
+  it("computes size, service charge and tax on the server", async () => {
+    const q = await quoteOrder(forno, { type: "dine_in", lines: [line(margherita, 2, 2)] });
+    expect(q.totals).toMatchObject({ subtotal: 3300, discount: 0, serviceCharge: 165, tax: 277, total: 3742 });
