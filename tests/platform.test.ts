@@ -81,3 +81,5 @@ describe("pricing", () => {
     expect(q.totals).toMatchObject({ subtotal: 3300, discount: 0, serviceCharge: 165, tax: 277, total: 3742 });
   });
   it("applies a promo only above its minimum", async () => {
+    await expect(quoteOrder(forno, { type: "takeaway", lines: [line(margherita)], promoCode: "firstfire" })).rejects.toThrow(/minimum/);
+    const q = await quoteOrder(forno, { type: "takeaway", lines: [line(margherita, 1, 3)], promoCode: "firstfire" });
