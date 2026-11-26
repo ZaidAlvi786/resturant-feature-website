@@ -85,3 +85,5 @@ describe("pricing", () => {
     const q = await quoteOrder(forno, { type: "takeaway", lines: [line(margherita, 1, 3)], promoCode: "firstfire" });
     expect(q.totals.discount).toBe(540);
   });
+  it("enforces required and maximum selections", async () => {
+    await expect(quoteOrder(forno, { type: "takeaway", lines: [{ ...line(margherita), addOnIds: [] }] })).rejects.toThrow(/Crust/);
