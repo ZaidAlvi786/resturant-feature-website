@@ -79,3 +79,17 @@ describe("pricing", () => {
   it("computes size, service charge and tax on the server", async () => {
     const q = await quoteOrder(forno, { type: "dine_in", lines: [line(margherita, 2, 2)] });
     expect(q.totals).toMatchObject({ subtotal: 3300, discount: 0, serviceCharge: 165, tax: 277, total: 3742 });
+  });
+  it("applies a promo only above its minimum", async () => {
+    await expect(quoteOrder(forno, { type: "takeaway", lines: [line(margherita)], promoCode: "firstfire" })).rejects.toThrow(/minimum/);
+    const q = await quoteOrder(forno, { type: "takeaway", lines: [line(margherita, 1, 3)], promoCode: "firstfire" });
+    expect(q.totals.discount).toBe(540);
+  });
+  it("enforces required and maximum selections", async () => {
+    await expect(quoteOrder(forno, { type: "takeaway", lines: [{ ...line(margherita), addOnIds: [] }] })).rejects.toThrow(/Crust/);
+    const crust = margherita.groups[0].options;
+    await expect(quoteOrder(forno, { type: "takeaway", lines: [{ ...line(margherita), addOnIds: [crust[0].id, crust[1].id] }] })).rejects.toThrow(/at most 1/);
+  });
+  it("gives every second unit free for buy-one-get-one", () => {
+    const lines = [{ itemId: "a", quantity: 5, unitPrice: 700, lineTotal: 3500 }] as PricedLine[];
+    expect(discountFor(lines, 3500, { code: "X", title: "", kind: "bogo", value: 0, itemId: "a", minSubtotal: 0 })).toBe(1400);
