@@ -87,3 +87,5 @@ describe("pricing", () => {
   });
   it("enforces required and maximum selections", async () => {
     await expect(quoteOrder(forno, { type: "takeaway", lines: [{ ...line(margherita), addOnIds: [] }] })).rejects.toThrow(/Crust/);
+    const crust = margherita.groups[0].options;
+    await expect(quoteOrder(forno, { type: "takeaway", lines: [{ ...line(margherita), addOnIds: [crust[0].id, crust[1].id] }] })).rejects.toThrow(/at most 1/);
