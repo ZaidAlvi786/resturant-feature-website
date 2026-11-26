@@ -79,3 +79,5 @@ describe("pricing", () => {
   it("computes size, service charge and tax on the server", async () => {
     const q = await quoteOrder(forno, { type: "dine_in", lines: [line(margherita, 2, 2)] });
     expect(q.totals).toMatchObject({ subtotal: 3300, discount: 0, serviceCharge: 165, tax: 277, total: 3742 });
+  });
+  it("applies a promo only above its minimum", async () => {
