@@ -111,3 +111,5 @@ describe("orders", () => {
     const input = { type: "dine_in" as const, lines: [line(margherita)], idempotencyKey: key() };
     await expect(createOrder(forno, input, null)).rejects.toThrow(/Scan the QR/);
     const table = (await listTables(forno))[1];
+    const context = (await resolveQr(forno, table.token))!;
+    await updateTable(forno, owner.userId, table.id, "rotate");
