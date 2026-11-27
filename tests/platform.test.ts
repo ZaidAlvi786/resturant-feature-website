@@ -113,3 +113,5 @@ describe("orders", () => {
     const table = (await listTables(forno))[1];
     const context = (await resolveQr(forno, table.token))!;
     await updateTable(forno, owner.userId, table.id, "rotate");
+    expect(await resolveQr(forno, table.token)).toBeNull();
+    await expect(createOrder(forno, input, context)).rejects.toThrow(/no longer active/);
