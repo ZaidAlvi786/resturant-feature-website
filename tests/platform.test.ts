@@ -95,3 +95,5 @@ describe("pricing", () => {
     expect(discountFor(lines, 3500, { code: "X", title: "", kind: "bogo", value: 0, itemId: "a", minSubtotal: 0 })).toBe(1400);
   });
 });
+
+describe("orders", () => {
