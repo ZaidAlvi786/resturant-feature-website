@@ -109,3 +109,5 @@ describe("orders", () => {
   });
   it("requires a live table QR for dine-in", async () => {
     const input = { type: "dine_in" as const, lines: [line(margherita)], idempotencyKey: key() };
+    await expect(createOrder(forno, input, null)).rejects.toThrow(/Scan the QR/);
+    const table = (await listTables(forno))[1];
