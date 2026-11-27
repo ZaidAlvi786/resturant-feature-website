@@ -97,3 +97,5 @@ describe("pricing", () => {
 });
 
 describe("orders", () => {
+  it("creates one order for a repeated submission", async () => {
+    const table = await tableContext(forno);
