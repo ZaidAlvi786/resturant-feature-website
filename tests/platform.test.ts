@@ -93,3 +93,5 @@ describe("pricing", () => {
   it("gives every second unit free for buy-one-get-one", () => {
     const lines = [{ itemId: "a", quantity: 5, unitPrice: 700, lineTotal: 3500 }] as PricedLine[];
     expect(discountFor(lines, 3500, { code: "X", title: "", kind: "bogo", value: 0, itemId: "a", minSubtotal: 0 })).toBe(1400);
+  });
+});
