@@ -99,3 +99,5 @@ describe("pricing", () => {
 describe("orders", () => {
   it("creates one order for a repeated submission", async () => {
     const table = await tableContext(forno);
+    const input = { type: "dine_in" as const, lines: [line(margherita)], idempotencyKey: key() };
+    const [a, b] = await Promise.all([createOrder(forno, input, table), createOrder(forno, input, table)]);
