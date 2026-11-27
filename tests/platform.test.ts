@@ -105,3 +105,5 @@ describe("orders", () => {
     expect([a.duplicate, b.duplicate].sort()).toEqual([false, true]);
     const tracked = await getTrackedOrder(forno, a.trackingToken);
     expect(tracked).toMatchObject({ status: "pending", tableNumber: 1 });
+    expect(tracked.items[0].modifiers).toEqual(["Classic"]);
+  });
