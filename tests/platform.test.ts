@@ -103,3 +103,5 @@ describe("orders", () => {
     const [a, b] = await Promise.all([createOrder(forno, input, table), createOrder(forno, input, table)]);
     expect(a.number).toBe(b.number);
     expect([a.duplicate, b.duplicate].sort()).toEqual([false, true]);
+    const tracked = await getTrackedOrder(forno, a.trackingToken);
+    expect(tracked).toMatchObject({ status: "pending", tableNumber: 1 });
