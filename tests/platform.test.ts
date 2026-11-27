@@ -93,3 +93,25 @@ describe("pricing", () => {
   it("gives every second unit free for buy-one-get-one", () => {
     const lines = [{ itemId: "a", quantity: 5, unitPrice: 700, lineTotal: 3500 }] as PricedLine[];
     expect(discountFor(lines, 3500, { code: "X", title: "", kind: "bogo", value: 0, itemId: "a", minSubtotal: 0 })).toBe(1400);
+  });
+});
+
+describe("orders", () => {
+  it("creates one order for a repeated submission", async () => {
+    const table = await tableContext(forno);
+    const input = { type: "dine_in" as const, lines: [line(margherita)], idempotencyKey: key() };
+    const [a, b] = await Promise.all([createOrder(forno, input, table), createOrder(forno, input, table)]);
+    expect(a.number).toBe(b.number);
+    expect([a.duplicate, b.duplicate].sort()).toEqual([false, true]);
+    const tracked = await getTrackedOrder(forno, a.trackingToken);
+    expect(tracked).toMatchObject({ status: "pending", tableNumber: 1 });
+    expect(tracked.items[0].modifiers).toEqual(["Classic"]);
+  });
+  it("requires a live table QR for dine-in", async () => {
+    const input = { type: "dine_in" as const, lines: [line(margherita)], idempotencyKey: key() };
+    await expect(createOrder(forno, input, null)).rejects.toThrow(/Scan the QR/);
+    const table = (await listTables(forno))[1];
+    const context = (await resolveQr(forno, table.token))!;
+    await updateTable(forno, owner.userId, table.id, "rotate");
+    expect(await resolveQr(forno, table.token)).toBeNull();
+    await expect(createOrder(forno, input, context)).rejects.toThrow(/no longer active/);
