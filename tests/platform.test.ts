@@ -107,3 +107,5 @@ describe("orders", () => {
     expect(tracked).toMatchObject({ status: "pending", tableNumber: 1 });
     expect(tracked.items[0].modifiers).toEqual(["Classic"]);
   });
+  it("requires a live table QR for dine-in", async () => {
+    const input = { type: "dine_in" as const, lines: [line(margherita)], idempotencyKey: key() };
