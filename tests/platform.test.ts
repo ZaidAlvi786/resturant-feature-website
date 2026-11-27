@@ -101,3 +101,5 @@ describe("orders", () => {
     const table = await tableContext(forno);
     const input = { type: "dine_in" as const, lines: [line(margherita)], idempotencyKey: key() };
     const [a, b] = await Promise.all([createOrder(forno, input, table), createOrder(forno, input, table)]);
+    expect(a.number).toBe(b.number);
+    expect([a.duplicate, b.duplicate].sort()).toEqual([false, true]);
