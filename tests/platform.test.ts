@@ -130,3 +130,5 @@ describe("orders", () => {
     expect(tracked.history.map((h) => h.status)).toEqual(["pending", "confirmed", "preparing"]);
     expect(tracked.estimatedMinutes).toBe(20);
     expect((await getAnalytics(forno, 7)).orders).toBe(1);
+  });
+  it("only allows terminal states to stay terminal", () => {
