@@ -115,3 +115,5 @@ describe("orders", () => {
     await updateTable(forno, owner.userId, table.id, "rotate");
     expect(await resolveQr(forno, table.token)).toBeNull();
     await expect(createOrder(forno, input, context)).rejects.toThrow(/no longer active/);
+  });
+  it("follows the state machine and records history", async () => {
