@@ -123,3 +123,5 @@ describe("orders", () => {
     await expect(changeStatus(forno, { ...owner, role: "kitchen" }, id, { status: "confirmed" })).rejects.toThrow(/can't be moved/);
     await expect(changeStatus(forno, owner, id, { status: "rejected" })).rejects.toThrow(/reason/);
     await expect(changeStatus(kumo, owner, id, { status: "confirmed" })).rejects.toThrow(/not found/);
+    await changeStatus(forno, owner, id, { status: "confirmed", estimatedMinutes: 20 });
+    await expect(cancelByCustomer(forno, created.trackingToken)).rejects.toThrow(/already started/);
