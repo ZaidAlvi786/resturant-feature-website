@@ -119,3 +119,5 @@ describe("orders", () => {
   it("follows the state machine and records history", async () => {
     const created = await createOrder(forno, { type: "takeaway", lines: [line(margherita)], idempotencyKey: key(), customerName: "Test", customerPhone: "5550100" }, null);
     const id = (await listOrders(forno)).find((o) => o.number === created.number)!.id;
+    await expect(changeStatus(forno, owner, id, { status: "ready" })).rejects.toThrow(/can't be moved/);
+    await expect(changeStatus(forno, { ...owner, role: "kitchen" }, id, { status: "confirmed" })).rejects.toThrow(/can't be moved/);
