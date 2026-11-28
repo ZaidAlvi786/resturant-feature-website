@@ -125,3 +125,5 @@ describe("orders", () => {
     await expect(changeStatus(kumo, owner, id, { status: "confirmed" })).rejects.toThrow(/not found/);
     await changeStatus(forno, owner, id, { status: "confirmed", estimatedMinutes: 20 });
     await expect(cancelByCustomer(forno, created.trackingToken)).rejects.toThrow(/already started/);
+    await changeStatus(forno, { ...owner, role: "kitchen" }, id, { status: "preparing" });
+    const tracked = await getTrackedOrder(forno, created.trackingToken);
