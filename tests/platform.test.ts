@@ -121,3 +121,5 @@ describe("orders", () => {
     const id = (await listOrders(forno)).find((o) => o.number === created.number)!.id;
     await expect(changeStatus(forno, owner, id, { status: "ready" })).rejects.toThrow(/can't be moved/);
     await expect(changeStatus(forno, { ...owner, role: "kitchen" }, id, { status: "confirmed" })).rejects.toThrow(/can't be moved/);
+    await expect(changeStatus(forno, owner, id, { status: "rejected" })).rejects.toThrow(/reason/);
+    await expect(changeStatus(kumo, owner, id, { status: "confirmed" })).rejects.toThrow(/not found/);
