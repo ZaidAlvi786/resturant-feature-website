@@ -127,3 +127,6 @@ describe("orders", () => {
     await expect(cancelByCustomer(forno, created.trackingToken)).rejects.toThrow(/already started/);
     await changeStatus(forno, { ...owner, role: "kitchen" }, id, { status: "preparing" });
     const tracked = await getTrackedOrder(forno, created.trackingToken);
+    expect(tracked.history.map((h) => h.status)).toEqual(["pending", "confirmed", "preparing"]);
+    expect(tracked.estimatedMinutes).toBe(20);
+    expect((await getAnalytics(forno, 7)).orders).toBe(1);
