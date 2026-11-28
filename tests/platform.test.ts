@@ -115,3 +115,20 @@ describe("orders", () => {
     await updateTable(forno, owner.userId, table.id, "rotate");
     expect(await resolveQr(forno, table.token)).toBeNull();
     await expect(createOrder(forno, input, context)).rejects.toThrow(/no longer active/);
+  });
+  it("follows the state machine and records history", async () => {
+    const created = await createOrder(forno, { type: "takeaway", lines: [line(margherita)], idempotencyKey: key(), customerName: "Test", customerPhone: "5550100" }, null);
+    const id = (await listOrders(forno)).find((o) => o.number === created.number)!.id;
+    await expect(changeStatus(forno, owner, id, { status: "ready" })).rejects.toThrow(/can't be moved/);
+    await expect(changeStatus(forno, { ...owner, role: "kitchen" }, id, { status: "confirmed" })).rejects.toThrow(/can't be moved/);
+    await expect(changeStatus(forno, owner, id, { status: "rejected" })).rejects.toThrow(/reason/);
+    await expect(changeStatus(kumo, owner, id, { status: "confirmed" })).rejects.toThrow(/not found/);
+    await changeStatus(forno, owner, id, { status: "confirmed", estimatedMinutes: 20 });
+    await expect(cancelByCustomer(forno, created.trackingToken)).rejects.toThrow(/already started/);
+    await changeStatus(forno, { ...owner, role: "kitchen" }, id, { status: "preparing" });
+    const tracked = await getTrackedOrder(forno, created.trackingToken);
+    expect(tracked.history.map((h) => h.status)).toEqual(["pending", "confirmed", "preparing"]);
+    expect(tracked.estimatedMinutes).toBe(20);
+    expect((await getAnalytics(forno, 7)).orders).toBe(1);
+  });
+  it("only allows terminal states to stay terminal", () => {
