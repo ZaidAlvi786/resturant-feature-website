@@ -117,3 +117,5 @@ describe("orders", () => {
     await expect(createOrder(forno, input, context)).rejects.toThrow(/no longer active/);
   });
   it("follows the state machine and records history", async () => {
+    const created = await createOrder(forno, { type: "takeaway", lines: [line(margherita)], idempotencyKey: key(), customerName: "Test", customerPhone: "5550100" }, null);
+    const id = (await listOrders(forno)).find((o) => o.number === created.number)!.id;
