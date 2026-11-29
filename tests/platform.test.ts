@@ -142,3 +142,5 @@ describe("opening hours", () => {
   const config = { schedule: week, closedDates: ["2027-03-17"] };
 
   it("handles split days, past-midnight service, last orders and closed dates", () => {
+    // 2027-03-08 is a Monday.
+    expect(isOpenAt(config, "2027-03-09", 60)).toBe(true); // Monday's service at 01:00 on Tuesday
