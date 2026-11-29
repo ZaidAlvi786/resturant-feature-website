@@ -132,3 +132,5 @@ describe("orders", () => {
     expect((await getAnalytics(forno, 7)).orders).toBe(1);
   });
   it("only allows terminal states to stay terminal", () => {
+    expect(canTransition("completed", "pending", "owner")).toBe(false);
+    expect(canTransition("cancelled", "confirmed", "owner")).toBe(false);
