@@ -146,3 +146,5 @@ describe("opening hours", () => {
     expect(isOpenAt(config, "2027-03-09", 60)).toBe(true); // Monday's service at 01:00 on Tuesday
     expect(isOpenAt(config, "2027-03-09", 120)).toBe(false);
     expect(isOpenAt(config, "2027-03-10", 16 * 60)).toBe(false);
+    expect(isOpenAt(config, "2027-03-10", 21 * 60 + 50, 15)).toBe(false);
+    expect(isOpenAt(config, "2027-03-17", 13 * 60)).toBe(false);
