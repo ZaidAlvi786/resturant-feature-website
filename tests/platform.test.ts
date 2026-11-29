@@ -140,3 +140,5 @@ describe("orders", () => {
 describe("opening hours", () => {
   const week: Schedule = [[{ open: "18:00", close: "02:00" }], [], [{ open: "12:00", close: "15:00" }, { open: "18:00", close: "22:00" }], [], [], [], []];
   const config = { schedule: week, closedDates: ["2027-03-17"] };
+
+  it("handles split days, past-midnight service, last orders and closed dates", () => {
