@@ -148,3 +148,5 @@ describe("opening hours", () => {
     expect(isOpenAt(config, "2027-03-10", 16 * 60)).toBe(false);
     expect(isOpenAt(config, "2027-03-10", 21 * 60 + 50, 15)).toBe(false);
     expect(isOpenAt(config, "2027-03-17", 13 * 60)).toBe(false);
+    expect(nextOpening(config, "2027-03-10", 16 * 60)).toEqual({ date: "2027-03-10", time: "18:00" });
+    expect(slotsOn(config, "2027-03-09", 60, 0)).toEqual(["00:00", "01:00"]);
