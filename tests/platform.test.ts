@@ -136,3 +136,5 @@ describe("orders", () => {
     expect(canTransition("cancelled", "confirmed", "owner")).toBe(false);
   });
 });
+
+describe("opening hours", () => {
