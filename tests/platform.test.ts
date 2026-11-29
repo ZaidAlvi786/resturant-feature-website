@@ -132,3 +132,25 @@ describe("orders", () => {
     expect((await getAnalytics(forno, 7)).orders).toBe(1);
   });
   it("only allows terminal states to stay terminal", () => {
+    expect(canTransition("completed", "pending", "owner")).toBe(false);
+    expect(canTransition("cancelled", "confirmed", "owner")).toBe(false);
+  });
+});
+
+describe("opening hours", () => {
+  const week: Schedule = [[{ open: "18:00", close: "02:00" }], [], [{ open: "12:00", close: "15:00" }, { open: "18:00", close: "22:00" }], [], [], [], []];
+  const config = { schedule: week, closedDates: ["2027-03-17"] };
+
+  it("handles split days, past-midnight service, last orders and closed dates", () => {
+    // 2027-03-08 is a Monday.
+    expect(isOpenAt(config, "2027-03-09", 60)).toBe(true); // Monday's service at 01:00 on Tuesday
+    expect(isOpenAt(config, "2027-03-09", 120)).toBe(false);
+    expect(isOpenAt(config, "2027-03-10", 16 * 60)).toBe(false);
+    expect(isOpenAt(config, "2027-03-10", 21 * 60 + 50, 15)).toBe(false);
+    expect(isOpenAt(config, "2027-03-17", 13 * 60)).toBe(false);
+    expect(nextOpening(config, "2027-03-10", 16 * 60)).toEqual({ date: "2027-03-10", time: "18:00" });
+    expect(slotsOn(config, "2027-03-09", 60, 0)).toEqual(["00:00", "01:00"]);
+    expect(summarise(week)[1]).toEqual({ day: "Tuesday", open: "Closed" });
+    expect(zoned(new Date("2027-03-10T23:30:00Z"), "Asia/Karachi")).toMatchObject({ date: "2027-03-11", time: "04:30" });
+  });
+
