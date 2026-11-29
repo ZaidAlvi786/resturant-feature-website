@@ -134,3 +134,5 @@ describe("orders", () => {
   it("only allows terminal states to stay terminal", () => {
     expect(canTransition("completed", "pending", "owner")).toBe(false);
     expect(canTransition("cancelled", "confirmed", "owner")).toBe(false);
+  });
+});
