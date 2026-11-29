@@ -150,3 +150,5 @@ describe("opening hours", () => {
     expect(isOpenAt(config, "2027-03-17", 13 * 60)).toBe(false);
     expect(nextOpening(config, "2027-03-10", 16 * 60)).toEqual({ date: "2027-03-10", time: "18:00" });
     expect(slotsOn(config, "2027-03-09", 60, 0)).toEqual(["00:00", "01:00"]);
+    expect(summarise(week)[1]).toEqual({ day: "Tuesday", open: "Closed" });
+    expect(zoned(new Date("2027-03-10T23:30:00Z"), "Asia/Karachi")).toMatchObject({ date: "2027-03-11", time: "04:30" });
