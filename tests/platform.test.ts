@@ -156,3 +156,5 @@ describe("opening hours", () => {
 
   it("refuses orders outside hours and says when the restaurant opens", async () => {
     const input = { type: "takeaway" as const, lines: [line(margherita)] };
+    at("2027-03-10T09:00:00Z");
+    await expect(quoteOrder(forno, input)).rejects.toThrow(/Opens today at 12:00/);
