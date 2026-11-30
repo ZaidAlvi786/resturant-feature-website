@@ -160,3 +160,5 @@ describe("opening hours", () => {
     await expect(quoteOrder(forno, input)).rejects.toThrow(/Opens today at 12:00/);
     await expect(createOrder(forno, { ...input, idempotencyKey: key(), customerName: "Test", customerPhone: "5550100" }, null)).rejects.toThrow(/not taking orders/);
     at("2027-03-10T21:50:00Z");
+    await expect(quoteOrder(forno, input)).rejects.toThrow(/Opens Thursday at 12:00/);
+  });
