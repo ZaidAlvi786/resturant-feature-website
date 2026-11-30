@@ -154,3 +154,19 @@ describe("opening hours", () => {
     expect(zoned(new Date("2027-03-10T23:30:00Z"), "Asia/Karachi")).toMatchObject({ date: "2027-03-11", time: "04:30" });
   });
 
+  it("refuses orders outside hours and says when the restaurant opens", async () => {
+    const input = { type: "takeaway" as const, lines: [line(margherita)] };
+    at("2027-03-10T09:00:00Z");
+    await expect(quoteOrder(forno, input)).rejects.toThrow(/Opens today at 12:00/);
+    await expect(createOrder(forno, { ...input, idempotencyKey: key(), customerName: "Test", customerPhone: "5550100" }, null)).rejects.toThrow(/not taking orders/);
+    at("2027-03-10T21:50:00Z");
+    await expect(quoteOrder(forno, input)).rejects.toThrow(/Opens Thursday at 12:00/);
+  });
+});
+
+describe("reservations", () => {
+  const base = { name: "Test", phone: "5550100", date: "2027-03-12", guests: 2 };
+  const free = async (time: string, guests = 2) => (await getAvailability(forno, base.date, guests)).slots.find((s) => s.time === time)?.available;
+
+  it("counts peak overlap, not every booking in the window", () => {
+    const bookings = [{ start: 0, guests: 4 }, { start: 90, guests: 4 }];
