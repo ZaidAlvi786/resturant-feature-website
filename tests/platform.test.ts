@@ -166,3 +166,5 @@ describe("opening hours", () => {
 
 describe("reservations", () => {
   const base = { name: "Test", phone: "5550100", date: "2027-03-12", guests: 2 };
+  const free = async (time: string, guests = 2) => (await getAvailability(forno, base.date, guests)).slots.find((s) => s.time === time)?.available;
+
