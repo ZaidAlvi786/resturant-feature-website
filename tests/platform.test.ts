@@ -164,3 +164,5 @@ describe("opening hours", () => {
   });
 });
 
+describe("reservations", () => {
+  const base = { name: "Test", phone: "5550100", date: "2027-03-12", guests: 2 };
