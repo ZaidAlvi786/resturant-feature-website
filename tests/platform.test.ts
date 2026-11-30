@@ -154,3 +154,5 @@ describe("opening hours", () => {
     expect(zoned(new Date("2027-03-10T23:30:00Z"), "Asia/Karachi")).toMatchObject({ date: "2027-03-11", time: "04:30" });
   });
 
+  it("refuses orders outside hours and says when the restaurant opens", async () => {
+    const input = { type: "takeaway" as const, lines: [line(margherita)] };
