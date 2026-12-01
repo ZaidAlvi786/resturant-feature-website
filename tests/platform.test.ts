@@ -170,3 +170,27 @@ describe("reservations", () => {
 
   it("counts peak overlap, not every booking in the window", () => {
     const bookings = [{ start: 0, guests: 4 }, { start: 90, guests: 4 }];
+    expect(peakGuests(bookings, 60, 90)).toBe(4);
+    expect(peakGuests(bookings, 30, 90)).toBe(4);
+    expect(peakGuests([...bookings, { start: 60, guests: 3 }], 45, 90)).toBe(7);
+  });
+
+  it("rejects times that are past, closed or not on a slot", async () => {
+    await expect(createReservation(forno, { ...base, date: "2027-03-09", time: "19:00" })).rejects.toThrow(/don't take bookings/);
+    await expect(createReservation(forno, { ...base, time: "11:00" })).rejects.toThrow(/don't take bookings/);
+    await expect(createReservation(forno, { ...base, time: "19:10" })).rejects.toThrow(/don't take bookings/);
+    await expect(createReservation(forno, { ...base, time: "19:00", guests: 13 })).rejects.toThrow(/please call/);
+  });
+
+  it("stops at seat capacity, frees seats on decline and never revives a booking", async () => {
+    await withTenant(forno, (db) => db.query("update restaurant_settings set seat_capacity=10"));
+    const first = await createReservation(forno, { ...base, time: "19:00", guests: 6 });
+    const results = await Promise.allSettled([createReservation(forno, { ...base, time: "19:30", guests: 4 }), createReservation(forno, { ...base, time: "20:00", guests: 4 })]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    expect(await free("19:30")).toBe(false);
+    expect(await free("17:30")).toBe(true); // ends exactly when the first sitting starts
+    await setReservationStatus(forno, owner.userId, first.id, "declined");
+    expect(await free("19:00", 6)).toBe(true);
+    await expect(setReservationStatus(forno, owner.userId, first.id, "confirmed")).rejects.toThrow(/already been dealt with/);
+    expect(await platformQuery("select 1 from reservations where tenant_id=$1", [kumo])).toHaveLength(0);
+  });
