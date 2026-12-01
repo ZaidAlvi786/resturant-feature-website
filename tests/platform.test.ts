@@ -180,3 +180,5 @@ describe("reservations", () => {
     await expect(createReservation(forno, { ...base, time: "11:00" })).rejects.toThrow(/don't take bookings/);
     await expect(createReservation(forno, { ...base, time: "19:10" })).rejects.toThrow(/don't take bookings/);
     await expect(createReservation(forno, { ...base, time: "19:00", guests: 13 })).rejects.toThrow(/please call/);
+  });
+
