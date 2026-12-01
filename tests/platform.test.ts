@@ -184,3 +184,5 @@ describe("reservations", () => {
 
   it("stops at seat capacity, frees seats on decline and never revives a booking", async () => {
     await withTenant(forno, (db) => db.query("update restaurant_settings set seat_capacity=10"));
+    const first = await createReservation(forno, { ...base, time: "19:00", guests: 6 });
+    const results = await Promise.allSettled([createReservation(forno, { ...base, time: "19:30", guests: 4 }), createReservation(forno, { ...base, time: "20:00", guests: 4 })]);
