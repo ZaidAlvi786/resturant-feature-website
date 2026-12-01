@@ -182,3 +182,5 @@ describe("reservations", () => {
     await expect(createReservation(forno, { ...base, time: "19:00", guests: 13 })).rejects.toThrow(/please call/);
   });
 
+  it("stops at seat capacity, frees seats on decline and never revives a booking", async () => {
+    await withTenant(forno, (db) => db.query("update restaurant_settings set seat_capacity=10"));
