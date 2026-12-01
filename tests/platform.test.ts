@@ -172,3 +172,5 @@ describe("reservations", () => {
     const bookings = [{ start: 0, guests: 4 }, { start: 90, guests: 4 }];
     expect(peakGuests(bookings, 60, 90)).toBe(4);
     expect(peakGuests(bookings, 30, 90)).toBe(4);
+    expect(peakGuests([...bookings, { start: 60, guests: 3 }], 45, 90)).toBe(7);
+  });
