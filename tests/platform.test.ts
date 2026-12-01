@@ -186,3 +186,5 @@ describe("reservations", () => {
     await withTenant(forno, (db) => db.query("update restaurant_settings set seat_capacity=10"));
     const first = await createReservation(forno, { ...base, time: "19:00", guests: 6 });
     const results = await Promise.allSettled([createReservation(forno, { ...base, time: "19:30", guests: 4 }), createReservation(forno, { ...base, time: "20:00", guests: 4 })]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    expect(await free("19:30")).toBe(false);
