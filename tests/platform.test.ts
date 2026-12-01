@@ -188,3 +188,5 @@ describe("reservations", () => {
     const results = await Promise.allSettled([createReservation(forno, { ...base, time: "19:30", guests: 4 }), createReservation(forno, { ...base, time: "20:00", guests: 4 })]);
     expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
     expect(await free("19:30")).toBe(false);
+    expect(await free("17:30")).toBe(true); // ends exactly when the first sitting starts
+    await setReservationStatus(forno, owner.userId, first.id, "declined");
