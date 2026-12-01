@@ -174,3 +174,5 @@ describe("reservations", () => {
     expect(peakGuests(bookings, 30, 90)).toBe(4);
     expect(peakGuests([...bookings, { start: 60, guests: 3 }], 45, 90)).toBe(7);
   });
+
+  it("rejects times that are past, closed or not on a slot", async () => {
