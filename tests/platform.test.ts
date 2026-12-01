@@ -192,3 +192,5 @@ describe("reservations", () => {
     await setReservationStatus(forno, owner.userId, first.id, "declined");
     expect(await free("19:00", 6)).toBe(true);
     await expect(setReservationStatus(forno, owner.userId, first.id, "confirmed")).rejects.toThrow(/already been dealt with/);
+    expect(await platformQuery("select 1 from reservations where tenant_id=$1", [kumo])).toHaveLength(0);
+  });
