@@ -190,3 +190,5 @@ describe("reservations", () => {
     expect(await free("19:30")).toBe(false);
     expect(await free("17:30")).toBe(true); // ends exactly when the first sitting starts
     await setReservationStatus(forno, owner.userId, first.id, "declined");
+    expect(await free("19:00", 6)).toBe(true);
+    await expect(setReservationStatus(forno, owner.userId, first.id, "confirmed")).rejects.toThrow(/already been dealt with/);
