@@ -170,3 +170,5 @@ describe("reservations", () => {
 
   it("counts peak overlap, not every booking in the window", () => {
     const bookings = [{ start: 0, guests: 4 }, { start: 90, guests: 4 }];
+    expect(peakGuests(bookings, 60, 90)).toBe(4);
+    expect(peakGuests(bookings, 30, 90)).toBe(4);
