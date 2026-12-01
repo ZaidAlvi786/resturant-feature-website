@@ -176,3 +176,5 @@ describe("reservations", () => {
   });
 
   it("rejects times that are past, closed or not on a slot", async () => {
+    await expect(createReservation(forno, { ...base, date: "2027-03-09", time: "19:00" })).rejects.toThrow(/don't take bookings/);
+    await expect(createReservation(forno, { ...base, time: "11:00" })).rejects.toThrow(/don't take bookings/);
