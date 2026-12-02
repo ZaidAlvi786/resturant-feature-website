@@ -200,3 +200,5 @@ describe("staff and passwords", () => {
   const manager = { userId: "", role: "manager" as const };
   const pw = "a-long-test-password";
   const add = async (email: string, role: "owner" | "manager" | "staff" | "kitchen", actor: Actor = owner) =>
+    addMember(forno, actor, { email, name: "Test person", role });
+
