@@ -204,3 +204,5 @@ describe("staff and passwords", () => {
 
   it("invites with a single-use link that lets them choose a password", async () => {
     const { id, token } = await add("manager@forno.test", "manager");
+    manager.userId = id;
+    await expect(signIn(forno, "manager@forno.test", pw)).rejects.toThrow(/incorrect/);
