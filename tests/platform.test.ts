@@ -206,3 +206,5 @@ describe("staff and passwords", () => {
     const { id, token } = await add("manager@forno.test", "manager");
     manager.userId = id;
     await expect(signIn(forno, "manager@forno.test", pw)).rejects.toThrow(/incorrect/);
+    await expect(setPasswordWithToken(kumo, token, pw)).rejects.toThrow(/expired or was already used/);
+    await setPasswordWithToken(forno, token, pw);
