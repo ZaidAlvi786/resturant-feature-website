@@ -202,3 +202,5 @@ describe("staff and passwords", () => {
   const add = async (email: string, role: "owner" | "manager" | "staff" | "kitchen", actor: Actor = owner) =>
     addMember(forno, actor, { email, name: "Test person", role });
 
+  it("invites with a single-use link that lets them choose a password", async () => {
+    const { id, token } = await add("manager@forno.test", "manager");
