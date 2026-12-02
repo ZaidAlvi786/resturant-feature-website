@@ -210,3 +210,5 @@ describe("staff and passwords", () => {
     await setPasswordWithToken(forno, token, pw);
     await expect(setPasswordWithToken(forno, token, "another-long-password")).rejects.toThrow(/expired or was already used/);
     expect(await staffFromToken(forno, await signIn(forno, "manager@forno.test", pw))).toMatchObject({ role: "manager" });
+  });
+
