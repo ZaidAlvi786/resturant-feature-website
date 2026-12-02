@@ -194,3 +194,23 @@ describe("reservations", () => {
     await expect(setReservationStatus(forno, owner.userId, first.id, "confirmed")).rejects.toThrow(/already been dealt with/);
     expect(await platformQuery("select 1 from reservations where tenant_id=$1", [kumo])).toHaveLength(0);
   });
+});
+
+describe("staff and passwords", () => {
+  const manager = { userId: "", role: "manager" as const };
+  const pw = "a-long-test-password";
+  const add = async (email: string, role: "owner" | "manager" | "staff" | "kitchen", actor: Actor = owner) =>
+    addMember(forno, actor, { email, name: "Test person", role });
+
+  it("invites with a single-use link that lets them choose a password", async () => {
+    const { id, token } = await add("manager@forno.test", "manager");
+    manager.userId = id;
+    await expect(signIn(forno, "manager@forno.test", pw)).rejects.toThrow(/incorrect/);
+    await expect(setPasswordWithToken(kumo, token, pw)).rejects.toThrow(/expired or was already used/);
+    await setPasswordWithToken(forno, token, pw);
+    await expect(setPasswordWithToken(forno, token, "another-long-password")).rejects.toThrow(/expired or was already used/);
+    expect(await staffFromToken(forno, await signIn(forno, "manager@forno.test", pw))).toMatchObject({ role: "manager" });
+  });
+
+  it("limits what a manager can do and protects your own access", async () => {
+    await expect(add("boss@forno.test", "owner", manager)).rejects.toThrow(/can't create/);
