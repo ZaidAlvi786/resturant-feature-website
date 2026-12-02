@@ -196,3 +196,5 @@ describe("reservations", () => {
   });
 });
 
+describe("staff and passwords", () => {
+  const manager = { userId: "", role: "manager" as const };
