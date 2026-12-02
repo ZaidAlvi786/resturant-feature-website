@@ -212,3 +212,5 @@ describe("staff and passwords", () => {
     expect(await staffFromToken(forno, await signIn(forno, "manager@forno.test", pw))).toMatchObject({ role: "manager" });
   });
 
+  it("limits what a manager can do and protects your own access", async () => {
+    await expect(add("boss@forno.test", "owner", manager)).rejects.toThrow(/can't create/);
