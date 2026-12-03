@@ -225,3 +225,5 @@ describe("staff and passwords", () => {
 
   it("never lets one restaurant take over another's account", async () => {
     await expect(add("owner@kumo.test", "staff")).rejects.toThrow(/already has an account/);
+    const { id, token } = await add("shared@forno.test", "staff");
+    // The operator later gives the same person access to the second restaurant.
