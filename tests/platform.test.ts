@@ -214,3 +214,6 @@ describe("staff and passwords", () => {
 
   it("limits what a manager can do and protects your own access", async () => {
     await expect(add("boss@forno.test", "owner", manager)).rejects.toThrow(/can't create/);
+    await expect(changeRole(forno, manager, owner.userId, "staff")).rejects.toThrow(/can't manage/);
+    await expect(removeMember(forno, owner, owner.userId)).rejects.toThrow(/your own access/);
+    const { id } = await add("floor@forno.test", "staff", manager);
