@@ -221,3 +221,5 @@ describe("staff and passwords", () => {
     await changeRole(forno, manager, id, "kitchen");
     expect((await listStaff(forno)).find((m) => m.id === id)).toMatchObject({ role: "kitchen", pending: true });
     await expect(changeRole(kumo, owner, id, "staff")).rejects.toThrow(/role doesn't allow/);
+  });
+
