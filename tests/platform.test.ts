@@ -223,3 +223,5 @@ describe("staff and passwords", () => {
     await expect(changeRole(kumo, owner, id, "staff")).rejects.toThrow(/role doesn't allow/);
   });
 
+  it("never lets one restaurant take over another's account", async () => {
+    await expect(add("owner@kumo.test", "staff")).rejects.toThrow(/already has an account/);
