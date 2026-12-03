@@ -217,3 +217,5 @@ describe("staff and passwords", () => {
     await expect(changeRole(forno, manager, owner.userId, "staff")).rejects.toThrow(/can't manage/);
     await expect(removeMember(forno, owner, owner.userId)).rejects.toThrow(/your own access/);
     const { id } = await add("floor@forno.test", "staff", manager);
+    await expect(changeRole(forno, manager, id, "manager")).rejects.toThrow(/can't grant/);
+    await changeRole(forno, manager, id, "kitchen");
