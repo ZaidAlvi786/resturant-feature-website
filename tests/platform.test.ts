@@ -214,3 +214,18 @@ describe("staff and passwords", () => {
 
   it("limits what a manager can do and protects your own access", async () => {
     await expect(add("boss@forno.test", "owner", manager)).rejects.toThrow(/can't create/);
+    await expect(changeRole(forno, manager, owner.userId, "staff")).rejects.toThrow(/can't manage/);
+    await expect(removeMember(forno, owner, owner.userId)).rejects.toThrow(/your own access/);
+    const { id } = await add("floor@forno.test", "staff", manager);
+    await expect(changeRole(forno, manager, id, "manager")).rejects.toThrow(/can't grant/);
+    await changeRole(forno, manager, id, "kitchen");
+    expect((await listStaff(forno)).find((m) => m.id === id)).toMatchObject({ role: "kitchen", pending: true });
+    await expect(changeRole(kumo, owner, id, "staff")).rejects.toThrow(/role doesn't allow/);
+  });
+
+  it("never lets one restaurant take over another's account", async () => {
+    await expect(add("owner@kumo.test", "staff")).rejects.toThrow(/already has an account/);
+    const { id, token } = await add("shared@forno.test", "staff");
+    // The operator later gives the same person access to the second restaurant.
+    await platformQuery("insert into memberships (user_id, tenant_id, role) values ($1,$2,'staff')", [id, kumo]);
+    await expect(setPasswordWithToken(forno, token, pw)).rejects.toThrow(/expired or was already used/);
