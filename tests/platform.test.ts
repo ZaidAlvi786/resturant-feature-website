@@ -227,3 +227,5 @@ describe("staff and passwords", () => {
     await expect(add("owner@kumo.test", "staff")).rejects.toThrow(/already has an account/);
     const { id, token } = await add("shared@forno.test", "staff");
     // The operator later gives the same person access to the second restaurant.
+    await platformQuery("insert into memberships (user_id, tenant_id, role) values ($1,$2,'staff')", [id, kumo]);
+    await expect(setPasswordWithToken(forno, token, pw)).rejects.toThrow(/expired or was already used/);
