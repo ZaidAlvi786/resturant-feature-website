@@ -219,3 +219,5 @@ describe("staff and passwords", () => {
     const { id } = await add("floor@forno.test", "staff", manager);
     await expect(changeRole(forno, manager, id, "manager")).rejects.toThrow(/can't grant/);
     await changeRole(forno, manager, id, "kitchen");
+    expect((await listStaff(forno)).find((m) => m.id === id)).toMatchObject({ role: "kitchen", pending: true });
+    await expect(changeRole(kumo, owner, id, "staff")).rejects.toThrow(/role doesn't allow/);
