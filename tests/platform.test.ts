@@ -235,3 +235,5 @@ describe("staff and passwords", () => {
   it("emails a self-service link only to members, and ends old sessions", async () => {
     const links: string[] = [];
     const linkFor = (t: string) => (links.push(t), t);
+    await requestReset(forno, "nobody@forno.test", linkFor);
+    await requestReset(forno, "owner@kumo.test", linkFor);
