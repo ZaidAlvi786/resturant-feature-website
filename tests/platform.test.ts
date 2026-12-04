@@ -237,3 +237,5 @@ describe("staff and passwords", () => {
     const linkFor = (t: string) => (links.push(t), t);
     await requestReset(forno, "nobody@forno.test", linkFor);
     await requestReset(forno, "owner@kumo.test", linkFor);
+    expect(links).toHaveLength(0);
+    const session = await signIn(forno, "manager@forno.test", pw);
