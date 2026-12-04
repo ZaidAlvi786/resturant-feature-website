@@ -229,3 +229,5 @@ describe("staff and passwords", () => {
     // The operator later gives the same person access to the second restaurant.
     await platformQuery("insert into memberships (user_id, tenant_id, role) values ($1,$2,'staff')", [id, kumo]);
     await expect(setPasswordWithToken(forno, token, pw)).rejects.toThrow(/expired or was already used/);
+    await expect(createResetLink(forno, owner, id)).rejects.toThrow(/another restaurant/);
+  });
