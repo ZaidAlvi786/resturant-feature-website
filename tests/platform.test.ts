@@ -229,3 +229,15 @@ describe("staff and passwords", () => {
     // The operator later gives the same person access to the second restaurant.
     await platformQuery("insert into memberships (user_id, tenant_id, role) values ($1,$2,'staff')", [id, kumo]);
     await expect(setPasswordWithToken(forno, token, pw)).rejects.toThrow(/expired or was already used/);
+    await expect(createResetLink(forno, owner, id)).rejects.toThrow(/another restaurant/);
+  });
+
+  it("emails a self-service link only to members, and ends old sessions", async () => {
+    const links: string[] = [];
+    const linkFor = (t: string) => (links.push(t), t);
+    await requestReset(forno, "nobody@forno.test", linkFor);
+    await requestReset(forno, "owner@kumo.test", linkFor);
+    expect(links).toHaveLength(0);
+    const session = await signIn(forno, "manager@forno.test", pw);
+    await requestReset(forno, "MANAGER@forno.test", linkFor);
+    await setPasswordWithToken(forno, links[0], "second-long-password");
