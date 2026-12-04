@@ -231,3 +231,5 @@ describe("staff and passwords", () => {
     await expect(setPasswordWithToken(forno, token, pw)).rejects.toThrow(/expired or was already used/);
     await expect(createResetLink(forno, owner, id)).rejects.toThrow(/another restaurant/);
   });
+
+  it("emails a self-service link only to members, and ends old sessions", async () => {
