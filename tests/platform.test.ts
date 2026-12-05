@@ -253,3 +253,5 @@ describe("staff and passwords", () => {
     await expect(setPasswordWithToken(forno, token, pw)).rejects.toThrow(/expired/);
     const fresh = await createResetLink(forno, owner, id);
     await setPasswordWithToken(forno, fresh.token, pw);
+    const session = await signIn(forno, "gone@forno.test", pw);
+    await removeMember(forno, owner, id);
