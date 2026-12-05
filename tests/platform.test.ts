@@ -257,3 +257,5 @@ describe("staff and passwords", () => {
     await removeMember(forno, owner, id);
     expect(await staffFromToken(forno, session)).toBeNull();
     expect(await platformQuery("select 1 from users where id=$1", [id])).toHaveLength(0);
+  });
+});
