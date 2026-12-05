@@ -247,3 +247,5 @@ describe("staff and passwords", () => {
     await signIn(forno, "manager@forno.test", "third-long-password");
   });
 
+  it("rejects expired links and removes access immediately", async () => {
+    const { id, token } = await add("gone@forno.test", "staff");
