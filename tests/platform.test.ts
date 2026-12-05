@@ -245,3 +245,5 @@ describe("staff and passwords", () => {
     await expect(changeOwnPassword(forno, manager.userId, pw, "third-long-password")).rejects.toThrow(/current password/);
     await changeOwnPassword(forno, manager.userId, "second-long-password", "third-long-password");
     await signIn(forno, "manager@forno.test", "third-long-password");
+  });
+
