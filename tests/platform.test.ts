@@ -241,3 +241,21 @@ describe("staff and passwords", () => {
     const session = await signIn(forno, "manager@forno.test", pw);
     await requestReset(forno, "MANAGER@forno.test", linkFor);
     await setPasswordWithToken(forno, links[0], "second-long-password");
+    expect(await staffFromToken(forno, session)).toBeNull();
+    await expect(changeOwnPassword(forno, manager.userId, pw, "third-long-password")).rejects.toThrow(/current password/);
+    await changeOwnPassword(forno, manager.userId, "second-long-password", "third-long-password");
+    await signIn(forno, "manager@forno.test", "third-long-password");
+  });
+
+  it("rejects expired links and removes access immediately", async () => {
+    const { id, token } = await add("gone@forno.test", "staff");
+    await platformQuery("update password_tokens set expires_at = now() - interval '1 minute' where user_id=$1", [id]);
+    await expect(setPasswordWithToken(forno, token, pw)).rejects.toThrow(/expired/);
+    const fresh = await createResetLink(forno, owner, id);
+    await setPasswordWithToken(forno, fresh.token, pw);
+    const session = await signIn(forno, "gone@forno.test", pw);
+    await removeMember(forno, owner, id);
+    expect(await staffFromToken(forno, session)).toBeNull();
+    expect(await platformQuery("select 1 from users where id=$1", [id])).toHaveLength(0);
+  });
+});
