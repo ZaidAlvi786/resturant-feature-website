@@ -249,3 +249,5 @@ describe("staff and passwords", () => {
 
   it("rejects expired links and removes access immediately", async () => {
     const { id, token } = await add("gone@forno.test", "staff");
+    await platformQuery("update password_tokens set expires_at = now() - interval '1 minute' where user_id=$1", [id]);
+    await expect(setPasswordWithToken(forno, token, pw)).rejects.toThrow(/expired/);
