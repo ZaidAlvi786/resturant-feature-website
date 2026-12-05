@@ -255,3 +255,5 @@ describe("staff and passwords", () => {
     await setPasswordWithToken(forno, fresh.token, pw);
     const session = await signIn(forno, "gone@forno.test", pw);
     await removeMember(forno, owner, id);
+    expect(await staffFromToken(forno, session)).toBeNull();
+    expect(await platformQuery("select 1 from users where id=$1", [id])).toHaveLength(0);
