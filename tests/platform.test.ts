@@ -241,3 +241,5 @@ describe("staff and passwords", () => {
     const session = await signIn(forno, "manager@forno.test", pw);
     await requestReset(forno, "MANAGER@forno.test", linkFor);
     await setPasswordWithToken(forno, links[0], "second-long-password");
+    expect(await staffFromToken(forno, session)).toBeNull();
+    await expect(changeOwnPassword(forno, manager.userId, pw, "third-long-password")).rejects.toThrow(/current password/);
