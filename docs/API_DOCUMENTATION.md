@@ -8,3 +8,5 @@ The restaurant is taken from the request host. Responses are `{ "ok": true, "dat
 | POST `/api/quote` | `type, lines[], promoCode?` | Server-priced totals |
 | POST `/api/orders` | quote fields + `idempotencyKey, customerName?, customerPhone?, deliveryAddress?, notes?` | Returns `number, trackingToken`. Dine-in table comes from the QR cookie |
 | GET `/api/orders/{token}` | | Order, items, history |
+| GET `/api/orders/{token}/stream` | | SSE |
+| POST `/api/orders/{token}/cancel` | | Only while pending |
