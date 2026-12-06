@@ -4,3 +4,5 @@ The restaurant is taken from the request host. Responses are `{ "ok": true, "dat
 
 ## Public
 | Method and path | Body | Notes |
+|---|---|---|
+| POST `/api/quote` | `type, lines[], promoCode?` | Server-priced totals |
