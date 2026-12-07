@@ -18,3 +18,5 @@ A line is `{ itemId, variantId?, addOnIds[], quantity, notes? }`.
 
 ## Staff (session cookie)
 `POST /api/auth/login` `{ email, password }`, `POST /api/auth/logout`.
+
+Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-password` `{ token, password }`.
