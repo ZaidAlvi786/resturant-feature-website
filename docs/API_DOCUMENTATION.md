@@ -10,3 +10,23 @@ The restaurant is taken from the request host. Responses are `{ "ok": true, "dat
 | GET `/api/orders/{token}` | | Order, items, history |
 | GET `/api/orders/{token}/stream` | | SSE |
 | POST `/api/orders/{token}/cancel` | | Only while pending |
+| GET `/api/reservations/availability?date&guests` | | `slots: [{ time, available }], maxParty` |
+| POST `/api/reservations` | `name, phone, date, time, guests, note?` | 409 if closed, full or too large |
+| GET `/t/{qrToken}` | | Sets table cookie, redirects to the menu |
+
+A line is `{ itemId, variantId?, addOnIds[], quantity, notes? }`.
+
+## Staff (session cookie)
+`POST /api/auth/login` `{ email, password }`, `POST /api/auth/logout`.
+
+Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-password` `{ token, password }`.
+
+| Path (under `/api/admin`) | Methods | Roles |
+|---|---|---|
+| `overview` | GET | owner, manager, staff |
+| `orders?status&type&from&to&open` | GET | all (kitchen: open queue only) |
+| `orders/{id}` | PATCH `{ status, reason?, estimatedMinutes? }` | all, limited by state machine |
+| `stream` | GET (SSE) | all |
+| `menu` | GET; POST | GET: staff and up. POST: managers |
+| `menu/{id}` | PUT; PATCH `{ available?, featured?, archived? }` | PUT: managers. Staff may only change `available` |
+| `categories` | POST | managers |
