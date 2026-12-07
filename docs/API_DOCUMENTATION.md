@@ -10,3 +10,5 @@ The restaurant is taken from the request host. Responses are `{ "ok": true, "dat
 | GET `/api/orders/{token}` | | Order, items, history |
 | GET `/api/orders/{token}/stream` | | SSE |
 | POST `/api/orders/{token}/cancel` | | Only while pending |
+| GET `/api/reservations/availability?date&guests` | | `slots: [{ time, available }], maxParty` |
+| POST `/api/reservations` | `name, phone, date, time, guests, note?` | 409 if closed, full or too large |
