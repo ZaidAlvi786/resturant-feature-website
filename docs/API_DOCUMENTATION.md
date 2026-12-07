@@ -12,3 +12,5 @@ The restaurant is taken from the request host. Responses are `{ "ok": true, "dat
 | POST `/api/orders/{token}/cancel` | | Only while pending |
 | GET `/api/reservations/availability?date&guests` | | `slots: [{ time, available }], maxParty` |
 | POST `/api/reservations` | `name, phone, date, time, guests, note?` | 409 if closed, full or too large |
+| GET `/t/{qrToken}` | | Sets table cookie, redirects to the menu |
+
