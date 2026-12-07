@@ -14,3 +14,5 @@ The restaurant is taken from the request host. Responses are `{ "ok": true, "dat
 | POST `/api/reservations` | `name, phone, date, time, guests, note?` | 409 if closed, full or too large |
 | GET `/t/{qrToken}` | | Sets table cookie, redirects to the menu |
 
+A line is `{ itemId, variantId?, addOnIds[], quantity, notes? }`.
+
