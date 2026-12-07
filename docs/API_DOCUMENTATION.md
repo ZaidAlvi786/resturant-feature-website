@@ -28,3 +28,5 @@ Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-pass
 | `orders/{id}` | PATCH `{ status, reason?, estimatedMinutes? }` | all, limited by state machine |
 | `stream` | GET (SSE) | all |
 | `menu` | GET; POST | GET: staff and up. POST: managers |
+| `menu/{id}` | PUT; PATCH `{ available?, featured?, archived? }` | PUT: managers. Staff may only change `available` |
+| `categories` | POST | managers |
