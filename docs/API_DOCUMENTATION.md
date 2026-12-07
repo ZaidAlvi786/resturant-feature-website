@@ -22,3 +22,5 @@ A line is `{ itemId, variantId?, addOnIds[], quantity, notes? }`.
 Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-password` `{ token, password }`.
 
 | Path (under `/api/admin`) | Methods | Roles |
+|---|---|---|
+| `overview` | GET | owner, manager, staff |
