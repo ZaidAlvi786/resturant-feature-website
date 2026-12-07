@@ -26,3 +26,5 @@ Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-pass
 | `overview` | GET | owner, manager, staff |
 | `orders?status&type&from&to&open` | GET | all (kitchen: open queue only) |
 | `orders/{id}` | PATCH `{ status, reason?, estimatedMinutes? }` | all, limited by state machine |
+| `stream` | GET (SSE) | all |
+| `menu` | GET; POST | GET: staff and up. POST: managers |
