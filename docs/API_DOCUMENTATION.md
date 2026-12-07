@@ -16,3 +16,5 @@ The restaurant is taken from the request host. Responses are `{ "ok": true, "dat
 
 A line is `{ itemId, variantId?, addOnIds[], quantity, notes? }`.
 
+## Staff (session cookie)
+`POST /api/auth/login` `{ email, password }`, `POST /api/auth/logout`.
