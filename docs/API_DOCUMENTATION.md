@@ -30,3 +30,5 @@ Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-pass
 | `menu` | GET; POST | GET: staff and up. POST: managers |
 | `menu/{id}` | PUT; PATCH `{ available?, featured?, archived? }` | PUT: managers. Staff may only change `available` |
 | `categories` | POST | managers |
+| `upload` | POST multipart `file` | managers. Served at `/api/uploads/{name}` |
+| `tables` | GET; POST | POST: managers |
