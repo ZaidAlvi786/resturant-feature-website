@@ -32,3 +32,5 @@ Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-pass
 | `categories` | POST | managers |
 | `upload` | POST multipart `file` | managers. Served at `/api/uploads/{name}` |
 | `tables` | GET; POST | POST: managers |
+| `tables/{id}` | PATCH `{ action: enable, disable, rotate or archive }` | managers |
+| `tables/{id}/qr?format=png&download` | GET | staff and up |
