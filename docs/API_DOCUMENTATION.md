@@ -30,3 +30,15 @@ Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-pass
 | `menu` | GET; POST | GET: staff and up. POST: managers |
 | `menu/{id}` | PUT; PATCH `{ available?, featured?, archived? }` | PUT: managers. Staff may only change `available` |
 | `categories` | POST | managers |
+| `upload` | POST multipart `file` | managers. Served at `/api/uploads/{name}` |
+| `tables` | GET; POST | POST: managers |
+| `tables/{id}` | PATCH `{ action: enable, disable, rotate or archive }` | managers |
+| `tables/{id}/qr?format=png&download` | GET | staff and up |
+| `reservations` | GET; PATCH `{ id, status }` | staff and up |
+| `promotions` | GET; POST; PATCH `{ id, active }` | managers |
+| `analytics?days=1..90` | GET | managers |
+| `settings` | GET; PUT | managers |
+| `staff` | GET; POST `{ email, name, role }` returns `{ link }` | managers |
+| `staff/{id}` | PATCH `{ role }`; DELETE | managers, limited by the target's role |
+| `staff/{id}/reset` | POST returns `{ link }` | managers, limited by the target's role |
+| `account/password` | POST `{ current, password }` | all |
