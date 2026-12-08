@@ -36,3 +36,5 @@ Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-pass
 | `tables/{id}/qr?format=png&download` | GET | staff and up |
 | `reservations` | GET; PATCH `{ id, status }` | staff and up |
 | `promotions` | GET; POST; PATCH `{ id, active }` | managers |
+| `analytics?days=1..90` | GET | managers |
+| `settings` | GET; PUT | managers |
