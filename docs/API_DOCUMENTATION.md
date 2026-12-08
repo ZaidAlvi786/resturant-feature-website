@@ -38,3 +38,5 @@ Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-pass
 | `promotions` | GET; POST; PATCH `{ id, active }` | managers |
 | `analytics?days=1..90` | GET | managers |
 | `settings` | GET; PUT | managers |
+| `staff` | GET; POST `{ email, name, role }` returns `{ link }` | managers |
+| `staff/{id}` | PATCH `{ role }`; DELETE | managers, limited by the target's role |
