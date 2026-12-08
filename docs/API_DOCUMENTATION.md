@@ -34,3 +34,5 @@ Without a session: `POST /api/auth/forgot` `{ email }`, `POST /api/auth/set-pass
 | `tables` | GET; POST | POST: managers |
 | `tables/{id}` | PATCH `{ action: enable, disable, rotate or archive }` | managers |
 | `tables/{id}/qr?format=png&download` | GET | staff and up |
+| `reservations` | GET; PATCH `{ id, status }` | staff and up |
+| `promotions` | GET; POST; PATCH `{ id, active }` | managers |
