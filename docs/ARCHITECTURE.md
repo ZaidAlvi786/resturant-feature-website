@@ -10,3 +10,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 
 ## Layout
 | Path | Contents |
+|---|---|
+| `src/app` | Pages (`(site)`, `admin`) and REST routes (`api`, `t/[token]`) |
