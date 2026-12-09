@@ -8,3 +8,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
    └───────────── SSE ◀── events hub ◀── LISTEN ◀── pg_notify (on commit)
 ```
 
+## Layout
+| Path | Contents |
