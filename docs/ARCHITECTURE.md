@@ -6,3 +6,5 @@ A modular monolith: Next.js (App Router), React, TypeScript, Tailwind, Framer Mo
 Browser ──HTTP──▶ Route handlers / server components ──▶ modules/* ──▶ db/client ──▶ PostgreSQL
    ▲                                                        │
    └───────────── SSE ◀── events hub ◀── LISTEN ◀── pg_notify (on commit)
+```
+
