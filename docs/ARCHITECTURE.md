@@ -2,3 +2,5 @@
 
 A modular monolith: Next.js (App Router), React, TypeScript, Tailwind, Framer Motion, PostgreSQL.
 
+```
+Browser ──HTTP──▶ Route handlers / server components ──▶ modules/* ──▶ db/client ──▶ PostgreSQL
