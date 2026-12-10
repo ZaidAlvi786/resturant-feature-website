@@ -21,3 +21,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 | Decision | Why | Cost |
 |---|---|---|
 | Hand-written SQL, no ORM | Row level security, composite keys and locks stay explicit | Result types are declared by hand |
+| PGlite locally, `pg` in production | Real PostgreSQL semantics with zero setup; tests run RLS for real | PGlite is single-process |
+| SSE over `LISTEN/NOTIFY` instead of Supabase Realtime | Authorisation stays in one place; works on any Postgres | Needs a long-running server, not short serverless functions |
