@@ -12,3 +12,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 | Path | Contents |
 |---|---|
 | `src/app` | Pages (`(site)`, `admin`) and REST routes (`api`, `t/[token]`) |
+| `src/modules` | Business logic by feature. No HTTP, no React |
+| `src/db` | Driver, migrations, seed and tenant onboarding |
