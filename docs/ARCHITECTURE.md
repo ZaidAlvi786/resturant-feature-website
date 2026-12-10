@@ -19,3 +19,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 
 ## Decisions and trade-offs
 | Decision | Why | Cost |
+|---|---|---|
+| Hand-written SQL, no ORM | Row level security, composite keys and locks stay explicit | Result types are declared by hand |
