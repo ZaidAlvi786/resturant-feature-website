@@ -18,3 +18,4 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 | `src/components` | UI: `art`, `menu`, `cart`, `site`, `admin` |
 
 ## Decisions and trade-offs
+| Decision | Why | Cost |
