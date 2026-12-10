@@ -27,3 +27,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 | Own session auth (scrypt, hashed tokens) | Tenant membership is checked on every request; portable | No MFA; email delivery is ours to configure. A managed provider is a reasonable swap |
 | Tenant from `Host` header only | Clients cannot choose a tenant | Each restaurant needs a registered domain |
 
+## Tenancy
+`tenant_domains` maps host → tenant. Every tenant query runs inside `withTenant`, a transaction that switches to the `app_user` role and sets `app.tenant_id`; row level security does the rest. Platform tables (users, sessions, tenants) are unreadable by `app_user`. Only tenant resolution, authentication, QR lookup and rate limiting use `platformQuery`.
