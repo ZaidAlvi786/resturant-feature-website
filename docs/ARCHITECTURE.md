@@ -31,3 +31,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 `tenant_domains` maps host → tenant. Every tenant query runs inside `withTenant`, a transaction that switches to the `app_user` role and sets `app.tenant_id`; row level security does the rest. Platform tables (users, sessions, tenants) are unreadable by `app_user`. Only tenant resolution, authentication, QR lookup and rate limiting use `platformQuery`.
 
 ## Dish artwork
+`components/art/DishArt.tsx` draws dishes from layer strings such as `pizza|sauce:tomato|top:basil`. Menu options carry a `layer`, so the builder, cards and thumbnails share one renderer. Uploaded photos replace the illustration on cards and the item sheet. Builder pages stay illustrated.
+
