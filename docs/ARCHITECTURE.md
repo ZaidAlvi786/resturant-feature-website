@@ -14,3 +14,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 | `src/app` | Pages (`(site)`, `admin`) and REST routes (`api`, `t/[token]`) |
 | `src/modules` | Business logic by feature. No HTTP, no React |
 | `src/db` | Driver, migrations, seed and tenant onboarding |
+| `src/lib` | API wrapper, crypto, storage, money, client hooks |
+| `src/components` | UI: `art`, `menu`, `cart`, `site`, `admin` |
