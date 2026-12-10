@@ -25,3 +25,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 | SSE over `LISTEN/NOTIFY` instead of Supabase Realtime | Authorisation stays in one place; works on any Postgres | Needs a long-running server, not short serverless functions |
 | Events carry only "something changed" | A stream can never leak data; clients refetch through authorised routes | One extra request per change |
 | Own session auth (scrypt, hashed tokens) | Tenant membership is checked on every request; portable | No MFA; email delivery is ours to configure. A managed provider is a reasonable swap |
+| Tenant from `Host` header only | Clients cannot choose a tenant | Each restaurant needs a registered domain |
+
