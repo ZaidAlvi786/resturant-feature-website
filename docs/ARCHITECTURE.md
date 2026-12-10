@@ -16,3 +16,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 | `src/db` | Driver, migrations, seed and tenant onboarding |
 | `src/lib` | API wrapper, crypto, storage, money, client hooks |
 | `src/components` | UI: `art`, `menu`, `cart`, `site`, `admin` |
+
+## Decisions and trade-offs
