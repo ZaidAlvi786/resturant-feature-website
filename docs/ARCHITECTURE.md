@@ -33,3 +33,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 ## Dish artwork
 `components/art/DishArt.tsx` draws dishes from layer strings such as `pizza|sauce:tomato|top:basil`. Menu options carry a `layer`, so the builder, cards and thumbnails share one renderer. Uploaded photos replace the illustration on cards and the item sheet. Builder pages stay illustrated.
 
+## Extension points
+- **Email**: `lib/mailer.ts` sends through Brevo, or posts to `MAIL_WEBHOOK_URL`.
