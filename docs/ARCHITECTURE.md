@@ -35,3 +35,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 
 ## Extension points
 - **Email**: `lib/mailer.ts` sends through Brevo, or posts to `MAIL_WEBHOOK_URL`.
+- **Payments**: `payments` table exists. Add a provider module that creates a hosted checkout and updates the table from a verified webhook.
+- **WhatsApp, email, SMS**: `notifications` rows are written with `channel` and `delivered_at`. Add a worker that delivers them.
