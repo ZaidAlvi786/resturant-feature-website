@@ -37,3 +37,5 @@ Browser ──HTTP──▶ Route handlers / server components ──▶ modules
 - **Email**: `lib/mailer.ts` sends through Brevo, or posts to `MAIL_WEBHOOK_URL`.
 - **Payments**: `payments` table exists. Add a provider module that creates a hosted checkout and updates the table from a verified webhook.
 - **WhatsApp, email, SMS**: `notifications` rows are written with `channel` and `delivered_at`. Add a worker that delivers them.
+- **Preparation stations**: `menu_categories.station` is stored, not yet used by the kitchen screen.
+- **Object storage**: replace the two functions in `lib/storage.ts`.
