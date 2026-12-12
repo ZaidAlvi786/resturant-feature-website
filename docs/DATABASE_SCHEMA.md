@@ -22,3 +22,5 @@ Source of truth: `src/db/migrations/` (`001_init`, `002_hours_capacity`, `003_st
 - Roles are a fixed check constraint mapped to permissions in code, instead of separate `roles` and `permissions` tables. Add those only when restaurants need custom roles.
 
 ## Hours and capacity
+`restaurant_settings.schedule` is a JSON array of seven days (Monday first), each a list of `{ open, close }`. `closed_dates`, `last_order_minutes`, `slot_minutes`, `dining_minutes`, `seat_capacity` and `max_party` sit beside it. The older free-text `hours` column is shown only while `schedule` is null.
+
