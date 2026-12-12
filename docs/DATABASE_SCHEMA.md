@@ -12,3 +12,5 @@ Source of truth: `src/db/migrations/` (`001_init`, `002_hours_capacity`, `003_st
 | Growth | reservations, promotions |
 | Records | notifications, audit_logs |
 
+## Conventions
+- UUID keys. Money is integer minor units; rates are basis points.
