@@ -6,3 +6,5 @@ Source of truth: `src/db/migrations/` (`001_init`, `002_hours_capacity`, `003_st
 |---|---|
 | Platform | tenants, tenant_domains, users, memberships, sessions, password_tokens, rate_limits |
 | Restaurant | restaurant_settings, reviews |
+| Menu | menu_categories, menu_items, menu_item_images, menu_item_variants, add_on_groups, add_ons |
+| Floor | dining_tables, table_qr_codes |
