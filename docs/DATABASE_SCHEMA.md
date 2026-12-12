@@ -14,3 +14,5 @@ Source of truth: `src/db/migrations/` (`001_init`, `002_hours_capacity`, `003_st
 
 ## Conventions
 - UUID keys. Money is integer minor units; rates are basis points.
+- Tenant tables carry `tenant_id` with an RLS policy. Foreign keys between tenant tables include `tenant_id`, so a row cannot point into another restaurant.
+- `orders` is unique on `(tenant_id, number)` and `(tenant_id, idempotency_key)`; numbers come from a locked counter.
