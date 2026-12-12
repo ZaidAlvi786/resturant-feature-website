@@ -18,3 +18,5 @@ Source of truth: `src/db/migrations/` (`001_init`, `002_hours_capacity`, `003_st
 - `orders` is unique on `(tenant_id, number)` and `(tenant_id, idempotency_key)`; numbers come from a locked counter.
 - Order lines snapshot names and prices, so history survives menu edits. Items and tables are archived, not deleted.
 - One unrevoked QR code per table (partial unique index).
+- `audit_logs` and `order_status_history` are append-only for `app_user`.
+- Roles are a fixed check constraint mapped to permissions in code, instead of separate `roles` and `permissions` tables. Add those only when restaurants need custom roles.
