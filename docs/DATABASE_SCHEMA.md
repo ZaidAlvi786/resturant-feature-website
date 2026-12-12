@@ -20,3 +20,5 @@ Source of truth: `src/db/migrations/` (`001_init`, `002_hours_capacity`, `003_st
 - One unrevoked QR code per table (partial unique index).
 - `audit_logs` and `order_status_history` are append-only for `app_user`.
 - Roles are a fixed check constraint mapped to permissions in code, instead of separate `roles` and `permissions` tables. Add those only when restaurants need custom roles.
+
+## Hours and capacity
