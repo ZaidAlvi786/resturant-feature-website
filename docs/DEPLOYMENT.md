@@ -14,3 +14,5 @@ Run **one app instance** while photos are on a local disk. For more, move `src/l
 
 ## Where to host
 | Option | Suits | Trade-off |
+|---|---|---|
+| Railway or Render | Fastest start: deploy from a Git repository using the `Dockerfile`, database in the same dashboard | Persistent disk and always-on service need a paid plan |
