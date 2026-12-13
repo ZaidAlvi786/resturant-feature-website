@@ -12,3 +12,5 @@
 
 Run **one app instance** while photos are on a local disk. For more, move `src/lib/storage.ts` to object storage.
 
+## Where to host
+| Option | Suits | Trade-off |
