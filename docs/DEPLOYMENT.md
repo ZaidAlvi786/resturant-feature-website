@@ -1,0 +1,22 @@
+# Deployment
+
+## What the app needs
+| Need | Why |
+|---|---|
+| A Node server that stays running (not serverless functions) | Live order updates use server-sent events and a database `LISTEN` connection |
+| PostgreSQL, with a direct or session-mode connection | `LISTEN` does not work through a transaction-mode pooler |
+| A database user that may create roles | The first migration creates `app_user`, which enforces tenant isolation |
+| A persistent disk at `.data/uploads` | Uploaded menu photos are files. Without the disk they vanish on each redeploy |
+| One domain or subdomain per restaurant | The restaurant is chosen from the host name |
+| HTTPS | Staff and table cookies are only sent over HTTPS in production |
+
+Run **one app instance** while photos are on a local disk. For more, move `src/lib/storage.ts` to object storage.
+
+## Where to host
+| Option | Suits | Trade-off |
+|---|---|---|
+| Railway or Render | Fastest start: deploy from a Git repository using the `Dockerfile`, database in the same dashboard | Persistent disk and always-on service need a paid plan |
+| Fly.io | Running close to customers | Configured mostly from the command line |
+| Your own VPS | Lowest running cost, full control | You handle updates, TLS and backups |
+
+Check each provider's current prices and limits before choosing. Serverless hosting such as Vercel would need the live updates and photo storage rewritten.
