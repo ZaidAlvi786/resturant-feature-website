@@ -10,3 +10,5 @@
 | One domain or subdomain per restaurant | The restaurant is chosen from the host name |
 | HTTPS | Staff and table cookies are only sent over HTTPS in production |
 
+Run **one app instance** while photos are on a local disk. For more, move `src/lib/storage.ts` to object storage.
+
