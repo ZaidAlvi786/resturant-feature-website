@@ -8,3 +8,5 @@
 | A database user that may create roles | The first migration creates `app_user`, which enforces tenant isolation |
 | A persistent disk at `.data/uploads` | Uploaded menu photos are files. Without the disk they vanish on each redeploy |
 | One domain or subdomain per restaurant | The restaurant is chosen from the host name |
+| HTTPS | Staff and table cookies are only sent over HTTPS in production |
+
