@@ -20,3 +20,17 @@ Run **one app instance** while photos are on a local disk. For more, move `src/l
 | Your own VPS | Lowest running cost, full control | You handle updates, TLS and backups |
 
 Check each provider's current prices and limits before choosing. Serverless hosting such as Vercel would need the live updates and photo storage rewritten.
+
+## Environment variables
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | Required. `postgres://user:password@host:5432/dbname`, plus the SSL options your provider gives |
+| `APP_SECRET` | Required. Generate with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
+| `TRUSTED_PROXY_HOPS` | `1` behind one proxy (default); `2` with a CDN in front of the host |
+| `DATABASE_POOL_MAX` | Optional, default 10 |
+| `BREVO_API_KEY`, `MAIL_FROM` | For "forgot password" email. See below. `MAIL_FROM_NAME` is optional |
+| `MAIL_WEBHOOK_URL`, `MAIL_WEBHOOK_TOKEN` | Only if you use your own mail webhook instead of Brevo |
+
+Set them in the host's dashboard. Never commit them.
+
+## Email with Brevo
