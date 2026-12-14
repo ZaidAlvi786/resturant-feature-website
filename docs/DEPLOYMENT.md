@@ -26,3 +26,5 @@ Check each provider's current prices and limits before choosing. Serverless host
 |---|---|
 | `DATABASE_URL` | Required. `postgres://user:password@host:5432/dbname`, plus the SSL options your provider gives |
 | `APP_SECRET` | Required. Generate with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
+| `TRUSTED_PROXY_HOPS` | `1` behind one proxy (default); `2` with a CDN in front of the host |
+| `DATABASE_POOL_MAX` | Optional, default 10 |
