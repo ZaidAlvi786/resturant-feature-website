@@ -22,3 +22,5 @@ Run **one app instance** while photos are on a local disk. For more, move `src/l
 Check each provider's current prices and limits before choosing. Serverless hosting such as Vercel would need the live updates and photo storage rewritten.
 
 ## Environment variables
+| Variable | Value |
+|---|---|
