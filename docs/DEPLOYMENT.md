@@ -30,3 +30,5 @@ Check each provider's current prices and limits before choosing. Serverless host
 | `DATABASE_POOL_MAX` | Optional, default 10 |
 | `BREVO_API_KEY`, `MAIL_FROM` | For "forgot password" email. See below. `MAIL_FROM_NAME` is optional |
 | `MAIL_WEBHOOK_URL`, `MAIL_WEBHOOK_TOKEN` | Only if you use your own mail webhook instead of Brevo |
+
+Set them in the host's dashboard. Never commit them.
