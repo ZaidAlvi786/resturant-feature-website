@@ -24,3 +24,5 @@ Check each provider's current prices and limits before choosing. Serverless host
 ## Environment variables
 | Variable | Value |
 |---|---|
+| `DATABASE_URL` | Required. `postgres://user:password@host:5432/dbname`, plus the SSL options your provider gives |
+| `APP_SECRET` | Required. Generate with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
