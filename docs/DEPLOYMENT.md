@@ -34,3 +34,27 @@ Check each provider's current prices and limits before choosing. Serverless host
 Set them in the host's dashboard. Never commit them.
 
 ## Email with Brevo
+1. Create a Brevo account and verify the sender address you will send from (authenticate your domain too, if you have one).
+2. Create an API key (Settings, SMTP & API, API keys). It is not the SMTP password.
+3. Set `BREVO_API_KEY` and `MAIL_FROM`. Keep the key private.
+4. Use "Forgot password" for a staff account with a real inbox, and check the spam folder. If nothing arrives, the server log has a `mail_failed` entry with Brevo's reason. Brevo can also block unknown server addresses: see its security settings for authorised IPs.
+
+## First deployment
+1. Create the database and set the variables.
+2. Deploy the `Dockerfile`. It builds, applies migrations, then starts. Without Docker: `npm ci && npm run build && npm run db:migrate && npm start`, with `NODE_ENV=production`.
+3. Attach the persistent disk at `/app/.data/uploads`. The container runs as the `node` user: if uploads fail with a permission error, give that user ownership of the disk.
+4. Point the health check at `/health`.
+5. Create your restaurant from the host's shell:
+   ```bash
+   OWNER_PASSWORD="a-long-password" npx tsx scripts/db.ts create-tenant bistro "Blue Bistro" bistro.example.com owner@bistro.example.com
+   ```
+   To also answer on the address the host gives you:
+   ```bash
+   npx tsx scripts/db.ts add-domain bistro your-app.up.railway.app
+   ```
+6. Sign in at `/admin`, then set hours, time zone, menu, photos and tables. **Print QR codes only after the final domain is in place**, because each code contains it.
+
+Do not run `db:seed` on a live database. For a demo or staging site it is allowed with your own `SEED_ADMIN_PASSWORD`.
+
+## Behind your own proxy
+Keep the `Host` header, set `x-forwarded-for` and `x-forwarded-proto`, and turn off buffering for `/api/*/stream`.
