@@ -54,3 +54,5 @@ Set them in the host's dashboard. Never commit them.
    ```
 6. Sign in at `/admin`, then set hours, time zone, menu, photos and tables. **Print QR codes only after the final domain is in place**, because each code contains it.
 
+Do not run `db:seed` on a live database. For a demo or staging site it is allowed with your own `SEED_ADMIN_PASSWORD`.
+
