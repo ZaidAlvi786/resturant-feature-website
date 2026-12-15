@@ -50,3 +50,5 @@ Set them in the host's dashboard. Never commit them.
    ```
    To also answer on the address the host gives you:
    ```bash
+   npx tsx scripts/db.ts add-domain bistro your-app.up.railway.app
+   ```
