@@ -56,3 +56,5 @@ Set them in the host's dashboard. Never commit them.
 
 Do not run `db:seed` on a live database. For a demo or staging site it is allowed with your own `SEED_ADMIN_PASSWORD`.
 
+## Behind your own proxy
+Keep the `Host` header, set `x-forwarded-for` and `x-forwarded-proto`, and turn off buffering for `/api/*/stream`.
