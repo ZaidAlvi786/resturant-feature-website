@@ -36,3 +36,5 @@ Set them in the host's dashboard. Never commit them.
 ## Email with Brevo
 1. Create a Brevo account and verify the sender address you will send from (authenticate your domain too, if you have one).
 2. Create an API key (Settings, SMTP & API, API keys). It is not the SMTP password.
+3. Set `BREVO_API_KEY` and `MAIL_FROM`. Keep the key private.
+4. Use "Forgot password" for a staff account with a real inbox, and check the spam folder. If nothing arrives, the server log has a `mail_failed` entry with Brevo's reason. Brevo can also block unknown server addresses: see its security settings for authorised IPs.
