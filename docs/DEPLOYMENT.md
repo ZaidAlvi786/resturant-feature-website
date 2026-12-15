@@ -44,3 +44,5 @@ Set them in the host's dashboard. Never commit them.
 2. Deploy the `Dockerfile`. It builds, applies migrations, then starts. Without Docker: `npm ci && npm run build && npm run db:migrate && npm start`, with `NODE_ENV=production`.
 3. Attach the persistent disk at `/app/.data/uploads`. The container runs as the `node` user: if uploads fail with a permission error, give that user ownership of the disk.
 4. Point the health check at `/health`.
+5. Create your restaurant from the host's shell:
+   ```bash
