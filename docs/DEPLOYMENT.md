@@ -52,3 +52,5 @@ Set them in the host's dashboard. Never commit them.
    ```bash
    npx tsx scripts/db.ts add-domain bistro your-app.up.railway.app
    ```
+6. Sign in at `/admin`, then set hours, time zone, menu, photos and tables. **Print QR codes only after the final domain is in place**, because each code contains it.
+
