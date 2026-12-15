@@ -40,3 +40,5 @@ Set them in the host's dashboard. Never commit them.
 4. Use "Forgot password" for a staff account with a real inbox, and check the spam folder. If nothing arrives, the server log has a `mail_failed` entry with Brevo's reason. Brevo can also block unknown server addresses: see its security settings for authorised IPs.
 
 ## First deployment
+1. Create the database and set the variables.
+2. Deploy the `Dockerfile`. It builds, applies migrations, then starts. Without Docker: `npm ci && npm run build && npm run db:migrate && npm start`, with `NODE_ENV=production`.
