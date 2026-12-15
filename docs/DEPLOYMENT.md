@@ -34,3 +34,5 @@ Check each provider's current prices and limits before choosing. Serverless host
 Set them in the host's dashboard. Never commit them.
 
 ## Email with Brevo
+1. Create a Brevo account and verify the sender address you will send from (authenticate your domain too, if you have one).
+2. Create an API key (Settings, SMTP & API, API keys). It is not the SMTP password.
