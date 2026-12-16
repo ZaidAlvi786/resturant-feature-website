@@ -62,3 +62,5 @@ Keep the `Host` header, set `x-forwarded-for` and `x-forwarded-proto`, and turn 
 ## Backups
 Turn on the database provider's automatic backups and copy `.data/uploads` on a schedule. Try a restore once before relying on them.
 
+## Test against a real PostgreSQL
+Create a second, **empty** database used only for testing, put its connection string in `.env.test.local` as `TEST_DATABASE_URL`, then run:
