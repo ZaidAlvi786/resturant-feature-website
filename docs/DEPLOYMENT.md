@@ -68,3 +68,5 @@ Create a second, **empty** database used only for testing, put its connection st
 npm run test:db
 ```
 It applies the migrations, loads demo data and runs the tests. It refuses a database that already has tables, so make a fresh one for each run and delete it afterwards. This works with a hosted database; no Docker is needed.
+
+## Before going live
