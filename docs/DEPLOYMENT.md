@@ -64,3 +64,5 @@ Turn on the database provider's automatic backups and copy `.data/uploads` on a 
 
 ## Test against a real PostgreSQL
 Create a second, **empty** database used only for testing, put its connection string in `.env.test.local` as `TEST_DATABASE_URL`, then run:
+```powershell
+npm run test:db
