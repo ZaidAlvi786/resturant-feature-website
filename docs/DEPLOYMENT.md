@@ -60,3 +60,5 @@ Do not run `db:seed` on a live database. For a demo or staging site it is allowe
 Keep the `Host` header, set `x-forwarded-for` and `x-forwarded-proto`, and turn off buffering for `/api/*/stream`.
 
 ## Backups
+Turn on the database provider's automatic backups and copy `.data/uploads` on a schedule. Try a restore once before relying on them.
+
