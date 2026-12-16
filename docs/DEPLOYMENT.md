@@ -72,3 +72,5 @@ It applies the migrations, loads demo data and runs the tests. It refuses a data
 ## Before going live
 - Replace placeholder prices, descriptions, allergens, addresses and photos.
 - Scan a printed QR code with a phone and place an order.
+- Check the kitchen screen and its alert sound on the device the kitchen will use.
+- There is no online payment yet: customers pay at the restaurant or on delivery.
