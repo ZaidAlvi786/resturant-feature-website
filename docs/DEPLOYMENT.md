@@ -58,3 +58,5 @@ Do not run `db:seed` on a live database. For a demo or staging site it is allowe
 
 ## Behind your own proxy
 Keep the `Host` header, set `x-forwarded-for` and `x-forwarded-proto`, and turn off buffering for `/api/*/stream`.
+
+## Backups
