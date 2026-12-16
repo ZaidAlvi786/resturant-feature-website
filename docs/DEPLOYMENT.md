@@ -70,3 +70,5 @@ npm run test:db
 It applies the migrations, loads demo data and runs the tests. It refuses a database that already has tables, so make a fresh one for each run and delete it afterwards. This works with a hosted database; no Docker is needed.
 
 ## Before going live
+- Replace placeholder prices, descriptions, allergens, addresses and photos.
+- Scan a printed QR code with a phone and place an order.
