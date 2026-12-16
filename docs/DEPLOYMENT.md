@@ -66,3 +66,5 @@ Turn on the database provider's automatic backups and copy `.data/uploads` on a 
 Create a second, **empty** database used only for testing, put its connection string in `.env.test.local` as `TEST_DATABASE_URL`, then run:
 ```powershell
 npm run test:db
+```
+It applies the migrations, loads demo data and runs the tests. It refuses a database that already has tables, so make a fresh one for each run and delete it afterwards. This works with a hosted database; no Docker is needed.
