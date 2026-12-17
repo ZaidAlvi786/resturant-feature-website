@@ -12,3 +12,5 @@ Purposeful only: hero settles and turns on scroll, ingredients drop onto the dis
 ## Responsive
 Customer screens are designed for 375px first: two-column menu, bottom sheet item view, bottom action bar, preview above choices in the builder. Admin collapses its sidebar to a scrolling top bar.
 
+## Imagery
+Original vector illustrations ship as placeholders. Commission real photography for each client and upload it in Menu and Settings.
