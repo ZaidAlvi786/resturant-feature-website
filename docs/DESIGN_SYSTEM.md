@@ -8,3 +8,5 @@ Each restaurant sets `bg, surface, ink, muted, line, accent, accentInk`, a headi
 
 ## Motion
 Purposeful only: hero settles and turns on scroll, ingredients drop onto the dish, category chip slides, cards reflow on filter, cart drawer, ticket lines, status changes, new kitchen tickets. Reduced-motion preference is respected.
+
+## Responsive
