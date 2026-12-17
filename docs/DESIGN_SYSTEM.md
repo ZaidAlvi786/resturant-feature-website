@@ -10,3 +10,5 @@ Each restaurant sets `bg, surface, ink, muted, line, accent, accentInk`, a headi
 Purposeful only: hero settles and turns on scroll, ingredients drop onto the dish, category chip slides, cards reflow on filter, cart drawer, ticket lines, status changes, new kitchen tickets. Reduced-motion preference is respected.
 
 ## Responsive
+Customer screens are designed for 375px first: two-column menu, bottom sheet item view, bottom action bar, preview above choices in the builder. Admin collapses its sidebar to a scrolling top bar.
+
