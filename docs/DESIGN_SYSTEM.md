@@ -6,3 +6,5 @@ Each restaurant sets `bg, surface, ink, muted, line, accent, accentInk`, a headi
 ## Components
 `.btn` (`-primary`, `-ghost`, `-sm`), `.card`, `.field`, `.label`, `.h-display`, `.eyebrow` in `globals.css`. Touch targets are 44px (36px for compact admin actions). The admin uses a fixed neutral palette so it reads the same for every brand.
 
+## Motion
+Purposeful only: hero settles and turns on scroll, ingredients drop onto the dish, category chip slides, cards reflow on filter, cart drawer, ticket lines, status changes, new kitchen tickets. Reduced-motion preference is respected.
