@@ -10,3 +10,5 @@ Public site; menu with search and filters; item sheet; live pizza and ramen buil
 
 ## Not built yet
 | Area | Gap |
+|---|---|
+| Reservations | Capacity is counted in seats, not assigned to specific tables. Requests hold seats until staff decline them |
