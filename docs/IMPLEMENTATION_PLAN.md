@@ -12,3 +12,5 @@ Public site; menu with search and filters; item sheet; live pizza and ramen buil
 | Area | Gap |
 |---|---|
 | Reservations | Capacity is counted in seats, not assigned to specific tables. Requests hold seats until staff decline them |
+| Customers | No accounts, saved addresses, favourites or reorder |
+| Staff | Invite and reset links are handed over by the manager. No MFA. An existing account joins a second restaurant only from the command line |
