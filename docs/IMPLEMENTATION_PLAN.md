@@ -4,3 +4,5 @@
 Public site; menu with search and filters; item sheet; live pizza and ramen builder; cart and checkout; table QR ordering; live tracking; staff sign-in with roles; overview; orders; kitchen display with sound; menu editing and photo upload; tables and QR download and print; reservations; promotions (percent, fixed, buy one get one); opening hours and reservation capacity enforcement; staff management, invitations and password reset; analytics; settings and branding; multi-tenant isolation and command-line onboarding.
 
 ## Verified
+- Type check, lint (no errors), 22 tests covering isolation, pricing, promotions, duplicate submission, QR revocation, state machine, opening hours, seat capacity, staff permissions and password links, production build.
+- By hand in a browser: QR scan → builder → order → kitchen alert → accept and cook → live tracker; second tenant; admin overview, analytics, saving a menu item and settings.
