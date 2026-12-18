@@ -17,3 +17,5 @@ Public site; menu with search and filters; item sheet; live pizza and ramen buil
 | Email | "Forgot password" needs Brevo (or a mail webhook) configured in production; no real email sent yet |
 | Payments | No gateway |
 | Notifications | Dashboard only. No WhatsApp, email or SMS; customers are not told of reservation decisions |
+| Menu | Categories can be added but not renamed, reordered or removed |
+| Promotions | No start date field |
