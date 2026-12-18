@@ -6,3 +6,5 @@ Public site; menu with search and filters; item sheet; live pizza and ramen buil
 ## Verified
 - Type check, lint (no errors), 22 tests covering isolation, pricing, promotions, duplicate submission, QR revocation, state machine, opening hours, seat capacity, staff permissions and password links, production build.
 - By hand in a browser: QR scan → builder → order → kitchen alert → accept and cook → live tracker; second tenant; admin overview, analytics, saving a menu item and settings.
+- **Not verified:** production PostgreSQL (`pg` driver path), a physical phone scan, delivery and pickup checkout in the browser, image upload in the browser, printing, sound, tablet layouts.
+
