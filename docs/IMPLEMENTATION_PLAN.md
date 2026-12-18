@@ -15,3 +15,5 @@ Public site; menu with search and filters; item sheet; live pizza and ramen buil
 | Customers | No accounts, saved addresses, favourites or reorder |
 | Staff | Invite and reset links are handed over by the manager. No MFA. An existing account joins a second restaurant only from the command line |
 | Email | "Forgot password" needs Brevo (or a mail webhook) configured in production; no real email sent yet |
+| Payments | No gateway |
+| Notifications | Dashboard only. No WhatsApp, email or SMS; customers are not told of reservation decisions |
