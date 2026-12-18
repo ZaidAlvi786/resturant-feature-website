@@ -19,3 +19,5 @@ Public site; menu with search and filters; item sheet; live pizza and ramen buil
 | Notifications | Dashboard only. No WhatsApp, email or SMS; customers are not told of reservation decisions |
 | Menu | Categories can be added but not renamed, reordered or removed |
 | Promotions | No start date field |
+| Domains | Extra domains need SQL |
+| Delivery | Flat fee; no zones or minimums |
