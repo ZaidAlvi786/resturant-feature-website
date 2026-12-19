@@ -27,3 +27,5 @@ Public site; menu with search and filters; item sheet; live pizza and ramen buil
 ## Next, in order
 1. Production database run and deployment. Files and steps are ready (DEPLOYMENT.md, Dockerfile); not yet run on a real PostgreSQL or host.
 2. Payments.
+3. Customer notifications and accounts.
+4. Automated browser tests.
