@@ -21,3 +21,5 @@ Public site; menu with search and filters; item sheet; live pizza and ramen buil
 | Promotions | No start date field |
 | Domains | Extra domains need SQL |
 | Delivery | Flat fee; no zones or minimums |
+| Kitchen | No station filtering |
+| Quality | No automated browser tests, CSP or error monitoring |
