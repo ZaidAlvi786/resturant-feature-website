@@ -8,3 +8,5 @@
 
 ## Roles
 | Role | Can |
+|---|---|
+| owner, manager | Everything in their restaurant |
