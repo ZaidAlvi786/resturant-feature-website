@@ -16,3 +16,5 @@
 ## Order lifecycle
 `pending → confirmed → preparing → ready → served → completed`, with `rejected` (from pending, reason required) and `cancelled` (up to preparing). Customers may cancel only while pending. "Order placed" and "Awaiting confirmation" are two timeline steps over the one `pending` state. "Served" reads as Collected or Delivered for those order types.
 
+## Rules
+- Prices, totals and discounts are computed by the server.
