@@ -6,3 +6,20 @@
 3. **Table QR ordering**: scan, table identified automatically, order, confirmation by staff, live tracking.
 4. **Operations**: overview, orders, kitchen display, menu, tables and QR, reservations, promotions, analytics, settings.
 
+## Roles
+| Role | Can |
+|---|---|
+| owner, manager | Everything in their restaurant |
+| staff | Orders, kitchen, reservations, view menu and tables, mark items sold out |
+| kitchen | Kitchen display only: start preparing and mark ready. No customer contact details |
+
+## Order lifecycle
+`pending → confirmed → preparing → ready → served → completed`, with `rejected` (from pending, reason required) and `cancelled` (up to preparing). Customers may cancel only while pending. "Order placed" and "Awaiting confirmation" are two timeline steps over the one `pending` state. "Served" reads as Collected or Delivered for those order types.
+
+## Rules
+- Prices, totals and discounts are computed by the server.
+- Service charge applies to dine-in only; tax applies after discount, on top of service and delivery fees. Confirm this matches local tax law for each client.
+- No invented progress: an estimated time is shown only if staff entered one.
+- Payment is taken in person. No card data is handled.
+
+## Opening hours
