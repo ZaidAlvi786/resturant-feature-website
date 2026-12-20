@@ -12,3 +12,5 @@
 | owner, manager | Everything in their restaurant |
 | staff | Orders, kitchen, reservations, view menu and tables, mark items sold out |
 | kitchen | Kitchen display only: start preparing and mark ready. No customer contact details |
+
+## Order lifecycle
