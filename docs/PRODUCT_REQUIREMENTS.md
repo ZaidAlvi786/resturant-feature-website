@@ -19,3 +19,5 @@
 ## Rules
 - Prices, totals and discounts are computed by the server.
 - Service charge applies to dine-in only; tax applies after discount, on top of service and delivery fees. Confirm this matches local tax law for each client.
+- No invented progress: an estimated time is shown only if staff entered one.
+- Payment is taken in person. No card data is handled.
