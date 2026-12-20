@@ -6,3 +6,5 @@
 3. **Table QR ordering**: scan, table identified automatically, order, confirmation by staff, live tracking.
 4. **Operations**: overview, orders, kitchen display, menu, tables and QR, reservations, promotions, analytics, settings.
 
+## Roles
+| Role | Can |
