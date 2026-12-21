@@ -27,3 +27,5 @@
 - All order types are refused outside hours, and from the last-order cutoff before closing. The menu stays browsable.
 - With no schedule configured, nothing is blocked and Settings says so.
 
+## Reservations
+- Only bookable slots are offered. The last slot starts at least one slot (or the last-order cutoff, if longer) before closing.
