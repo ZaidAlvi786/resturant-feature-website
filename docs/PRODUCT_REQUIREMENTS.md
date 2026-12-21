@@ -33,3 +33,5 @@
 - Requested and confirmed bookings count. Declined or cancelled ones cannot be revived.
 - Parties above the online maximum are asked to call.
 
+## Staff accounts
+- Owners manage everyone but themselves; managers manage staff and kitchen accounts. A restaurant always keeps an owner.
