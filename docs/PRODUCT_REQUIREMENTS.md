@@ -35,3 +35,5 @@
 
 ## Staff accounts
 - Owners manage everyone but themselves; managers manage staff and kitchen accounts. A restaurant always keeps an owner.
+- New people choose their own password through a one-time link (72 hours). "Forgot password" links last one hour.
+- Changing a password signs the account out everywhere.
