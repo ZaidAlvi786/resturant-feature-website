@@ -31,3 +31,5 @@
 - Only bookable slots are offered. The last slot starts at least one slot (or the last-order cutoff, if longer) before closing.
 - A booking holds its seats for the dining duration. Peak overlap may not exceed the seat limit (by default, all table seats).
 - Requested and confirmed bookings count. Declined or cancelled ones cannot be revived.
+- Parties above the online maximum are asked to call.
+
