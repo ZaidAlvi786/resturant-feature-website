@@ -23,3 +23,5 @@
 - Payment is taken in person. No card data is handled.
 
 ## Opening hours
+- Up to three periods per weekday, past-midnight service, and closed dates. Times are in the restaurant's time zone.
+- All order types are refused outside hours, and from the last-order cutoff before closing. The menu stays browsable.
