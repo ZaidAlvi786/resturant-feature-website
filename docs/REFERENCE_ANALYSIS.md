@@ -2,3 +2,5 @@
 
 Three videos, sampled at 24 frames each with FFmpeg (30 December 2026). References guide the direction; nothing is copied.
 
+## 1. Food ordering app concept (mobile, 10s)
+- **Observed:** light grey canvas, white rounded cards in two columns, cut-out dishes, category chips with small images, one dark offer banner, a playful hand pulling the screen to refresh.
