@@ -23,3 +23,17 @@
 - Payment is taken in person. No card data is handled.
 
 ## Opening hours
+- Up to three periods per weekday, past-midnight service, and closed dates. Times are in the restaurant's time zone.
+- All order types are refused outside hours, and from the last-order cutoff before closing. The menu stays browsable.
+- With no schedule configured, nothing is blocked and Settings says so.
+
+## Reservations
+- Only bookable slots are offered. The last slot starts at least one slot (or the last-order cutoff, if longer) before closing.
+- A booking holds its seats for the dining duration. Peak overlap may not exceed the seat limit (by default, all table seats).
+- Requested and confirmed bookings count. Declined or cancelled ones cannot be revived.
+- Parties above the online maximum are asked to call.
+
+## Staff accounts
+- Owners manage everyone but themselves; managers manage staff and kitchen accounts. A restaurant always keeps an owner.
+- New people choose their own password through a one-time link (72 hours). "Forgot password" links last one hour.
+- Changing a password signs the account out everywhere.
