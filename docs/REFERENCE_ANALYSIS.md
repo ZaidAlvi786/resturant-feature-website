@@ -8,3 +8,5 @@ Three videos, sampled at 24 frames each with FFmpeg (30 December 2026). Referenc
 - **Adopted:** mobile grid, image chips, offer banner, generous spacing.
 - **Not adopted:** the pull-to-refresh character (brand-specific, and it fights the browser's own gesture).
 
+## 2. Ramen "build your bowl" site (desktop, 14s)
+- **Observed:** dark wood, large serif headings, numbered steps, ingredient tiles on the left, bowl in the centre filling as items drop in, a paper kitchen ticket with running total, broth poured from a jug.
