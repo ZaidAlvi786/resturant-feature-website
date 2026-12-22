@@ -6,3 +6,5 @@ Three videos, sampled at 24 frames each with FFmpeg (30 December 2026). Referenc
 - **Observed:** light grey canvas, white rounded cards in two columns, cut-out dishes, category chips with small images, one dark offer banner, a playful hand pulling the screen to refresh.
 - **Type and colour:** clean sans, near-black on off-white, amber rating stars.
 - **Adopted:** mobile grid, image chips, offer banner, generous spacing.
+- **Not adopted:** the pull-to-refresh character (brand-specific, and it fights the browser's own gesture).
+
