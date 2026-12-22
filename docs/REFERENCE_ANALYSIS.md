@@ -10,3 +10,5 @@ Three videos, sampled at 24 frames each with FFmpeg (30 December 2026). Referenc
 
 ## 2. Ramen "build your bowl" site (desktop, 14s)
 - **Observed:** dark wood, large serif headings, numbered steps, ingredient tiles on the left, bowl in the centre filling as items drop in, a paper kitchen ticket with running total, broth poured from a jug.
+- **Adopted:** three-column builder, stepped choices, kitchen ticket, drop animation.
+- **Later:** pour animation, drag and drop (tap works on every device).
