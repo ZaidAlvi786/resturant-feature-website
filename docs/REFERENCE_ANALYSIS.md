@@ -27,3 +27,5 @@ One **live composer** for any layered dish, on mobile and desktop, inside a bran
 | Composer, ticket, layered artwork | `components/menu/Builder`, `components/art` |
 | Cart drawer and bar | `components/cart` |
 
+## Adding references
+Add a section here, list what changes, then adjust theme tokens, artwork or components. Data model and routes should not need to change.
