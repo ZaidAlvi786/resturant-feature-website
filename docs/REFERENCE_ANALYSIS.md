@@ -21,3 +21,5 @@ Three videos, sampled at 24 frames each with FFmpeg (30 December 2026). Referenc
 ## Combined direction
 One **live composer** for any layered dish, on mobile and desktop, inside a brand theme per restaurant.
 
+| Component need | Where |
+|---|---|
