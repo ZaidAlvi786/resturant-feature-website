@@ -25,3 +25,5 @@ One **live composer** for any layered dish, on mobile and desktop, inside a bran
 |---|---|
 | Chips with imagery, dish card, item sheet | `components/menu` |
 | Composer, ticket, layered artwork | `components/menu/Builder`, `components/art` |
+| Cart drawer and bar | `components/cart` |
+
