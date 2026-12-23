@@ -19,3 +19,5 @@ Three videos, sampled at 24 frames each with FFmpeg (30 December 2026). Referenc
 - **Later:** half-and-half topping placement, amount levels (light, regular, extra).
 
 ## Combined direction
+One **live composer** for any layered dish, on mobile and desktop, inside a brand theme per restaurant.
+
