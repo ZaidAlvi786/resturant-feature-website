@@ -23,3 +23,5 @@ One **live composer** for any layered dish, on mobile and desktop, inside a bran
 
 | Component need | Where |
 |---|---|
+| Chips with imagery, dish card, item sheet | `components/menu` |
+| Composer, ticket, layered artwork | `components/menu/Builder`, `components/art` |
