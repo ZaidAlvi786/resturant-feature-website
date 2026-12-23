@@ -17,3 +17,15 @@ Three videos, sampled at 24 frames each with FFmpeg (30 December 2026). Referenc
 - **Observed:** deep navy, serif heading with an orange word, size switch, live pizza, category tabs with count badges, round ingredient thumbnails, sticky price button showing each price change.
 - **Adopted:** size switch, count badges, thumbnails, sticky priced button, preview above choices.
 - **Later:** half-and-half topping placement, amount levels (light, regular, extra).
+
+## Combined direction
+One **live composer** for any layered dish, on mobile and desktop, inside a brand theme per restaurant.
+
+| Component need | Where |
+|---|---|
+| Chips with imagery, dish card, item sheet | `components/menu` |
+| Composer, ticket, layered artwork | `components/menu/Builder`, `components/art` |
+| Cart drawer and bar | `components/cart` |
+
+## Adding references
+Add a section here, list what changes, then adjust theme tokens, artwork or components. Data model and routes should not need to change.
