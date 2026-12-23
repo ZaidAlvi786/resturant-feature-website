@@ -17,3 +17,5 @@ Three videos, sampled at 24 frames each with FFmpeg (30 December 2026). Referenc
 - **Observed:** deep navy, serif heading with an orange word, size switch, live pizza, category tabs with count badges, round ingredient thumbnails, sticky price button showing each price change.
 - **Adopted:** size switch, count badges, thumbnails, sticky priced button, preview above choices.
 - **Later:** half-and-half topping placement, amount levels (light, regular, extra).
+
+## Combined direction
