@@ -14,3 +14,5 @@
 - Password links: random, stored hashed, single use, expiring, carried in the URL fragment so they stay out of server logs.
 - A manager-generated link stops working if the account belongs to any other restaurant; managers cannot attach existing accounts.
 - "Forgot password" answers the same whether or not the address exists. Links are built only from a registered domain.
+
+## Limits to know before launch
