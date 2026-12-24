@@ -6,3 +6,5 @@
 - scrypt password hashes; random session tokens stored hashed; HttpOnly, SameSite=Lax, Secure (production) cookies.
 - Origin check on mutating requests; Zod validation; parameterised SQL.
 - Server-side pricing; order state machine with row lock; idempotency keys.
+- QR codes hold a random revocable token. The table is carried in a signed cookie (4 hours) and rechecked when ordering.
+- Order tracking uses an unguessable token and omits phone and address.
