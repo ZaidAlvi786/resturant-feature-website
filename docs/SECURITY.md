@@ -16,3 +16,5 @@
 - "Forgot password" answers the same whether or not the address exists. Links are built only from a registered domain.
 
 ## Limits to know before launch
+- **A photographed QR code can be used from elsewhere.** Staff confirmation is the control; rotate codes if abused.
+- Rate limits key on `x-forwarded-for`: deploy behind a proxy that sets it, or clients share a bucket or can spoof it.
