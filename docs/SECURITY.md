@@ -10,3 +10,5 @@
 - Order tracking uses an unguessable token and omits phone and address.
 - Uploads: managers only, 5 MB, type checked from file bytes, random names.
 - Database-backed rate limits on orders, quotes, login, reservations, uploads, QR scans.
+- Security headers; audit log of staff changes.
+- Password links: random, stored hashed, single use, expiring, carried in the URL fragment so they stay out of server logs.
