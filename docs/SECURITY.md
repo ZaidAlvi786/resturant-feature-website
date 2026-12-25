@@ -22,3 +22,5 @@
 - No Content-Security-Policy, MFA or account lockout yet.
 - A manager who creates a link can use it themselves before handing it over. It is recorded in the audit log.
 - Adding an email that already has an account says so, which reveals that the address exists on the platform.
+- Reservation requests hold seats until declined, so false requests can block a time. Rate limiting reduces this, staff must review.
+- Errors go to structured console logs only. Connect an error monitor.
