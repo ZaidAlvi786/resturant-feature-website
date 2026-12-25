@@ -24,3 +24,5 @@
 - Adding an email that already has an account says so, which reveals that the address exists on the platform.
 - Reservation requests hold seats until declined, so false requests can block a time. Rate limiting reduces this, staff must review.
 - Errors go to structured console logs only. Connect an error monitor.
+- Customer names, phones and addresses are stored with no retention or deletion tooling. Define a policy that meets local privacy law.
+- No external security review has been done.
