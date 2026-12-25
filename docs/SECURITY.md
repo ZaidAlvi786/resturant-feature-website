@@ -20,3 +20,5 @@
 - Rate limits key on `x-forwarded-for`: deploy behind a proxy that sets it, or clients share a bucket or can spoof it.
 - Upload size is checked after the request is received: also cap body size at the proxy.
 - No Content-Security-Policy, MFA or account lockout yet.
+- A manager who creates a link can use it themselves before handing it over. It is recorded in the audit log.
+- Adding an email that already has an account says so, which reveals that the address exists on the platform.
