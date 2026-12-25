@@ -4,3 +4,5 @@ A multi-tenant, white-label restaurant product: public website, online ordering,
 
 ## Requirements
 Node.js 20.9 or newer. No database server or Docker is needed for local development: an embedded PostgreSQL (PGlite) is used and seeded on first run.
+
+## Run it
