@@ -18,3 +18,5 @@ npm run dev
 
 Demo accounts: `owner@forno.test`, `kitchen@forno.test`, `owner@kumo.test`. Their password is `SEED_ADMIN_PASSWORD` (default in `.env.example`). `*.localhost` works in Chrome, Edge and Firefox.
 
+To try table ordering: Admin → Tables & QR → **Open** on any table, then order. Keep Admin → Kitchen open in another tab. Scanning with a real phone needs the app reachable on a domain that is registered for the tenant (see Deployment).
+
