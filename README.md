@@ -6,3 +6,21 @@ A multi-tenant, white-label restaurant product: public website, online ordering,
 Node.js 20.9 or newer. No database server or Docker is needed for local development: an embedded PostgreSQL (PGlite) is used and seeded on first run.
 
 ## Run it
+```bash
+npm install
+npm run dev
+```
+| Address | What you get |
+|---|---|
+| http://localhost:3000 | Demo restaurant "Forno Nove" (pizza, dark theme) |
+| http://kumo.localhost:3000 | Demo restaurant "Kumo Bowl House" (ramen, light theme) |
+| http://localhost:3000/admin | Staff sign in |
+
+Demo accounts: `owner@forno.test`, `kitchen@forno.test`, `owner@kumo.test`. Their password is `SEED_ADMIN_PASSWORD` (default in `.env.example`). `*.localhost` works in Chrome, Edge and Firefox.
+
+To try table ordering: Admin → Tables & QR → **Open** on any table, then order. Keep Admin → Kitchen open in another tab. Scanning with a real phone needs the app reachable on a domain that is registered for the tenant (see Deployment).
+
+## Environment
+Copy `.env.example` to `.env.local`.
+
+| Variable | Purpose |
