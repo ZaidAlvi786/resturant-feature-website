@@ -8,3 +8,5 @@ Node.js 20.9 or newer. No database server or Docker is needed for local developm
 ## Run it
 ```bash
 npm install
+npm run dev
+```
