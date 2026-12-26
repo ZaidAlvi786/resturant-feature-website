@@ -22,3 +22,5 @@ To try table ordering: Admin → Tables & QR → **Open** on any table, then ord
 
 ## Environment
 Copy `.env.example` to `.env.local`.
+
+| Variable | Purpose |
