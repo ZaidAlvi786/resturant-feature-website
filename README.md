@@ -12,3 +12,5 @@ npm run dev
 ```
 | Address | What you get |
 |---|---|
+| http://localhost:3000 | Demo restaurant "Forno Nove" (pizza, dark theme) |
+| http://kumo.localhost:3000 | Demo restaurant "Kumo Bowl House" (ramen, light theme) |
