@@ -20,3 +20,5 @@ Demo accounts: `owner@forno.test`, `kitchen@forno.test`, `owner@kumo.test`. Thei
 
 To try table ordering: Admin → Tables & QR → **Open** on any table, then order. Keep Admin → Kitchen open in another tab. Scanning with a real phone needs the app reachable on a domain that is registered for the tenant (see Deployment).
 
+## Environment
+Copy `.env.example` to `.env.local`.
