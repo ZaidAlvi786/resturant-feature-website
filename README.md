@@ -16,3 +16,5 @@ npm run dev
 | http://kumo.localhost:3000 | Demo restaurant "Kumo Bowl House" (ramen, light theme) |
 | http://localhost:3000/admin | Staff sign in |
 
+Demo accounts: `owner@forno.test`, `kitchen@forno.test`, `owner@kumo.test`. Their password is `SEED_ADMIN_PASSWORD` (default in `.env.example`). `*.localhost` works in Chrome, Edge and Firefox.
+
