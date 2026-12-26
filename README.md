@@ -14,3 +14,5 @@ npm run dev
 |---|---|
 | http://localhost:3000 | Demo restaurant "Forno Nove" (pizza, dark theme) |
 | http://kumo.localhost:3000 | Demo restaurant "Kumo Bowl House" (ramen, light theme) |
+| http://localhost:3000/admin | Staff sign in |
+
