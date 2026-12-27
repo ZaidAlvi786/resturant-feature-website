@@ -36,3 +36,5 @@ Copy `.env.example` to `.env.local`.
 The embedded database migrates and seeds itself. Stop the dev server before running these, as it holds the database.
 
 | Command | Effect |
+|---|---|
+| `npm run db:migrate` | Apply new files in `src/db/migrations` |
