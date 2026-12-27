@@ -24,3 +24,20 @@ To try table ordering: Admin → Tables & QR → **Open** on any table, then ord
 Copy `.env.example` to `.env.local`.
 
 | Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string. Empty = embedded database in `.data/` |
+| `APP_SECRET` | 32+ random characters. Required in production |
+| `DEFAULT_TENANT_SLUG` | Tenant shown on plain `localhost` in development |
+| `SEED_ADMIN_PASSWORD` | Password for seeded demo accounts |
+| `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` | Sends "forgot password" email through Brevo |
+| `MAIL_WEBHOOK_URL`, `MAIL_WEBHOOK_TOKEN` | Alternative to Brevo: your own webhook. With neither, development prints the message to the server console |
+
+## Database
+The embedded database migrates and seeds itself. Stop the dev server before running these, as it holds the database.
+
+| Command | Effect |
+|---|---|
+| `npm run db:migrate` | Apply new files in `src/db/migrations` |
+| `npm run db:seed` | Load demo data into an empty database |
+| `npm run db:reset` | Delete and rebuild the embedded database |
+
