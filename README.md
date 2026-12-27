@@ -30,3 +30,5 @@ Copy `.env.example` to `.env.local`.
 | `DEFAULT_TENANT_SLUG` | Tenant shown on plain `localhost` in development |
 | `SEED_ADMIN_PASSWORD` | Password for seeded demo accounts |
 | `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` | Sends "forgot password" email through Brevo |
+| `MAIL_WEBHOOK_URL`, `MAIL_WEBHOOK_TOKEN` | Alternative to Brevo: your own webhook. With neither, development prints the message to the server console |
+
