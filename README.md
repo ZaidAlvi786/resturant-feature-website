@@ -26,3 +26,5 @@ Copy `.env.example` to `.env.local`.
 | Variable | Purpose |
 |---|---|
 | `DATABASE_URL` | PostgreSQL connection string. Empty = embedded database in `.data/` |
+| `APP_SECRET` | 32+ random characters. Required in production |
+| `DEFAULT_TENANT_SLUG` | Tenant shown on plain `localhost` in development |
