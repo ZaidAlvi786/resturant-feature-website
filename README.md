@@ -24,3 +24,5 @@ To try table ordering: Admin → Tables & QR → **Open** on any table, then ord
 Copy `.env.example` to `.env.local`.
 
 | Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string. Empty = embedded database in `.data/` |
