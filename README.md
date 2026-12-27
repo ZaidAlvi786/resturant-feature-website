@@ -38,3 +38,6 @@ The embedded database migrates and seeds itself. Stop the dev server before runn
 | Command | Effect |
 |---|---|
 | `npm run db:migrate` | Apply new files in `src/db/migrations` |
+| `npm run db:seed` | Load demo data into an empty database |
+| `npm run db:reset` | Delete and rebuild the embedded database |
+
