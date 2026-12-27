@@ -32,3 +32,5 @@ Copy `.env.example` to `.env.local`.
 | `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` | Sends "forgot password" email through Brevo |
 | `MAIL_WEBHOOK_URL`, `MAIL_WEBHOOK_TOKEN` | Alternative to Brevo: your own webhook. With neither, development prints the message to the server console |
 
+## Database
+The embedded database migrates and seeds itself. Stop the dev server before running these, as it holds the database.
