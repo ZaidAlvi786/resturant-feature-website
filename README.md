@@ -28,3 +28,5 @@ Copy `.env.example` to `.env.local`.
 | `DATABASE_URL` | PostgreSQL connection string. Empty = embedded database in `.data/` |
 | `APP_SECRET` | 32+ random characters. Required in production |
 | `DEFAULT_TENANT_SLUG` | Tenant shown on plain `localhost` in development |
+| `SEED_ADMIN_PASSWORD` | Password for seeded demo accounts |
+| `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` | Sends "forgot password" email through Brevo |
