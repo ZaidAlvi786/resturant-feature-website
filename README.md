@@ -47,3 +47,5 @@ Set them in Admin → Settings. Orders are refused outside hours, so a demo rest
 ## Staff and passwords
 Admin → Staff adds people and gives a one-time link to pass on. Two tasks need the command line (stop the dev server first for the embedded database):
 ```bash
+npx tsx scripts/db.ts add-member <slug> <email> <owner|manager|staff|kitchen>   # existing account, second restaurant
+NEW_PASSWORD="a-long-password" npx tsx scripts/db.ts set-password <email>       # locked-out owner
