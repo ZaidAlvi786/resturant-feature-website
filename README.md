@@ -51,3 +51,5 @@ npx tsx scripts/db.ts add-member <slug> <email> <owner|manager|staff|kitchen>   
 NEW_PASSWORD="a-long-password" npx tsx scripts/db.ts set-password <email>       # locked-out owner
 ```
 
+## Onboard a restaurant
+```bash
