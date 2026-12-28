@@ -45,3 +45,5 @@ The embedded database migrates and seeds itself. Stop the dev server before runn
 Set them in Admin → Settings. Orders are refused outside hours, so a demo restaurant appears closed at night. An embedded database created before this feature uses UTC: change the time zone in Settings or run `npm run db:reset`.
 
 ## Staff and passwords
+Admin → Staff adds people and gives a one-time link to pass on. Two tasks need the command line (stop the dev server first for the embedded database):
+```bash
