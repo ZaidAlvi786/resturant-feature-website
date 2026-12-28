@@ -41,3 +41,5 @@ The embedded database migrates and seeds itself. Stop the dev server before runn
 | `npm run db:seed` | Load demo data into an empty database |
 | `npm run db:reset` | Delete and rebuild the embedded database |
 
+## Opening hours and reservations
+Set them in Admin → Settings. Orders are refused outside hours, so a demo restaurant appears closed at night. An embedded database created before this feature uses UTC: change the time zone in Settings or run `npm run db:reset`.
