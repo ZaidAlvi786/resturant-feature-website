@@ -53,3 +53,17 @@ NEW_PASSWORD="a-long-password" npx tsx scripts/db.ts set-password <email>       
 
 ## Onboard a restaurant
 ```bash
+OWNER_PASSWORD="a-long-password" npx tsx scripts/db.ts create-tenant bistro "Blue Bistro" bistro.example.com owner@bistro.example.com
+```
+The owner then signs in on that domain and sets branding, menu, tables and settings. No code changes.
+
+## Checks
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+## Deployment
+Use a long-running Node server (VPS, Docker host, Railway, Render, Fly) because live updates use server-sent events.
