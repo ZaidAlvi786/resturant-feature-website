@@ -59,3 +59,5 @@ The owner then signs in on that domain and sets branding, menu, tables and setti
 
 ## Checks
 ```bash
+npm run typecheck
+npm run lint
