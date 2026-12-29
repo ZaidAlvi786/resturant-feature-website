@@ -55,3 +55,5 @@ NEW_PASSWORD="a-long-password" npx tsx scripts/db.ts set-password <email>       
 ```bash
 OWNER_PASSWORD="a-long-password" npx tsx scripts/db.ts create-tenant bistro "Blue Bistro" bistro.example.com owner@bistro.example.com
 ```
+The owner then signs in on that domain and sets branding, menu, tables and settings. No code changes.
+
