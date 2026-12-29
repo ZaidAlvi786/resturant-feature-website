@@ -65,3 +65,5 @@ npm test
 npm run build
 ```
 
+## Deployment
+Use a long-running Node server (VPS, Docker host, Railway, Render, Fly) because live updates use server-sent events.
