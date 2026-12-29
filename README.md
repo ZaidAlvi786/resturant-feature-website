@@ -53,3 +53,5 @@ NEW_PASSWORD="a-long-password" npx tsx scripts/db.ts set-password <email>       
 
 ## Onboard a restaurant
 ```bash
+OWNER_PASSWORD="a-long-password" npx tsx scripts/db.ts create-tenant bistro "Blue Bistro" bistro.example.com owner@bistro.example.com
+```
