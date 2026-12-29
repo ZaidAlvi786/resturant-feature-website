@@ -61,3 +61,5 @@ The owner then signs in on that domain and sets branding, menu, tables and setti
 ```bash
 npm run typecheck
 npm run lint
+npm test
+npm run build
