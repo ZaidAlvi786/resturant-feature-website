@@ -57,3 +57,5 @@ OWNER_PASSWORD="a-long-password" npx tsx scripts/db.ts create-tenant bistro "Blu
 ```
 The owner then signs in on that domain and sets branding, menu, tables and settings. No code changes.
 
+## Checks
+```bash
