@@ -77,3 +77,5 @@ Use a long-running Node server (VPS, Docker host, Railway, Render, Fly) because 
 
 Health check: `GET /health`.
 
+## Documents
+Hosting steps are in `docs/DEPLOYMENT.md`.
