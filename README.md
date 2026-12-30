@@ -75,3 +75,5 @@ Use a long-running Node server (VPS, Docker host, Railway, Render, Fly) because 
 5. Put a TLS proxy in front that keeps the `Host` header and sets `x-forwarded-for` and `x-forwarded-proto`. Turn off response buffering for `/api/*/stream`.
 6. Uploaded images are stored in `.data/uploads`: mount it as a persistent volume, or replace `src/lib/storage.ts` with object storage.
 
+Health check: `GET /health`.
+
