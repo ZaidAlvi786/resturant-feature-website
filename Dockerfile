@@ -1,0 +1,2 @@
+# Production image: one long-running Node server (live order updates use server-sent events).
+FROM node:24-alpine
