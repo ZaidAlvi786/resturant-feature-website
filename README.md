@@ -79,3 +79,5 @@ Health check: `GET /health`.
 
 ## Documents
 Hosting steps are in `docs/DEPLOYMENT.md`.
+
+See `docs/`. Start with `IMPLEMENTATION_PLAN.md` for what is finished and what is not.
