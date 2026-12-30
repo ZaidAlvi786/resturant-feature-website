@@ -73,3 +73,5 @@ Use a long-running Node server (VPS, Docker host, Railway, Render, Fly) because 
 3. `npm ci && npm run db:migrate && npm run build && npm start`
 4. Do **not** run `db:seed` on a real database. Use `create-tenant`.
 5. Put a TLS proxy in front that keeps the `Host` header and sets `x-forwarded-for` and `x-forwarded-proto`. Turn off response buffering for `/api/*/stream`.
+6. Uploaded images are stored in `.data/uploads`: mount it as a persistent volume, or replace `src/lib/storage.ts` with object storage.
+
