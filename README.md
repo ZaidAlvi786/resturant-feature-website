@@ -67,3 +67,5 @@ npm run build
 
 ## Deployment
 Use a long-running Node server (VPS, Docker host, Railway, Render, Fly) because live updates use server-sent events.
+
+1. Create a PostgreSQL database (Supabase works). Set `DATABASE_URL` to a **direct or session-mode** connection: `LISTEN` does not work through a transaction-mode pooler. The database user must be allowed to create a role (`app_user`).
