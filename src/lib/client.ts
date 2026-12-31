@@ -42,9 +42,11 @@ export function useLive(url: string | null, onChange: (kind?: string) => void) {
     let close = () => {};
     let cancelled = false;
     let retry: ReturnType<typeof setTimeout>;
-    const opened = () => { setConnected(true); handler.current(); };
+    // The first connection follows a load that just happened; only a reconnection can have missed something.
+    let dropped = false;
+    const opened = () => { setConnected(true); if (dropped) handler.current(); dropped = false; };
     const changed = (kind?: string) => handler.current(kind);
-    const down = () => setConnected(false);
+    const down = () => { dropped = true; setConnected(false); };
     const connect = async () => {
       try {
         const { realtime } = await api<{ realtime: Realtime | null }>(`${url}?config`);
@@ -62,8 +64,11 @@ export function useLive(url: string | null, onChange: (kind?: string) => void) {
       }
     };
     void connect();
-    const poll = setInterval(() => handler.current(), 30_000);
-    return () => { cancelled = true; close(); clearTimeout(retry); clearInterval(poll); };
+    // A safety net for missed events. A hidden tab waits and catches up when it is looked at again.
+    const poll = setInterval(() => { if (!document.hidden) handler.current(); }, 30_000);
+    const shown = () => { if (!document.hidden) handler.current(); };
+    document.addEventListener("visibilitychange", shown);
+    return () => { cancelled = true; close(); clearTimeout(retry); clearInterval(poll); document.removeEventListener("visibilitychange", shown); };
   }, [url]);
   return connected;
 }

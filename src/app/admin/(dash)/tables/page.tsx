@@ -1,5 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Field";
 import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
 import { ask } from "@/components/Dialog";
 import type { TableRow } from "@/modules/tables";
@@ -20,12 +22,12 @@ export default function TablesPage() {
 
   return (
     <>
-      <Title actions={<button className="btn btn-ghost" onClick={() => print()}>Print all QR codes</button>}>Tables & QR</Title>
+      <Title actions={<Button variant="ghost" onClick={() => print()}>Print all QR codes</Button>}>Tables & QR</Title>
       {manage && (
         <form method="post" onSubmit={add} className="no-print mb-5 flex flex-wrap gap-2">
-          <input name="number" type="number" min={1} max={999} required aria-label="Table number" placeholder="Table number" className="field w-36" />
-          <input name="seats" type="number" min={1} max={40} required defaultValue={2} aria-label="Seats" className="field w-24" />
-          <button className="btn btn-primary" disabled={busy}>Add table</button>
+          <Input name="number" type="number" min={1} max={999} required aria-label="Table number" placeholder="Table number" className="w-36" />
+          <Input name="seats" type="number" min={1} max={40} required defaultValue={2} aria-label="Seats" className="w-24" />
+          <Button variant="primary" disabled={busy}>Add table</Button>
         </form>
       )}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
@@ -40,9 +42,9 @@ export default function TablesPage() {
               <a className="btn btn-ghost btn-sm" href={`/api/admin/tables/${t.id}/qr?download`}>SVG</a>
               <a className="btn btn-ghost btn-sm" href={`/t/${t.token}`} target="_blank" rel="noreferrer">Open</a>
               {manage && <>
-                <button className="btn btn-ghost btn-sm" onClick={() => run(`/api/admin/tables/${t.id}`, "PATCH", { action: t.active ? "disable" : "enable" })}>{t.active ? "Disable" : "Enable"}</button>
-                <button className="btn btn-ghost btn-sm" onClick={async () => { if (await ask({ title: "Issue a new code?", body: "Printed copies of the old one stop working.", confirm: "New code", danger: true }) !== null) void run(`/api/admin/tables/${t.id}`, "PATCH", { action: "rotate" }); }}>New code</button>
-                <button className="btn btn-ghost btn-sm" onClick={async () => { if (await ask({ title: `Remove table ${t.number}?`, confirm: "Remove", danger: true }) !== null) void run(`/api/admin/tables/${t.id}`, "PATCH", { action: "archive" }); }}>Remove</button>
+                <Button variant="ghost" size="sm" onClick={() => run(`/api/admin/tables/${t.id}`, "PATCH", { action: t.active ? "disable" : "enable" })}>{t.active ? "Disable" : "Enable"}</Button>
+                <Button variant="ghost" size="sm" onClick={async () => { if (await ask({ title: "Issue a new code?", body: "Printed copies of the old one stop working.", confirm: "New code", danger: true }) !== null) void run(`/api/admin/tables/${t.id}`, "PATCH", { action: "rotate" }); }}>New code</Button>
+                <Button variant="ghost" size="sm" onClick={async () => { if (await ask({ title: `Remove table ${t.number}?`, confirm: "Remove", danger: true }) !== null) void run(`/api/admin/tables/${t.id}`, "PATCH", { action: "archive" }); }}>Remove</Button>
               </>}
             </div>
           </article>

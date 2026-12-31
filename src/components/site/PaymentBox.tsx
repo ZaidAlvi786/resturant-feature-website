@@ -1,5 +1,6 @@
 "use client";
 /** What the guest owes and how: pay at the restaurant, or by card on the provider's page. */
+import { Button } from "@/components/ui/Button";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
@@ -43,7 +44,7 @@ export function PaymentBox({ order, token, reload }: { order: TrackedOrder; toke
       <p className="mt-2 text-muted">
         {paid ? (closed ? `You paid ${total}. Please ask the restaurant for your refund.` : `${total} received${order.paymentMethod === "online" ? " online" : ""}. Thank you.`) : how[order.paymentMethod]}
       </p>
-      {!paid && !closed && order.onlinePayment && <button className="btn btn-primary mt-3 w-full" disabled={busy} onClick={pay}>{busy ? "Opening…" : `Pay ${total} by card now`}</button>}
+      {!paid && !closed && order.onlinePayment && <Button variant="primary" className="mt-3 w-full" disabled={busy} onClick={pay}>{busy ? "Opening…" : `Pay ${total} by card now`}</Button>}
       {problem && <p role="alert" className="mt-2 font-semibold text-accent">{problem}</p>}
     </div>
   );

@@ -1,4 +1,6 @@
 "use client";
+import { Select } from "@/components/ui/Select";
+import { Input } from "@/components/ui/Field";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useMemo, useState } from "react";
 import { DishImage } from "@/components/art/DishArt";
@@ -25,12 +27,9 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <input type="search" aria-label="Search the menu" placeholder="Search dishes or ingredients" value={query} onChange={(e) => setQuery(e.target.value)} className="field max-w-sm flex-1" />
+        <Input type="search" aria-label="Search the menu" placeholder="Search dishes or ingredients" value={query} onChange={(e) => setQuery(e.target.value)} className="max-w-sm flex-1" />
         {diets.length > 0 && (
-          <select aria-label="Dietary filter" className="field w-auto" value={diet} onChange={(e) => setDiet(e.target.value)}>
-            <option value="">All diets</option>
-            {diets.map((d) => <option key={d}>{d}</option>)}
-          </select>
+          <Select aria-label="Dietary filter" className="!w-auto min-w-36" value={diet} onValueChange={setDiet} options={[{ value: "", label: "All diets" }, ...diets.map((d) => ({ value: d, label: <span className="capitalize">{d}</span> }))]} />
         )}
       </div>
       <nav aria-label="Categories" className="no-scrollbar sticky top-16 z-20 -mx-4 mt-3 flex gap-2 overflow-x-auto bg-bg/95 px-4 py-3">
@@ -40,7 +39,7 @@ export function MenuBrowser({ menu, currency, initialItem, initialCategory }: { 
           return (
             <button key={c.id} aria-pressed={on} onClick={() => setCategory(c.id)} className={`relative flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold ${on ? "text-accent-ink" : "bg-surface"}`}>
               {on && <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-accent" />}
-              {sample && <DishImage item={{ ...sample, name: "" }} className="relative -ml-2 h-8 w-8 rounded-full!" />}
+              {sample && <DishImage item={{ ...sample, name: "" }} sizes="32px" className="relative -ml-2 h-8 w-8 rounded-full!" />}
               <span className="relative">{c.name}</span>
             </button>
           );

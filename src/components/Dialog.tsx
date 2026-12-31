@@ -1,5 +1,7 @@
 "use client";
 /** In-app replacement for window.confirm and window.prompt. `ask()` resolves to null when the guest backs out. */
+import { Button } from "@/components/ui/Button";
+import { Field, Input } from "@/components/ui/Field";
 import { useEffect, useRef, useState } from "react";
 
 export interface Ask {
@@ -39,17 +41,16 @@ export function DialogHost() {
         <h2 id="dialog-title" className="h-display text-2xl">{request.title}</h2>
         {request.body && <p className="text-sm text-muted">{request.body}</p>}
         {input && (
-          <label className="block">
-            <span className="label">{input.label}</span>
-            <input name="value" className="field" autoFocus type={input.type ?? "text"} required={input.required} placeholder={input.placeholder}
+          <Field label={<>{input.label}</>}>
+            <Input name="value"  autoFocus type={input.type ?? "text"} required={input.required} placeholder={input.placeholder}
               {...(input.type === "number" ? { min: 1, max: input.max } : { maxLength: input.max ?? 200 })} />
-          </label>
+          </Field>
         )}
         <div className="flex flex-wrap justify-end gap-2">
-          <button type="button" className="btn btn-ghost" onClick={() => close(null)}>{request.cancel ?? "Back"}</button>
+          <Button type="button" variant="ghost" onClick={() => close(null)}>{request.cancel ?? "Back"}</Button>
           {request.choices
-            ? request.choices.map((c) => <button type="button" key={c.value} className="btn btn-primary" onClick={() => close(c.value)}>{c.label}</button>)
-            : <button className={`btn ${request.danger ? "bg-red-700 text-white" : "btn-primary"}`}>{request.confirm ?? "OK"}</button>}
+            ? request.choices.map((c) => <Button type="button" key={c.value} variant="primary" onClick={() => close(c.value)}>{c.label}</Button>)
+            : <Button className={`${request.danger ? "bg-red-700 text-white" : "btn-primary"}`}>{request.confirm ?? "OK"}</Button>}
         </div>
       </form>
     </dialog>

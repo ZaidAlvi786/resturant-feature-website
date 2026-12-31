@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/Button";
+import { Field, Input } from "@/components/ui/Field";
 import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/client";
@@ -21,9 +23,9 @@ export default function ForgotPage() {
         <h1 className="h-display text-3xl">Reset password</h1>
         {state.done ? <p role="status" className="text-sm">If that email belongs to a staff account here, a reset link is on its way. It expires in one hour.</p> : (
           <form method="post" onSubmit={submit} className="space-y-4">
-            <label className="block"><span className="label">Email</span><input name="email" type="email" autoComplete="username" required className="field" /></label>
+            <Field label="Email"><Input name="email" type="email" autoComplete="username" required /></Field>
             {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
-            <button className="btn btn-primary w-full" disabled={state.busy}>{state.busy ? "Sending…" : "Send reset link"}</button>
+            <Button variant="primary" className="w-full" disabled={state.busy}>{state.busy ? "Sending…" : "Send reset link"}</Button>
           </form>
         )}
         <Link href="/admin/login" className="block text-sm text-muted">← Back to sign in</Link>

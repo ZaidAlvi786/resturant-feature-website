@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/Button";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -78,8 +79,8 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
           </nav>
           <div className="flex gap-2 p-3 lg:flex-col">
             <p className="flex items-center gap-2 text-xs text-muted"><span className={`h-2 w-2 rounded-full ${connected ? "bg-green-600" : "bg-amber-500"}`} />{connected ? "Live" : "Reconnecting…"}</p>
-            <button className="btn btn-ghost btn-sm" onClick={toggleSound}>{sound ? "Sound on" : "Enable sound"}</button>
-            <button className="btn btn-ghost btn-sm" onClick={() => api("/api/auth/logout", "POST").then(() => location.assign("/admin/login")).catch(fail)}>Sign out</button>
+            <Button variant="ghost" size="sm" onClick={toggleSound}>{sound ? "Sound on" : "Enable sound"}</Button>
+            <Button variant="ghost" size="sm" onClick={() => api("/api/auth/logout", "POST").then(() => location.assign("/admin/login")).catch(fail)}>Sign out</Button>
           </div>
         </aside>
         <main className="min-w-0 flex-1 p-4 lg:p-8">{children}</main>
@@ -123,5 +124,7 @@ export function useAction(after?: () => unknown) {
 export function Title({ children, actions }: { children: React.ReactNode; actions?: React.ReactNode }) {
   return <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3"><h1 className="h-display text-3xl">{children}</h1>{actions}</div>;
 }
-export const Loading = () => <p className="py-16 text-center text-muted">Loading…</p>;
+export const Loading = () => (
+  <div role="status" aria-label="Loading" className="grid gap-3 md:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-32" />)}</div>
+);
 export const Empty = ({ children }: { children: React.ReactNode }) => <p className="card py-12 text-center text-sm text-muted">{children}</p>;

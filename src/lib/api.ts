@@ -5,6 +5,7 @@ import { platformQuery } from "@/db/client";
 import { SESSION_COOKIE, staffFromToken, type StaffUser } from "@/modules/auth";
 import { resolveTenant, type Tenant } from "@/modules/tenancy";
 import type { Role } from "@/modules/types";
+import { clearTenantCache } from "./cached";
 import { AppError } from "./errors";
 
 type Params = Record<string, string>;
@@ -37,14 +38,19 @@ async function context(req: Request, params: Promise<Params> | undefined): Promi
   return { req, tenant, params: (await params) ?? {} };
 }
 
+/** API answers hold orders and staff data, so no browser or CDN may keep a copy. */
+const privately = { "Cache-Control": "private, no-store" };
+
 type Next = { params: Promise<Params> };
 function wrap(fn: (ctx: Ctx) => Promise<unknown>) {
   return async (req: Request, next: Next) => {
     try {
       const result = await fn(await context(req, next?.params));
-      return result instanceof Response ? result : NextResponse.json({ ok: true, data: result ?? null });
+      return result instanceof Response ? result : NextResponse.json({ ok: true, data: result ?? null }, { headers: privately });
     } catch (error) {
-      return failure(error);
+      const response = failure(error);
+      response.headers.set("Cache-Control", privately["Cache-Control"]);
+      return response;
     }
   };
 }
@@ -56,7 +62,10 @@ export const staffRoute = (roles: Role[], fn: (ctx: Ctx & { staff: StaffUser }) 
     const staff = await staffFromToken(ctx.tenant.id, (await cookies()).get(SESSION_COOKIE)?.value);
     if (!staff) throw new AppError("unauthorized", "Please sign in.", 401);
     if (!roles.includes(staff.role)) throw new AppError("forbidden", "Your role doesn't allow this.", 403);
-    return fn({ ...ctx, staff });
+    const result = await fn({ ...ctx, staff });
+    // Menu, settings and promotion edits show on the public site straight away.
+    if (ctx.req.method !== "GET") clearTenantCache(ctx.tenant.id);
+    return result;
   });
 
 export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
@@ -83,5 +92,7 @@ export async function rateLimit(req: Request, scope: string, limit: number, wind
        count = case when rate_limits.window_start < now() - make_interval(secs => $2) then 1 else rate_limits.count + 1 end,
        window_start = case when rate_limits.window_start < now() - make_interval(secs => $2) then now() else rate_limits.window_start end
      returning count`, [`${scope}:${ip}`, windowSeconds]);
+  // Old windows are never read again. Clearing them now and then stops the table growing for ever.
+  if (Math.random() < 0.01) await platformQuery("delete from rate_limits where window_start < now() - interval '1 day'");
   if (count > limit) throw new AppError("rate_limited", "Too many requests. Please wait a moment and try again.", 429);
 }

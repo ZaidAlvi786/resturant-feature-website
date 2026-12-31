@@ -1,4 +1,8 @@
 "use client";
+import { Select } from "@/components/ui/Select";
+import { Checkbox, Radio, RadioGroup } from "@/components/ui/Choice";
+import { Button } from "@/components/ui/Button";
+import { Field, Input, TextArea } from "@/components/ui/Field";
 import { useState } from "react";
 import { DishArt } from "@/components/art/DishArt";
 import { api } from "@/lib/client";
@@ -49,15 +53,15 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
   }
 
   const input = (name: string, label: string, value: string | number, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
-    <label className="block"><span className="label">{label}</span><input name={name} defaultValue={value} className="field" {...props} /></label>
+    <Field label={<>{label}</>}><Input name={name} defaultValue={value}  {...props} /></Field>
   );
   return (
     <form method="post" onSubmit={save} className="max-w-3xl space-y-5">
-      <Title actions={<button type="button" className="btn btn-ghost" onClick={onDone}>Cancel</button>}>{item ? `Edit ${item.name}` : "New item"}</Title>
+      <Title actions={<Button type="button" variant="ghost" onClick={onDone}>Cancel</Button>}>{item ? `Edit ${item.name}` : "New item"}</Title>
       <div className="card grid gap-4 p-4 sm:grid-cols-2">
         {input("name", "Name", item?.name ?? "", { required: true, maxLength: 80 })}
-        <label className="block"><span className="label">Category</span><select name="categoryId" defaultValue={item?.categoryId ?? categories[0]?.id} className="field">{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-        <label className="block sm:col-span-2"><span className="label">Description</span><textarea name="description" defaultValue={item?.description} rows={2} maxLength={400} className="field" /></label>
+        <Field label="Category"><Select name="categoryId" defaultValue={item?.categoryId ?? categories[0]?.id} options={categories.map((c) => ({ value: c.id, label: c.name }))} /></Field>
+        <Field label="Description" className="sm:col-span-2"><TextArea name="description" defaultValue={item?.description} rows={2} maxLength={400} /></Field>
         {input("price", "Price", item ? (item.price / 100).toFixed(2) : "", { type: "number", step: "0.01", min: 0, required: true })}
         {input("discount", "Discount %", item?.discountPercent ?? 0, { type: "number", min: 0, max: 90 })}
         {input("prep", "Preparation minutes", item?.prepMinutes ?? "", { type: "number", min: 1, max: 240 })}
@@ -66,7 +70,7 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         {input("allergens", "Allergens (comma separated)", item?.allergens.join(", ") ?? "")}
         <div className="flex flex-wrap gap-4 text-sm sm:col-span-2">
           {([["available", "Available", item?.available ?? true], ["featured", "Featured", item?.featured], ["popular", "Popular", item?.popular], ["chefPick", "Chef pick", item?.chefPick], ["builder", "Live builder", item?.builder]] as const).map(([name, label, checked]) => (
-            <label key={name} className="flex items-center gap-2"><input type="checkbox" name={name} defaultChecked={!!checked} />{label}</label>
+            <label key={name} className="flex items-center gap-2"><Checkbox name={name} defaultChecked={!!checked} />{label}</label>
           ))}
         </div>
       </div>
@@ -83,24 +87,24 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
         <p className="text-xs text-muted">Click a photo to remove it. Without a photo, this illustration is used:</p>
         <div className="flex items-center gap-3">
           <DishArt art={art} className="h-20 w-20" />
-          <select aria-label="Illustration" className="field w-auto" value={art} onChange={(e) => setArt(e.target.value)}>
-            {!artChoices.includes(art) && <option value={art}>Current</option>}
-            {artChoices.map((a) => <option key={a} value={a}>{a.split("|")[0]}</option>)}
-          </select>
+          <Select aria-label="Illustration" className="!w-auto" value={art} onValueChange={setArt}
+            options={[...(artChoices.includes(art) ? [] : [{ value: art, label: "Current" }]), ...artChoices.map((a) => ({ value: a, label: a.split("|")[0] }))]} />
         </div>
       </div>
 
       <div className="card space-y-2 p-4">
         <h2 className="font-semibold">Sizes</h2>
+        <RadioGroup aria-label="Default size" className="space-y-2" value={String(sizes.findIndex((s) => s.isDefault))} onValueChange={(v) => setSizes(sizes.map((x, n) => ({ ...x, isDefault: n === Number(v) })))}>
         {sizes.map((s, i) => (
           <div key={i} className="flex flex-wrap items-center gap-2">
-            <input aria-label="Size name" required className="field max-w-48" value={s.name} onChange={(e) => setSizes(sizes.map((x, n) => (n === i ? { ...x, name: e.target.value } : x)))} />
-            <input aria-label="Price difference" type="number" step="0.01" className="field max-w-32" value={s.price} onChange={(e) => setSizes(sizes.map((x, n) => (n === i ? { ...x, price: e.target.value } : x)))} />
-            <label className="flex items-center gap-1 text-xs"><input type="radio" name="defaultSize" checked={s.isDefault} onChange={() => setSizes(sizes.map((x, n) => ({ ...x, isDefault: n === i })))} />Default</label>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSizes(sizes.filter((_, n) => n !== i))}>Remove</button>
+            <Input aria-label="Size name" required className="max-w-48" value={s.name} onChange={(e) => setSizes(sizes.map((x, n) => (n === i ? { ...x, name: e.target.value } : x)))} />
+            <Input aria-label="Price difference" type="number" step="0.01" className="max-w-32" value={s.price} onChange={(e) => setSizes(sizes.map((x, n) => (n === i ? { ...x, price: e.target.value } : x)))} />
+            <label className="flex items-center gap-1 text-xs"><Radio value={String(i)} />Default</label>
+            <Button type="button" variant="ghost" size="sm" onClick={() => setSizes(sizes.filter((_, n) => n !== i))}>Remove</Button>
           </div>
         ))}
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSizes([...sizes, { name: "", price: "0.00", isDefault: !sizes.length }])}>Add size</button>
+        </RadioGroup>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setSizes([...sizes, { name: "", price: "0.00", isDefault: !sizes.length }])}>Add size</Button>
       </div>
 
       <div className="card space-y-4 p-4">
@@ -111,18 +115,18 @@ export function ItemEditor({ item, categories, onDone }: { item: MenuItem | null
           return (
             <div key={i} className="space-y-2 rounded-card border border-line p-3">
               <div className="flex flex-wrap gap-2">
-                <input aria-label="Group name" required placeholder="Group name" className="field max-w-52" value={g.name} onChange={(e) => set({ name: e.target.value })} />
-                <label className="flex items-center gap-1 text-xs">Min<input type="number" min={0} max={20} className="field w-16" value={g.min} onChange={(e) => set({ min: Number(e.target.value) })} /></label>
-                <label className="flex items-center gap-1 text-xs">Max<input type="number" min={1} max={20} className="field w-16" value={g.max} onChange={(e) => set({ max: Number(e.target.value) })} /></label>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => setGroups(groups.filter((_, n) => n !== i))}>Remove group</button>
+                <Input aria-label="Group name" required placeholder="Group name" className="max-w-52" value={g.name} onChange={(e) => set({ name: e.target.value })} />
+                <label className="flex items-center gap-1 text-xs">Min<Input type="number" min={0} max={20} className="w-16" value={g.min} onChange={(e) => set({ min: Number(e.target.value) })} /></label>
+                <label className="flex items-center gap-1 text-xs">Max<Input type="number" min={1} max={20} className="w-16" value={g.max} onChange={(e) => set({ max: Number(e.target.value) })} /></label>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setGroups(groups.filter((_, n) => n !== i))}>Remove group</Button>
               </div>
-              <textarea aria-label="Options" required rows={4} className="field font-mono" value={g.text} onChange={(e) => set({ text: e.target.value })} />
+              <TextArea aria-label="Options" required rows={4} className="font-mono" value={g.text} onChange={(e) => set({ text: e.target.value })} />
             </div>
           );
         })}
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setGroups([...groups, { name: "", min: 0, max: 3, text: "" }])}>Add group</button>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setGroups([...groups, { name: "", min: 0, max: 3, text: "" }])}>Add group</Button>
       </div>
-      <button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save item"}</button>
+      <Button variant="primary" disabled={busy}>{busy ? "Saving…" : "Save item"}</Button>
     </form>
   );
 }

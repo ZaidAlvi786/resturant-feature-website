@@ -1,11 +1,10 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { cache } from "react";
-import { resolveTenant } from "@/modules/tenancy";
+import { cachedTenant } from "./cached";
 
 /** Tenant for the page being rendered. Reading headers also keeps these pages dynamic. */
-export const pageTenant = cache(async () => {
-  const tenant = await resolveTenant((await headers()).get("host"));
+export const pageTenant = async () => {
+  const tenant = await cachedTenant((await headers()).get("host"));
   if (!tenant) notFound();
   return tenant;
-});
+};

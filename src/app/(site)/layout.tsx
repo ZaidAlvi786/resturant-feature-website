@@ -1,3 +1,4 @@
+import { cachedSettings } from "@/lib/cached";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DialogHost } from "@/components/Dialog";
@@ -10,7 +11,6 @@ import { clock } from "@/lib/clock";
 import { pageTenant } from "@/lib/page";
 import { openStatus } from "@/modules/hours";
 import { currentTable } from "@/lib/table-session";
-import { getSettings } from "@/modules/settings";
 import type { Theme } from "@/modules/types";
 
 const fonts = { fraunces: '"Fraunces Variable", serif', bricolage: '"Bricolage Grotesque Variable", sans-serif', inter: '"Inter Variable", sans-serif' };
@@ -23,13 +23,13 @@ const themeVars = (t: Theme) => ({
 }) as React.CSSProperties;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const s = await getSettings((await pageTenant()).id);
+  const s = await cachedSettings((await pageTenant()).id);
   return { title: { default: `${s.name}: ${s.tagline}`, template: `%s · ${s.name}` }, description: s.story.slice(0, 160) };
 }
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const tenant = await pageTenant();
-  const [settings, table] = await Promise.all([getSettings(tenant.id), currentTable(tenant.id)]);
+  const [settings, table] = await Promise.all([cachedSettings(tenant.id), currentTable(tenant.id)]);
   const hours = openStatus(settings, clock.now());
   return (
     <div className="themed" style={themeVars(settings.theme)}>

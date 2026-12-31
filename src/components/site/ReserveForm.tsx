@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/Button";
+import { Field, Input, TextArea } from "@/components/ui/Field";
 import { useState } from "react";
 import { api, useApi } from "@/lib/client";
 import type { Slot } from "@/modules/reservations";
@@ -29,8 +31,8 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
     return <div role="status" className="card p-6"><h2 className="h-display text-2xl">Request received</h2><p className="mt-2 text-muted">{date} at {time} for {guests}. It isn’t confirmed yet. The team will call you.</p></div>;
   return (
     <form method="post" onSubmit={submit} className="card grid gap-4 p-5 sm:grid-cols-2">
-      <label><span className="label">Date</span><input type="date" required min={today} value={date} onChange={(e) => { setDate(e.target.value); setTime(""); }} className="field" /></label>
-      <label><span className="label">Guests (up to {maxParty})</span><input type="number" min={1} max={maxParty} required value={guests || ""} onChange={(e) => { setGuests(Number(e.target.value)); setTime(""); }} className="field" /></label>
+      <Field label="Date"><Input type="date" required min={today} value={date} onChange={(e) => { setDate(e.target.value); setTime(""); }} /></Field>
+      <Field label={<>Guests (up to {maxParty})</>}><Input type="number" min={1} max={maxParty} required value={guests || ""} onChange={(e) => { setGuests(Number(e.target.value)); setTime(""); }} /></Field>
       <fieldset className="sm:col-span-2">
         <legend className="label">Time</legend>
         {error ? <p className="text-sm text-accent">{error.message}</p>
@@ -39,18 +41,18 @@ export function ReserveForm({ today, maxParty }: { today: string; maxParty: numb
           : (
             <div className="grid max-h-52 grid-cols-4 gap-2 overflow-y-auto">
               {data.slots.map((s) => (
-                <button type="button" key={s.time} disabled={!s.available} aria-pressed={s.time === time} onClick={() => setTime(s.time)}
-                  className={`btn btn-sm ${s.time === time ? "btn-primary" : "btn-ghost"} ${s.available ? "" : "line-through"}`}>{s.time}</button>
+                <Button type="button" key={s.time} disabled={!s.available} aria-pressed={s.time === time} onClick={() => setTime(s.time)}
+                  variant={s.time === time ? "primary" : "ghost"} size="sm" className={`${s.available ? "" : "line-through"}`}>{s.time}</Button>
               ))}
             </div>
           )}
         {data && data.slots.length > 0 && !data.slots.some((s) => s.available) && <p className="mt-2 text-sm text-muted">Fully booked for this party size.</p>}
       </fieldset>
-      <label className="sm:col-span-2"><span className="label">Name</span><input name="name" autoComplete="name" required maxLength={80} className="field" /></label>
-      <label className="sm:col-span-2"><span className="label">Phone</span><input name="phone" type="tel" autoComplete="tel" required minLength={5} maxLength={30} className="field" /></label>
-      <label className="sm:col-span-2"><span className="label">Note (optional)</span><textarea name="note" rows={2} maxLength={300} className="field" /></label>
+      <Field label="Name" className="sm:col-span-2"><Input name="name" autoComplete="name" required maxLength={80} /></Field>
+      <Field label="Phone" className="sm:col-span-2"><Input name="phone" type="tel" autoComplete="tel" required minLength={5} maxLength={30} /></Field>
+      <Field label="Note (optional)" className="sm:col-span-2"><TextArea name="note" rows={2} maxLength={300} /></Field>
       {state.error && <p role="alert" className="text-sm text-accent sm:col-span-2">{state.error}</p>}
-      <button className="btn btn-primary sm:col-span-2" disabled={state.busy || !chosen}>{state.busy ? "Sending…" : chosen ? `Request ${time}` : "Choose a time"}</button>
+      <Button variant="primary" className="sm:col-span-2" disabled={state.busy || !chosen}>{state.busy ? "Sending…" : chosen ? `Request ${time}` : "Choose a time"}</Button>
     </form>
   );
 }

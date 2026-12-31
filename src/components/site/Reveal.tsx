@@ -1,5 +1,6 @@
 "use client";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { DishArt } from "@/components/art/DishArt";
 
 export function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -8,6 +9,13 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
       {children}
     </motion.section>
   );
+}
+
+/** Layered art loads about a megabyte of photos, so it waits until the reader is nearly there. */
+export function LazyDishArt({ className, ...art }: React.ComponentProps<typeof DishArt>) {
+  const box = useRef<HTMLDivElement>(null);
+  const near = useInView(box, { once: true, margin: "400px" });
+  return <div ref={box} className={`aspect-square ${className ?? ""}`}>{near && <DishArt {...art} className="w-full" />}</div>;
 }
 
 export function HeroDish({ art }: { art: string }) {

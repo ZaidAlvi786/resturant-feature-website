@@ -1,4 +1,8 @@
 "use client";
+import { Select } from "@/components/ui/Select";
+import { Checkbox } from "@/components/ui/Choice";
+import { Button } from "@/components/ui/Button";
+import { Field, Input, TextArea } from "@/components/ui/Field";
 import { useState } from "react";
 import { HoursEditor } from "@/components/admin/HoursEditor";
 import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
@@ -36,16 +40,16 @@ function SettingsForm({ initial }: { initial: Settings }) {
   }
 
   const text = (key: "name" | "tagline" | "address" | "phone" | "email" | "currency" | "timezone", label: string) => (
-    <label><span className="label">{label}</span><input className="field" value={s[key]} onChange={(e) => set(key, e.target.value)} /></label>
+    <Field label={<>{label}</>}><Input value={s[key]} onChange={(e) => set(key, e.target.value)} /></Field>
   );
   const number = (key: "taxBps" | "serviceBps" | "deliveryFee", label: string) => (
-    <label><span className="label">{label}</span><input type="number" min={0} step="0.01" className="field" defaultValue={s[key] / 100} onChange={(e) => set(key, Math.round(Number(e.target.value) * 100))} /></label>
+    <Field label={<>{label}</>}><Input type="number" min={0} step="0.01"  defaultValue={s[key] / 100} onChange={(e) => set(key, Math.round(Number(e.target.value) * 100))} /></Field>
   );
   const whole = (key: "lastOrderMinutes" | "diningMinutes" | "maxParty", label: string) => (
-    <label><span className="label">{label}</span><input type="number" min={0} required className="field" value={s[key]} onChange={(e) => set(key, Number(e.target.value))} /></label>
+    <Field label={<>{label}</>}><Input type="number" min={0} required  value={s[key]} onChange={(e) => set(key, Number(e.target.value))} /></Field>
   );
   const area = (label: string, value: string, onChange: (v: string) => void) => (
-    <label className="sm:col-span-2"><span className="label">{label}</span><textarea rows={3} className="field" value={value} onChange={(e) => onChange(e.target.value)} /></label>
+    <Field label={<>{label}</>} className="sm:col-span-2"><TextArea rows={3}  value={value} onChange={(e) => onChange(e.target.value)} /></Field>
   );
   const card = "card grid gap-4 p-4 sm:grid-cols-2";
 
@@ -68,10 +72,10 @@ function SettingsForm({ initial }: { initial: Settings }) {
       </section>
       <section className={card}>
         <h2 className="font-semibold sm:col-span-2">Reservations</h2>
-        <label><span className="label">Time between bookable slots</span><select className="field" value={s.slotMinutes} onChange={(e) => set("slotMinutes", Number(e.target.value))}>{[15, 30, 60].map((m) => <option key={m} value={m}>{m} minutes</option>)}</select></label>
+        <Field label="Time between bookable slots"><Select value={String(s.slotMinutes)} onValueChange={(v) => set("slotMinutes", Number(v))} options={[15, 30, 60].map((m) => ({ value: String(m), label: `${m} minutes` }))} /></Field>
         {whole("diningMinutes", "How long a table is held (minutes)")}
         {whole("maxParty", "Largest party bookable online")}
-        <label><span className="label">Seats bookable at once (empty = all table seats)</span><input type="number" min={1} className="field" value={s.seatCapacity ?? ""} onChange={(e) => set("seatCapacity", e.target.value ? Number(e.target.value) : null)} /></label>
+        <Field label="Seats bookable at once (empty = all table seats)"><Input type="number" min={1}  value={s.seatCapacity ?? ""} onChange={(e) => set("seatCapacity", e.target.value ? Number(e.target.value) : null)} /></Field>
       </section>
       <section className={card}>
         <h2 className="font-semibold sm:col-span-2">Money and ordering</h2>
@@ -79,7 +83,7 @@ function SettingsForm({ initial }: { initial: Settings }) {
         {number("taxBps", "Tax %")}{number("serviceBps", "Dine-in service charge %")}{number("deliveryFee", "Delivery fee")}
         <div className="flex flex-wrap gap-4 text-sm sm:col-span-2">
           {([["dineInEnabled", "Dine-in"], ["takeawayEnabled", "Takeaway"], ["deliveryEnabled", "Delivery"], ["reservationsEnabled", "Reservations"], ["orderingPaused", "Pause all ordering"]] as const).map(([k, label]) => (
-            <label key={k} className="flex items-center gap-2"><input type="checkbox" checked={s[k]} onChange={(e) => set(k, e.target.checked)} />{label}</label>
+            <label key={k} className="flex items-center gap-2"><Checkbox checked={s[k]} onCheckedChange={(on) => set(k, on === true)} />{label}</label>
           ))}
         </div>
       </section>
@@ -89,17 +93,17 @@ function SettingsForm({ initial }: { initial: Settings }) {
           <div key={k}>
             <span className="label">{label}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {s[k] && <div className="mb-2 flex items-center gap-2"><img src={s[k]!} alt={label} className="h-16 w-16 rounded-card object-cover" /><button type="button" className="btn btn-ghost btn-sm" onClick={() => set(k, null)}>Remove</button></div>}
+            {s[k] && <div className="mb-2 flex items-center gap-2"><img src={s[k]!} alt={label} className="h-16 w-16 rounded-card object-cover" /><Button type="button" variant="ghost" size="sm" onClick={() => set(k, null)}>Remove</Button></div>}
             <input type="file" aria-label={label} accept="image/jpeg,image/png,image/webp" className="text-sm" onChange={(e) => upload(k, e.target.files?.[0])} />
           </div>
         ))}
-        <label><span className="label">Heading font</span><select className="field" value={s.theme.display} onChange={(e) => set("theme", { ...s.theme, display: e.target.value })}><option value="fraunces">Fraunces (serif)</option><option value="bricolage">Bricolage (grotesque)</option><option value="inter">Inter (clean)</option></select></label>
-        <label><span className="label">Corners</span><select className="field" value={s.theme.radius} onChange={(e) => set("theme", { ...s.theme, radius: e.target.value })}><option value="2px">Sharp</option><option value="10px">Soft</option><option value="20px">Round</option></select></label>
+        <Field label="Heading font"><Select value={s.theme.display} onValueChange={(display) => set("theme", { ...s.theme, display })} options={[{ value: "fraunces", label: "Fraunces (serif)" }, { value: "bricolage", label: "Bricolage (grotesque)" }, { value: "inter", label: "Inter (clean)" }]} /></Field>
+        <Field label="Corners"><Select value={s.theme.radius} onValueChange={(radius) => set("theme", { ...s.theme, radius })} options={[{ value: "2px", label: "Sharp" }, { value: "10px", label: "Soft" }, { value: "20px", label: "Round" }]} /></Field>
         <div className="flex flex-wrap gap-3 sm:col-span-2">
           {colors.map((c) => <label key={c} className="text-center text-xs text-muted"><input type="color" className="block h-10 w-14" value={s.theme[c]} onChange={(e) => set("theme", { ...s.theme, [c]: e.target.value })} />{c}</label>)}
         </div>
       </section>
-      <div className="flex items-center gap-3"><button className="btn btn-primary" disabled={busy}>Save settings</button>{saved && <span role="status" className="text-sm text-green-700">Saved</span>}</div>
+      <div className="flex items-center gap-3"><Button variant="primary" disabled={busy}>Save settings</Button>{saved && <span role="status" className="text-sm text-green-700">Saved</span>}</div>
     </form>
   );
 }
