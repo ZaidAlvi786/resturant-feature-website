@@ -5,3 +5,5 @@ COPY package.json package-lock.json ./
 # Development dependencies are kept: the build needs them, and scripts/db.ts runs through tsx.
 RUN npm ci
 COPY . .
+RUN npm run build && mkdir -p .data/uploads && chown -R node:node .data .next
+ENV NODE_ENV=production
