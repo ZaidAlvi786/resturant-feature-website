@@ -1,5 +1,49 @@
 # Deployment
 
+## Vercel with Supabase
+Vercel runs the app; Supabase provides the database, photo storage and live updates. Vercel's free Hobby plan is for non-commercial use, so a real restaurant needs a paid plan.
+
+### 1. Supabase
+Create a project for the live site. From it, collect:
+
+| Value | Where |
+|---|---|
+| Connection string | **Connect**, then **Transaction pooler** (port `6543`). Put your password in it |
+| Project URL | Project settings, Data API |
+| Publishable key and secret key | Project settings, API keys |
+
+### 2. Vercel
+Import the GitHub repository, then add these environment variables **before** the first deployment:
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | The transaction pooler string |
+| `APP_SECRET` | `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
+| `SUPABASE_URL` | Project URL |
+| `SUPABASE_SECRET_KEY` | Secret key. Server only |
+| `SUPABASE_PUBLISHABLE_KEY` | Publishable key |
+| `BREVO_API_KEY`, `MAIL_FROM` | For "forgot password" email |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Online card payment. The webhook points at `/api/payments/stripe` |
+
+A production deployment runs `vercel-build`, which applies migrations and creates the private `menu-photos` bucket. Preview deployments leave the database alone, so give them no production variables.
+
+Choose a Vercel function region close to your Supabase region.
+
+### 3. Your restaurant
+From your computer, in PowerShell, with the live connection string:
+```powershell
+$env:DATABASE_URL = "paste the connection string here"
+$env:OWNER_PASSWORD = "a-long-password"
+npx tsx scripts/db.ts create-tenant bistro "Blue Bistro" your-project.vercel.app owner@example.com
+```
+Add your own domain later with `add-domain`. Close that PowerShell window afterwards. Then open `/health`, sign in at `/admin`, and print QR codes only once the final domain is set.
+
+### Checking the keys first
+Put `SUPABASE_URL`, `SUPABASE_SECRET_KEY` and `SUPABASE_PUBLISHABLE_KEY` of a test project in `.env.test.local` and run `npm run check:supabase`.
+
+## Other hosting (a server that stays running)
+Without the `SUPABASE_` variables the app keeps photos on its own disk and streams live updates itself. The rest of this page covers that.
+
 ## What the app needs
 | Need | Why |
 |---|---|
@@ -19,7 +63,7 @@ Run **one app instance** while photos are on a local disk. For more, move `src/l
 | Fly.io | Running close to customers | Configured mostly from the command line |
 | Your own VPS | Lowest running cost, full control | You handle updates, TLS and backups |
 
-Check each provider's current prices and limits before choosing. Serverless hosting such as Vercel would need the live updates and photo storage rewritten.
+Check each provider's current prices and limits before choosing. For Vercel, see the section above.
 
 ## Environment variables
 | Variable | Value |

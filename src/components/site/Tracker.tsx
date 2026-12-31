@@ -2,16 +2,19 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
+import { ask } from "@/components/Dialog";
+import { OrderStage } from "@/components/site/OrderStage";
+import { PaymentBox } from "@/components/site/PaymentBox";
 import { api, useApi, useLive } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
 import { statusLabel } from "@/modules/order-state";
-import type { OrderView } from "@/modules/orders";
+import type { TrackedOrder } from "@/modules/orders";
 import type { OrderStatus } from "@/modules/types";
 
 const steps: OrderStatus[] = ["pending", "confirmed", "preparing", "ready", "served", "completed"];
 
 export function Tracker({ token }: { token: string }) {
-  const { data: order, error, reload } = useApi<OrderView>(`/api/orders/${token}`);
+  const { data: order, error, reload } = useApi<TrackedOrder>(`/api/orders/${token}`);
   const connected = useLive(order ? `/api/orders/${token}/stream` : null, reload);
   const [cancelError, setCancelError] = useState("");
 
@@ -35,6 +38,8 @@ export function Tracker({ token }: { token: string }) {
       <motion.p key={order.status} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} aria-live="polite" className="mt-2 text-xl text-accent">{statusLabel(order.status, order.type)}</motion.p>
       {order.estimatedMinutes && !stopped && index >= 1 && index < 3 && <p className="text-sm text-muted">The kitchen estimated {order.estimatedMinutes} minutes from confirmation ({time(at("confirmed"))}).</p>}
       {!connected && <p role="status" className="mt-2 text-xs text-muted">Reconnecting to live updates…</p>}
+
+      <OrderStage order={order} />
 
       {stopped ? (
         <div role="alert" className="card mt-6 border-accent p-5">
@@ -69,8 +74,10 @@ export function Tracker({ token }: { token: string }) {
         <p className="mt-4 flex justify-between border-t border-line pt-3 text-base font-bold"><span>Total incl. charges</span><span>{formatMoney(order.total, order.currency)}</span></p>
       </div>
 
-      {order.status === "pending" && (
-        <button className="btn btn-ghost mt-4 w-full" onClick={() => confirm("Cancel this order?") && api(`/api/orders/${token}/cancel`, "POST").then(reload).catch((e) => setCancelError(e.message))}>Cancel order</button>
+      <PaymentBox order={order} token={token} reload={reload} />
+
+      {order.status === "pending" && order.paymentStatus === "unpaid" && (
+        <button className="btn btn-ghost mt-4 w-full" onClick={async () => { if (await ask({ title: "Cancel this order?", body: "The kitchen hasn’t accepted it yet.", confirm: "Cancel order", cancel: "Keep it", danger: true }) !== null) await api(`/api/orders/${token}/cancel`, "POST").then(reload).catch((e) => setCancelError(e.message)); }}>Cancel order</button>
       )}
       {cancelError && <p role="alert" className="mt-2 text-sm text-accent">{cancelError}</p>}
       <p className="mt-4 text-center text-xs text-muted">Keep this page’s link to check back any time.</p>

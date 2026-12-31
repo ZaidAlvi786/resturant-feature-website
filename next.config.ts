@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "pg"],
-  allowedDevOrigins: ["*.localhost"],
+  // DEV_ORIGINS adds this computer's network address (in .env.local), for testing table QR codes on a phone.
+  allowedDevOrigins: ["*.localhost", ...(process.env.DEV_ORIGINS?.split(",") ?? [])],
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
   async headers() {

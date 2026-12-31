@@ -14,6 +14,16 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
   const s = useSelection(item);
   const { open } = useCart();
   const [step, setStep] = useState(0);
+  // A burger stays open while it is being built. The top bun is its own last step, so the finished burger is seen before ordering.
+  const [lidFor, setLidFor] = useState<string[] | null>(null);
+  const kind = item.art.split("|")[0];
+  const lid = kind === "burger" ? "Add the top bun" : kind === "sandwich" ? "Add the top slice" : null;
+  const needsLid = lid !== null && lidFor !== s.chosen; // any change to the fillings lifts it again
+  const order = () => {
+    if (!needsLid) { s.commit(); open(); return; }
+    setLidFor(s.chosen);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const group = item.groups[step];
   const size = item.variants.find((v) => v.id === s.variantId);
   const picked = item.groups.flatMap((g) => g.options.filter((o) => s.chosen.includes(o.id)));
@@ -36,8 +46,8 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
 
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[1fr_1.4fr_0.9fr]">
         <div className="order-1 flex justify-center lg:order-2">
-          <motion.div animate={{ scale }} transition={{ type: "spring", stiffness: 160, damping: 18 }} className="w-full max-w-[min(100%,36dvh)] self-center lg:max-w-md">
-            <DishArt art={item.art} layers={s.layers} animate label={`Your ${item.name}: ${picked.map((p) => p.name).join(", ") || "empty"}`} className="w-full" />
+          <motion.div animate={{ scale }} transition={{ type: "spring", stiffness: 100, damping: 19 }} className="w-full max-w-[min(100%,36dvh)] self-center lg:max-w-md">
+            <DishArt art={item.art} layers={s.layers} animate open={needsLid} label={`Your ${item.name}: ${picked.map((p) => p.name).join(", ") || "empty"}`} className="w-full" />
           </motion.div>
         </div>
 
@@ -61,7 +71,7 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
                   return (
                     <motion.button key={o.id} whileTap={{ scale: 0.94 }} aria-pressed={on} disabled={!o.available} onClick={() => s.toggle(group, o.id)}
                       className={`card flex flex-col items-center gap-1 p-2 text-center text-xs ${on ? "!border-accent ring-1 ring-accent" : ""}`}>
-                      {o.layer && <LayerSwatch kind={item.art.split("|")[0]} layer={o.layer} className="h-14 w-14" />}
+                      {o.layer && <LayerSwatch kind={kind} layer={o.layer} className="h-14 w-14" />}
                       <span className="font-semibold">{o.name}</span>
                       <span className="text-muted">{o.price ? `+${formatMoney(o.price, currency)}` : "Included"}</span>
                     </motion.button>
@@ -91,8 +101,8 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 p-3">
         <div className="mx-auto flex max-w-xl gap-3">
-          <button className="btn btn-primary flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={() => { s.commit(); open(); }}>
-            <span>{!item.available ? "Sold out" : s.missing ? `Choose your ${s.missing.name.toLowerCase()}` : "Add to order"}</span>
+          <button className="btn btn-primary flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={order}>
+            <span>{!item.available ? "Sold out" : s.missing ? `Choose your ${s.missing.name.toLowerCase()}` : needsLid ? lid : "Add to order"}</span>
             <motion.span key={s.unit} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{formatMoney(s.unit, currency)}</motion.span>
           </button>
         </div>

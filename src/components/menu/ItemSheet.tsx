@@ -23,7 +23,7 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
         <div className="relative flex shrink-0 flex-col items-center justify-center bg-surface p-4 md:w-2/5">
           {item.images.length ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={item.images[image]} alt={item.name} className="h-44 w-full rounded-card object-cover md:h-72" />
+            <img src={item.images[image]} alt={item.name} className="sheet-photo h-44 w-full rounded-card object-cover md:h-72" />
           ) : <DishArt art={item.art} layers={s.layers} animate label={item.name} className="h-44 w-44 md:h-64 md:w-64" />}
           {item.images.length > 1 && (
             <div className="mt-2 flex gap-2">
@@ -32,7 +32,7 @@ export function ItemSheet({ item, currency, onClose }: { item: MenuItem; currenc
           )}
         </div>
         <div className="flex min-h-0 flex-1 flex-col">
-          <div className="flex-1 space-y-5 overflow-y-auto p-5">
+          <div className="sheet-body flex-1 space-y-5 overflow-y-auto p-5">
             <div className="flex items-start justify-between gap-3">
               <h2 className="h-display text-3xl">{item.name}</h2>
               <button className="btn btn-ghost btn-sm" onClick={onClose}>Close</button>

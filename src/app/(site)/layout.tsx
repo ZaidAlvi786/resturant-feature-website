@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DialogHost } from "@/components/Dialog";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { Header } from "@/components/site/Header";
 import { Loader } from "@/components/site/Loader";
@@ -36,6 +37,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <Loader name={settings.name} className="splash" />
         <Progress />
         <SmoothScroll />
+        <DialogHost />
         <Header name={settings.name} logoUrl={settings.logoUrl} tableNumber={table?.number ?? null} />
         {settings.orderingPaused && <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-accent-ink">Online ordering is paused. Please ask a member of staff.</p>}
         {!settings.orderingPaused && !hours.open && <p role="status" className="border-b border-line bg-surface px-4 py-2 text-center text-sm">{hours.message} You can still browse the menu.</p>}

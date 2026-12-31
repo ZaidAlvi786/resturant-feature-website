@@ -1,4 +1,5 @@
 "use client";
+import { ask } from "@/components/Dialog";
 import { formatMoney } from "@/lib/money";
 import { allowedNext, statusLabel } from "@/modules/order-state";
 import type { OrderView } from "@/modules/orders";
@@ -17,19 +18,36 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
   const { role, currency } = useAdmin();
   const { run, busy } = useAction(onChange);
 
-  function move(status: OrderStatus) {
+  const closed = order.status === "rejected" || order.status === "cancelled";
+  const paid = order.paymentStatus === "paid";
+  const canTakeMoney = role !== "kitchen" && !paid && !closed;
+
+  async function takePayment() {
+    const method = await ask({
+      title: `Take payment for #${order.number}`, body: `${formatMoney(order.total, currency)}. Choose how the guest actually paid.`,
+      choices: [{ value: "cash", label: "Paid in cash" }, { value: "card", label: "Paid by card" }],
+    });
+    if (method) await run(`/api/admin/orders/${order.id}/payment`, "POST", { method });
+  }
+
+  async function move(status: OrderStatus) {
     const extra: { reason?: string; estimatedMinutes?: number } = {};
     if (status === "rejected" || status === "cancelled") {
-      const reason = prompt(status === "rejected" ? "Why is this order rejected? The customer will see this." : "Reason for cancelling (the customer will see this)");
-      if (reason === null || (status === "rejected" && !reason.trim())) return;
-      extra.reason = reason.trim() || undefined;
+      const reason = await ask({
+        title: `${status === "rejected" ? "Reject" : "Cancel"} order #${order.number}?`,
+        body: paid ? "This order is already paid. You will need to refund the guest." : undefined,
+        input: { label: "Reason (the guest will see this)", required: status === "rejected" }, confirm: status === "rejected" ? "Reject order" : "Cancel order", danger: true,
+      });
+      if (reason === null || (status === "rejected" && !reason)) return;
+      extra.reason = reason || undefined;
     }
     if (status === "confirmed") {
-      const value = prompt("Estimated minutes (leave empty to show no estimate)", "");
+      const value = await ask({ title: `Confirm order #${order.number}`, input: { label: "Estimated minutes (optional)", type: "number", max: 240 }, confirm: "Confirm order" });
       if (value === null) return;
-      if (/^\d+$/.test(value.trim()) && Number(value) > 0) extra.estimatedMinutes = Math.min(240, Number(value));
+      if (Number(value) > 0) extra.estimatedMinutes = Math.min(240, Math.round(Number(value)));
     }
-    void run(`/api/admin/orders/${order.id}`, "PATCH", { status, ...extra });
+    if (status === "completed" && !paid && await ask({ title: "Complete an unpaid order?", body: `#${order.number} hasn’t been marked as paid.`, confirm: "Complete anyway" }) === null) return;
+    await run(`/api/admin/orders/${order.id}`, "PATCH", { status, ...extra });
   }
 
   return (
@@ -50,6 +68,11 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       </ul>
       {order.notes && <p className="rounded bg-amber-100 px-2 py-1 text-sm text-amber-900">{order.notes}</p>}
       {order.statusReason && <p className="text-xs text-muted">Reason: {order.statusReason}</p>}
+      <p className="flex flex-wrap items-center gap-2 text-xs">
+        <span className={`rounded-full px-2.5 py-1 font-semibold ${paid ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}`}>{paid ? (closed ? "Paid: refund needed" : "Paid") : "Unpaid"}</span>
+        <span className="text-muted">{{ cash: "Cash", card: "Card", online: "Online" }[order.paymentMethod]}</span>
+        {canTakeMoney && <button className="btn btn-ghost btn-sm ml-auto" disabled={busy} onClick={takePayment}>Mark paid</button>}
+      </p>
       <footer className="flex flex-wrap items-center gap-2">
         <b className="mr-auto">{formatMoney(order.total, currency)}</b>
         {allowedNext(order.status, role).map((s) => (

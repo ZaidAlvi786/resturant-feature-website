@@ -2,8 +2,10 @@
 /** Top-down dish renderings (photo cut-outs over drawn bases), composed from layers so the same renderer drives static cards and the live builder.
  *  Art string: "<kind>|<layer>|<layer>..." e.g. "pizza|sauce:tomato|top:basil". */
 import { AnimatePresence, motion } from "framer-motion";
-import type { JSX } from "react";
-import { Bowl, Cut, CrustRing, Lighting, Patch, Surface, cutouts, type CutoutName } from "./photo";
+import { useEffect, type JSX } from "react";
+import { burgerFit, burgerImage, burgerParts, type BurgerPart } from "./burger";
+import { Cut, cutouts, type CutoutName } from "./photo";
+import { isPlate, Plate, plateImage } from "./Plate";
 
 function rng(seed: string) {
   let h = 2166136261;
@@ -55,30 +57,6 @@ const toppings: Record<string, { n: number; piece: Piece }> = {
   scallion: { n: 18, piece: (i) => <Photo name="scallion" i={i} size={13} /> },
 };
 
-/** Fixed positions so ramen toppings are arranged, not scattered. */
-const bowlSpots: Record<string, [number, number, JSX.Element]> = {
-  chashu: [70, 86, <g key="g">{[[-9, -8, -20], [10, 9, 8]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="chashu" i={0} size={54} /></g>)}</g>],
-  egg: [128, 122, <g key="g">{[[-18, 0, -12], [18, 2, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="egg" i={i} size={39} /></g>)}</g>],
-  mushroom: [74, 128, <g key="g">{[[-12, -6, -30], [11, 0, 40], [-2, 13, 10]].map(([x, y, r], i) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><Photo name="mushroom" i={i} size={26} /></g>)}</g>],
-  nori: [140, 70, <g key="g" transform="rotate(24)"><Photo name="nori" i={0} size={46} /></g>],
-  naruto: [110, 64, <g key="g"><path d={blob("naruto", 13, 3, 0, 0)} fill="#fbf7ef" /><path d="M0 0C4-4 9 2 3 6S-9 3-6-4S6-10 8-3" stroke="#e2607c" strokeWidth="2.4" fill="none" /></g>],
-  ginger: [104, 132, <g key="g">{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${i * 4 - 10} ${(i % 3) * 3}q3-9 8 1`} stroke="#d9425f" strokeWidth="3" strokeLinecap="round" fill="none" />)}</g>],
-};
-
-type SurfacePhoto = { file: string; box: [number, number, number]; filter?: string };
-const sauces: Record<string, SurfacePhoto> = {
-  tomato: { file: "tomato-sauce", box: [40, 580, 420], filter: "brightness(.86) saturate(.95)" },
-  cream: { file: "cream-sauce", box: [150, 150, 700], filter: "sepia(.22) brightness(1.18)" },
-  pesto: { file: "pesto", box: [450, 430, 260], filter: "brightness(1.1)" },
-};
-/** One photographed broth, tinted per flavour. */
-const brothBase: SurfacePhoto = { file: "udon", box: [520, 200, 160] };
-const brothTint: Record<string, string> = {
-  tonkotsu: "sepia(.55) saturate(1.25) brightness(1.08)",
-  miso: "saturate(1.5) hue-rotate(-12deg) brightness(.78)",
-  shoyu: "saturate(1.3) hue-rotate(-8deg) brightness(.55)",
-  shio: "sepia(.35) saturate(1.35) brightness(1.08) hue-rotate(6deg)",
-};
 function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: number; x: number; y: number; children: React.ReactNode }) {
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -93,15 +71,57 @@ function Drop({ animate, delay, x, y, children }: { animate: boolean; delay: num
   );
 }
 
-export function DishArt({ art, layers, animate = false, className, label }: {
-  art: string; layers?: string[]; animate?: boolean; className?: string; label?: string;
+/** Buns plus the chosen fillings. A new filling drops in from above and the stack shifts to make room.
+ *  `open` leaves the top bun off; its space stays reserved so nothing jumps when it lands.
+ *  Only transforms and opacity animate, so the browser can move the photos without redrawing them. */
+function Burger({ fillings, animate, open, className, label }: { fillings: string[]; animate: boolean; open: boolean; className?: string; label?: string }) {
+  // Fetch every layer up front, so the first tap on a filling doesn't wait for its photo.
+  useEffect(() => {
+    if (animate) for (const part of burgerParts) new window.Image().src = burgerImage(part);
+  }, [animate]);
+  const { scale, bottom, layers } = burgerFit(fillings);
+  const spring = { type: "spring", stiffness: 170, damping: 21, mass: 0.9, opacity: { duration: 0.2, ease: "easeOut" } } as const;
+  const at = (start: number, size: number) => `${Math.round(((start - size / 2) / size) * 10000) / 100}%`;
+  return (
+    <div role="img" aria-label={label || "Burger"} className={`relative aspect-square ${className ?? ""}`}>
+      <motion.div aria-hidden className="absolute left-[10%] top-0 h-[8%] w-4/5 rounded-[50%] bg-black/40 blur-md"
+        initial={false} animate={{ y: at(bottom, 8) }} transition={spring} />
+      <motion.div className="absolute inset-0" initial={false} animate={{ scale }} transition={spring}>
+        <AnimatePresence initial={false}>
+          {layers.filter((p) => !open || !p.lid).map((p, i) => {
+            const x = at(50, p.w);
+            const y = at(p.y, p.h);
+            return (
+              <motion.img key={p.name} data-part={p.name} src={burgerImage(p.name)} alt="" draggable={false} className="absolute left-0 top-0"
+                style={{ width: `${p.w}%`, height: `${p.h}%`, maxWidth: "none", zIndex: i + 1, willChange: "transform" }}
+                initial={animate ? { x, y: at(p.y - 55, p.h), opacity: 0 } : false}
+                animate={{ x, y, opacity: 1 }}
+                exit={{ x: p.lid ? x : at(95, p.w), y: p.lid ? at(p.y - 45, p.h) : y, opacity: 0, transition: { duration: 0.28, ease: "easeIn" } }}
+                transition={spring} />
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  );
+}
+
+export function DishArt({ art, layers, animate = false, open = false, className, label }: {
+  art: string; layers?: string[]; animate?: boolean; open?: boolean; className?: string; label?: string;
 }) {
   const [kind, ...own] = art.split("|");
   const all = [...own, ...(layers ?? [])];
   const pick = (prefix: string) => all.filter((l) => l.startsWith(`${prefix}:`)).map((l) => l.slice(prefix.length + 1));
+  if (isPlate(kind)) return <Plate kind={kind} layers={all} animate={animate} className={className} label={label} />;
   const tint = own.find((l) => l.startsWith("#"));
   const tops = [...new Set(pick("top"))];
-  const fade = { initial: animate ? { opacity: 0, scale: 0.6 } : false, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0 }, transition: { duration: 0.5 } } as const;
+  if (kind === "burger" || kind === "sandwich") {
+    const added = pick("add");
+    // A menu card has nothing chosen yet, so show a typical one rather than an empty bun.
+    const typical = kind === "burger" ? ["lettuce", "tomato", "patty", "cheese"] : ["white", "lettuce", "tomato", "ham", "cheese"];
+    const fillings = added.length || animate ? added : typical;
+    return <Burger fillings={kind === "sandwich" ? ["bread", ...fillings] : fillings} animate={animate} open={open} className={className} label={label || kind} />;
+  }
 
   const scattered = (names: string[], radius: number) =>
     names.map((name) => {
@@ -119,71 +139,7 @@ export function DishArt({ art, layers, animate = false, className, label }: {
     });
 
   let content: JSX.Element;
-  if (kind === "pizza") {
-    const crust = pick("crust")[0] ?? "classic";
-    const sauce = pick("sauce")[0];
-    const inner = crust === "thin" ? 81 : 77;
-    const cheeses = pick("cheese");
-    content = (
-      <>
-        <Surface d={blob("dough", inner + 5, 3)} r={inner + 7} file="dough" box={[210, 300, 560]} filter="sepia(.45) saturate(1.5) brightness(1.04)" />
-        <CrustRing outer={90} inner={inner} />
-        {crust === "cheese" && <circle cx="100" cy="100" r={inner + 5} fill="none" stroke="#ffd45c" strokeWidth="5" strokeDasharray="17 4" opacity=".75" />}
-        <AnimatePresence>
-          {sauce && (
-            <motion.g key={sauce} {...fade}>
-              {sauces[sauce] && <Surface d={blob("sauce", inner + 1, 3)} r={inner + 2} {...sauces[sauce]} />}
-            </motion.g>
-          )}
-          {cheeses.map((c) => (
-            <motion.g key={c} {...fade}>
-              {scatter(c, c === "mozzarella" ? 14 : 8, inner - 20).map((p, i) => (
-                <g key={i}>
-                  <g style={{ filter: c === "scamorza" ? "sepia(.55) saturate(1.7)" : c === "gorgonzola" ? "saturate(.35) brightness(1.06)" : undefined }}>
-                    <Patch file="basil-cheese" box={i % 2 ? [190, 545, 105] : [395, 195, 80]} cx={p.x} cy={p.y} r={n2((c === "mozzarella" ? 19 : 13) * p.s)} rotate={p.rot} />
-                  </g>
-                  {c === "gorgonzola" && <circle cx={p.x + 2} cy={p.y} r="2" fill="#55766f" opacity=".8" />}
-                </g>
-              ))}
-            </motion.g>
-          ))}
-          {scattered(tops, inner - 13)}
-        </AnimatePresence>
-        <Lighting r={90} />
-      </>
-    );
-  } else if (kind === "ramen") {
-    const broth = pick("broth")[0];
-    const noodle = pick("noodle")[0];
-    content = (
-      <>
-        <Bowl />
-        <AnimatePresence>
-          {broth && (
-            <motion.g key={broth} {...fade}>
-              <Surface d={blob("broth", 79, 1)} r={80} {...brothBase} filter={brothTint[broth]} />
-              <circle cx="100" cy="100" r="78.5" fill="none" stroke="#000" strokeWidth="2" opacity=".14" />
-              <radialGradient id="broth-depth"><stop offset=".55" stopColor="#3a1800" stopOpacity="0" /><stop offset="1" stopColor="#3a1800" stopOpacity=".38" /></radialGradient>
-              <circle cx="100" cy="100" r="79" fill="url(#broth-depth)" />
-              {scatter("oil", 16, 70).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={0.8 + (i % 3) * 0.7} fill="#ffd36b" fillOpacity=".3" stroke="#fff0b8" strokeWidth=".4" strokeOpacity=".7" />)}
-            </motion.g>
-          )}
-          {noodle && (
-            <motion.g key={noodle} {...fade}>
-              {/* One large piece of a single photo keeps the strands whole; many small overlapping ones turn to mush. */}
-              <Patch {...(noodle === "udon" ? { file: "udon", box: [120, 400, 390] as [number, number, number] } : { file: "noodles", box: [480, 545, 370] as [number, number, number] })} cx={100} cy={104} r={66} />
-            </motion.g>
-          )}
-          {broth && <ellipse key="gloss" cx="72" cy="56" rx="34" ry="13" transform="rotate(-32 72 56)" fill="#fff" opacity=".13" style={{ filter: "blur(4px)" }} />}
-          {tops.map((name) => {
-            const spot = bowlSpots[name];
-            if (spot) return <motion.g key={name} exit={{ opacity: 0 }} style={{ filter: "drop-shadow(0 2px 2px rgb(0 0 0 / .45))" }}><Drop animate={animate} delay={0} x={spot[0]} y={spot[1]}>{spot[2]}</Drop></motion.g>;
-            return scattered([name], 34);
-          })}
-        </AnimatePresence>
-      </>
-    );
-  } else if (kind === "gyoza") {
+  if (kind === "gyoza") {
     content = (
       <>
         <circle cx="100" cy="100" r="88" fill="#2b2f3a" />
@@ -249,10 +205,17 @@ export function DishArt({ art, layers, animate = false, className, label }: {
   );
 }
 
-/** Option thumbnail. Ramen toppings are cropped close, or they would be specks in an empty bowl. */
+/** Option thumbnail. */
 export function LayerSwatch({ kind, layer, className }: { kind: string; layer: string; className?: string }) {
-  const spot = kind === "ramen" && layer.startsWith("top:") ? bowlSpots[layer.slice(4)] : undefined;
-  if (spot) return <svg viewBox="-32 -27 64 54" className={className} aria-hidden>{spot[2]}</svg>;
+  if ((kind === "burger" || kind === "sandwich") && layer.startsWith("add:")) {
+    const name = layer.slice(4);
+    const part = (name === "white" || name === "brown" ? `${name}-base` : name) as BurgerPart;
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={burgerImage(part)} alt="" className={`object-contain ${className ?? ""}`} />;
+  }
+  const photo = isPlate(kind) ? plateImage(kind, layer) : undefined;
+  // eslint-disable-next-line @next/next/no-img-element
+  if (photo) return <img src={photo} alt="" className={`object-contain ${className ?? ""}`} />;
   return <DishArt art={kind} layers={[layer]} className={className} label="" />;
 }
 

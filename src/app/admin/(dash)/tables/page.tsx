@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
+import { ask } from "@/components/Dialog";
 import type { TableRow } from "@/modules/tables";
 
 export default function TablesPage() {
@@ -40,8 +41,8 @@ export default function TablesPage() {
               <a className="btn btn-ghost btn-sm" href={`/t/${t.token}`} target="_blank" rel="noreferrer">Open</a>
               {manage && <>
                 <button className="btn btn-ghost btn-sm" onClick={() => run(`/api/admin/tables/${t.id}`, "PATCH", { action: t.active ? "disable" : "enable" })}>{t.active ? "Disable" : "Enable"}</button>
-                <button className="btn btn-ghost btn-sm" onClick={() => confirm("Issue a new code? Printed copies of the old one stop working.") && run(`/api/admin/tables/${t.id}`, "PATCH", { action: "rotate" })}>New code</button>
-                <button className="btn btn-ghost btn-sm" onClick={() => confirm(`Remove table ${t.number}?`) && run(`/api/admin/tables/${t.id}`, "PATCH", { action: "archive" })}>Remove</button>
+                <button className="btn btn-ghost btn-sm" onClick={async () => { if (await ask({ title: "Issue a new code?", body: "Printed copies of the old one stop working.", confirm: "New code", danger: true }) !== null) void run(`/api/admin/tables/${t.id}`, "PATCH", { action: "rotate" }); }}>New code</button>
+                <button className="btn btn-ghost btn-sm" onClick={async () => { if (await ask({ title: `Remove table ${t.number}?`, confirm: "Remove", danger: true }) !== null) void run(`/api/admin/tables/${t.id}`, "PATCH", { action: "archive" }); }}>Remove</button>
               </>}
             </div>
           </article>

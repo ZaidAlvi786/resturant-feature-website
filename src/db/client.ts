@@ -4,6 +4,8 @@ import path from "node:path";
 /** Minimal query surface shared by the embedded (PGlite) and server (pg) drivers. */
 export interface Db {
   query<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<T[]>;
+  /** Inside withTenant only: run once the transaction has committed. */
+  afterCommit?(task: () => Promise<void>): void;
 }
 interface Driver extends Db {
   exec(sql: string): Promise<void>;
@@ -36,7 +38,7 @@ async function createPglite(url: string): Promise<Driver> {
 
 async function createPool(url: string): Promise<Driver> {
   const { default: pg } = await import("pg");
-  const pool = new pg.Pool({ connectionString: url, max: Number(process.env.DATABASE_POOL_MAX) || 10 });
+  const pool = new pg.Pool({ connectionString: url, max: Number(process.env.DATABASE_POOL_MAX) || (process.env.VERCEL ? 3 : 10) });
   // An idle connection dropped by the server must not take the process down; the pool replaces it.
   pool.on("error", (error) => console.error(`[db] idle connection lost: ${error.message}`));
   const wrap = (c: { query: (s: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }): Db => ({
@@ -147,9 +149,13 @@ export async function platformTransaction<T>(fn: (db: Db) => Promise<T>): Promis
 /** Every tenant-scoped read and write goes through here, so row level security applies. */
 export async function withTenant<T>(tenantId: string, fn: (db: Db) => Promise<T>): Promise<T> {
   const driver = await getDriver();
-  return driver.transaction(async (db) => {
+  const tasks: (() => Promise<void>)[] = [];
+  const result = await driver.transaction(async (db) => {
     await db.query("set local role app_user");
     await db.query("select set_config('app.tenant_id', $1, true)", [tenantId]);
-    return fn(db);
+    return fn({ ...db, afterCommit: (task) => void tasks.push(task) });
   });
+  // Awaited: a serverless function may be frozen as soon as it has responded.
+  for (const task of tasks) await task();
+  return result;
 }

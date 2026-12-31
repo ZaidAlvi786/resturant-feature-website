@@ -1,3 +1,4 @@
+import { onlinePayments } from "@/lib/stripe";
 import { withTenant, type Db } from "@/db/client";
 import { AppError, notFound } from "@/lib/errors";
 import { randomToken } from "@/lib/crypto";
@@ -8,12 +9,12 @@ import { readMenu } from "./menu";
 import { canTransition } from "./order-state";
 import { priceLine, totalsFor } from "./pricing";
 import { audit, readSettings } from "./settings";
-import type { CartLine, OrderStatus, OrderType, PricedLine, Promo, Role, Settings, Totals } from "./types";
+import type { CartLine, OrderStatus, OrderType, PaymentMethod, PricedLine, Promo, Role, Settings, Totals } from "./types";
 
 export interface TableContext { tableId: string; qrId: string }
 export interface OrderRequest {
   type: OrderType; lines: CartLine[]; promoCode?: string; idempotencyKey: string;
-  customerName?: string; customerPhone?: string; deliveryAddress?: string; notes?: string;
+  customerName?: string; customerPhone?: string; deliveryAddress?: string; notes?: string; paymentMethod?: PaymentMethod;
 }
 
 async function findPromo(db: Db, code: string | undefined, subtotal: number, lock: boolean): Promise<Promo | null> {
@@ -55,6 +56,7 @@ export function quoteOrder(tenantId: string, input: { type: OrderType; lines: Ca
 /** `table` comes from the signed QR cookie, never from the request body. */
 export function createOrder(tenantId: string, input: OrderRequest, table: TableContext | null) {
   return withTenant(tenantId, async (db) => {
+    if (input.paymentMethod === "online" && !onlinePayments()) throw new AppError("no_online_payment", "Online card payment isn’t set up here.");
     // Serialises order numbering per tenant, which also makes the duplicate check race-free.
     await db.query(
       `insert into order_counters (tenant_id) values ($1) on conflict (tenant_id) do update set last_number = order_counters.last_number`,
@@ -95,12 +97,12 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     const [order] = await db.query<{ id: string }>(
       `insert into orders (tenant_id, number, type, table_id, table_number, customer_id, customer_name, customer_phone,
         delivery_address, notes, currency, subtotal, discount, service_charge, tax, delivery_fee, total, promo_code,
-        tracking_token, idempotency_key) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
+        tracking_token, idempotency_key, payment_method) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)
        returning id`,
       [tenantId, number, input.type, tableRow?.id ?? null, tableRow?.number ?? null, customerId, input.customerName || null,
         input.customerPhone || null, input.type === "delivery" ? input.deliveryAddress : null, input.notes || null,
         q.settings.currency, t.subtotal, t.discount, t.serviceCharge, t.tax, t.deliveryFee, t.total,
-        q.promo?.code ?? null, trackingToken, input.idempotencyKey]);
+        q.promo?.code ?? null, trackingToken, input.idempotencyKey, input.paymentMethod ?? "cash"]);
     await insertLines(db, tenantId, order.id, q.lines);
     await db.query("insert into order_status_history (tenant_id, order_id, status) values ($1,$2,'pending')", [tenantId, order.id]);
     await db.query("insert into notifications (tenant_id, kind, payload) values ($1,'order.created',$2)",
@@ -128,12 +130,18 @@ export interface OrderView extends Totals {
   currency: string; estimatedMinutes: number | null; statusReason: string | null; createdAt: string;
   items: { name: string; variantName: string | null; quantity: number; lineTotal: number; notes: string | null; modifiers: string[] }[];
   history: { status: OrderStatus; at: string }[];
+  paymentMethod: PaymentMethod; paymentStatus: "unpaid" | "paid";
 }
+
+/** What the status page needs to draw each dish. */
+export interface TrackedDish { name: string; art: string | null; image: string | null; station: string | null; prepMinutes: number | null; layers: string[] }
+export interface TrackedOrder extends OrderView { dishes: TrackedDish[]; onlinePayment: boolean }
 
 const orderColumns = `id, number, type, status, table_number as "tableNumber", customer_name as "customerName",
   customer_phone as "customerPhone", delivery_address as "deliveryAddress", notes, currency, subtotal, discount,
   service_charge as "serviceCharge", tax, delivery_fee as "deliveryFee", total, estimated_minutes as "estimatedMinutes",
-  status_reason as "statusReason", created_at as "createdAt"`;
+  status_reason as "statusReason", created_at as "createdAt",
+  payment_method as "paymentMethod", payment_status as "paymentStatus"`;
 
 async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): Promise<OrderView[]> {
   if (!orders.length) return [];
@@ -162,15 +170,25 @@ export function getTrackedOrder(tenantId: string, token: string) {
     const rows = await db.query<Omit<OrderView, "items" | "history">>(`select ${orderColumns} from orders where tracking_token=$1`, [token]);
     if (!rows.length) throw notFound("Order");
     const [order] = await hydrate(db, rows);
-    return { ...order, customerPhone: null, deliveryAddress: null };
+    // Layers are looked up by group and option name, so a dish renamed since ordering just shows fewer of them.
+    const dishes = await db.query<TrackedDish>(
+      `select i.name, m.art, (select p.url from menu_item_images p where p.item_id=m.id order by p.sort limit 1) as image,
+         m.prep_minutes as "prepMinutes",
+         (select c.station from menu_categories c where c.id=m.category_id) as station,
+         array(select a.layer from order_item_modifiers o
+           join add_on_groups g on g.item_id=m.id and g.name=o.group_name
+           join add_ons a on a.group_id=g.id and a.name=o.name
+           where o.order_item_id=i.id and a.layer is not null order by g.sort, a.sort) as layers
+       from order_items i left join menu_items m on m.id=i.item_id where i.order_id=$1 order by i.sort`, [order.id]);
+    return { ...order, dishes, onlinePayment: onlinePayments(), customerPhone: null, deliveryAddress: null };
   });
 }
 
 export function cancelByCustomer(tenantId: string, token: string) {
   return withTenant(tenantId, async (db) => {
     const [order] = await db.query<{ id: string }>(
-      "update orders set status='cancelled', updated_at=now() where tracking_token=$1 and status='pending' returning id", [token]);
-    if (!order) throw new AppError("too_late", "The restaurant has already started on this order. Please ask a member of staff.", 409);
+      "update orders set status='cancelled', updated_at=now() where tracking_token=$1 and status='pending' and payment_status='unpaid' returning id", [token]);
+    if (!order) throw new AppError("too_late", "The restaurant has already started on this order, or it is paid. Please ask a member of staff.", 409);
     await db.query("insert into order_status_history (tenant_id, order_id, status, note) values ($1,$2,'cancelled','Cancelled by customer')", [tenantId, order.id]);
     await publish(db, { tenantId, orderId: order.id, kind: "order.updated" });
   });

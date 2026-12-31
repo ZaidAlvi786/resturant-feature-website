@@ -25,6 +25,7 @@ export interface Settings {
 }
 export interface Variant { id: string; name: string; priceDelta: number; isDefault: boolean }
 export interface AddOn { id: string; name: string; price: number; layer: string | null; available: boolean }
+export type PaymentMethod = "cash" | "card" | "online";
 export interface AddOnGroup { id: string; name: string; min: number; max: number; options: AddOn[] }
 export interface MenuItem {
   id: string; categoryId: string; slug: string; name: string; description: string;
