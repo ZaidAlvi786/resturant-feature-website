@@ -26,6 +26,9 @@ async function call(path: string, form?: Record<string, string>, idempotencyKey?
 
 export const getSession = (id: string) => call(`checkout/sessions/${encodeURIComponent(id)}`);
 
+/** Closes an unpaid payment page, so it can no longer be used to pay an out-of-date amount. */
+export const expireSession = (id: string) => call(`checkout/sessions/${encodeURIComponent(id)}/expire`, {});
+
 export function createSession(o: { amount: number; currency: string; description: string; returnUrl: string; metadata: Record<string, string>; idempotencyKey: string }) {
   return call("checkout/sessions", {
     mode: "payment",

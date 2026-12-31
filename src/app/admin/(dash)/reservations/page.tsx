@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/Button";
 import { Empty, Loading, Title, useAction, useAdminData } from "@/components/admin/Shell";
 import { ask } from "@/components/Dialog";
 import type { Reservation } from "@/modules/reservations";
@@ -18,10 +19,10 @@ export default function ReservationsPage() {
               {r.note && <span className="text-muted">“{r.note}”</span>}
               <span className="ml-auto rounded-full border border-line px-2 py-0.5 text-xs capitalize">{r.status}</span>
               {r.status === "requested" && <>
-                <button disabled={busy} className="btn btn-primary btn-sm" onClick={() => run("/api/admin/reservations", "PATCH", { id: r.id, status: "confirmed" })}>Confirm</button>
-                <button disabled={busy} className="btn btn-ghost btn-sm" onClick={() => run("/api/admin/reservations", "PATCH", { id: r.id, status: "declined" })}>Decline</button>
+                <Button disabled={busy} variant="primary" size="sm" onClick={() => run("/api/admin/reservations", "PATCH", { id: r.id, status: "confirmed" })}>Confirm</Button>
+                <Button disabled={busy} variant="ghost" size="sm" onClick={() => run("/api/admin/reservations", "PATCH", { id: r.id, status: "declined" })}>Decline</Button>
               </>}
-              {r.status === "confirmed" && <button disabled={busy} className="btn btn-ghost btn-sm" onClick={async () => { if (await ask({ title: "Cancel this booking?", confirm: "Cancel booking", danger: true }) !== null) void run("/api/admin/reservations", "PATCH", { id: r.id, status: "cancelled" }); }}>Cancel</button>}
+              {r.status === "confirmed" && <Button disabled={busy} variant="ghost" size="sm" onClick={async () => { if (await ask({ title: "Cancel this booking?", confirm: "Cancel booking", danger: true }) !== null) void run("/api/admin/reservations", "PATCH", { id: r.id, status: "cancelled" }); }}>Cancel</Button>}
             </li>
           ))}
         </ul>

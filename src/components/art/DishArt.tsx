@@ -2,6 +2,7 @@
 /** Top-down dish renderings (photo cut-outs over drawn bases), composed from layers so the same renderer drives static cards and the live builder.
  *  Art string: "<kind>|<layer>|<layer>..." e.g. "pizza|sauce:tomato|top:basil". */
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useEffect, type JSX } from "react";
 import { burgerFit, burgerImage, burgerParts, type BurgerPart } from "./burger";
 import { Cut, cutouts, type CutoutName } from "./photo";
@@ -219,6 +220,11 @@ export function LayerSwatch({ kind, layer, className }: { kind: string; layer: s
   return <DishArt art={kind} layers={[layer]} className={className} label="" />;
 }
 
+/** Bundled photos go through the image optimiser. Uploads are served per restaurant by our own API, which the optimiser can't reach. */
+export function Photograph({ src, alt, ...props }: Omit<React.ComponentProps<typeof Image>, "width" | "height" | "src"> & { src: string }) {
+  return <Image src={src} alt={alt} width={1000} height={1000} unoptimized={!src.startsWith("/demo/")} {...props} />;
+}
+
 /** Fades a photo in if it is still loading when it appears. Already-loaded ones (and no-script visitors) just show. */
 function fadeIn(el: HTMLImageElement | null) {
   if (!el || el.complete) return;
@@ -226,9 +232,9 @@ function fadeIn(el: HTMLImageElement | null) {
   el.onload = el.onerror = () => { el.style.opacity = ""; };
 }
 
-export function DishImage({ item, className }: { item: { art: string; images: string[]; name: string }; className?: string }) {
+/** `sizes` tells the browser how wide the photo is shown, so it downloads no more than that. */
+export function DishImage({ item, className, sizes = "(min-width: 1024px) 280px, 50vw" }: { item: { art: string; images: string[]; name: string }; className?: string; sizes?: string }) {
   if (item.images[0])
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img ref={fadeIn} src={item.images[0]} alt={item.name} loading="lazy" className={`photo aspect-square rounded-card object-cover ${className ?? ""}`} />;
+    return <Photograph ref={fadeIn} src={item.images[0]} alt={item.name} sizes={sizes} className={`photo aspect-square rounded-card object-cover ${className ?? ""}`} />;
   return <DishArt art={item.art} label={item.name} className={className} />;
 }

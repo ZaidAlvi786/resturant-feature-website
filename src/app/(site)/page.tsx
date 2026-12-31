@@ -1,19 +1,18 @@
+import { cachedMenu, cachedPromos, cachedReviews, cachedSettings } from "@/lib/cached";
 import Link from "next/link";
 import { Fragment } from "react";
-import { DishArt, DishImage } from "@/components/art/DishArt";
+import { DishImage, Photograph } from "@/components/art/DishArt";
+import { LazyDishArt } from "@/components/site/Reveal";
 import { DishCard } from "@/components/menu/DishCard";
 import { HeroDish, Reveal } from "@/components/site/Reveal";
 import { pageTenant } from "@/lib/page";
-import { listPromos, listReviews } from "@/modules/business";
-import { getMenu } from "@/modules/menu";
 import { summarise } from "@/modules/hours";
-import { getSettings } from "@/modules/settings";
 import type { MenuItem } from "@/modules/types";
 
 export default async function Home() {
   const tenant = await pageTenant();
   const [settings, menu, promos, reviews] = await Promise.all([
-    getSettings(tenant.id), getMenu(tenant.id), listPromos(tenant.id, true), listReviews(tenant.id),
+    cachedSettings(tenant.id), cachedMenu(tenant.id), cachedPromos(tenant.id), cachedReviews(tenant.id),
   ]);
   const dishes = menu.items.filter((i) => !i.builder && i.available);
   const featured = menu.items.filter((i) => i.featured).slice(0, 4);
@@ -66,8 +65,7 @@ export default async function Home() {
         </div>
         <div className="settle [animation-delay:500ms] mx-auto w-full max-w-lg overflow-hidden rounded-card">
           {settings.coverUrl
-            // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={settings.coverUrl} alt="" className="drift aspect-square w-full rounded-card object-cover" />
+            ? <Photograph src={settings.coverUrl} alt="" sizes="(min-width: 768px) 512px, 100vw" preload fetchPriority="high" className="drift aspect-square w-full rounded-card object-cover" />
             : hero && <HeroDish art={hero.art} />}
         </div>
       </section>
@@ -77,7 +75,7 @@ export default async function Home() {
           const sample = dishes.find((i) => i.categoryId === c.id);
           return (
             <Link key={c.id} href={`/menu?category=${c.id}`} className="card lift flex shrink-0 items-center gap-3 overflow-hidden py-2 pl-3 pr-6">
-              {sample && <DishImage item={sample} className="h-14 w-14" />}
+              {sample && <DishImage item={sample} sizes="56px" className="h-14 w-14" />}
               <span className="font-display text-lg font-semibold">{c.name}</span>
             </Link>
           );
@@ -104,7 +102,7 @@ export default async function Home() {
               <p className="mt-3 text-muted">{builder.description}</p>
               <Link href={`/build/${builder.slug}`} className="btn btn-primary mt-6">Start building</Link>
             </div>
-            <DishArt art={builder.art} layers={builder.groups.flatMap((g) => g.options.slice(0, g.max > 3 ? 3 : 1).flatMap((o) => o.layer ?? []))} className="mx-auto w-full max-w-sm" />
+            <LazyDishArt art={builder.art} layers={builder.groups.flatMap((g) => g.options.slice(0, g.max > 3 ? 3 : 1).flatMap((o) => o.layer ?? []))} className="mx-auto w-full max-w-sm" />
           </div>
         </Reveal>
       )}
@@ -119,7 +117,7 @@ export default async function Home() {
         </div>
         {chef && (
           <Link href={`/menu?item=${chef.slug}`} className="card lift flex items-center gap-5 overflow-hidden p-5">
-            <DishImage item={chef} className="w-36 shrink-0 sm:w-48" />
+            <DishImage item={chef} sizes="192px" className="w-36 shrink-0 sm:w-48" />
             <div><p className="eyebrow">Chef recommends</p><h3 className="h-display mt-1 text-2xl">{chef.name}</h3><p className="mt-2 text-sm text-muted">{settings.chefNote}</p></div>
           </Link>
         )}
@@ -131,7 +129,7 @@ export default async function Home() {
           {fromThePass.map((d, i) => (
             <Link key={d.id} href={`/menu?item=${d.slug}`} className={`card lift w-60 shrink-0 snap-center overflow-hidden ${i % 2 ? "mt-8" : "mb-8"}`}>
               <figure>
-                <div className="overflow-hidden"><DishImage item={d} className="w-full rounded-none!" /></div>
+                <div className="overflow-hidden"><DishImage item={d} sizes="240px" className="w-full rounded-none!" /></div>
                 <figcaption className="p-3 text-center text-sm text-muted">{d.name}</figcaption>
               </figure>
             </Link>

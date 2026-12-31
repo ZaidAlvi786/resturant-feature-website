@@ -1,4 +1,7 @@
 "use client";
+import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
+import { Field, Input } from "@/components/ui/Field";
 import { useState } from "react";
 import { ask } from "@/components/Dialog";
 import { Empty, Loading, Title, useAdmin, useAdminData } from "@/components/admin/Shell";
@@ -34,18 +37,18 @@ export default function StaffPage() {
     <>
       <Title>Staff</Title>
       <form method="post" onSubmit={add} className="card mb-4 grid gap-3 p-4 sm:grid-cols-4">
-        <label><span className="label">Name</span><input name="name" required maxLength={80} className="field" /></label>
-        <label><span className="label">Email</span><input name="email" type="email" required maxLength={120} className="field" /></label>
-        <label><span className="label">Role</span><select name="role" defaultValue="staff" className="field capitalize">{grantable.map((r) => <option key={r}>{r}</option>)}</select></label>
-        <button className="btn btn-primary self-end" disabled={busy}>Add person</button>
+        <Field label="Name"><Input name="name" required maxLength={80} /></Field>
+        <Field label="Email"><Input name="email" type="email" required maxLength={120} /></Field>
+        <Field label="Role"><Select name="role" defaultValue="staff" className="capitalize" options={grantable.map((r) => ({ value: r, label: <span className="capitalize">{r}</span> }))} /></Field>
+        <Button variant="primary" className="self-end" disabled={busy}>Add person</Button>
       </form>
       {link && (
         <div role="status" className="card mb-4 space-y-2 border-amber-500 p-4 text-sm">
           <p><b>One-time link for {link.who}.</b> Give it to them privately. It works once, expires in 72 hours and won’t be shown again.</p>
           <div className="flex flex-wrap gap-2">
-            <input readOnly aria-label="Password link" value={link.url} className="field flex-1 font-mono text-xs" onFocus={(e) => e.target.select()} />
-            <button type="button" className="btn btn-ghost" onClick={() => navigator.clipboard.writeText(link.url).then(() => setCopied(true)).catch(fail)}>{copied ? "Copied" : "Copy"}</button>
-            <button type="button" className="btn btn-ghost" onClick={() => setLink(null)}>Done</button>
+            <Input readOnly aria-label="Password link" value={link.url} className="flex-1 font-mono text-xs" onFocus={(e) => e.target.select()} />
+            <Button type="button" variant="ghost" onClick={() => navigator.clipboard.writeText(link.url).then(() => setCopied(true)).catch(fail)}>{copied ? "Copied" : "Copy"}</Button>
+            <Button type="button" variant="ghost" onClick={() => setLink(null)}>Done</Button>
           </div>
         </div>
       )}
@@ -58,12 +61,11 @@ export default function StaffPage() {
                 <div className="min-w-48 flex-1"><p className="font-semibold">{m.name}</p><p className="text-xs text-muted">{m.email}{m.pending && " · hasn’t set a password yet"}</p></div>
                 {editable ? (
                   <>
-                    <select aria-label={`Role for ${m.name}`} value={m.role} disabled={busy} className="field !min-h-9 w-auto capitalize"
-                      onChange={async (e) => { const next = e.target.value; if (await ask({ title: `Change ${m.name} to ${next}?`, confirm: "Change role" }) !== null) void run(() => api(`/api/admin/staff/${m.id}`, "PATCH", { role: next })); }}>
-                      {grantable.map((r) => <option key={r}>{r}</option>)}
-                    </select>
-                    {!m.shared && <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => run(() => api<{ link: string }>(`/api/admin/staff/${m.id}/reset`, "POST")).then((r) => show(m.name, r))}>{m.pending ? "New invite link" : "Reset password"}</button>}
-                    <button className="btn btn-ghost btn-sm text-red-700" disabled={busy} onClick={async () => { if (await ask({ title: `Remove ${m.name}?`, body: "They lose access immediately.", confirm: "Remove", danger: true }) !== null) void run(() => api(`/api/admin/staff/${m.id}`, "DELETE")); }}>Remove</button>
+                    <Select aria-label={`Role for ${m.name}`} value={m.role} disabled={busy} className="!min-h-9 !w-auto capitalize"
+                      options={grantable.map((r) => ({ value: r, label: <span className="capitalize">{r}</span> }))}
+                      onValueChange={async (next) => { if (await ask({ title: `Change ${m.name} to ${next}?`, confirm: "Change role" }) !== null) void run(() => api(`/api/admin/staff/${m.id}`, "PATCH", { role: next })); }} />
+                    {!m.shared && <Button variant="ghost" size="sm" disabled={busy} onClick={() => run(() => api<{ link: string }>(`/api/admin/staff/${m.id}/reset`, "POST")).then((r) => show(m.name, r))}>{m.pending ? "New invite link" : "Reset password"}</Button>}
+                    <Button variant="ghost" size="sm" className="text-red-700" disabled={busy} onClick={async () => { if (await ask({ title: `Remove ${m.name}?`, body: "They lose access immediately.", confirm: "Remove", danger: true }) !== null) void run(() => api(`/api/admin/staff/${m.id}`, "DELETE")); }}>Remove</Button>
                   </>
                 ) : <span className="capitalize text-muted">{m.role}</span>}
               </li>

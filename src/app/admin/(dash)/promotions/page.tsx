@@ -1,4 +1,8 @@
 "use client";
+import { Select } from "@/components/ui/Select";
+import { Checkbox } from "@/components/ui/Choice";
+import { Button } from "@/components/ui/Button";
+import { Field, Input } from "@/components/ui/Field";
 import { useState } from "react";
 import { Empty, Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
 import { formatMoney } from "@/lib/money";
@@ -27,16 +31,16 @@ export default function PromotionsPage() {
     <>
       <Title>Promotions</Title>
       <form method="post" onSubmit={add} className="card mb-6 grid gap-3 p-4 sm:grid-cols-3">
-        <label><span className="label">Code</span><input name="code" required minLength={3} maxLength={30} pattern="[A-Za-z0-9]+" className="field uppercase" /></label>
-        <label className="sm:col-span-2"><span className="label">Headline</span><input name="title" required maxLength={80} className="field" /></label>
-        <label><span className="label">Type</span><select className="field" value={kind} onChange={(e) => setKind(e.target.value)}><option value="percent">Percentage off</option><option value="fixed">Amount off</option><option value="bogo">Buy one, get one</option></select></label>
+        <Field label="Code"><Input name="code" required minLength={3} maxLength={30} pattern="[A-Za-z0-9]+" className="uppercase" /></Field>
+        <Field label="Headline" className="sm:col-span-2"><Input name="title" required maxLength={80} /></Field>
+        <Field label="Type"><Select value={kind} onValueChange={setKind} options={[{ value: "percent", label: "Percentage off" }, { value: "fixed", label: "Amount off" }, { value: "bogo", label: "Buy one, get one" }]} /></Field>
         {kind === "bogo"
-          ? <label><span className="label">Item</span><select name="itemId" required className="field">{menu?.items.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>
-          : <label><span className="label">{kind === "percent" ? "Percent" : "Amount"}</span><input name="value" type="number" required min={0.01} max={kind === "percent" ? 100 : undefined} step={kind === "percent" ? 1 : 0.01} className="field" /></label>}
-        <label><span className="label">Minimum order</span><input name="min" type="number" min={0} step="0.01" className="field" /></label>
-        <label><span className="label">Last day (optional)</span><input name="endsAt" type="date" className="field" /></label>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="banner" />Show banner on website</label>
-        <button className="btn btn-primary" disabled={busy}>Create promotion</button>
+          ? <Field label="Item"><Select name="itemId" required options={menu?.items.map((i) => ({ value: i.id, label: i.name })) ?? []} /></Field>
+          : <Field label={<>{kind === "percent" ? "Percent" : "Amount"}</>}><Input name="value" type="number" required min={0.01} max={kind === "percent" ? 100 : undefined} step={kind === "percent" ? 1 : 0.01} /></Field>}
+        <Field label="Minimum order"><Input name="min" type="number" min={0} step="0.01" /></Field>
+        <Field label="Last day (optional)"><Input name="endsAt" type="date" /></Field>
+        <label className="flex items-center gap-2 text-sm"><Checkbox name="banner" />Show banner on website</label>
+        <Button variant="primary" disabled={busy}>Create promotion</Button>
       </form>
       {!data ? <Loading /> : !data.length ? <Empty>No promotions.</Empty> : (
         <ul className="card divide-y divide-line">
@@ -44,7 +48,7 @@ export default function PromotionsPage() {
             <li key={p.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
               <b className="tracking-widest">{p.code}</b><span>{p.title}</span>
               <span className="text-muted">{p.kind === "percent" ? `${p.value}%` : p.kind === "fixed" ? formatMoney(p.value, currency) : "BOGO"} · used {p.usedCount}×</span>
-              <label className="ml-auto flex items-center gap-2"><input type="checkbox" checked={p.active} onChange={(e) => run("/api/admin/promotions", "PATCH", { id: p.id, active: e.target.checked })} />Active</label>
+              <label className="ml-auto flex items-center gap-2"><Checkbox checked={p.active} onCheckedChange={(on) => run("/api/admin/promotions", "PATCH", { id: p.id, active: on === true })} />Active</label>
             </li>
           ))}
         </ul>

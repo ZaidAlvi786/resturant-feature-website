@@ -1,10 +1,14 @@
 "use client";
+import { Button } from "@/components/ui/Button";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import { ask } from "@/components/Dialog";
 import { OrderStage } from "@/components/site/OrderStage";
 import { PaymentBox } from "@/components/site/PaymentBox";
+import { ReadyAlert } from "@/components/site/ReadyAlert";
+import { ReorderButton } from "@/components/site/ReorderButton";
+import { ReviewForm } from "@/components/site/ReviewForm";
 import { api, useApi, useLive } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
 import { statusLabel } from "@/modules/order-state";
@@ -15,7 +19,9 @@ const steps: OrderStatus[] = ["pending", "confirmed", "preparing", "ready", "ser
 
 export function Tracker({ token }: { token: string }) {
   const { data: order, error, reload } = useApi<TrackedOrder>(`/api/orders/${token}`);
-  const connected = useLive(order ? `/api/orders/${token}/stream` : null, reload);
+  // A finished, rejected or cancelled order can't change again, so stop listening.
+  const over = !!order && ["completed", "rejected", "cancelled"].includes(order.status) && !(order.paymentMethod === "online" && order.paymentStatus === "unpaid");
+  const connected = useLive(order && !over ? `/api/orders/${token}/stream` : null, reload);
   const [cancelError, setCancelError] = useState("");
 
   if (!order) return <p className="p-16 text-center text-muted">{error ? error.message : "Loading your order…"}</p>;
@@ -37,9 +43,10 @@ export function Tracker({ token }: { token: string }) {
       <h1 className="h-display text-5xl">Order #{order.number}</h1>
       <motion.p key={order.status} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} aria-live="polite" className="mt-2 text-xl text-accent">{statusLabel(order.status, order.type)}</motion.p>
       {order.estimatedMinutes && !stopped && index >= 1 && index < 3 && <p className="text-sm text-muted">The kitchen estimated {order.estimatedMinutes} minutes from confirmation ({time(at("confirmed"))}).</p>}
-      {!connected && <p role="status" className="mt-2 text-xs text-muted">Reconnecting to live updates…</p>}
+      {!connected && !over && <p role="status" className="mt-2 text-xs text-muted">Reconnecting to live updates…</p>}
 
       <OrderStage order={order} />
+      <ReadyAlert number={order.number} status={order.status} />
 
       {stopped ? (
         <div role="alert" className="card mt-6 border-accent p-5">
@@ -75,9 +82,11 @@ export function Tracker({ token }: { token: string }) {
       </div>
 
       <PaymentBox order={order} token={token} reload={reload} />
+      {(order.status === "served" || order.status === "completed") && <ReviewForm token={token} done={order.reviewed} />}
+      <ReorderButton token={token} className="mt-4 text-center" />
 
       {order.status === "pending" && order.paymentStatus === "unpaid" && (
-        <button className="btn btn-ghost mt-4 w-full" onClick={async () => { if (await ask({ title: "Cancel this order?", body: "The kitchen hasn’t accepted it yet.", confirm: "Cancel order", cancel: "Keep it", danger: true }) !== null) await api(`/api/orders/${token}/cancel`, "POST").then(reload).catch((e) => setCancelError(e.message)); }}>Cancel order</button>
+        <Button variant="ghost" className="mt-4 w-full" onClick={async () => { if (await ask({ title: "Cancel this order?", body: "The kitchen hasn’t accepted it yet.", confirm: "Cancel order", cancel: "Keep it", danger: true }) !== null) await api(`/api/orders/${token}/cancel`, "POST").then(reload).catch((e) => setCancelError(e.message)); }}>Cancel order</Button>
       )}
       {cancelError && <p role="alert" className="mt-2 text-sm text-accent">{cancelError}</p>}
       <p className="mt-4 text-center text-xs text-muted">Keep this page’s link to check back any time.</p>

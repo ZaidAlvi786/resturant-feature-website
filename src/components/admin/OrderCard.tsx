@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/Button";
 import { ask } from "@/components/Dialog";
 import { formatMoney } from "@/lib/money";
 import { allowedNext, statusLabel } from "@/modules/order-state";
@@ -71,12 +72,12 @@ export function OrderCard({ order, onChange }: { order: OrderView; onChange(): v
       <p className="flex flex-wrap items-center gap-2 text-xs">
         <span className={`rounded-full px-2.5 py-1 font-semibold ${paid ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}`}>{paid ? (closed ? "Paid: refund needed" : "Paid") : "Unpaid"}</span>
         <span className="text-muted">{{ cash: "Cash", card: "Card", online: "Online" }[order.paymentMethod]}</span>
-        {canTakeMoney && <button className="btn btn-ghost btn-sm ml-auto" disabled={busy} onClick={takePayment}>Mark paid</button>}
+        {canTakeMoney && <Button variant="ghost" size="sm" className="ml-auto" disabled={busy} onClick={takePayment}>Mark paid</Button>}
       </p>
       <footer className="flex flex-wrap items-center gap-2">
         <b className="mr-auto">{formatMoney(order.total, currency)}</b>
         {allowedNext(order.status, role).map((s) => (
-          <button key={s} disabled={busy} onClick={() => move(s)} className={`btn btn-sm ${s === "rejected" || s === "cancelled" ? "btn-ghost text-red-700" : "btn-primary"}`}>{verbs[s]}</button>
+          <Button key={s} disabled={busy} onClick={() => move(s)} size="sm" className={`${s === "rejected" || s === "cancelled" ? "btn-ghost text-red-700" : "btn-primary"}`}>{verbs[s]}</Button>
         ))}
       </footer>
     </article>

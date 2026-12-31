@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/Button";
 import { useState } from "react";
 import { Empty, Loading, Title, useAdminData } from "@/components/admin/Shell";
 import { formatMoney } from "@/lib/money";
@@ -32,7 +33,7 @@ export default function AnalyticsPage() {
   const money = (v: number) => formatMoney(v, data?.currency ?? "USD");
   return (
     <>
-      <Title actions={<div className="flex gap-1">{[[1, "Today"], [7, "7 days"], [30, "30 days"], [90, "90 days"]].map(([d, label]) => <button key={d} onClick={() => setDays(d as number)} className={`btn btn-sm ${days === d ? "btn-primary" : "btn-ghost"}`}>{label}</button>)}</div>}>Analytics</Title>
+      <Title actions={<div className="flex gap-1">{[[1, "Today"], [7, "7 days"], [30, "30 days"], [90, "90 days"]].map(([d, label]) => <Button key={d} onClick={() => setDays(d as number)} variant={days === d ? "primary" : "ghost"} size="sm">{label}</Button>)}</div>}>Analytics</Title>
       {!data ? <Loading /> : (
         <div className="space-y-6">
           <div className="grid gap-3 sm:grid-cols-3">

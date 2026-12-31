@@ -1,4 +1,7 @@
 "use client";
+import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Field";
 import { useState } from "react";
 import { OrderCard } from "@/components/admin/OrderCard";
 import { Empty, Loading, Title, useAdminData } from "@/components/admin/Shell";
@@ -14,14 +17,12 @@ export default function OrdersPage() {
       <Title>Orders</Title>
       <div className="mb-4 flex flex-wrap gap-2">
         {[["", "All orders"], ["dine_in", "Dine-in"], ["takeaway", "Takeaway"], ["delivery", "Delivery"]].map(([v, label]) => (
-          <button key={v} aria-pressed={filter.type === v} onClick={() => set({ type: v })} className={`btn btn-sm ${filter.type === v ? "btn-primary" : "btn-ghost"}`}>{label}</button>
+          <Button key={v} aria-pressed={filter.type === v} onClick={() => set({ type: v })} variant={filter.type === v ? "primary" : "ghost"} size="sm">{label}</Button>
         ))}
-        <select aria-label="Status" className="field !min-h-9 w-auto" value={filter.status} onChange={(e) => set({ status: e.target.value })}>
-          <option value="">Any status</option>
-          {(["pending", "confirmed", "preparing", "ready", "served", "completed", "rejected", "cancelled"] as const).map((s) => <option key={s} value={s}>{statusLabel(s, "dine_in")}</option>)}
-        </select>
-        <label className="flex items-center gap-1 text-xs text-muted">From<input type="date" className="field !min-h-9" value={filter.from} onChange={(e) => set({ from: e.target.value })} /></label>
-        <label className="flex items-center gap-1 text-xs text-muted">To<input type="date" className="field !min-h-9" value={filter.to} onChange={(e) => set({ to: e.target.value })} /></label>
+        <Select aria-label="Status" className="!min-h-9 !w-auto" value={filter.status} onValueChange={(status) => set({ status })}
+          options={[{ value: "", label: "Any status" }, ...(["pending", "confirmed", "preparing", "ready", "served", "completed", "rejected", "cancelled"] as const).map((s) => ({ value: s, label: statusLabel(s, "dine_in") }))]} />
+        <label className="flex items-center gap-1 text-xs text-muted">From<Input type="date" className="!min-h-9" value={filter.from} onChange={(e) => set({ from: e.target.value })} /></label>
+        <label className="flex items-center gap-1 text-xs text-muted">To<Input type="date" className="!min-h-9" value={filter.to} onChange={(e) => set({ to: e.target.value })} /></label>
       </div>
       {!data ? <Loading /> : !data.length ? <Empty>No orders match these filters.</Empty> : (
         <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">{data.map((o) => <OrderCard key={o.id} order={o} onChange={reload} />)}</div>

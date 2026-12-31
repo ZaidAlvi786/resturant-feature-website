@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/Button";
+import { Field, Input } from "@/components/ui/Field";
 import { useState } from "react";
 import { Title, useAdmin } from "@/components/admin/Shell";
 import { api } from "@/lib/client";
@@ -24,11 +26,11 @@ export default function AccountPage() {
       <Title>My account</Title>
       <form method="post" onSubmit={submit} className="card max-w-sm space-y-4 p-5">
         <h2 className="font-semibold">Change password</h2>
-        <label className="block"><span className="label">Current password</span><input name="current" type="password" autoComplete="current-password" required className="field" /></label>
-        <label className="block"><span className="label">New password (10 characters or more)</span><input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
-        <label className="block"><span className="label">Repeat new password</span><input name="repeat" type="password" autoComplete="new-password" required minLength={10} maxLength={200} className="field" /></label>
+        <Field label="Current password"><Input name="current" type="password" autoComplete="current-password" required /></Field>
+        <Field label="New password (10 characters or more)"><Input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} /></Field>
+        <Field label="Repeat new password"><Input name="repeat" type="password" autoComplete="new-password" required minLength={10} maxLength={200} /></Field>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-        <button className="btn btn-primary">Change password</button>
+        <Button variant="primary">Change password</Button>
         <p className="text-xs text-muted">You’ll be signed out everywhere and asked to sign in again.</p>
       </form>
     </>

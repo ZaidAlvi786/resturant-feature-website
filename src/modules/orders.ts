@@ -3,15 +3,16 @@ import { withTenant, type Db } from "@/db/client";
 import { AppError, notFound } from "@/lib/errors";
 import { randomToken } from "@/lib/crypto";
 import { clock } from "@/lib/clock";
+import { loyaltyFor } from "./customers";
 import { publish } from "./events";
 import { openStatus } from "./hours";
 import { readMenu } from "./menu";
 import { canTransition } from "./order-state";
-import { priceLine, totalsFor } from "./pricing";
+import { mealDealFor, priceLine, totalsFor } from "./pricing";
 import { audit, readSettings } from "./settings";
 import type { CartLine, OrderStatus, OrderType, PaymentMethod, PricedLine, Promo, Role, Settings, Totals } from "./types";
 
-export interface TableContext { tableId: string; qrId: string }
+export interface TableContext { tableId: string; qrId: string; visit?: string | null }
 export interface OrderRequest {
   type: OrderType; lines: CartLine[]; promoCode?: string; idempotencyKey: string;
   customerName?: string; customerPhone?: string; deliveryAddress?: string; notes?: string; paymentMethod?: PaymentMethod;
@@ -36,25 +37,31 @@ function assertOrderingOpen(settings: Settings, type: OrderType) {
   if (!hours.open) throw new AppError("closed", hours.message, 409);
 }
 
-async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: string | undefined, lock: boolean) {
+async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: string | undefined, lock: boolean, customerId: string | null) {
   const settings = await readSettings(db);
   assertOrderingOpen(settings, type);
   const menu = await readMenu(db);
   const priced = lines.map((l) => priceLine(menu, l));
   const subtotal = priced.reduce((s, l) => s + l.lineTotal, 0);
   const promo = await findPromo(db, promoCode, subtotal, lock);
-  return { settings, lines: priced, promo, totals: totalsFor(priced, settings, type, promo) };
+  // Locked while ordering, so two orders at once can't both spend the same loyalty reward.
+  if (lock && customerId) await db.query("select 1 from customers where id=$1 for update", [customerId]);
+  const loyalty = customerId ? await loyaltyFor(db, customerId, settings.loyaltyEvery, settings.loyaltyPercent) : null;
+  const reward = loyalty?.rewardReady ? { label: "Loyalty reward", amount: Math.round((subtotal * loyalty.percent) / 100) } : null;
+  const offers = [{ label: "Meal deal", amount: mealDealFor(priced, settings.mealDealPercent) }, ...(reward ? [reward] : [])];
+  const totals = totalsFor(priced, settings, type, promo, offers);
+  return { settings, lines: priced, promo, totals, usedPromo: !!promo && totals.discountLabel === promo.title, usedReward: totals.discountLabel === "Loyalty reward" };
 }
 
-export function quoteOrder(tenantId: string, input: { type: OrderType; lines: CartLine[]; promoCode?: string }) {
+export function quoteOrder(tenantId: string, input: { type: OrderType; lines: CartLine[]; promoCode?: string }, customerId: string | null = null) {
   return withTenant(tenantId, async (db) => {
-    const q = await price(db, input.type, input.lines, input.promoCode, false);
+    const q = await price(db, input.type, input.lines, input.promoCode, false, customerId);
     return { lines: q.lines, totals: q.totals, currency: q.settings.currency, promo: q.promo && { code: q.promo.code, title: q.promo.title } };
   });
 }
 
 /** `table` comes from the signed QR cookie, never from the request body. */
-export function createOrder(tenantId: string, input: OrderRequest, table: TableContext | null) {
+export function createOrder(tenantId: string, input: OrderRequest, table: TableContext | null, account: string | null = null) {
   return withTenant(tenantId, async (db) => {
     if (input.paymentMethod === "online" && !onlinePayments()) throw new AppError("no_online_payment", "Online card payment isn’t set up here.");
     // Serialises order numbering per tenant, which also makes the duplicate check race-free.
@@ -77,11 +84,19 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     }
     if (input.type === "delivery" && !input.deliveryAddress) throw new AppError("address_required", "Add a delivery address.");
 
-    const q = await price(db, input.type, input.lines, input.promoCode, true);
-    if (q.promo && q.totals.discount > 0) await db.query("update promotions set used_count = used_count + 1 where code=$1", [q.promo.code]);
+    // A cap on orders the restaurant hasn't answered yet, so one number can't flood the kitchen screen.
+    if (input.type !== "dine_in") {
+      const [{ waiting }] = await db.query<{ waiting: number }>(
+        `select count(*)::int as waiting from orders where status='pending' and payment_status='unpaid'
+         and regexp_replace(customer_phone, '[^0-9]', '', 'g') = regexp_replace($1, '[^0-9]', '', 'g')`, [input.customerPhone]);
+      if (waiting >= 5) throw new AppError("too_many", "You have several orders waiting already. Please call us before adding more.", 409);
+    }
 
-    let customerId: string | null = null;
-    if (input.customerPhone && input.customerName) {
+    const q = await price(db, input.type, input.lines, input.promoCode, true, account);
+    if (q.promo && q.usedPromo) await db.query("update promotions set used_count = used_count + 1 where code=$1", [q.promo.code]);
+
+    let customerId = account;
+    if (!customerId && input.customerPhone && input.customerName) {
       // Never overwrite an existing customer's details from an unverified phone number.
       const [c] = await db.query<{ id: string }>(
         `insert into customers (tenant_id, name, phone) values ($1,$2,$3)
@@ -97,12 +112,12 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     const [order] = await db.query<{ id: string }>(
       `insert into orders (tenant_id, number, type, table_id, table_number, customer_id, customer_name, customer_phone,
         delivery_address, notes, currency, subtotal, discount, service_charge, tax, delivery_fee, total, promo_code,
-        tracking_token, idempotency_key, payment_method) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)
+        tracking_token, idempotency_key, payment_method, discount_label, loyalty_reward, visit_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24)
        returning id`,
       [tenantId, number, input.type, tableRow?.id ?? null, tableRow?.number ?? null, customerId, input.customerName || null,
         input.customerPhone || null, input.type === "delivery" ? input.deliveryAddress : null, input.notes || null,
         q.settings.currency, t.subtotal, t.discount, t.serviceCharge, t.tax, t.deliveryFee, t.total,
-        q.promo?.code ?? null, trackingToken, input.idempotencyKey, input.paymentMethod ?? "cash"]);
+        q.usedPromo ? q.promo!.code : null, trackingToken, input.idempotencyKey, input.paymentMethod ?? "cash", t.discountLabel, q.usedReward, (input.type === "dine_in" && table?.visit) || null]);
     await insertLines(db, tenantId, order.id, q.lines);
     await db.query("insert into order_status_history (tenant_id, order_id, status) values ($1,$2,'pending')", [tenantId, order.id]);
     await db.query("insert into notifications (tenant_id, kind, payload) values ($1,'order.created',$2)",
@@ -135,10 +150,10 @@ export interface OrderView extends Totals {
 
 /** What the status page needs to draw each dish. */
 export interface TrackedDish { name: string; art: string | null; image: string | null; station: string | null; prepMinutes: number | null; layers: string[] }
-export interface TrackedOrder extends OrderView { dishes: TrackedDish[]; onlinePayment: boolean }
+export interface TrackedOrder extends OrderView { dishes: TrackedDish[]; onlinePayment: boolean; reviewed: boolean }
 
 const orderColumns = `id, number, type, status, table_number as "tableNumber", customer_name as "customerName",
-  customer_phone as "customerPhone", delivery_address as "deliveryAddress", notes, currency, subtotal, discount,
+  customer_phone as "customerPhone", delivery_address as "deliveryAddress", notes, currency, subtotal, discount, discount_label as "discountLabel",
   service_charge as "serviceCharge", tax, delivery_fee as "deliveryFee", total, estimated_minutes as "estimatedMinutes",
   status_reason as "statusReason", created_at as "createdAt",
   payment_method as "paymentMethod", payment_status as "paymentStatus"`;
@@ -180,7 +195,8 @@ export function getTrackedOrder(tenantId: string, token: string) {
            join add_ons a on a.group_id=g.id and a.name=o.name
            where o.order_item_id=i.id and a.layer is not null order by g.sort, a.sort) as layers
        from order_items i left join menu_items m on m.id=i.item_id where i.order_id=$1 order by i.sort`, [order.id]);
-    return { ...order, dishes, onlinePayment: onlinePayments(), customerPhone: null, deliveryAddress: null };
+    const [review] = await db.query("select 1 from reviews where order_id=$1", [order.id]);
+    return { ...order, dishes, reviewed: !!review, onlinePayment: onlinePayments(), customerPhone: null, deliveryAddress: null };
   });
 }
 

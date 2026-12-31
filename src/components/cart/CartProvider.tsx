@@ -1,4 +1,6 @@
 "use client";
+import { Stepper } from "@/components/ui/Choice";
+import { Button } from "@/components/ui/Button";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -90,7 +92,7 @@ export function CartProvider({ children, currency, tableNumber }: { children: Re
                 onClick={(e) => e.stopPropagation()} className="ml-auto flex h-full w-full max-w-md flex-col bg-bg text-ink">
                 <header className="flex items-center justify-between border-b border-line p-4">
                   <h2 className="h-display text-2xl">Your order</h2>
-                  <button className="btn btn-ghost btn-sm" onClick={() => setDrawer(false)}>Close</button>
+                  <Button variant="ghost" size="sm" onClick={() => setDrawer(false)}>Close</Button>
                 </header>
                 <div className="flex-1 space-y-3 overflow-y-auto p-4">
                   {!lines.length && <p className="py-16 text-center text-muted">Nothing here yet.</p>}
@@ -123,11 +125,7 @@ export function CartLines() {
             {l.notes && <p className="text-xs italic text-muted">“{l.notes}”</p>}
             <p className="mt-1 text-sm">{formatMoney(l.preview * l.quantity, currency)}</p>
           </div>
-          <div className="flex items-center gap-2">
-            <button aria-label={`One less ${l.name}`} className="btn btn-ghost btn-sm" onClick={() => setQuantity(l.key, l.quantity - 1)}>−</button>
-            <span className="w-5 text-center text-sm font-semibold">{l.quantity}</span>
-            <button aria-label={`One more ${l.name}`} className="btn btn-ghost btn-sm" onClick={() => setQuantity(l.key, l.quantity + 1)}>+</button>
-          </div>
+          <Stepper label={l.name} value={l.quantity} onChange={(q) => setQuantity(l.key, q)} />
         </div>
       ))}
     </>

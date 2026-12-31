@@ -15,10 +15,10 @@ async function post(url: string, headers: Record<string, string>, payload: unkno
   if (!res.ok) throw new Error(`Mail service responded ${res.status}: ${(await res.text().catch(() => "")).slice(0, 200)}`);
 }
 
-export async function sendMail(message: { to: string; subject: string; text: string }) {
+export async function sendMail({ fromName, ...message }: { to: string; subject: string; text: string; fromName?: string }) {
   if (brevoReady())
     return post("https://api.brevo.com/v3/smtp/email", { "api-key": process.env.BREVO_API_KEY!, Accept: "application/json" }, {
-      sender: { email: process.env.MAIL_FROM, name: process.env.MAIL_FROM_NAME || "Staff accounts" },
+      sender: { email: process.env.MAIL_FROM, name: fromName || process.env.MAIL_FROM_NAME || "Staff accounts" },
       to: [{ email: message.to }],
       subject: message.subject,
       textContent: message.text,

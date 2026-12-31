@@ -1,5 +1,6 @@
 "use client";
 /** The live composer: ingredients land on the dish while a kitchen ticket keeps the running price. */
+import { Button } from "@/components/ui/Button";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
@@ -39,7 +40,7 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
         </div>
         <div className="flex gap-1 rounded-card border border-line p-1">
           {item.variants.map((v) => (
-            <button key={v.id} aria-pressed={v.id === s.variantId} onClick={() => s.setVariant(v.id)} className={`btn btn-sm ${v.id === s.variantId ? "btn-primary" : ""}`}>{v.name}</button>
+            <Button key={v.id} aria-pressed={v.id === s.variantId} onClick={() => s.setVariant(v.id)} variant={v.id === s.variantId ? "primary" : "plain"} size="sm">{v.name}</Button>
           ))}
         </div>
       </div>
@@ -56,9 +57,9 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
             {item.groups.map((g, i) => {
               const n = g.options.filter((o) => s.chosen.includes(o.id)).length;
               return (
-                <button key={g.id} onClick={() => setStep(i)} aria-current={i === step} className={`btn btn-sm shrink-0 ${i === step ? "bg-ink text-bg" : "btn-ghost"}`}>
+                <Button key={g.id} onClick={() => setStep(i)} aria-current={i === step} size="sm" className={`shrink-0 ${i === step ? "bg-ink text-bg" : "btn-ghost"}`}>
                   {g.name}{n > 0 && <span className="rounded-full bg-accent px-1.5 text-accent-ink">{n}</span>}
-                </button>
+                </Button>
               );
             })}
           </nav>
@@ -78,7 +79,7 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
                   );
                 })}
               </div>
-              {step < item.groups.length - 1 && <button className="btn btn-ghost mt-3 w-full" onClick={() => setStep(step + 1)}>Next: {item.groups[step + 1].name}</button>}
+              {step < item.groups.length - 1 && <Button variant="ghost" className="mt-3 w-full" onClick={() => setStep(step + 1)}>Next: {item.groups[step + 1].name}</Button>}
             </motion.div>
           </AnimatePresence>
         </section>
@@ -101,10 +102,10 @@ export function Builder({ item, currency }: { item: MenuItem; currency: string }
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 p-3">
         <div className="mx-auto flex max-w-xl gap-3">
-          <button className="btn btn-primary flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={order}>
+          <Button variant="primary" className="flex-1 justify-between" disabled={!item.available || !!s.missing} onClick={order}>
             <span>{!item.available ? "Sold out" : s.missing ? `Choose your ${s.missing.name.toLowerCase()}` : needsLid ? lid : "Add to order"}</span>
             <motion.span key={s.unit} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{formatMoney(s.unit, currency)}</motion.span>
-          </button>
+          </Button>
         </div>
       </div>
     </div>

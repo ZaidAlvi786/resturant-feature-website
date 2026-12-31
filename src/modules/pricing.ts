@@ -48,6 +48,7 @@ export function priceLine(menu: Menu, line: CartLine): PricedLine {
     notes: line.notes?.trim() || null,
     modifiers,
     prepMinutes: item.prepMinutes,
+    course: menu.categories.find((c) => c.id === item.categoryId)?.course ?? "main",
   };
 }
 
@@ -63,16 +64,34 @@ export function discountFor(lines: PricedLine[], subtotal: number, promo: Promo 
   return units.slice(0, Math.floor(units.length / 2)).reduce((s, p) => s + p, 0);
 }
 
+/** Percent off each complete main + side + drink, taking the dearest of each first. */
+export function mealDealFor(lines: PricedLine[], percent: number): number {
+  if (!percent) return 0;
+  const units = (course: PricedLine["course"]) => lines.filter((l) => l.course === course)
+    .flatMap((l) => Array<number>(l.quantity).fill(l.unitPrice)).sort((a, b) => b - a);
+  const [mains, sides, drinks] = [units("main"), units("side"), units("drink")];
+  const meals = Math.min(mains.length, sides.length, drinks.length);
+  const value = [mains, sides, drinks].reduce((sum, list) => sum + list.slice(0, meals).reduce((s, p) => s + p, 0), 0);
+  return Math.round((value * percent) / 100);
+}
+
+export interface Offer { label: string; amount: number }
+
 export function totalsFor(
   lines: PricedLine[],
   settings: Pick<Settings, "taxBps" | "serviceBps" | "deliveryFee">,
   type: OrderType,
   promo: Promo | null,
+  offers: Offer[] = [],
 ): Totals {
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
-  const discount = discountFor(lines, subtotal, promo);
+  // Offers don't stack: the guest gets whichever single one is worth most.
+  const best = [{ label: promo?.title ?? "", amount: discountFor(lines, subtotal, promo) }, ...offers]
+    .reduce((a, b) => (b.amount > a.amount ? b : a));
+  const discount = Math.min(best.amount, subtotal);
+  const discountLabel = discount > 0 ? best.label : null;
   const serviceCharge = type === "dine_in" ? bps(subtotal - discount, settings.serviceBps) : 0;
   const deliveryFee = type === "delivery" ? settings.deliveryFee : 0;
   const tax = bps(subtotal - discount + serviceCharge + deliveryFee, settings.taxBps);
-  return { subtotal, discount, serviceCharge, deliveryFee, tax, total: subtotal - discount + serviceCharge + deliveryFee + tax };
+  return { subtotal, discount, discountLabel, serviceCharge, deliveryFee, tax, total: subtotal - discount + serviceCharge + deliveryFee + tax };
 }
