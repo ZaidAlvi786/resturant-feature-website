@@ -314,4 +314,11 @@ export async function seed(db: Db) {
 
   await addCustomisations(db);
   await addDemoPhotos(db);
+  await setCourses(db);
+  await db.query("update restaurant_settings set meal_deal_percent=10, loyalty_every=8");
 }
+
+/** The same sorting the migration applies to an existing menu. */
+const setCourses = (db: Db) => db.query(`update menu_categories set course = case
+  when station = 'bar' then 'drink' when lower(name) in ('fries','sides','salads','small plates') then 'side'
+  when lower(name) in ('desserts','sweets') then 'dessert' else 'main' end`);

@@ -62,6 +62,11 @@ export function createReservation(tenantId: string, r: Omit<Reservation, "id" | 
     const slot = (await availability(db, settings, r.date, r.guests)).find((s) => s.time === r.time);
     if (!slot) throw new AppError("closed", "We don't take bookings at that date and time. Choose one of the listed times.", 409);
     if (!slot.available) throw new AppError("fully_booked", "That time is fully booked. Please choose another.", 409);
+    // Unanswered requests hold seats, so one number can't be used to fill the room.
+    const [{ waiting }] = await db.query<{ waiting: number }>(
+      `select count(*)::int as waiting from reservations where status='requested' and date >= current_date
+       and regexp_replace(phone, '[^0-9]', '', 'g') = regexp_replace($1, '[^0-9]', '', 'g')`, [r.phone]);
+    if (waiting >= 3) throw new AppError("too_many", "You already have requests waiting for a reply. Please call us.", 409);
     const [row] = await db.query<{ id: string }>(
       "insert into reservations (tenant_id, name, phone, date, time, guests, note) values ($1,$2,$3,$4,$5,$6,$7) returning id",
       [tenantId, r.name, r.phone, r.date, r.time, r.guests, r.note || null]);

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { DialogHost } from "@/components/Dialog";
+import { TableRequests } from "@/components/admin/TableRequests";
 import { api, useLive } from "@/lib/client";
 import type { Role } from "@/modules/types";
 
@@ -21,6 +22,7 @@ const nav: [string, string, Role[]][] = [
   ["/admin/reservations", "Reservations", ["owner", "manager", "staff"]],
   ["/admin/promotions", "Promotions", ["owner", "manager"]],
   ["/admin/analytics", "Analytics", ["owner", "manager"]],
+  ["/admin/reviews", "Reviews", ["owner", "manager"]],
   ["/admin/staff", "Staff", ["owner", "manager"]],
   ["/admin/settings", "Settings", ["owner", "manager"]],
   ["/admin/account", "My account", ["owner", "manager", "staff", "kitchen"]],
@@ -52,6 +54,7 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
     setRevision((r) => r + 1);
     if (kind === "order.created") { setNotice({ text: "New order received" }); chime(); }
     if (kind === "reservation.created") setNotice({ text: "New reservation request" });
+    if (kind === "table.request") chime();
   });
   useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 5000); return () => clearTimeout(t); }, [notice]);
 
@@ -83,7 +86,7 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
             <Button variant="ghost" size="sm" onClick={() => api("/api/auth/logout", "POST").then(() => location.assign("/admin/login")).catch(fail)}>Sign out</Button>
           </div>
         </aside>
-        <main className="min-w-0 flex-1 p-4 lg:p-8">{children}</main>
+        <main className="min-w-0 flex-1 p-4 lg:p-8">{staff.role !== "kitchen" && <TableRequests />}{children}</main>
         <DialogHost />
         <AnimatePresence>
           {notice && (

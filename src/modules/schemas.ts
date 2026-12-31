@@ -46,6 +46,12 @@ export const forgotInput = z.object({ email });
 export const setPasswordInput = z.object({ token: z.string().min(20).max(100), password: newPassword });
 export const changePasswordInput = z.object({ current: z.string().min(1).max(200), password: newPassword });
 
+const person = { name: text(80).min(1), phone: text(30).optional() };
+export const signUpInput = z.object({ ...person, email, password: newPassword });
+export const profileInput = z.object(person);
+export const serviceInput = z.object({ kind: z.enum(["waiter", "bill"]), note: text(120).optional() });
+export const reviewInput = z.object({ rating: z.number().int().min(1).max(5), body: text(600).min(2), author: text(40).optional() });
+
 /** An uploaded image, or a bundled demo photo. Never an external address. */
 const imagePath = z.string().regex(/^\/(api\/uploads|demo)\/[\w./-]+$/);
 
@@ -123,6 +129,9 @@ export const settingsInput = z.object({
   diningMinutes: z.number().int().min(30).max(300),
   seatCapacity: z.number().int().min(1).max(2000).nullable(),
   maxParty: z.number().int().min(1).max(30),
+  mealDealPercent: z.number().int().min(0).max(50),
+  loyaltyEvery: z.number().int().min(0).max(50),
+  loyaltyPercent: z.number().int().min(1).max(100),
   logoUrl: imagePath.nullable(),
   coverUrl: imagePath.nullable(),
 });

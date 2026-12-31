@@ -8,7 +8,8 @@ const columns = `name, tagline, story, chef_note as "chefNote", address, phone, 
   reservations_enabled as "reservationsEnabled", ordering_paused as "orderingPaused",
   hours, socials, theme, logo_url as "logoUrl", cover_url as "coverUrl",
   schedule, closed_dates as "closedDates", last_order_minutes as "lastOrderMinutes", slot_minutes as "slotMinutes",
-  dining_minutes as "diningMinutes", seat_capacity as "seatCapacity", max_party as "maxParty"`;
+  dining_minutes as "diningMinutes", seat_capacity as "seatCapacity", max_party as "maxParty",
+  meal_deal_percent as "mealDealPercent", loyalty_every as "loyaltyEvery", loyalty_percent as "loyaltyPercent"`;
 
 export async function readSettings(db: Db): Promise<Settings> {
   const [row] = await db.query<Settings>(`select ${columns} from restaurant_settings`);
@@ -24,12 +25,13 @@ export function updateSettings(tenantId: string, userId: string, s: Settings) {
        currency=$8, timezone=$9, tax_bps=$10, service_bps=$11, delivery_fee=$12, dine_in_enabled=$13,
        takeaway_enabled=$14, delivery_enabled=$15, reservations_enabled=$16, ordering_paused=$17,
        hours=$18, socials=$19, theme=$20, logo_url=$21, cover_url=$22, schedule=$23, closed_dates=$24, last_order_minutes=$25,
-       slot_minutes=$26, dining_minutes=$27, seat_capacity=$28, max_party=$29, updated_at=now()`,
+       slot_minutes=$26, dining_minutes=$27, seat_capacity=$28, max_party=$29,
+       meal_deal_percent=$30, loyalty_every=$31, loyalty_percent=$32, updated_at=now()`,
       [s.name, s.tagline, s.story, s.chefNote, s.address, s.phone, s.email, s.currency, s.timezone, s.taxBps,
         s.serviceBps, s.deliveryFee, s.dineInEnabled, s.takeawayEnabled, s.deliveryEnabled, s.reservationsEnabled,
         s.orderingPaused, JSON.stringify(s.hours), JSON.stringify(s.socials), JSON.stringify(s.theme), s.logoUrl, s.coverUrl,
         s.schedule && JSON.stringify(s.schedule), JSON.stringify(s.closedDates), s.lastOrderMinutes, s.slotMinutes,
-        s.diningMinutes, s.seatCapacity, s.maxParty],
+        s.diningMinutes, s.seatCapacity, s.maxParty, s.mealDealPercent, s.loyaltyEvery, s.loyaltyPercent],
     );
     await audit(db, tenantId, userId, "settings.update", "restaurant_settings", tenantId);
   });

@@ -4,3 +4,8 @@ export function passwordLink(req: Request, token: string) {
   const proto = process.env.NODE_ENV === "production" ? "https" : "http";
   return `${proto}://${req.headers.get("host")}/admin/set-password#token=${token}`;
 }
+
+export function customerResetLink(req: Request, token: string) {
+  const proto = process.env.NODE_ENV === "production" ? "https" : "http";
+  return `${proto}://${req.headers.get("host")}/account/reset#token=${token}`;
+}

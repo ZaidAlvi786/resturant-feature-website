@@ -12,6 +12,7 @@ import { pageTenant } from "@/lib/page";
 import { openStatus } from "@/modules/hours";
 import { currentTable } from "@/lib/table-session";
 import type { Theme } from "@/modules/types";
+import { currentCustomer } from "@/lib/customer-session";
 
 const fonts = { fraunces: '"Fraunces Variable", serif', bricolage: '"Bricolage Grotesque Variable", sans-serif', inter: '"Inter Variable", sans-serif' };
 // Native controls (date pickers, scrollbars) follow the brand background.
@@ -29,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const tenant = await pageTenant();
-  const [settings, table] = await Promise.all([cachedSettings(tenant.id), currentTable(tenant.id)]);
+  const [settings, table, customer] = await Promise.all([cachedSettings(tenant.id), currentTable(tenant.id), currentCustomer(tenant.id)]);
   const hours = openStatus(settings, clock.now());
   return (
     <div className="themed" style={themeVars(settings.theme)}>
@@ -38,7 +39,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <Progress />
         <SmoothScroll />
         <DialogHost />
-        <Header name={settings.name} logoUrl={settings.logoUrl} tableNumber={table?.number ?? null} />
+        <Header name={settings.name} logoUrl={settings.logoUrl} tableNumber={table?.number ?? null} signedIn={!!customer} />
         {settings.orderingPaused && <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-accent-ink">Online ordering is paused. Please ask a member of staff.</p>}
         {!settings.orderingPaused && !hours.open && <p role="status" className="border-b border-line bg-surface px-4 py-2 text-center text-sm">{hours.message} You can still browse the menu.</p>}
         <main>{children}</main>
@@ -48,6 +49,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <div className="text-muted"><p>{settings.address}</p><p><a href={`tel:${settings.phone}`}>{settings.phone}</a></p><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p></div>
             <nav className="flex flex-col gap-1 text-muted">
               <Link href="/menu">Menu</Link>
+              <Link href="/account">{customer ? "Your account" : "Sign in or sign up"}</Link>
               {settings.reservationsEnabled && <Link href="/reserve">Reserve a table</Link>}
               {Object.entries(settings.socials).map(([name, url]) => <a key={name} href={url} rel="noopener noreferrer" target="_blank" className="capitalize">{name}</a>)}
               <Link href="/admin">Staff sign in</Link>

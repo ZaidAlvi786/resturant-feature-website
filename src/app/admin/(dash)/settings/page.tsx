@@ -45,7 +45,7 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const number = (key: "taxBps" | "serviceBps" | "deliveryFee", label: string) => (
     <Field label={<>{label}</>}><Input type="number" min={0} step="0.01"  defaultValue={s[key] / 100} onChange={(e) => set(key, Math.round(Number(e.target.value) * 100))} /></Field>
   );
-  const whole = (key: "lastOrderMinutes" | "diningMinutes" | "maxParty", label: string) => (
+  const whole = (key: "lastOrderMinutes" | "diningMinutes" | "maxParty" | "mealDealPercent" | "loyaltyEvery" | "loyaltyPercent", label: string) => (
     <Field label={<>{label}</>}><Input type="number" min={0} required  value={s[key]} onChange={(e) => set(key, Number(e.target.value))} /></Field>
   );
   const area = (label: string, value: string, onChange: (v: string) => void) => (
@@ -81,6 +81,9 @@ function SettingsForm({ initial }: { initial: Settings }) {
         <h2 className="font-semibold sm:col-span-2">Money and ordering</h2>
         {text("currency", "Currency (ISO code)")}{text("timezone", "Time zone (e.g. Europe/London)")}
         {number("taxBps", "Tax %")}{number("serviceBps", "Dine-in service charge %")}{number("deliveryFee", "Delivery fee")}
+        {whole("mealDealPercent", "Meal deal: % off a main, side and drink (0 = off)")}
+        {whole("loyaltyEvery", "Loyalty reward after this many orders (0 = off)")}
+        {whole("loyaltyPercent", "Loyalty reward: % off")}
         <div className="flex flex-wrap gap-4 text-sm sm:col-span-2">
           {([["dineInEnabled", "Dine-in"], ["takeawayEnabled", "Takeaway"], ["deliveryEnabled", "Delivery"], ["reservationsEnabled", "Reservations"], ["orderingPaused", "Pause all ordering"]] as const).map(([k, label]) => (
             <label key={k} className="flex items-center gap-2"><Checkbox checked={s[k]} onCheckedChange={(on) => set(k, on === true)} />{label}</label>

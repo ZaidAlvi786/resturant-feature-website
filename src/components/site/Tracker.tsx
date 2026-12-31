@@ -6,6 +6,9 @@ import { useState } from "react";
 import { ask } from "@/components/Dialog";
 import { OrderStage } from "@/components/site/OrderStage";
 import { PaymentBox } from "@/components/site/PaymentBox";
+import { ReadyAlert } from "@/components/site/ReadyAlert";
+import { ReorderButton } from "@/components/site/ReorderButton";
+import { ReviewForm } from "@/components/site/ReviewForm";
 import { api, useApi, useLive } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
 import { statusLabel } from "@/modules/order-state";
@@ -43,6 +46,7 @@ export function Tracker({ token }: { token: string }) {
       {!connected && !over && <p role="status" className="mt-2 text-xs text-muted">Reconnecting to live updates…</p>}
 
       <OrderStage order={order} />
+      <ReadyAlert number={order.number} status={order.status} />
 
       {stopped ? (
         <div role="alert" className="card mt-6 border-accent p-5">
@@ -78,6 +82,8 @@ export function Tracker({ token }: { token: string }) {
       </div>
 
       <PaymentBox order={order} token={token} reload={reload} />
+      {(order.status === "served" || order.status === "completed") && <ReviewForm token={token} done={order.reviewed} />}
+      <ReorderButton token={token} className="mt-4 text-center" />
 
       {order.status === "pending" && order.paymentStatus === "unpaid" && (
         <Button variant="ghost" className="mt-4 w-full" onClick={async () => { if (await ask({ title: "Cancel this order?", body: "The kitchen hasn’t accepted it yet.", confirm: "Cancel order", cancel: "Keep it", danger: true }) !== null) await api(`/api/orders/${token}/cancel`, "POST").then(reload).catch((e) => setCancelError(e.message)); }}>Cancel order</Button>

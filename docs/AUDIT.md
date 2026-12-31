@@ -23,7 +23,16 @@
 | SQL parameters, tenant row-level security, scrypt passwords, signed httpOnly cookies, origin check, upload type check, webhook signature | Checked, no change |
 | Demo staff, kitchen and owner accounts share one password | **Open**: change before real use |
 | `/burger-demo` is public | Open: delete when no longer wanted |
-| Sign-in limit is per address only | Open |
+| Sign-in limit was per address only, so many addresses could guess one account | Fixed: also 10 tries per account per 15 minutes |
+| Password reset emails could be sent repeatedly to one inbox | Fixed: 3 per address per hour |
+| One phone number could fill the booking book or the order screen | Fixed: caps on unanswered requests (3 bookings, 5 orders) |
+| A `null` origin caused a server error; large bodies were read before being refused | Fixed |
+| No HSTS header of our own | Fixed |
+| Someone can lock an account out of signing in for 15 minutes by guessing at it | Accepted: password reset still works |
+| No CAPTCHA or phone check, so changing numbers still allows fake orders and bookings | **Open** |
+| Customer email addresses are not verified, and sign up reveals whether one is registered | Open: needs working email first |
+| Staff have no two-step sign-in | Open |
+| A photo of a table QR code can be used away from the table | Open: issue a new code under Tables & QR if abused |
 
 ## Code and architecture
 - Modules hold the business rules; routes stay thin; prices are computed only on the server. Keep this.
@@ -31,6 +40,8 @@
 - No automated browser tests: the screens are only checked by hand.
 
 ## Feature ideas
+Items 1 to 6 were built on 31 December 2026 (stamps are tied to customer accounts).
+
 1. Reorder from a previous order, and "your usual".
 2. Upsells in the cart ("add fries and a drink"), with meal deals.
 3. Order-ready alerts by browser notification or SMS.

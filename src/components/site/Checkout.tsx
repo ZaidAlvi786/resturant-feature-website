@@ -8,11 +8,15 @@ import { useEffect, useRef, useState } from "react";
 import { CartLines, useCart } from "@/components/cart/CartProvider";
 import { api } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
-import type { OrderType, PaymentMethod, Totals } from "@/modules/types";
+import type { Course, OrderType, PaymentMethod, Totals } from "@/modules/types";
+import { Upsells, type Suggestion } from "@/components/site/Upsells";
 
 const labels: Record<OrderType, string> = { dine_in: "Dine in", takeaway: "Pickup", delivery: "Delivery" };
 
-export function Checkout({ enabled, online }: { enabled: Record<OrderType, boolean>; online: boolean }) {
+export function Checkout({ enabled, online, account, suggestions, courses, mealDeal }: {
+  enabled: Record<OrderType, boolean>; online: boolean; account: { name: string; phone: string } | null;
+  suggestions: Suggestion[]; courses: Record<string, Course>; mealDeal: number;
+}) {
   const router = useRouter();
   const { lines, ready, currency, tableNumber, clear } = useCart();
   const types = (Object.keys(labels) as OrderType[]).filter((t) => enabled[t] && (t !== "dine_in" || tableNumber));
@@ -76,14 +80,17 @@ export function Checkout({ enabled, online }: { enabled: Record<OrderType, boole
   const row = (label: string, value: number, show = value !== 0) => show && <div className="flex justify-between"><dt className="text-muted">{label}</dt><dd>{formatMoney(value, currency)}</dd></div>;
   return (
     <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 md:grid-cols-2">
-      <section className="space-y-3"><h1 className="h-display text-4xl">Review your order</h1><CartLines /><Link href="/menu" className="inline-block text-sm text-muted">+ Add more</Link></section>
+      <section className="space-y-3"><h1 className="h-display text-4xl">Review your order</h1><CartLines /><Link href="/menu" className="inline-block text-sm text-muted">+ Add more</Link>
+        <Upsells suggestions={suggestions} courses={courses} mealDeal={mealDeal} />
+        {!account && <p className="text-sm text-muted"><Link href="/account" className="underline">Sign in</Link> to save this order and collect rewards.</p>}
+      </section>
       <form method="post" onSubmit={submit} className="card space-y-4 self-start p-5">
         <div role="group" aria-label="Order type" className="flex gap-2">
           {types.map((t) => <Button type="button" key={t} aria-pressed={t === type} onClick={() => setType(t)} variant={t === type ? "primary" : "ghost"} size="sm" className="flex-1">{labels[t]}{t === "dine_in" && ` · Table ${tableNumber}`}</Button>)}
         </div>
         {!tableNumber && enabled.dine_in && <p className="text-xs text-muted">Eating with us? Scan the QR code on your table to order to your seat.</p>}
-        <Field label={<>Your name{type === "dine_in" && " (optional)"}</>}><Input name="customerName"  autoComplete="name" required={type !== "dine_in"} maxLength={80} /></Field>
-        {type !== "dine_in" && <Field label="Phone"><Input name="customerPhone" type="tel"  autoComplete="tel" required maxLength={30} /></Field>}
+        <Field label={<>Your name{type === "dine_in" && " (optional)"}</>}><Input name="customerName" defaultValue={account?.name} autoComplete="name" required={type !== "dine_in"} maxLength={80} /></Field>
+        {type !== "dine_in" && <Field label="Phone"><Input name="customerPhone" type="tel" defaultValue={account?.phone} autoComplete="tel" required maxLength={30} /></Field>}
         {type === "delivery" && <Field label="Delivery address"><TextArea name="deliveryAddress"  rows={2} required maxLength={300} /></Field>}
         <Field label="Anything we should know?"><TextArea name="notes"  rows={2} maxLength={300} /></Field>
         <div className="flex gap-2">
@@ -93,7 +100,7 @@ export function Checkout({ enabled, online }: { enabled: Record<OrderType, boole
         {promoProblem && <p role="alert" className="text-sm font-semibold text-accent">{promoProblem}</p>}
         <dl className="space-y-1 border-t border-line pt-3 text-sm">
           {totals ? <>
-            {row("Subtotal", totals.subtotal, true)}{row("Discount", -totals.discount)}{row("Service charge", totals.serviceCharge)}
+            {row("Subtotal", totals.subtotal, true)}{row(totals.discountLabel ?? "Discount", -totals.discount)}{row("Service charge", totals.serviceCharge)}
             {row("Delivery", totals.deliveryFee)}{row("Tax", totals.tax)}
             <div className="flex justify-between pt-2 text-lg font-bold"><dt>Total</dt><dd>{formatMoney(totals.total, currency)}</dd></div>
           </> : !problem && <div aria-label="Calculating" className="space-y-2"><div className="skeleton h-4" /><div className="skeleton h-4 w-2/3" /><div className="skeleton h-6" /></div>}
