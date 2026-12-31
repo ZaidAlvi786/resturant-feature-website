@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { listenRealtime, type Realtime } from "./realtime-client";
 
 export async function api<T = unknown>(url: string, method = "GET", data?: unknown): Promise<T> {
   const isForm = data instanceof FormData;
@@ -31,19 +32,38 @@ export function useApi<T>(url: string | null) {
   return { data, error, reload };
 }
 
-/** Refetch on server events. Also refetches on reconnect so nothing is missed while offline. */
+/** Refetch on server events. Also refetches on reconnect and on a timer, so nothing is missed. */
 export function useLive(url: string | null, onChange: (kind?: string) => void) {
   const [connected, setConnected] = useState(true);
   const handler = useRef(onChange);
   useEffect(() => { handler.current = onChange; }, [onChange]);
   useEffect(() => {
     if (!url) return;
-    const source = new EventSource(url);
-    source.onopen = () => { setConnected(true); handler.current(); };
-    source.onmessage = (e) => handler.current(JSON.parse(e.data).kind);
-    source.onerror = () => setConnected(false);
+    let close = () => {};
+    let cancelled = false;
+    let retry: ReturnType<typeof setTimeout>;
+    const opened = () => { setConnected(true); handler.current(); };
+    const changed = (kind?: string) => handler.current(kind);
+    const down = () => setConnected(false);
+    const connect = async () => {
+      try {
+        const { realtime } = await api<{ realtime: Realtime | null }>(`${url}?config`);
+        if (cancelled) return;
+        if (realtime) close = listenRealtime(realtime, { open: opened, change: changed, down });
+        else {
+          const source = new EventSource(url);
+          source.onopen = opened;
+          source.onmessage = (e) => changed(JSON.parse(e.data).kind);
+          source.onerror = down;
+          close = () => source.close();
+        }
+      } catch {
+        if (!cancelled) { down(); retry = setTimeout(connect, 5000); }
+      }
+    };
+    void connect();
     const poll = setInterval(() => handler.current(), 30_000);
-    return () => { source.close(); clearInterval(poll); };
+    return () => { cancelled = true; close(); clearTimeout(retry); clearInterval(poll); };
   }, [url]);
   return connected;
 }

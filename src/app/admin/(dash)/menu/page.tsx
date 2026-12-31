@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ask } from "@/components/Dialog";
 import { DishImage } from "@/components/art/DishArt";
 import { ItemEditor } from "@/components/admin/ItemEditor";
 import { Loading, Title, useAction, useAdmin, useAdminData } from "@/components/admin/Shell";
@@ -19,7 +20,7 @@ export default function MenuAdminPage() {
     <>
       <Title actions={manage && (
         <div className="flex gap-2">
-          <button className="btn btn-ghost" onClick={() => { const name = prompt("New category name")?.trim(); if (name) void run("/api/admin/categories", "POST", { name }); }}>Add category</button>
+          <button className="btn btn-ghost" onClick={async () => { const name = await ask({ title: "New category", input: { label: "Category name", required: true, max: 40 }, confirm: "Add" }); if (name) void run("/api/admin/categories", "POST", { name }); }}>Add category</button>
           <button className="btn btn-primary" disabled={!data.categories.length} onClick={() => setEditing("new")}>Add item</button>
         </div>
       )}>Menu</Title>
@@ -35,7 +36,7 @@ export default function MenuAdminPage() {
                 {manage && <>
                   <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={item.featured} onChange={(e) => run(`/api/admin/menu/${item.id}`, "PATCH", { featured: e.target.checked })} />Featured</label>
                   <button className="btn btn-ghost btn-sm" onClick={() => setEditing(item)}>Edit</button>
-                  <button className="btn btn-ghost btn-sm" onClick={() => confirm(`Archive ${item.name}? It leaves the menu but stays in order history.`) && run(`/api/admin/menu/${item.id}`, "PATCH", { archived: true })}>Archive</button>
+                  <button className="btn btn-ghost btn-sm" onClick={async () => { if (await ask({ title: `Archive ${item.name}?`, body: "It leaves the menu but stays in order history.", confirm: "Archive", danger: true }) !== null) void run(`/api/admin/menu/${item.id}`, "PATCH", { archived: true }); }}>Archive</button>
                 </>}
               </li>
             ))}

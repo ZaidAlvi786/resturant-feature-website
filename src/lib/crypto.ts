@@ -17,13 +17,13 @@ export async function verifyPassword(password: string, stored: string) {
   return timingSafeEqual(actual, expected);
 }
 
-function secret() {
+export function appSecret() {
   const value = process.env.APP_SECRET;
   if (value && value.length >= 32) return value;
   if (process.env.NODE_ENV === "production") throw new Error("APP_SECRET must be set to at least 32 characters");
   return "development-only-secret-not-for-production";
 }
-const mac = (body: string) => createHmac("sha256", secret()).update(body).digest("base64url");
+const mac = (body: string) => createHmac("sha256", appSecret()).update(body).digest("base64url");
 
 export function sign(payload: object, ttlSeconds: number) {
   const body = Buffer.from(JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + ttlSeconds })).toString("base64url");

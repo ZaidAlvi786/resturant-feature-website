@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ask } from "@/components/Dialog";
 import { Empty, Loading, Title, useAdmin, useAdminData } from "@/components/admin/Shell";
 import { api } from "@/lib/client";
 import type { StaffMember } from "@/modules/staff";
@@ -58,11 +59,11 @@ export default function StaffPage() {
                 {editable ? (
                   <>
                     <select aria-label={`Role for ${m.name}`} value={m.role} disabled={busy} className="field !min-h-9 w-auto capitalize"
-                      onChange={(e) => { const next = e.target.value; if (confirm(`Change ${m.name} to ${next}?`)) void run(() => api(`/api/admin/staff/${m.id}`, "PATCH", { role: next })); }}>
+                      onChange={async (e) => { const next = e.target.value; if (await ask({ title: `Change ${m.name} to ${next}?`, confirm: "Change role" }) !== null) void run(() => api(`/api/admin/staff/${m.id}`, "PATCH", { role: next })); }}>
                       {grantable.map((r) => <option key={r}>{r}</option>)}
                     </select>
                     {!m.shared && <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => run(() => api<{ link: string }>(`/api/admin/staff/${m.id}/reset`, "POST")).then((r) => show(m.name, r))}>{m.pending ? "New invite link" : "Reset password"}</button>}
-                    <button className="btn btn-ghost btn-sm text-red-700" disabled={busy} onClick={() => confirm(`Remove ${m.name}? They lose access immediately.`) && run(() => api(`/api/admin/staff/${m.id}`, "DELETE"))}>Remove</button>
+                    <button className="btn btn-ghost btn-sm text-red-700" disabled={busy} onClick={async () => { if (await ask({ title: `Remove ${m.name}?`, body: "They lose access immediately.", confirm: "Remove", danger: true }) !== null) void run(() => api(`/api/admin/staff/${m.id}`, "DELETE")); }}>Remove</button>
                   </>
                 ) : <span className="capitalize text-muted">{m.role}</span>}
               </li>

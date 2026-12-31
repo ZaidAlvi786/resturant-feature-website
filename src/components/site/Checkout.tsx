@@ -5,15 +5,16 @@ import { useEffect, useRef, useState } from "react";
 import { CartLines, useCart } from "@/components/cart/CartProvider";
 import { api } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
-import type { OrderType, Totals } from "@/modules/types";
+import type { OrderType, PaymentMethod, Totals } from "@/modules/types";
 
 const labels: Record<OrderType, string> = { dine_in: "Dine in", takeaway: "Pickup", delivery: "Delivery" };
 
-export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
+export function Checkout({ enabled, online }: { enabled: Record<OrderType, boolean>; online: boolean }) {
   const router = useRouter();
   const { lines, ready, currency, tableNumber, clear } = useCart();
   const types = (Object.keys(labels) as OrderType[]).filter((t) => enabled[t] && (t !== "dine_in" || tableNumber));
   const [type, setType] = useState<OrderType>(types[0] ?? "takeaway");
+  const [method, setMethod] = useState<PaymentMethod>("cash");
   const [promo, setPromo] = useState("");
   const [applied, setApplied] = useState("");
   const [totals, setTotals] = useState<Totals | null>(null);
@@ -43,14 +44,20 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    delete form.payment; // held in state
     // Retrying the same cart reuses the key, so a flaky connection can't create two orders.
-    const request = JSON.stringify([signature, form]);
+    const request = JSON.stringify([signature, form, method]);
     if (attempt.current.signature !== request) attempt.current = { signature: request, key: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}` };
     setSending(true);
     try {
-      const order = await api<{ number: number; trackingToken: string }>("/api/orders", "POST", { ...payload, ...form, idempotencyKey: attempt.current.key });
+      const order = await api<{ number: number; trackingToken: string }>("/api/orders", "POST", { ...payload, ...form, paymentMethod: method, idempotencyKey: attempt.current.key });
       const recent = JSON.parse(localStorage.getItem("orders") ?? "[]");
       localStorage.setItem("orders", JSON.stringify([{ token: order.trackingToken, number: order.number }, ...recent].slice(0, 5)));
+      if (method === "online") {
+        // The order exists now. If the payment page can't open, the order page offers to try again.
+        const page = await api<{ url: string | null }>(`/api/orders/${order.trackingToken}/payment`, "POST", { action: "start" }).catch(() => null);
+        if (page?.url) { clear(); location.assign(page.url); return; }
+      }
       router.push(`/order/${order.trackingToken}`);
       clear();
     } catch (err) {
@@ -89,8 +96,22 @@ export function Checkout({ enabled }: { enabled: Record<OrderType, boolean> }) {
           </> : !problem && <p className="text-muted">Calculating…</p>}
         </dl>
         {problem && <p role="alert" className="text-sm font-semibold text-accent">{problem}</p>}
-        <button className="btn btn-primary w-full" disabled={!totals || sending || !types.length}>{sending ? "Sending…" : "Place order"}</button>
-        <p className="text-center text-xs text-muted">{type === "dine_in" ? "Pay at the restaurant." : "Pay on collection or delivery."}</p>
+        <fieldset>
+          <legend className="label">How would you like to pay?</legend>
+          <div className="grid gap-2">
+            {([
+              ["cash", "Cash", type === "dine_in" ? "Pay at your table" : "Pay when you get your order"],
+              ["card", type === "dine_in" ? "Card at the table" : "Card on collection", type === "dine_in" ? "We bring the card machine to you" : "Tap or insert your card"],
+              ...(online ? [["online", "Pay online now", "Secure card payment page"]] : []),
+            ] as [PaymentMethod, string, string][]).map(([value, label, hint]) => (
+              <label key={value} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-card border border-line px-3 py-2 text-sm has-checked:border-accent">
+                <input type="radio" name="payment" className="accent-(--accent)" checked={method === value} onChange={() => setMethod(value)} />
+                <span><b className="block">{label}</b><span className="text-xs text-muted">{hint}</span></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <button className="btn btn-primary w-full" disabled={!totals || sending || !types.length}>{sending ? "Sending…" : method === "online" ? "Place order and pay" : "Place order"}</button>
       </form>
     </div>
   );

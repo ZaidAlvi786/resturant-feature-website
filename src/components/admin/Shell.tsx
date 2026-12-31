@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { DialogHost } from "@/components/Dialog";
 import { api, useLive } from "@/lib/client";
 import type { Role } from "@/modules/types";
 
@@ -82,6 +83,7 @@ export function AdminShell({ children, restaurant, currency, staff }: { children
           </div>
         </aside>
         <main className="min-w-0 flex-1 p-4 lg:p-8">{children}</main>
+        <DialogHost />
         <AnimatePresence>
           {notice && (
             <motion.button role="alert" onClick={() => setNotice(null)} initial={{ x: 320 }} animate={{ x: 0 }} exit={{ x: 320 }}
