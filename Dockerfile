@@ -7,3 +7,5 @@ RUN npm ci
 COPY . .
 RUN npm run build && mkdir -p .data/uploads && chown -R node:node .data .next
 ENV NODE_ENV=production
+USER node
+EXPOSE 3000
