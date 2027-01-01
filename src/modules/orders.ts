@@ -149,7 +149,7 @@ export interface OrderView extends Totals {
 }
 
 /** What the status page needs to draw each dish. */
-export interface TrackedDish { name: string; art: string | null; image: string | null; station: string | null; prepMinutes: number | null; layers: string[] }
+export interface TrackedDish { name: string; art: string | null; image: string | null; station: string | null; prepMinutes: number | null; layers: string[]; choices: string[] }
 export interface TrackedOrder extends OrderView { dishes: TrackedDish[]; onlinePayment: boolean; reviewed: boolean }
 
 const orderColumns = `id, number, type, status, table_number as "tableNumber", customer_name as "customerName",
@@ -193,7 +193,8 @@ export function getTrackedOrder(tenantId: string, token: string) {
          array(select a.layer from order_item_modifiers o
            join add_on_groups g on g.item_id=m.id and g.name=o.group_name
            join add_ons a on a.group_id=g.id and a.name=o.name
-           where o.order_item_id=i.id and a.layer is not null order by g.sort, a.sort) as layers
+           where o.order_item_id=i.id and a.layer is not null order by g.sort, a.sort) as layers,
+         array(select o.name from order_item_modifiers o where o.order_item_id=i.id) as choices
        from order_items i left join menu_items m on m.id=i.item_id where i.order_id=$1 order by i.sort`, [order.id]);
     const [review] = await db.query("select 1 from reviews where order_id=$1", [order.id]);
     return { ...order, dishes, reviewed: !!review, onlinePayment: onlinePayments(), customerPhone: null, deliveryAddress: null };

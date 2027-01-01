@@ -5,7 +5,8 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { DishArt } from "@/components/art/DishArt";
-import { isPlate } from "@/components/art/Plate";
+import { isPlate, plateImage } from "@/components/art/Plate";
+import { chipLabel, recipeFor, stepLabel } from "@/components/art/recipes";
 import type { TrackedDish, TrackedOrder } from "@/modules/orders";
 import type { OrderStatus, OrderType } from "@/modules/types";
 
@@ -21,28 +22,63 @@ const stations: Record<string, { scene: Scene; line: string }> = {
 };
 const finishing = { scene: "counter" as Scene, line: "Finishing touches" };
 
-/** How a dish can be drawn: put together layer by layer, or (for the rest) shown as its photo. */
+/** How a dish can be drawn: put together ingredient by ingredient, or (with nothing to build from) shown as its photo. */
 function recipe(dish: TrackedDish) {
-  const [kind, ...own] = (dish.art ?? "plate").split("|");
-  const stacked = kind === "burger" || kind === "sandwich";
-  // The base goes down first, whatever order the choices were stored in.
-  const base = (l: string) => (/^(crust|base|add:(white|brown)$)/.test(l) ? 0 : /^(broth|noodle|main|sauce)/.test(l) ? 1 : 2);
-  const layers = [...own, ...dish.layers].filter((l) => !l.startsWith("#")).sort((a, b) => base(a) - base(b));
-  return { kind, layers, stacked, builds: (stacked || isPlate(kind)) && layers.length > 0 };
+  const r = recipeFor(dish);
+  return { ...r, builds: (r.stacked || isPlate(r.kind)) && r.layers.length > 0 };
 }
-/** "add:shred-lettuce" reads as "Adding shred lettuce". */
-const step = (layer: string) =>
-  layer.startsWith("crust:") ? "Stretching the dough" : `Adding ${({ "add:sliced": "grilled chicken", "add:patty2": "a second patty", "add:patty": "beef", "add:mayo": "garlic mayo", "add:bbq": "barbecue sauce", "add:hot": "hot sauce" })[layer]
-  ?? layer.split(":")[1].replace(/^(tortilla|wings|fries|drizzle|dip)-/, "").replace(/-/g, " ")}`;
+/** Each thing that happens to a dish: the bun or plate first, then every ingredient, then the lid. */
+function stepsFor({ kind, layers, stacked }: ReturnType<typeof recipe>) {
+  const first = kind === "burger" ? "Toasting the bun" : kind === "pizza" || kind === "sandwich" ? null : kind === "ramen" ? "Warming the bowl" : kind === "glass" ? "Chilling the glass" : kind === "bowl" ? "Setting the bowl" : "Setting the plate";
+  const lid = kind === "burger" ? "Crowning it with the top bun" : kind === "sandwich" ? "Closing the sandwich" : null;
+  return [
+    ...(first ? [{ count: 0, line: first }] : []),
+    ...layers.map((layer, i) => ({ count: i + 1, line: stepLabel(layer) })),
+    ...(stacked && lid ? [{ count: layers.length + 1, line: lid }] : []),
+  ];
+}
 
 function Dish({ dish, count, live = false }: { dish: TrackedDish; count?: number; live?: boolean }) {
   const { kind, layers, stacked, builds } = recipe(dish);
   if (builds) {
-    const shown = count ?? layers.length;
-    return <DishArt art={kind} layers={layers.slice(0, shown)} animate={live} open={stacked && shown < layers.length} label={dish.name} className="w-full" />;
+    const shown = count ?? layers.length + 1;
+    return <DishArt art={kind} layers={layers.slice(0, shown)} animate={live} open={stacked && shown <= layers.length} label={dish.name} className="w-full" />;
   }
   if (dish.image) return <img src={dish.image} alt={dish.name} className="aspect-square w-full rounded-full border-4 border-white/80 object-cover shadow-2xl" />;
   return <DishArt art={dish.art ?? "plate"} label={dish.name} className="w-full" />;
+}
+
+/** A little burst where the ingredient lands: a ring and a few crumbs. */
+const Landing = () => (
+  <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center motion-reduce:hidden">
+    <motion.span className="absolute h-32 w-32 rounded-full border-2 border-amber-200/60" initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1.7, opacity: [0, 0.8, 0] }} transition={{ duration: 0.7, delay: 0.35, ease: "easeOut" }} />
+    {Array.from({ length: 10 }, (_, i) => {
+      const angle = (i / 10) * Math.PI * 2;
+      return (
+        <motion.span key={i} className="absolute h-1.5 w-1.5 rounded-full bg-amber-200" initial={{ opacity: 0 }}
+          animate={{ x: Math.cos(angle) * (86 + (i % 3) * 18), y: Math.sin(angle) * (52 + (i % 4) * 9), opacity: [0, 1, 0], scale: [1, 0.3] }}
+          transition={{ duration: 0.65, delay: 0.38, ease: "easeOut" }} />
+      );
+    })}
+  </div>
+);
+
+/** The dish's ingredients, ticked off as they go on. */
+function Ingredients({ layers, count, cooking }: { layers: string[]; count: number; cooking: boolean }) {
+  return (
+    <ul aria-label="Ingredients" className="flex flex-wrap justify-center gap-1.5 px-3 pt-3">
+      {layers.map((layer, i) => {
+        const done = cooking || i < count - 1;
+        const now = !cooking && i === count - 1;
+        return (
+          <motion.li key={layer} animate={{ scale: now ? 1.08 : 1 }} transition={{ type: "spring", stiffness: 300, damping: 18 }}
+            className={`rounded-full border px-2.5 py-0.5 text-[11px] capitalize transition-colors duration-300 ${now ? "border-accent bg-accent text-accent-ink" : done ? "border-white/25 bg-white/10" : "border-white/10 text-white/40"}`}>
+            {done && <span aria-hidden>✓ </span>}{chipLabel(layer)}
+          </motion.li>
+        );
+      })}
+    </ul>
+  );
 }
 
 function Backdrop({ scene }: { scene: Scene }) {
@@ -73,25 +109,29 @@ const Steam = () => (
 /** Walks through each dish: build it up one ingredient at a time, cook it at its station, move on. */
 function useCooking(dishes: TrackedDish[], active: boolean) {
   const still = useReducedMotion();
-  const [state, set] = useState({ at: 0, count: 1, cooking: false, round: 0 });
+  const [state, set] = useState({ at: 0, step: 0, cooking: false, round: 0 });
   const dish = dishes[state.at % dishes.length];
   const r = recipe(dish);
-  const total = r.builds ? r.layers.length : 0;
+  const steps = r.builds ? stepsFor(r) : [];
+  const total = steps.length;
   const cooking = state.cooking || !r.builds;
   useEffect(() => {
     if (!active || still) return;
     const next = () => set((s) => {
-      if (!cooking) return s.count < total ? { ...s, count: s.count + 1 } : { ...s, cooking: true };
-      return { at: (s.at + 1) % dishes.length, count: 1, cooking: false, round: s.round + 1 };
+      if (!cooking) return s.step < total - 1 ? { ...s, step: s.step + 1 } : { ...s, cooking: true };
+      return { at: (s.at + 1) % dishes.length, step: 0, cooking: false, round: s.round + 1 };
     });
-    const timer = setTimeout(next, cooking ? 4200 : state.count < total ? 1150 : 1700);
+    const timer = setTimeout(next, cooking ? 4200 : state.step < total - 1 ? 1150 : 1700);
     return () => clearTimeout(timer);
-  }, [active, still, cooking, total, dishes.length, state.count, state.round]);
-  const station = stations[dish.station ?? ""] ?? finishing;
-  const shown = still ? total : Math.min(state.count, total);
+  }, [active, still, cooking, total, dishes.length, state.step, state.round]);
+  // A drink is poured and a salad is never grilled, whatever station the menu category names.
+  const station = r.kind === "glass" ? stations.bar : r.kind === "bowl" || /tiramisu|cheesecake|mochi/i.test(dish.name) ? finishing : stations[dish.station ?? ""] ?? finishing;
+  const step = steps[still ? total - 1 : Math.min(state.step, total - 1)];
   return {
-    dish, round: state.round, index: state.at % dishes.length, count: cooking ? total : shown, cooking, station,
-    line: cooking ? station.line : step(r.layers[Math.max(0, shown - 1)]),
+    dish, round: state.round, index: state.at % dishes.length, cooking, station,
+    layers: r.builds ? r.layers : [],
+    count: cooking ? r.layers.length + 1 : step.count,
+    line: cooking ? station.line : step.line,
   };
 }
 
@@ -168,6 +208,13 @@ export function OrderStage({ order }: { order: TrackedOrder }) {
   const at = stageAt[status];
   // Fetch the backgrounds early, so a step change never flashes black.
   useEffect(() => { for (const s of scenes) new window.Image().src = `/layers/scenes/${s}.webp`; }, []);
+  // Likewise each dish's ingredients, so none pops in late.
+  useEffect(() => {
+    for (const dish of dishes) {
+      const { kind, layers } = recipe(dish);
+      if (isPlate(kind)) for (const layer of layers) { const src = plateImage(kind, layer); if (src) new window.Image().src = src; }
+    }
+  }, [dishes]);
   if (at === undefined || !dishes.length) return null;
   return <Stage order={order} at={at} />;
 }
@@ -188,7 +235,7 @@ function Stage({ order, at }: { order: TrackedOrder; at: number }) {
 
   return (
     <section aria-label="Order progress picture" className="relative mt-6 overflow-hidden rounded-card border border-line bg-[#14100d] text-white shadow-xl">
-      <div className="relative h-[25rem]">
+      <div className="relative h-[25rem] overflow-hidden">
         <Backdrop scene={scene} />
         {(status === "ready" || (preparing && cook.cooking)) && <Steam />}
 
@@ -206,12 +253,13 @@ function Stage({ order, at }: { order: TrackedOrder; at: number }) {
                 <Ticket order={order} accepted={status === "confirmed"} />
               </motion.div>
             ) : preparing ? (
-              <motion.div key={`dish-${cook.round}`} className="w-60" initial={{ opacity: 0, x: -90 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 90 }} transition={{ duration: 0.45, ease: [0.3, 0.7, 0.25, 1] }}>
+              <motion.div key={`dish-${cook.round}`} className="relative w-60" initial={{ opacity: 0, x: -90 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 90 }} transition={{ duration: 0.45, ease: [0.3, 0.7, 0.25, 1] }}>
                 {/* Sliding into the heat: the dish settles back a little and takes on the fire's glow. */}
                 <motion.div animate={cook.cooking ? { scale: 0.88, y: 18 } : { scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 70, damping: 16 }}
                   className={`drop-shadow-[0_18px_16px_rgba(0,0,0,0.65)] ${cook.cooking && cook.station.scene !== "counter" ? "sizzle" : ""}`}>
                   <Dish dish={cook.dish} count={cook.count} live />
                 </motion.div>
+                {!cook.cooking && cook.count > 0 && <Landing key={cook.count} />}
               </motion.div>
             ) : (
               <motion.div key="spread" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="drop-shadow-[0_18px_16px_rgba(0,0,0,0.6)]">
@@ -230,6 +278,8 @@ function Stage({ order, at }: { order: TrackedOrder; at: number }) {
           </AnimatePresence>
         </div>
       </div>
+
+      {preparing && cook.layers.length > 0 && <Ingredients key={cook.round} layers={cook.layers} count={cook.count} cooking={cook.cooking} />}
 
       <ol aria-hidden className="grid grid-cols-4 gap-1.5 px-3 pt-3">
         {stages.map((name, i) => (

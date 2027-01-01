@@ -5,15 +5,17 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import pieceMap from "./pieces.json";
+import { spots, tableBase } from "./table";
 
-export type PlateKind = "pizza" | "ramen" | "taco" | "wings" | "fries" | "greens";
+type TableKind = keyof typeof tableBase;
+export type PlateKind = "pizza" | "ramen" | "taco" | "wings" | "fries" | "greens" | TableKind;
 
 /** `x`,`y` are the centre and `w` the width in % of the square box. `scale` and `turn` may change without reloading. */
 interface Layer { key: string; src: string; x: number; y: number; w: number; scale?: number; turn?: number; enter: "base" | "spread" | "drop"; scatter?: Scatter }
 interface Scatter { ratio: number; pieces: number[][] }
 
 const PIZZA = ["base", "base-cheese", "tomato", "cream", "pesto", "mozzarella", "scamorza", "gorgonzola", "pepperoni", "mushroom", "olive", "onion", "pepper", "basil", "prosciutto", "chilli"];
-const RAMEN = ["bowl", "tonkotsu", "miso", "shoyu", "shio", "noodle-ramen", "noodle-udon", "chashu", "egg", "mushroom", "scallion", "nori", "naruto", "ginger"];
+const RAMEN = ["bowl", "tonkotsu", "miso", "shoyu", "shio", "noodle-ramen", "noodle-udon", "chashu", "egg", "mushroom", "scallion", "nori", "naruto", "ginger", "mince", "pak-choi"];
 /** Each ingredient always lies the same way, so adding or removing one never turns the others. */
 const lie: Record<string, number> = {
   mozzarella: 0, scamorza: 47, gorgonzola: 94, pepperoni: 20, mushroom: 75, olive: 130, onion: 185, pepper: 240, basil: 295, prosciutto: 330, chilli: 160,
@@ -22,6 +24,7 @@ const lie: Record<string, number> = {
 const bowlSpots: Record<string, [number, number, number, number]> = {
   nori: [70, 31, 28, 28], chashu: [34, 40, 34, -8], naruto: [53, 29, 21, 0], egg: [65, 61, 30, 6],
   mushroom: [36, 66, 27, -14], ginger: [51, 70, 19, 0], scallion: [54, 47, 24, 0],
+  mince: [36, 38, 33, 0], "pak-choi": [37, 63, 33, -18],
 };
 
 /** The newer dishes. Their layers name a photo in public/layers/more directly, e.g. "top:cucumber". */
@@ -41,11 +44,15 @@ const shrink: Record<string, number> = { guacamole: 0.55, feta: 0.72, coriander:
 const sideSpots: Record<string, [number, number, number]> = {
   "veg-sticks": [50, 82, 34], "dip-ranch": [19, 76, 25], "dip-cheese": [81, 24, 25], "dip-ketchup": [19, 24, 25], "dip-garlic": [81, 76, 25],
 };
-export const isPlate = (kind: string): kind is PlateKind => kind === "pizza" || kind === "ramen" || Object.hasOwn(MORE, kind);
+const isTable = (kind: string): kind is TableKind => Object.hasOwn(tableBase, kind);
+export const isPlate = (kind: string): kind is PlateKind => kind === "pizza" || kind === "ramen" || Object.hasOwn(MORE, kind) || isTable(kind);
+/** A grid of tiles, so a sprinkle lands bit by bit. */
+const grains: Scatter = { ratio: 1, pieces: Array.from({ length: 36 }, (_, i) => [(i % 6) / 6, Math.floor(i / 6) / 6, 1 / 6, 1 / 6]) };
 
 /** The photo for a layer such as "sauce:tomato" or "top:egg", or nothing if there is none. */
 export function plateImage(kind: PlateKind, layer: string): string | undefined {
   const [group, name] = layer.split(":");
+  if (isTable(kind)) return spots[name] ? `/layers/more/${spots[name].file ?? name}.webp` : undefined;
   if (kind !== "pizza" && kind !== "ramen") return MORE[kind].files.includes(name) ? `/layers/more/${name}.webp` : undefined;
   const file = group === "crust" ? (name === "cheese" ? "base-cheese" : "base") : group === "noodle" ? `noodle-${name}` : name;
   return (kind === "pizza" ? PIZZA : RAMEN).includes(file) ? `/layers/${kind}/${file}.webp` : undefined;
@@ -69,6 +76,17 @@ function stack(kind: PlateKind, layers: string[]): Layer[] {
       ...pick("sauce").flatMap((n) => make(`sauce-${n}`, `sauce:${n}`, { ...middle, w: 74, scale: reach, enter: "spread" })),
       ...scattered("cheese", 71),
       ...scattered("top", 70),
+    ];
+  }
+  if (isTable(kind)) {
+    return [
+      { key: "plate", src: `/layers/more/${tableBase[kind]}.webp`, ...middle, w: kind === "glass" ? 84 : 98, enter: "base" },
+      ...layers.flatMap((layer) => {
+        const spot = spots[layer.slice(layer.indexOf(":") + 1)];
+        if (!spot) return [];
+        return [{ x: spot.x ?? 50, y: spot.y ?? 50 }, ...(spot.also ?? [])].flatMap((at, i) =>
+          make(`${layer}-${i}`, layer, { ...at, w: spot.w, enter: spot.enter ?? "drop", scatter: spot.sprinkle ? grains : undefined }));
+      }),
     ];
   }
   if (kind !== "ramen") {
@@ -135,7 +153,8 @@ const from = {
 export function Plate({ kind, layers, animate, className, label }: { kind: PlateKind; layers: string[]; animate: boolean; className?: string; label?: string }) {
   // Fetch and decode every layer up front, so nothing stutters the first time it appears.
   useEffect(() => {
-    if (!animate) return;
+    // The small plates share one long list of photos; the order tracker fetches just the ones its dishes use.
+    if (!animate || isTable(kind)) return;
     const own = kind === "pizza" ? PIZZA : kind === "ramen" ? RAMEN : MORE[kind].files;
     for (const file of own) {
       const image = new window.Image();
@@ -147,7 +166,7 @@ export function Plate({ kind, layers, animate, className, label }: { kind: Plate
     <div role="img" aria-label={label || kind} className={`relative aspect-square [container-type:inline-size] ${className ?? ""}`}>
       <div aria-hidden className="absolute inset-[7%] translate-y-[5%] rounded-full bg-black/35 blur-xl" />
       <AnimatePresence initial={false}>
-        {stack(kind, layers.length || animate || kind === "pizza" || kind === "ramen" ? layers : MORE[kind].typical).map((p, i) => {
+        {stack(kind, layers.length || animate || kind === "pizza" || kind === "ramen" || isTable(kind) ? layers : MORE[kind].typical).map((p, i) => {
           const turn = p.turn ?? 0;
           const scale = p.scale ?? 1;
           const falls = p.scatter !== undefined;
