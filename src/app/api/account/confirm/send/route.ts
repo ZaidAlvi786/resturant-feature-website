@@ -4,7 +4,6 @@ import { AppError } from "@/lib/errors";
 import { customerConfirmLink } from "@/lib/links";
 import { mailConfigured } from "@/lib/mailer";
 import { sendConfirmation } from "@/modules/customers";
-import { getSettings } from "@/modules/settings";
 
 /** "Send again", for the signed-in customer's own address only. */
 export const POST = publicRoute(async ({ req, tenant }) => {
@@ -13,5 +12,5 @@ export const POST = publicRoute(async ({ req, tenant }) => {
   if (!customer) throw new AppError("unauthorized", "Please sign in.", 401);
   if (!mailConfigured()) throw new AppError("mail_unavailable", "Email isn’t set up yet. Please try later.", 503);
   await accountLimit(`confirm:${tenant.id}`, customer.email, 3, 3600);
-  await sendConfirmation(tenant.id, customer, (await getSettings(tenant.id)).name, (token) => customerConfirmLink(req, token));
+  await sendConfirmation(tenant.id, customer, (token) => customerConfirmLink(req, token));
 });
