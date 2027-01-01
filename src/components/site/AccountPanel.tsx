@@ -26,6 +26,11 @@ export function AccountPanel({ customer, orders, loyalty, timeZone }: { customer
       router.refresh();
     } catch (err) { setSaved((err as Error).message); }
   }
+  const [sent, setSent] = useState("");
+  async function sendAgain() {
+    try { await api("/api/account/confirm/send", "POST"); setSent("Sent. Check your inbox and spam folder."); }
+    catch (err) { setSent((err as Error).message); }
+  }
   async function signOut() {
     await api("/api/account/logout", "POST").catch(() => {});
     location.assign("/account");
@@ -37,6 +42,13 @@ export function AccountPanel({ customer, orders, loyalty, timeZone }: { customer
         <div><p className="eyebrow">Your account</p><h1 className="h-display text-4xl">Hi, {customer.name.split(" ")[0]}</h1><p className="text-sm text-muted">{customer.email}</p></div>
         <Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button>
       </div>
+
+      {!customer.verified && (
+        <section className="card flex flex-wrap items-center justify-between gap-3 border-accent p-4 text-sm">
+          <span><b>Please confirm your email</b><span role="status" className="block text-muted">{sent || `Open the link we email to ${customer.email}.`}</span></span>
+          <Button variant="ghost" size="sm" onClick={sendAgain}>Send link</Button>
+        </section>
+      )}
 
       {loyalty && (
         <section className="card p-5">

@@ -7,7 +7,7 @@
 import { platformQuery, platformTransaction, type Db } from "@/db/client";
 import { hashPassword, randomToken, sha256, verifyPassword } from "@/lib/crypto";
 import { AppError, notFound } from "@/lib/errors";
-import { sendMail } from "@/lib/mailer";
+import { deliverLater } from "@/lib/mailer";
 import { audit } from "./settings";
 import type { Role } from "./types";
 
@@ -110,11 +110,10 @@ export async function requestReset(tenantId: string, email: string, linkFor: (to
     return user ? issueToken(db, user.id, null, RESET_HOURS) : null;
   });
   if (!token) return;
-  // Not awaited, so response time doesn't reveal whether an email was sent.
-  void sendMail({
+  deliverLater({
     to: email, subject: "Reset your password",
     text: `Choose a new password here. The link works once and expires in ${RESET_HOURS} hour.\n\n${linkFor(token)}\n\nIf you didn't ask for this, ignore this message.`,
-  }).catch((error) => console.error(JSON.stringify({ level: "error", event: "mail_failed", error: String(error) })));
+  });
 }
 
 export async function setPasswordWithToken(tenantId: string, token: string, password: string) {

@@ -9,3 +9,8 @@ export function customerResetLink(req: Request, token: string) {
   const proto = process.env.NODE_ENV === "production" ? "https" : "http";
   return `${proto}://${req.headers.get("host")}/account/reset#token=${token}`;
 }
+
+export function customerConfirmLink(req: Request, token: string) {
+  const proto = process.env.NODE_ENV === "production" ? "https" : "http";
+  return `${proto}://${req.headers.get("host")}/account/confirm#token=${token}`;
+}
