@@ -7,6 +7,7 @@ const parts = {
   "white-base": { w: 86, ratio: 0.81, squash: 0.72, rise: 0, label: "White bread" },
   "brown-base": { w: 86, ratio: 0.808, squash: 0.72, rise: 0, label: "Seeded bread" },
   lettuce: { w: 92, ratio: 0.833, squash: 0.55, rise: 10, label: "Crisp lettuce" },
+  rocket: { w: 88, ratio: 1, squash: 0.45, rise: 9, label: "Rocket" },
   tomato: { w: 80, ratio: 0.733, squash: 0.62, rise: 5, label: "Ripe tomato" },
   cucumber: { w: 72, ratio: 0.944, squash: 0.52, rise: 4, label: "Cucumber" },
   patty: { w: 85, ratio: 0.77, squash: 0.7, rise: 6, label: "Chargrilled beef" },
@@ -18,6 +19,7 @@ const parts = {
   egg: { w: 76, ratio: 0.704, squash: 0.6, rise: 7, label: "Fried egg" },
   bacon: { w: 80, ratio: 0.891, squash: 0.52, rise: 5, label: "Smoked bacon" },
   avocado: { w: 72, ratio: 0.914, squash: 0.52, rise: 4, label: "Avocado" },
+  mushroom: { w: 70, ratio: 1, squash: 0.48, rise: 4, label: "Mushrooms" },
   pickles: { w: 68, ratio: 0.843, squash: 0.52, rise: 4, label: "Dill pickles" },
   onion: { w: 72, ratio: 0.733, squash: 0.55, rise: 3, label: "Red onion" },
   jalapeno: { w: 68, ratio: 0.727, squash: 0.55, rise: 3, label: "Jalapeño" },
@@ -35,10 +37,10 @@ export type BurgerPart = keyof typeof parts;
 /** Photos that live with the newer layers rather than the burger ones. */
 const moved: Partial<Record<BurgerPart, string>> = {
   "white-base": "bread-white", "white-lid": "bread-white", "brown-base": "bread-brown", "brown-lid": "bread-brown",
-  cucumber: "cucumber", avocado: "avocado", ham: "ham", sliced: "sliced-chicken",
+  cucumber: "cucumber", rocket: "rocket", avocado: "avocado", ham: "ham", sliced: "sliced-chicken",
 };
 export const burgerImage = (part: BurgerPart) =>
-  moved[part] ? `/layers/more/${moved[part]}.webp` : `/layers/burger/${part === "patty2" ? "patty" : part}.webp`;
+  part === "mushroom" ? "/layers/pizza/mushroom.webp" : moved[part] ? `/layers/more/${moved[part]}.webp` : `/layers/burger/${part === "patty2" ? "patty" : part}.webp`;
 
 export const burgerParts = Object.keys(parts) as BurgerPart[];
 const n2 = (v: number) => Math.round(v * 100) / 100;
