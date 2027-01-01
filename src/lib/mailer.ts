@@ -1,5 +1,5 @@
 /** Email integration boundary. Uses Brevo when BREVO_API_KEY and MAIL_FROM (a sender verified in Brevo) are set.
- *  Otherwise MAIL_WEBHOOK_URL may name a service that accepts { to, subject, text } as JSON
+ *  Otherwise MAIL_WEBHOOK_URL may name a service that accepts { to, subject, text, html, fromName } as JSON
  *  (with MAIL_WEBHOOK_TOKEN sent as a bearer token). */
 import { after } from "next/server";
 
@@ -24,13 +24,14 @@ export function deliverLater(message: Parameters<typeof sendMail>[0]) {
   try { after(send); } catch { void send(); }
 }
 
-export async function sendMail({ fromName, ...message }: { to: string; subject: string; text: string; fromName?: string }) {
+export async function sendMail(message: { to: string; subject: string; text: string; html?: string; fromName?: string }) {
   if (brevoReady())
     return post("https://api.brevo.com/v3/smtp/email", { "api-key": process.env.BREVO_API_KEY!, Accept: "application/json" }, {
-      sender: { email: process.env.MAIL_FROM, name: fromName || process.env.MAIL_FROM_NAME || "Staff accounts" },
+      sender: { email: process.env.MAIL_FROM, name: message.fromName || process.env.MAIL_FROM_NAME || "Staff accounts" },
       to: [{ email: message.to }],
       subject: message.subject,
       textContent: message.text,
+      htmlContent: message.html,
     });
   const url = process.env.MAIL_WEBHOOK_URL;
   if (url) {

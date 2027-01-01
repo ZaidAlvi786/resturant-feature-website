@@ -2,7 +2,9 @@
 import { withTenant, type Db } from "@/db/client";
 import { AppError } from "@/lib/errors";
 import { hashPassword, randomToken, sha256, verifyPassword } from "@/lib/crypto";
+import { letter } from "@/lib/email";
 import { deliverLater } from "@/lib/mailer";
+import { getSettings } from "./settings";
 
 export const CUSTOMER_COOKIE = "customer_session";
 export const CUSTOMER_TTL = 60 * 60 * 24 * 30;
@@ -38,12 +40,18 @@ async function spendToken(db: Db, token: string, purpose: "reset" | "confirm") {
   return row.id;
 }
 
-export async function sendConfirmation(tenantId: string, customer: Customer, restaurant: string, linkFor: (token: string) => string) {
+export async function sendConfirmation(tenantId: string, customer: Customer, linkFor: (token: string) => string) {
   if (customer.verified) return;
   const token = await withTenant(tenantId, (db) => issueToken(db, tenantId, customer.id, "confirm", CONFIRM_DAYS * 24));
+  const brand = await getSettings(tenantId);
   deliverLater({
-    to: customer.email, fromName: restaurant, subject: `Confirm your email for ${restaurant}`,
-    text: `Confirm this is your email address. The link works once and expires in ${CONFIRM_DAYS} days.\n\n${linkFor(token)}\n\nIf you didn't create an account, ignore this message.`,
+    to: customer.email, fromName: brand.name, subject: `Confirm your email for ${brand.name}`,
+    ...letter(brand, {
+      heading: "Confirm your email",
+      intro: `Hi ${customer.name}, thanks for creating an account. Please confirm this is your email address.`,
+      button: { label: "Confirm my email", url: linkFor(token) },
+      note: `The link works once and expires in ${CONFIRM_DAYS} days. If you didn't create an account, ignore this message.`,
+    }),
   });
 }
 
@@ -87,16 +95,22 @@ export const updateProfile = (tenantId: string, id: string, input: { name: strin
   withTenant(tenantId, async (db) => void (await db.query("update customers set name=$2, contact_phone=$3 where id=$1", [id, input.name, input.phone || null])));
 
 /** Says nothing about whether the address has an account. */
-export async function requestCustomerReset(tenantId: string, email: string, restaurant: string, linkFor: (token: string) => string) {
+export async function requestCustomerReset(tenantId: string, email: string, linkFor: (token: string) => string) {
   const token = await withTenant(tenantId, async (db) => {
     const [user] = await db.query<{ id: string }>("select id from customers where email=$1 and password_hash is not null", [email.toLowerCase()]);
     if (!user) return null;
     return issueToken(db, tenantId, user.id, "reset", 1);
   });
   if (!token) return;
+  const brand = await getSettings(tenantId);
   deliverLater({
-    to: email, fromName: restaurant, subject: `Reset your ${restaurant} password`,
-    text: `Choose a new password here. The link works once and expires in 1 hour.\n\n${linkFor(token)}\n\nIf you didn't ask for this, ignore this message.`,
+    to: email, fromName: brand.name, subject: `Reset your ${brand.name} password`,
+    ...letter(brand, {
+      heading: "Reset your password",
+      intro: "Choose a new password for your account.",
+      button: { label: "Choose a new password", url: linkFor(token) },
+      note: "The link works once and expires in 1 hour. If you didn't ask for this, ignore this message.",
+    }),
   });
 }
 

@@ -124,8 +124,8 @@ describe("email confirmation", () => {
     const me = await account("confirm@example.com");
     expect(me.verified).toBe(false);
     const links: string[] = [];
-    await sendConfirmation(forno, me, "Forno", linkFor(links));
-    await sendConfirmation(forno, me, "Forno", linkFor(links));
+    await sendConfirmation(forno, me, linkFor(links));
+    await sendConfirmation(forno, me, linkFor(links));
     await expect(confirmEmail(forno, links[0])).rejects.toThrow(/expired/);
     await expect(confirmEmail(kumo, links[1])).rejects.toThrow(/expired/);
     await expect(resetCustomerPassword(forno, links[1], "another-long-password")).rejects.toThrow(/expired/);
