@@ -49,6 +49,7 @@ export const changePasswordInput = z.object({ current: z.string().min(1).max(200
 const person = { name: text(80).min(1), phone: text(30).optional() };
 export const signUpInput = z.object({ ...person, email, password: newPassword });
 export const profileInput = z.object(person);
+export const confirmInput = z.object({ token: z.string().min(20).max(100) });
 export const serviceInput = z.object({ kind: z.enum(["waiter", "bill"]), note: text(120).optional() });
 export const reviewInput = z.object({ rating: z.number().int().min(1).max(5), body: text(600).min(2), author: text(40).optional() });
 

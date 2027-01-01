@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { withTenant } from "@/db/client";
 import { clock } from "@/lib/clock";
 import { signIn, staffFromToken } from "@/modules/auth";
-import { customerFromToken, loyaltyFor, signInCustomer, signOutCustomer, signUp } from "@/modules/customers";
+import { confirmEmail, customerFromToken, loyaltyFor, resetCustomerPassword, sendConfirmation, signInCustomer, signOutCustomer, signUp } from "@/modules/customers";
 import { addReview, allReviews, customerOrders, openRequests, reorderLines, requestService, resolveRequest } from "@/modules/extras";
 import { getMenu } from "@/modules/menu";
 import { changeStatus, createOrder, getTrackedOrder, quoteOrder } from "@/modules/orders";
@@ -115,5 +115,23 @@ describe("calling staff to a table", () => {
     await expect(resolveRequest(kumo, owner, open[0].id)).rejects.toThrow(/Request/);
     await resolveRequest(forno, owner, open[0].id);
     expect(await openRequests(forno)).toHaveLength(1);
+  });
+});
+
+describe("email confirmation", () => {
+  const linkFor = (kept: string[]) => (token: string) => { kept.push(token); return `http://x/#token=${token}`; };
+  it("marks the address confirmed once, from the newest link, at that restaurant only", async () => {
+    const me = await account("confirm@example.com");
+    expect(me.verified).toBe(false);
+    const links: string[] = [];
+    await sendConfirmation(forno, me, "Forno", linkFor(links));
+    await sendConfirmation(forno, me, "Forno", linkFor(links));
+    await expect(confirmEmail(forno, links[0])).rejects.toThrow(/expired/);
+    await expect(confirmEmail(kumo, links[1])).rejects.toThrow(/expired/);
+    await expect(resetCustomerPassword(forno, links[1], "another-long-password")).rejects.toThrow(/expired/);
+    await confirmEmail(forno, links[1]);
+    await expect(confirmEmail(forno, links[1])).rejects.toThrow(/expired/);
+    const again = await customerFromToken(forno, await signInCustomer(forno, "confirm@example.com", "a-long-password"));
+    expect(again?.verified).toBe(true);
   });
 });

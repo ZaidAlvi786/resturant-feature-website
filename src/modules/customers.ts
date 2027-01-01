@@ -2,13 +2,14 @@
 import { withTenant, type Db } from "@/db/client";
 import { AppError } from "@/lib/errors";
 import { hashPassword, randomToken, sha256, verifyPassword } from "@/lib/crypto";
-import { sendMail } from "@/lib/mailer";
+import { deliverLater } from "@/lib/mailer";
 
 export const CUSTOMER_COOKIE = "customer_session";
 export const CUSTOMER_TTL = 60 * 60 * 24 * 30;
-export interface Customer { id: string; name: string; email: string; phone: string | null }
+export interface Customer { id: string; name: string; email: string; phone: string | null; verified: boolean }
+const CONFIRM_DAYS = 3;
 
-const columns = `id, name, email, contact_phone as phone`;
+const columns = `id, name, email, contact_phone as phone, email_verified_at is not null as verified`;
 let decoyHash: Promise<string> | undefined;
 
 async function openSession(db: Db, tenantId: string, customerId: string) {
@@ -18,6 +19,38 @@ async function openSession(db: Db, tenantId: string, customerId: string) {
     [sha256(token), tenantId, customerId, CUSTOMER_TTL]);
   return token;
 }
+
+/** One live link of each kind per customer: asking again retires the previous one. */
+async function issueToken(db: Db, tenantId: string, customerId: string, purpose: "reset" | "confirm", hours: number) {
+  const token = randomToken(32);
+  await db.query("delete from customer_tokens where customer_id=$1 and purpose=$2", [customerId, purpose]);
+  await db.query(
+    "insert into customer_tokens (token_hash, tenant_id, customer_id, purpose, expires_at) values ($1,$2,$3,$4, now() + make_interval(hours => $5))",
+    [sha256(token), tenantId, customerId, purpose, hours]);
+  return token;
+}
+
+/** Takes a link's token out of use and says whose it was. */
+async function spendToken(db: Db, token: string, purpose: "reset" | "confirm") {
+  const [row] = await db.query<{ id: string }>(
+    `delete from customer_tokens where token_hash=$1 and purpose=$2 and expires_at > now() returning customer_id as id`, [sha256(token), purpose]);
+  if (!row) throw new AppError("invalid_link", "This link has expired or was already used. Ask for a new one.", 410);
+  return row.id;
+}
+
+export async function sendConfirmation(tenantId: string, customer: Customer, restaurant: string, linkFor: (token: string) => string) {
+  if (customer.verified) return;
+  const token = await withTenant(tenantId, (db) => issueToken(db, tenantId, customer.id, "confirm", CONFIRM_DAYS * 24));
+  deliverLater({
+    to: customer.email, fromName: restaurant, subject: `Confirm your email for ${restaurant}`,
+    text: `Confirm this is your email address. The link works once and expires in ${CONFIRM_DAYS} days.\n\n${linkFor(token)}\n\nIf you didn't create an account, ignore this message.`,
+  });
+}
+
+export const confirmEmail = (tenantId: string, token: string) => withTenant(tenantId, async (db) => {
+  const id = await spendToken(db, token, "confirm");
+  await db.query("update customers set email_verified_at=now() where id=$1", [id]);
+});
 
 export async function signUp(tenantId: string, input: { name: string; email: string; phone?: string; password: string }) {
   const hash = await hashPassword(input.password);
@@ -58,27 +91,22 @@ export async function requestCustomerReset(tenantId: string, email: string, rest
   const token = await withTenant(tenantId, async (db) => {
     const [user] = await db.query<{ id: string }>("select id from customers where email=$1 and password_hash is not null", [email.toLowerCase()]);
     if (!user) return null;
-    const token = randomToken(32);
-    await db.query("delete from customer_tokens where customer_id=$1", [user.id]);
-    await db.query("insert into customer_tokens (token_hash, tenant_id, customer_id, expires_at) values ($1,$2,$3, now() + interval '1 hour')", [sha256(token), tenantId, user.id]);
-    return token;
+    return issueToken(db, tenantId, user.id, "reset", 1);
   });
   if (!token) return;
-  // Not awaited, so response time doesn't reveal whether an email was sent.
-  void sendMail({
+  deliverLater({
     to: email, fromName: restaurant, subject: `Reset your ${restaurant} password`,
     text: `Choose a new password here. The link works once and expires in 1 hour.\n\n${linkFor(token)}\n\nIf you didn't ask for this, ignore this message.`,
-  }).catch((error) => console.error(JSON.stringify({ level: "error", event: "mail_failed", error: String(error) })));
+  });
 }
 
 export async function resetCustomerPassword(tenantId: string, token: string, password: string) {
   const hash = await hashPassword(password);
   await withTenant(tenantId, async (db) => {
-    const [row] = await db.query<{ id: string }>(
-      `delete from customer_tokens where token_hash=$1 and expires_at > now() returning customer_id as id`, [sha256(token)]);
-    if (!row) throw new AppError("invalid_link", "This link has expired or was already used. Ask for a new one.", 410);
-    await db.query("update customers set password_hash=$2 where id=$1", [row.id, hash]);
-    await db.query("delete from customer_sessions where customer_id=$1", [row.id]);
+    const id = await spendToken(db, token, "reset");
+    // Opening an emailed link also proves the address is theirs.
+    await db.query("update customers set password_hash=$2, email_verified_at=coalesce(email_verified_at, now()) where id=$1", [id, hash]);
+    await db.query("delete from customer_sessions where customer_id=$1", [id]);
   });
 }
 
