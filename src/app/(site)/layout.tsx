@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DialogHost } from "@/components/Dialog";
 import { CartProvider } from "@/components/cart/CartProvider";
+import { Guide, GuideButton } from "@/components/site/Guide";
 import { Header } from "@/components/site/Header";
+import { guideFor } from "@/modules/guide";
+import { onlinePayments } from "@/lib/stripe";
 import { Loader } from "@/components/site/Loader";
 import { Progress } from "@/components/site/Progress";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
@@ -39,6 +42,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <Progress />
         <SmoothScroll />
         <DialogHost />
+        <Guide sections={guideFor(settings, onlinePayments())} />
         <Header name={settings.name} logoUrl={settings.logoUrl} tableNumber={table?.number ?? null} signedIn={!!customer} />
         {settings.orderingPaused && <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-accent-ink">Online ordering is paused. Please ask a member of staff.</p>}
         {!settings.orderingPaused && !hours.open && <p role="status" className="border-b border-line bg-surface px-4 py-2 text-center text-sm">{hours.message} You can still browse the menu.</p>}
@@ -49,6 +53,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <div className="text-muted"><p>{settings.address}</p><p><a href={`tel:${settings.phone}`}>{settings.phone}</a></p><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p></div>
             <nav className="flex flex-col gap-1 text-muted">
               <Link href="/menu">Menu</Link>
+              <Link href="/how-it-works">How it works</Link>
+              <GuideButton className="text-left">Quick tour</GuideButton>
               <Link href="/account">{customer ? "Your account" : "Sign in or sign up"}</Link>
               {settings.reservationsEnabled && <Link href="/reserve">Reserve a table</Link>}
               {Object.entries(settings.socials).map(([name, url]) => <a key={name} href={url} rel="noopener noreferrer" target="_blank" className="capitalize">{name}</a>)}

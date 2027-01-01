@@ -315,7 +315,7 @@ export async function seed(db: Db) {
   await addCustomisations(db);
   await addDemoPhotos(db);
   await setCourses(db);
-  await db.query("update restaurant_settings set meal_deal_percent=10, loyalty_every=8");
+  await db.query("update restaurant_settings set meal_deal_percent=10, loyalty_every=8, points_per_unit=1");
 }
 
 /** The same sorting the migration applies to an existing menu. */

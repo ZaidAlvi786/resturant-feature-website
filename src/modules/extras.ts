@@ -97,9 +97,10 @@ export function reorderLines(tenantId: string, token: string) {
   });
 }
 
-export interface PastOrder { number: number; token: string; type: OrderType; createdAt: string; status: string; total: number; currency: string; items: string }
+export interface PastOrder { number: number; token: string; type: OrderType; createdAt: string; status: string; total: number; currency: string; items: string; pointsEarned: number; reviewed: boolean }
 
 export const customerOrders = (tenantId: string, customerId: string) => withTenant(tenantId, (db) => db.query<PastOrder>(
   `select o.number, o.tracking_token as token, o.type, o.created_at as "createdAt", o.status, o.total, o.currency,
-     (select string_agg(i.quantity || '× ' || i.name, ', ' order by i.sort) from order_items i where i.order_id=o.id) as items
+     (select string_agg(i.quantity || '× ' || i.name, ', ' order by i.sort) from order_items i where i.order_id=o.id) as items,
+     o.points_earned as "pointsEarned", exists (select 1 from reviews r where r.order_id=o.id) as reviewed
    from orders o where o.customer_id=$1 order by o.created_at desc limit 20`, [customerId]));

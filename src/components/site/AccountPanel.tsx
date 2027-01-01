@@ -9,10 +9,13 @@ import { api } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
 import { statusLabel } from "@/modules/order-state";
 import type { Customer, Loyalty } from "@/modules/customers";
+import { GuideButton } from "@/components/site/Guide";
 import type { PastOrder } from "@/modules/extras";
 import type { OrderStatus } from "@/modules/types";
 
-export function AccountPanel({ customer, orders, loyalty, timeZone }: { customer: Customer; orders: PastOrder[]; loyalty: Loyalty | null; timeZone: string }) {
+interface Points { balance: number; perUnit: number; minimum: number; worth: number; currency: string }
+
+export function AccountPanel({ customer, orders, loyalty, points, timeZone }: { customer: Customer; orders: PastOrder[]; loyalty: Loyalty | null; points: Points | null; timeZone: string }) {
   // Fixed locale and the restaurant’s time zone, so server and browser print the same date.
   const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone });
   const router = useRouter();
@@ -50,6 +53,18 @@ export function AccountPanel({ customer, orders, loyalty, timeZone }: { customer
         </section>
       )}
 
+      {points && (
+        <section className="card p-5">
+          <h2 className="h-display text-2xl">Reward points</h2>
+          <p className="mt-2 text-4xl font-bold text-accent">{points.balance}</p>
+          <p className="mt-1 text-sm text-muted">
+            {points.balance >= points.minimum ? `Worth ${formatMoney(points.worth, points.currency)}. Tick “Use points” when you order.` : `Spend them once you reach ${points.minimum}.`}
+            {" "}You earn {points.perUnit} for every {formatMoney(100, points.currency)} of food.
+          </p>
+          <GuideButton id="points" className="mt-2 text-xs text-muted underline">How points work</GuideButton>
+        </section>
+      )}
+
       {loyalty && (
         <section className="card p-5">
           <h2 className="h-display text-2xl">{loyalty.rewardReady ? "Your reward is ready" : "Loyalty stamps"}</h2>
@@ -73,10 +88,11 @@ export function AccountPanel({ customer, orders, loyalty, timeZone }: { customer
                 <div className="min-w-48 flex-1">
                   <p><b>#{o.number}</b> <span className="text-muted">· {day.format(new Date(o.createdAt))} · {statusLabel(o.status as OrderStatus, o.type)}</span></p>
                   <p className="mt-1 text-muted">{o.items}</p>
-                  <p className="mt-1 font-semibold">{formatMoney(o.total, o.currency)}</p>
+                  <p className="mt-1 font-semibold">{formatMoney(o.total, o.currency)}{o.pointsEarned > 0 && o.status !== "rejected" && o.status !== "cancelled" && <span className="ml-2 text-xs font-normal text-muted">{o.status === "completed" ? "+" : "earns "}{o.pointsEarned} points</span>}</p>
                 </div>
                 <div className="flex flex-col items-end gap-2">
                   <ReorderButton token={o.token} className="text-right" />
+                  {(o.status === "served" || o.status === "completed") && !o.reviewed && <Link href={`/order/${o.token}#review`} className="text-xs font-semibold text-accent">★ Rate this order</Link>}
                   <Link href={`/order/${o.token}`} className="more text-xs text-muted">View <span aria-hidden>→</span></Link>
                 </div>
               </li>

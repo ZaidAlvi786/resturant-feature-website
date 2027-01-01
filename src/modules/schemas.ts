@@ -11,7 +11,7 @@ export const cartLine = z.object({
   notes: text(200).optional(),
 });
 export const orderType = z.enum(["dine_in", "takeaway", "delivery"]);
-export const quoteInput = z.object({ type: orderType, lines: z.array(cartLine).min(1).max(40), promoCode: text(30).optional() });
+export const quoteInput = z.object({ type: orderType, lines: z.array(cartLine).min(1).max(40), promoCode: text(30).optional(), usePoints: z.boolean().optional() });
 export const paymentMethod = z.enum(["cash", "card", "online"]);
 export const orderInput = quoteInput.extend({
   paymentMethod: paymentMethod.default("cash"),
@@ -133,6 +133,9 @@ export const settingsInput = z.object({
   mealDealPercent: z.number().int().min(0).max(50),
   loyaltyEvery: z.number().int().min(0).max(50),
   loyaltyPercent: z.number().int().min(1).max(100),
+  pointsPerUnit: z.number().int().min(0).max(100),
+  pointsWorth: z.number().int().min(1).max(100000),
+  pointsMin: z.number().int().min(1).max(100000),
   logoUrl: imagePath.nullable(),
   coverUrl: imagePath.nullable(),
 });

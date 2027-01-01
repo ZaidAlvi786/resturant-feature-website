@@ -23,6 +23,8 @@ export interface Settings {
   mealDealPercent: number;
   /** A reward after this many completed orders (0 is off), worth `loyaltyPercent` off. */
   loyaltyEvery: number; loyaltyPercent: number;
+  /** Points per 1 spent (0 is off), what 100 points are worth in minor units, and the fewest that can be spent. */
+  pointsPerUnit: number; pointsWorth: number; pointsMin: number;
   socials: Record<string, string>;
   theme: Theme;
   logoUrl: string | null; coverUrl: string | null;

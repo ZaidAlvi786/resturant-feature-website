@@ -5,6 +5,7 @@ import { signIn, staffFromToken } from "@/modules/auth";
 import { confirmEmail, customerFromToken, loyaltyFor, resetCustomerPassword, sendConfirmation, signInCustomer, signOutCustomer, signUp } from "@/modules/customers";
 import { addReview, allReviews, customerOrders, openRequests, reorderLines, requestService, resolveRequest } from "@/modules/extras";
 import { getMenu } from "@/modules/menu";
+import { pointsBalance } from "@/modules/points";
 import { changeStatus, createOrder, getTrackedOrder, quoteOrder } from "@/modules/orders";
 import { listTables } from "@/modules/tables";
 import { resolveTenant } from "@/modules/tenancy";
@@ -59,6 +60,35 @@ describe("customer accounts", () => {
     expect(await customerOrders(forno, me.id)).toHaveLength(0);
     await order([main], me.id);
     expect(await customerOrders(forno, me.id)).toHaveLength(1);
+  });
+});
+
+describe("reward points", () => {
+  const spend = (account: string, usePoints = false, lines = [main]) => createOrder(forno, {
+    type: "takeaway", lines, usePoints, idempotencyKey: crypto.randomUUID(), customerName: "Ada Guest", customerPhone: "5550111",
+  }, null, account);
+  it("earns on completed orders, takes money off once, and gives points back on cancellation", async () => {
+    await withTenant(forno, (db) => db.query("update restaurant_settings set points_per_unit=10, points_worth=500, points_min=100"));
+    const me = await account("points@example.com");
+    const balance = () => withTenant(forno, (db) => pointsBalance(db, me.id));
+    const big = [{ ...main, quantity: 3 }];
+    const first = await spend(me.id, false, big);
+    const earned = (await getTrackedOrder(forno, first.trackingToken)).pointsEarned;
+    expect(earned).toBeGreaterThanOrEqual(100);
+    expect(await balance()).toBe(0);
+    await finish(first.trackingToken);
+    expect(await balance()).toBe(earned);
+    const quote = await quoteOrder(forno, { type: "takeaway", lines: big, usePoints: true }, me.id);
+    expect(quote.totals.discountLabel).toMatch(/points$/);
+    expect(quote.totals.discount).toBeGreaterThan(0);
+    const second = await spend(me.id, true, big);
+    const placed = await getTrackedOrder(forno, second.trackingToken);
+    expect(placed.discount).toBe(quote.totals.discount);
+    expect(await balance()).toBeLessThan(earned);
+    await changeStatus(forno, { userId: owner, role: "owner" }, placed.id, { status: "rejected", reason: "test" });
+    expect(await balance()).toBe(earned);
+    await expect(quoteOrder(forno, { type: "takeaway", lines: big, usePoints: true })).resolves.toMatchObject({ points: null, totals: { discount: 0 } });
+    await withTenant(forno, (db) => db.query("update restaurant_settings set points_per_unit=0"));
   });
 });
 

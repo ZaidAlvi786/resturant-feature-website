@@ -18,7 +18,7 @@ export function ReviewForm({ token, done }: { token: string; done: boolean }) {
     catch (err) { setState({ error: (err as Error).message }); }
   }
   return (
-    <form method="post" onSubmit={send} className="card mt-6 space-y-3 p-5">
+    <form id="review" method="post" onSubmit={send} className="card mt-6 scroll-mt-24 space-y-3 p-5">
       <h2 className="h-display text-2xl">How was it?</h2>
       <RadioGroup.Root aria-label="Rating out of five" className="flex gap-1" value={String(rating || "")} onValueChange={(v) => setRating(Number(v))}>
         {[1, 2, 3, 4, 5].map((n) => (

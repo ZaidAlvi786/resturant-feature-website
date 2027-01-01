@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
 import { CallStaff } from "@/components/site/CallStaff";
+import { GuideButton } from "@/components/site/Guide";
 
 export function Header({ name, logoUrl, tableNumber, signedIn }: { name: string; logoUrl: string | null; tableNumber: number | null; signedIn: boolean }) {
   const { lines, open } = useCart();
@@ -28,6 +29,7 @@ export function Header({ name, logoUrl, tableNumber, signedIn }: { name: string;
         {tableNumber && <Link href="/bill" className="underline-grow hidden px-2 py-2 sm:block">Bill</Link>}
         <Link href="/reserve" className="underline-grow hidden px-2 py-2 sm:block">Reserve</Link>
         <Link href="/account" className="underline-grow hidden px-2 py-2 sm:block">{signedIn ? "Account" : "Sign in"}</Link>
+        <GuideButton className="hidden h-8 w-8 rounded-full border border-line text-sm hover:border-accent sm:block"><span aria-hidden>?</span><span className="sr-only">How it works</span></GuideButton>
         <Button onClick={open} variant="primary" size="sm" aria-label={`Your order, ${count} items`}>Order{count > 0 && ` (${count})`}</Button>
         <Button onClick={() => setMenu(!menu)} variant="ghost" size="sm" className="sm:hidden" aria-expanded={menu} aria-controls="site-menu" aria-label="Menu and more">{menu ? "✕" : "☰"}</Button>
       </nav>
@@ -38,6 +40,7 @@ export function Header({ name, logoUrl, tableNumber, signedIn }: { name: string;
           {tableNumber && <Link href="/bill" className="py-3">Your bill</Link>}
           <Link href="/reserve" className="py-3">Reserve a table</Link>
           <Link href="/account" className="py-3">{signedIn ? "Your account" : "Sign in or sign up"}</Link>
+          <Link href="/how-it-works" className="py-3">How it works</Link>
         </div>
       )}
     </header>
