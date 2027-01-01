@@ -42,10 +42,10 @@ function SettingsForm({ initial }: { initial: Settings }) {
   const text = (key: "name" | "tagline" | "address" | "phone" | "email" | "currency" | "timezone", label: string) => (
     <Field label={<>{label}</>}><Input value={s[key]} onChange={(e) => set(key, e.target.value)} /></Field>
   );
-  const number = (key: "taxBps" | "serviceBps" | "deliveryFee", label: string) => (
+  const number = (key: "taxBps" | "serviceBps" | "deliveryFee" | "pointsWorth", label: string) => (
     <Field label={<>{label}</>}><Input type="number" min={0} step="0.01"  defaultValue={s[key] / 100} onChange={(e) => set(key, Math.round(Number(e.target.value) * 100))} /></Field>
   );
-  const whole = (key: "lastOrderMinutes" | "diningMinutes" | "maxParty" | "mealDealPercent" | "loyaltyEvery" | "loyaltyPercent", label: string) => (
+  const whole = (key: "lastOrderMinutes" | "diningMinutes" | "maxParty" | "mealDealPercent" | "loyaltyEvery" | "loyaltyPercent" | "pointsPerUnit" | "pointsMin", label: string) => (
     <Field label={<>{label}</>}><Input type="number" min={0} required  value={s[key]} onChange={(e) => set(key, Number(e.target.value))} /></Field>
   );
   const area = (label: string, value: string, onChange: (v: string) => void) => (
@@ -84,6 +84,9 @@ function SettingsForm({ initial }: { initial: Settings }) {
         {whole("mealDealPercent", "Meal deal: % off a main, side and drink (0 = off)")}
         {whole("loyaltyEvery", "Loyalty reward after this many orders (0 = off)")}
         {whole("loyaltyPercent", "Loyalty reward: % off")}
+        {whole("pointsPerUnit", "Reward points earned for every 1 spent (0 = off)")}
+        {number("pointsWorth", "Money off for 100 points")}
+        {whole("pointsMin", "Fewest points a customer can spend")}
         <div className="flex flex-wrap gap-4 text-sm sm:col-span-2">
           {([["dineInEnabled", "Dine-in"], ["takeawayEnabled", "Takeaway"], ["deliveryEnabled", "Delivery"], ["reservationsEnabled", "Reservations"], ["orderingPaused", "Pause all ordering"]] as const).map(([k, label]) => (
             <label key={k} className="flex items-center gap-2"><Checkbox checked={s[k]} onCheckedChange={(on) => set(k, on === true)} />{label}</label>

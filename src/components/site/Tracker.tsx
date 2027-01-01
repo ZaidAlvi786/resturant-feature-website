@@ -45,6 +45,8 @@ export function Tracker({ token }: { token: string }) {
       {order.estimatedMinutes && !stopped && index >= 1 && index < 3 && <p className="text-sm text-muted">The kitchen estimated {order.estimatedMinutes} minutes from confirmation ({time(at("confirmed"))}).</p>}
       {!connected && !over && <p role="status" className="mt-2 text-xs text-muted">Reconnecting to live updates…</p>}
 
+      {order.pointsEarned > 0 && !stopped && <p className="mt-2 text-sm text-muted">{order.status === "completed" ? `You earned ${order.pointsEarned} points.` : `You’ll earn ${order.pointsEarned} points when this order is completed.`}</p>}
+
       <OrderStage order={order} />
       <ReadyAlert number={order.number} status={order.status} />
 

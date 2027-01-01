@@ -83,13 +83,17 @@ export function totalsFor(
   type: OrderType,
   promo: Promo | null,
   offers: Offer[] = [],
+  // Points are the guest's own, so they come off on top of whichever offer wins.
+  points: Offer | null = null,
 ): Totals {
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
   // Offers don't stack: the guest gets whichever single one is worth most.
   const best = [{ label: promo?.title ?? "", amount: discountFor(lines, subtotal, promo) }, ...offers]
     .reduce((a, b) => (b.amount > a.amount ? b : a));
-  const discount = Math.min(best.amount, subtotal);
-  const discountLabel = discount > 0 ? best.label : null;
+  const offer = Math.min(best.amount, subtotal);
+  const redeemed = Math.min(points?.amount ?? 0, subtotal - offer);
+  const discount = offer + redeemed;
+  const discountLabel = [offer > 0 ? best.label : "", redeemed > 0 ? points!.label : ""].filter(Boolean).join(" + ") || null;
   const serviceCharge = type === "dine_in" ? bps(subtotal - discount, settings.serviceBps) : 0;
   const deliveryFee = type === "delivery" ? settings.deliveryFee : 0;
   const tax = bps(subtotal - discount + serviceCharge + deliveryFee, settings.taxBps);

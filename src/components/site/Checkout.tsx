@@ -1,5 +1,5 @@
 "use client";
-import { Radio, RadioGroup } from "@/components/ui/Choice";
+import { Checkbox, Radio, RadioGroup } from "@/components/ui/Choice";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, TextArea } from "@/components/ui/Field";
 import Link from "next/link";
@@ -10,6 +10,7 @@ import { api } from "@/lib/client";
 import { formatMoney } from "@/lib/money";
 import type { Course, OrderType, PaymentMethod, Totals } from "@/modules/types";
 import { Upsells, type Suggestion } from "@/components/site/Upsells";
+import { GuideButton } from "@/components/site/Guide";
 
 const labels: Record<OrderType, string> = { dine_in: "Dine in", takeaway: "Pickup", delivery: "Delivery" };
 
@@ -25,13 +26,15 @@ export function Checkout({ enabled, online, account, suggestions, courses, mealD
   const [promo, setPromo] = useState("");
   const [applied, setApplied] = useState("");
   const [totals, setTotals] = useState<Totals | null>(null);
+  const [points, setPoints] = useState<{ balance: number; usable: number; worth: number; earns: number; minimum: number } | null>(null);
+  const [usePoints, setUsePoints] = useState(false);
   const [problem, setProblem] = useState("");
   // Kept apart from `problem`: dropping the bad code re-quotes, which clears `problem` again.
   const [promoProblem, setPromoProblem] = useState("");
   const [sending, setSending] = useState(false);
   const attempt = useRef({ signature: "", key: "" });
 
-  const payload = { type, promoCode: applied || undefined, lines: lines.map(({ itemId, variantId, addOnIds, quantity, notes }) => ({ itemId, variantId, addOnIds, quantity, notes })) };
+  const payload = { type, usePoints, promoCode: applied || undefined, lines: lines.map(({ itemId, variantId, addOnIds, quantity, notes }) => ({ itemId, variantId, addOnIds, quantity, notes })) };
   const signature = JSON.stringify(payload);
 
   useEffect(() => {
@@ -39,8 +42,8 @@ export function Checkout({ enabled, online, account, suggestions, courses, mealD
     let live = true;
     setTotals(null);
     // Waits for a pause, so tapping + several times asks for one price, not several.
-    const timer = setTimeout(() => api<{ totals: Totals }>("/api/quote", "POST", JSON.parse(signature))
-      .then((q) => { if (live) { setTotals(q.totals); setProblem(""); } })
+    const timer = setTimeout(() => api<{ totals: Totals; points: typeof points }>("/api/quote", "POST", JSON.parse(signature))
+      .then((q) => { if (live) { setTotals(q.totals); setPoints(q.points); setProblem(""); } })
       .catch((e) => {
         if (!live) return;
         if (e.code === "invalid_promo") { setPromoProblem(e.message); setApplied(""); }
@@ -98,6 +101,15 @@ export function Checkout({ enabled, online, account, suggestions, courses, mealD
           <Button type="button" variant="ghost" onClick={() => { setProblem(""); setPromoProblem(""); setApplied(promo); }}>Apply</Button>
         </div>
         {promoProblem && <p role="alert" className="text-sm font-semibold text-accent">{promoProblem}</p>}
+        {points && (
+          <div className="rounded-card border border-line p-3 text-sm">
+            {points.usable > 0
+              ? <label className="flex cursor-pointer items-center gap-2"><Checkbox checked={usePoints} onCheckedChange={(on) => setUsePoints(on === true)} />Use {points.usable} points for {formatMoney(points.worth, currency)} off</label>
+              : <p>You have <b>{points.balance}</b> points{points.balance < points.minimum && `. Spend them from ${points.minimum}.`}</p>}
+            <GuideButton id="points" className="mt-1 block text-xs text-muted underline">How points work</GuideButton>
+            {points.earns > 0 && <p className="mt-1 text-xs text-muted">This order earns {points.earns} points once it’s completed.</p>}
+          </div>
+        )}
         <dl className="space-y-1 border-t border-line pt-3 text-sm">
           {totals ? <>
             {row("Subtotal", totals.subtotal, true)}{row(totals.discountLabel ?? "Discount", -totals.discount)}{row("Service charge", totals.serviceCharge)}

@@ -4,6 +4,7 @@ import { AppError, notFound } from "@/lib/errors";
 import { randomToken } from "@/lib/crypto";
 import { clock } from "@/lib/clock";
 import { loyaltyFor } from "./customers";
+import { pointsBalance, pointsFor, redeem } from "./points";
 import { publish } from "./events";
 import { openStatus } from "./hours";
 import { readMenu } from "./menu";
@@ -14,7 +15,7 @@ import type { CartLine, OrderStatus, OrderType, PaymentMethod, PricedLine, Promo
 
 export interface TableContext { tableId: string; qrId: string; visit?: string | null }
 export interface OrderRequest {
-  type: OrderType; lines: CartLine[]; promoCode?: string; idempotencyKey: string;
+  type: OrderType; lines: CartLine[]; promoCode?: string; usePoints?: boolean; idempotencyKey: string;
   customerName?: string; customerPhone?: string; deliveryAddress?: string; notes?: string; paymentMethod?: PaymentMethod;
 }
 
@@ -37,7 +38,7 @@ function assertOrderingOpen(settings: Settings, type: OrderType) {
   if (!hours.open) throw new AppError("closed", hours.message, 409);
 }
 
-async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: string | undefined, lock: boolean, customerId: string | null) {
+async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: string | undefined, lock: boolean, customerId: string | null, usePoints = false) {
   const settings = await readSettings(db);
   assertOrderingOpen(settings, type);
   const menu = await readMenu(db);
@@ -49,14 +50,25 @@ async function price(db: Db, type: OrderType, lines: CartLine[], promoCode: stri
   const loyalty = customerId ? await loyaltyFor(db, customerId, settings.loyaltyEvery, settings.loyaltyPercent) : null;
   const reward = loyalty?.rewardReady ? { label: "Loyalty reward", amount: Math.round((subtotal * loyalty.percent) / 100) } : null;
   const offers = [{ label: "Meal deal", amount: mealDealFor(priced, settings.mealDealPercent) }, ...(reward ? [reward] : [])];
-  const totals = totalsFor(priced, settings, type, promo, offers);
-  return { settings, lines: priced, promo, totals, usedPromo: !!promo && totals.discountLabel === promo.title, usedReward: totals.discountLabel === "Loyalty reward" };
+  const offered = totalsFor(priced, settings, type, promo, offers);
+  const balance = customerId && settings.pointsPerUnit ? await pointsBalance(db, customerId) : 0;
+  const spend = redeem(balance, subtotal - offered.discount, settings);
+  const used = usePoints ? spend.points : 0;
+  const totals = used ? totalsFor(priced, settings, type, promo, offers, { label: `${used} points`, amount: spend.amount }) : offered;
+  const earns = customerId ? pointsFor(totals.subtotal - totals.discount, settings.pointsPerUnit) : 0;
+  return {
+    settings, lines: priced, promo, totals, used, earns,
+    // Null for guests and where points are switched off.
+    points: customerId && settings.pointsPerUnit ? { balance, usable: spend.points, worth: spend.amount, earns, minimum: settings.pointsMin } : null,
+    // The label says which offer won, before any points were added to it.
+    usedPromo: !!promo && offered.discountLabel === promo.title, usedReward: offered.discountLabel === "Loyalty reward",
+  };
 }
 
-export function quoteOrder(tenantId: string, input: { type: OrderType; lines: CartLine[]; promoCode?: string }, customerId: string | null = null) {
+export function quoteOrder(tenantId: string, input: { type: OrderType; lines: CartLine[]; promoCode?: string; usePoints?: boolean }, customerId: string | null = null) {
   return withTenant(tenantId, async (db) => {
-    const q = await price(db, input.type, input.lines, input.promoCode, false, customerId);
-    return { lines: q.lines, totals: q.totals, currency: q.settings.currency, promo: q.promo && { code: q.promo.code, title: q.promo.title } };
+    const q = await price(db, input.type, input.lines, input.promoCode, false, customerId, input.usePoints);
+    return { points: q.points, lines: q.lines, totals: q.totals, currency: q.settings.currency, promo: q.promo && { code: q.promo.code, title: q.promo.title } };
   });
 }
 
@@ -92,7 +104,7 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
       if (waiting >= 5) throw new AppError("too_many", "You have several orders waiting already. Please call us before adding more.", 409);
     }
 
-    const q = await price(db, input.type, input.lines, input.promoCode, true, account);
+    const q = await price(db, input.type, input.lines, input.promoCode, true, account, input.usePoints);
     if (q.promo && q.usedPromo) await db.query("update promotions set used_count = used_count + 1 where code=$1", [q.promo.code]);
 
     let customerId = account;
@@ -112,12 +124,14 @@ export function createOrder(tenantId: string, input: OrderRequest, table: TableC
     const [order] = await db.query<{ id: string }>(
       `insert into orders (tenant_id, number, type, table_id, table_number, customer_id, customer_name, customer_phone,
         delivery_address, notes, currency, subtotal, discount, service_charge, tax, delivery_fee, total, promo_code,
-        tracking_token, idempotency_key, payment_method, discount_label, loyalty_reward, visit_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24)
+        tracking_token, idempotency_key, payment_method, discount_label, loyalty_reward, visit_id, points_earned, points_used, payment_status) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27)
        returning id`,
       [tenantId, number, input.type, tableRow?.id ?? null, tableRow?.number ?? null, customerId, input.customerName || null,
         input.customerPhone || null, input.type === "delivery" ? input.deliveryAddress : null, input.notes || null,
         q.settings.currency, t.subtotal, t.discount, t.serviceCharge, t.tax, t.deliveryFee, t.total,
-        q.usedPromo ? q.promo!.code : null, trackingToken, input.idempotencyKey, input.paymentMethod ?? "cash", t.discountLabel, q.usedReward, (input.type === "dine_in" && table?.visit) || null]);
+        q.usedPromo ? q.promo!.code : null, trackingToken, input.idempotencyKey, input.paymentMethod ?? "cash", t.discountLabel, q.usedReward, (input.type === "dine_in" && table?.visit) || null,
+        // Nothing left to pay when points cover it all.
+        q.earns, q.used, t.total === 0 ? "paid" : "unpaid"]);
     await insertLines(db, tenantId, order.id, q.lines);
     await db.query("insert into order_status_history (tenant_id, order_id, status) values ($1,$2,'pending')", [tenantId, order.id]);
     await db.query("insert into notifications (tenant_id, kind, payload) values ($1,'order.created',$2)",
@@ -145,7 +159,7 @@ export interface OrderView extends Totals {
   currency: string; estimatedMinutes: number | null; statusReason: string | null; createdAt: string;
   items: { name: string; variantName: string | null; quantity: number; lineTotal: number; notes: string | null; modifiers: string[] }[];
   history: { status: OrderStatus; at: string }[];
-  paymentMethod: PaymentMethod; paymentStatus: "unpaid" | "paid";
+  paymentMethod: PaymentMethod; paymentStatus: "unpaid" | "paid"; pointsEarned: number;
 }
 
 /** What the status page needs to draw each dish. */
@@ -156,7 +170,7 @@ const orderColumns = `id, number, type, status, table_number as "tableNumber", c
   customer_phone as "customerPhone", delivery_address as "deliveryAddress", notes, currency, subtotal, discount, discount_label as "discountLabel",
   service_charge as "serviceCharge", tax, delivery_fee as "deliveryFee", total, estimated_minutes as "estimatedMinutes",
   status_reason as "statusReason", created_at as "createdAt",
-  payment_method as "paymentMethod", payment_status as "paymentStatus"`;
+  payment_method as "paymentMethod", payment_status as "paymentStatus", points_earned as "pointsEarned"`;
 
 async function hydrate(db: Db, orders: Omit<OrderView, "items" | "history">[]): Promise<OrderView[]> {
   if (!orders.length) return [];
